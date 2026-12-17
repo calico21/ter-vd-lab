@@ -53,6 +53,7 @@ class ApiSettings(BaseModel):
     exports_dir: Path = Field(default_factory=lambda: _resolve_rel(_env("EXPORTS_DIR", "./exports")))
     cache_dir: Path = Field(default_factory=lambda: _resolve_rel(_env("CACHE_DIR", "./outputs/cache")))
     dil_sessions_dir: Path = Field(default_factory=lambda: _resolve_rel(_env("DIL_SESSIONS_DIR", "./outputs/dil_sessions")))
+    lab_index_db: Path = Field(default_factory=lambda: _resolve_rel(_env("LAB_INDEX_DB", "./outputs/lab_index.db")))
     cors_allow_origins: Tuple[str, ...] = Field(
         default_factory=lambda: tuple(
             o.strip()

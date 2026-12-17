@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "defined": false,
+  "halfspace_polytopes": [],
+  "cylinder_envelopes": [],
+  "sphere_keepouts": [],
+  "sdf_mesh_ref": {
+    "defined": false,
+    "mesh_path": null,
+    "sdf_grid_path": null,
+    "provenance": "cad_nominal"
+  },
+  "segment_clearances": [],
+  "ball_joint_cones": [],
+  "symmetry_links": [],
+  "coplanarity_groups": [],
+  "manufacturing_tolerances": [],
+  "notes": "TeR26 RWD packaging constraints not yet measured/exported from CAD (defined=false)."
+}

@@ -1,6 +1,7 @@
 """3D Kinematic & Plucker Equilibrium Solver."""
 
 from kinematics_core.solver.contracts import (
+    ContactMode,
     CornerPose,
     KinematicsModelLevel,
     KinematicsPointRequest,

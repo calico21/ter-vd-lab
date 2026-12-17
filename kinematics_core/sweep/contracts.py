@@ -15,8 +15,10 @@ from kinematics_core.analysis.kpis import (
 )
 from kinematics_core.frames.conventions import CANONICAL_CORNERS, CornerOrder
 from kinematics_core.schemas.compliance import ComplianceMode
+from kinematics_core.schemas.hardpoints import Hardpoints3DSchema
 from kinematics_core.schemas.subsystems import VehicleSSOTBundle
 from kinematics_core.solver.contracts import (
+    ContactMode,
     KinematicsModelLevel,
     _compute_corner_inputs,
     _front_rack_gain_rad_per_m,
@@ -46,6 +48,8 @@ class Sweep1DRequest(BaseModel):
     vehicle_id: str
     mode: SweepMode
     model_level: KinematicsModelLevel = KinematicsModelLevel.RIGID
+    contact_mode: ContactMode = ContactMode.RIGID_CONTACT_PATCH
+    hardpoints_override: Optional[Hardpoints3DSchema] = None
     min_val: float
     max_val: float
     num_points: int = Field(ge=3, le=1001, default=41)
@@ -57,6 +61,8 @@ class Sweep2DRequest(BaseModel):
     vehicle_id: str
     mode: SweepMode
     model_level: KinematicsModelLevel = KinematicsModelLevel.RIGID
+    contact_mode: ContactMode = ContactMode.RIGID_CONTACT_PATCH
+    hardpoints_override: Optional[Hardpoints3DSchema] = None
     axis1_min: float
     axis1_max: float
     axis1_points: int = Field(ge=3, le=201, default=21)
@@ -185,8 +191,9 @@ def run_sweep(
         if bundle.compliance.mode != ComplianceMode.ELASTOKINEMATIC:
             raise ValueError("Elastokinematic mode requested, but compliance.json has mode='rigid_only'.")
 
-    models = {c: build_corner_model(bundle.hardpoints_3d, c) for c in CANONICAL_CORNERS}
-    rack_gain = _front_rack_gain_rad_per_m(bundle)
+    hp_schema = getattr(request, "hardpoints_override", None) or bundle.hardpoints_3d
+    models = {c: build_corner_model(hp_schema, c) for c in CANONICAL_CORNERS}
+    rack_gain = _front_rack_gain_rad_per_m(bundle, hp_schema)
 
     if isinstance(request, Sweep1DRequest):
         grid = np.linspace(request.min_val, request.max_val, request.num_points)

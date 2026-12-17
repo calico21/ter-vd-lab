@@ -14,6 +14,7 @@ from api.routers import (
     health,
     kinematics,
     models_catalog,
+    optimizations,
     sessions,
     setups,
     simulation,
@@ -71,6 +72,7 @@ def create_app() -> FastAPI:
     v1.include_router(_alias_without_api_prefix(health.router))
     v1.include_router(vehicles.router)
     v1.include_router(kinematics.router)
+    v1.include_router(optimizations.router)
     v1.include_router(_alias_without_api_prefix(setups.router))
     v1.include_router(export_bridge.router)
 

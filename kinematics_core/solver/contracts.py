@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import math
 from enum import Enum
-from typing import Dict, List, Optional, Protocol, Tuple
+from typing import Any, Dict, List, Optional, Protocol, Tuple
 
 import numpy as np
 from pydantic import BaseModel, ConfigDict, Field
 
 from kinematics_core.frames.conventions import CANONICAL_CORNERS, CornerOrder
 from kinematics_core.schemas.compliance import ComplianceMode
+from kinematics_core.schemas.hardpoints import Hardpoints3DSchema
 from kinematics_core.schemas.subsystems import VehicleSSOTBundle
 from kinematics_core.solver.geometry import normalize
 from kinematics_core.solver.plucker import solve_plucker_equilibrium
@@ -29,6 +30,12 @@ class KinematicsModelLevel(str, Enum):
     RIGID = "rigid"
     ELASTOKINEMATIC = "elastokinematic"
     COUPLED_DYNAMIC = "coupled_dynamic"
+
+
+class ContactMode(str, Enum):
+    WHEEL_CENTER = "wheel_center"
+    RIGID_CONTACT_PATCH = "rigid_contact_patch"
+    TIRE_BOTTOM_PLANE = "tire_bottom_plane"
 
 
 class CornerPose(BaseModel):
@@ -50,6 +57,22 @@ class CornerPose(BaseModel):
     pushrod_rocker_m: Optional[Vec3] = None
     rocker_angle_rad: Optional[float] = None
     spring_stroke_m: Optional[float] = None
+    heave_stroke_m: Optional[float] = None
+    roll_stroke_m: Optional[float] = None
+    wheel_axis_dir: Optional[Vec3] = None
+    kingpin_axis_dir: Optional[Vec3] = None
+    lca_front_m: Optional[Vec3] = None
+    lca_rear_m: Optional[Vec3] = None
+    uca_front_m: Optional[Vec3] = None
+    uca_rear_m: Optional[Vec3] = None
+    tie_inner_m: Optional[Vec3] = None
+    rocker_pivot_m: Optional[Vec3] = None
+    rocker_axis_p1_m: Optional[Vec3] = None
+    damper_rocker_m: Optional[Vec3] = None
+    damper_chassis_m: Optional[Vec3] = None
+    arb_link_rocker_m: Optional[Vec3] = None
+    arb_arm_tip_m: Optional[Vec3] = None
+    arb_chassis_piv_m: Optional[Vec3] = None
     closure_residual_m: float = Field(ge=0.0)
     converged: bool = True
     sigma_min: Optional[float] = None
@@ -67,6 +90,7 @@ class VehicleKinematicState(BaseModel):
     pitch_rad: float
     steer_wheel_rad: float
     corners: Dict[CornerOrder, CornerPose]
+    auxiliary_geometry: Dict[str, Any] = Field(default_factory=dict)
 
 
 class KinematicsPointRequest(BaseModel):
@@ -76,10 +100,12 @@ class KinematicsPointRequest(BaseModel):
 
     vehicle_id: str
     model_level: KinematicsModelLevel = KinematicsModelLevel.RIGID
+    contact_mode: ContactMode = ContactMode.RIGID_CONTACT_PATCH
     heave_m: float = 0.0
     roll_rad: float = 0.0
     pitch_rad: float = 0.0
     steer_wheel_rad: float = 0.0
+    hardpoints_override: Optional[Hardpoints3DSchema] = None
     tire_forces_n: Optional[Dict[CornerOrder, Tuple[float, float, float]]] = None
     tire_moments_nm: Optional[Dict[CornerOrder, Tuple[float, float, float]]] = None
 
@@ -98,14 +124,16 @@ class KinematicsPointResult(BaseModel):
 
 
 class LinkForcesResult(BaseModel):
-    """6x6 Plucker internal link axial forces and rocker reactions."""
+    """6x6 Plucker internal link axial forces (+ tension / - compression) and rocker reactions."""
 
     model_config = ConfigDict(extra="forbid")
 
     vehicle_id: str
     corner: CornerOrder
     axial_forces_n: Dict[str, float]
+    unit_vectors: Dict[str, Vec3] = Field(default_factory=dict)
     spring_force_n: float
+    heave_force_n: float = 0.0
     rocker_reaction_n: Vec3
     rocker_moment_nm: Vec3
     equilibrium_residual: float = Field(ge=0.0)
@@ -193,9 +221,11 @@ def _compute_corner_inputs(
     return z_w, d_rack
 
 
-def _front_rack_gain_rad_per_m(bundle: VehicleSSOTBundle) -> float:
+def _front_rack_gain_rad_per_m(
+    bundle: VehicleSSOTBundle, hp_schema: Optional[Hardpoints3DSchema] = None
+) -> float:
     """Exact static steering sensitivity d(toe_FL)/d(d_rack) via IFT."""
-    model_fl = build_corner_model(bundle.hardpoints_3d, CornerOrder.FL)
+    model_fl = build_corner_model(hp_schema or bundle.hardpoints_3d, CornerOrder.FL)
     st0 = solve_upright_6dof(model_fl, 0.0, 0.0)
     _, dxi_ddrack = compute_ift_pose_derivatives_u(model_fl, st0)
     # Angular velocity d(theta)/d(d_rack) = dxi_ddrack[3:6]; yaw is z-component (+z = left turn)
@@ -225,7 +255,12 @@ def solve_kinematics_point(
                 "Elastokinematic mode requested, but compliance.json has mode='rigid_only'."
             )
 
-    rack_gain = _front_rack_gain_rad_per_m(bundle) if abs(request.steer_wheel_rad) > 0.0 else 1.0
+    hp_schema = request.hardpoints_override or bundle.hardpoints_3d
+    rack_gain = (
+        _front_rack_gain_rad_per_m(bundle, hp_schema)
+        if abs(request.steer_wheel_rad) > 0.0
+        else 1.0
+    )
     corners_out: Dict[CornerOrder, CornerPose] = {}
     all_converged = True
     max_iters = 0
@@ -234,7 +269,7 @@ def solve_kinematics_point(
     for corner in CANONICAL_CORNERS:
         is_front = corner in (CornerOrder.FL, CornerOrder.FR)
         is_right = corner in (CornerOrder.FR, CornerOrder.RR)
-        model: CornerModel3D = build_corner_model(bundle.hardpoints_3d, corner)
+        model: CornerModel3D = build_corner_model(hp_schema, corner)
         z_w, d_rack = _compute_corner_inputs(
             bundle,
             corner,
@@ -244,9 +279,13 @@ def solve_kinematics_point(
             request.steer_wheel_rad,
             rack_gain,
         )
-        st: UprightSolveState = solve_upright_6dof(model, z_w, d_rack)
+        st: UprightSolveState = solve_upright_6dof(
+            model, z_w, d_rack, z_target_mode=request.contact_mode.value
+        )
         c0, t0 = _static_angles_for_corner(bundle, is_front)
         camber_rad, toe_rad = extract_camber_toe_rad(st.R_u, c0, t0, is_right)
+        s_out = normalize(st.R_u @ _static_wheel_spin_outward(c0, t0, is_right))
+        kp_dir = normalize(st.ubj - st.lbj)
 
         if request.model_level == KinematicsModelLevel.ELASTOKINEMATIC:
             f_ext = (
@@ -286,12 +325,36 @@ def solve_kinematics_point(
             pushrod_rocker_m=_to_vec3(st.pr_rck),
             rocker_angle_rad=st.rocker_angle_rad,
             spring_stroke_m=st.spring_stroke_m,
+            heave_stroke_m=st.heave_stroke_m,
+            roll_stroke_m=st.roll_stroke_m,
+            wheel_axis_dir=_to_vec3(s_out),
+            kingpin_axis_dir=_to_vec3(kp_dir),
+            lca_front_m=_to_vec3(model.lca_front),
+            lca_rear_m=_to_vec3(model.lca_rear),
+            uca_front_m=_to_vec3(model.uca_front),
+            uca_rear_m=_to_vec3(model.uca_rear),
+            tie_inner_m=_to_vec3(st.tie_inner_shifted),
+            rocker_pivot_m=_to_vec3(model.rck_piv),
+            rocker_axis_p1_m=_to_vec3(model.rck_axi),
+            damper_rocker_m=_to_vec3(st.dm_rck),
+            damper_chassis_m=_to_vec3(model.dm_chas),
+            arb_link_rocker_m=_to_vec3(st.arb_rck),
+            arb_arm_tip_m=_to_vec3(model.arb_tip_0),
+            arb_chassis_piv_m=_to_vec3(model.arb_piv),
             closure_residual_m=st.residual_inf_m,
             converged=st.converged,
             sigma_min=st.sigma_min,
             kappa_j=st.kappa_j,
             reason=st.reason,
         )
+
+    aux_geom = {
+        "frame": "iso_8855",
+        "contact_mode": request.contact_mode.value,
+        "wheelbase_m": hp_schema.wheelbase_m,
+        "track_front_m": hp_schema.track_front_m,
+        "track_rear_m": hp_schema.track_rear_m,
+    }
 
     return KinematicsPointResult(
         vehicle_id=bundle.manifest.vehicle_id,
@@ -302,6 +365,7 @@ def solve_kinematics_point(
             pitch_rad=request.pitch_rad,
             steer_wheel_rad=request.steer_wheel_rad,
             corners=corners_out,
+            auxiliary_geometry=aux_geom,
         ),
         converged=all_converged,
         iterations=max_iters,
@@ -316,11 +380,16 @@ def solve_link_forces(
     if request.model_level == KinematicsModelLevel.COUPLED_DYNAMIC:
         raise NotImplementedError("Fase 2: coupled_dynamic pendiente de integrar con CasADi/MF6.2")
 
-    rack_gain = _front_rack_gain_rad_per_m(bundle) if abs(request.steer_wheel_rad) > 0.0 else 1.0
+    hp_schema = request.hardpoints_override or bundle.hardpoints_3d
+    rack_gain = (
+        _front_rack_gain_rad_per_m(bundle, hp_schema)
+        if abs(request.steer_wheel_rad) > 0.0
+        else 1.0
+    )
     results: List[LinkForcesResult] = []
 
     for corner in CANONICAL_CORNERS:
-        model = build_corner_model(bundle.hardpoints_3d, corner)
+        model = build_corner_model(hp_schema, corner)
         z_w, d_rack = _compute_corner_inputs(
             bundle,
             corner,
@@ -330,7 +399,9 @@ def solve_link_forces(
             request.steer_wheel_rad,
             rack_gain,
         )
-        st = solve_upright_6dof(model, z_w, d_rack)
+        st = solve_upright_6dof(
+            model, z_w, d_rack, z_target_mode=request.contact_mode.value
+        )
         f_ext = (
             np.array(request.tire_forces_n[corner], dtype=np.float64)
             if request.tire_forces_n and corner in request.tire_forces_n
@@ -347,7 +418,9 @@ def solve_link_forces(
                 vehicle_id=bundle.manifest.vehicle_id,
                 corner=corner,
                 axial_forces_n=eq.axial_forces_n,
+                unit_vectors=eq.unit_vectors,
                 spring_force_n=eq.spring_force_n,
+                heave_force_n=eq.heave_force_n,
                 rocker_reaction_n=eq.rocker_reaction_n,
                 rocker_moment_nm=eq.rocker_moment_nm,
                 equilibrium_residual=eq.equilibrium_residual,

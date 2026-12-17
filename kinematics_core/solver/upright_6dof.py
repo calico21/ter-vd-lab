@@ -56,6 +56,10 @@ class CornerModel3D:
     heave_chas: Optional[NDArray[np.float64]] = None
     roll_rck_0: Optional[NDArray[np.float64]] = None
     roll_chas: Optional[NDArray[np.float64]] = None
+    nominal_wheel_radius_m: float = 0.2032
+    static_spin_outward_0: NDArray[np.float64] = field(
+        default_factory=lambda: np.array([0.0, 1.0, 0.0], dtype=np.float64)
+    )
 
     # Link lengths
     len_lca_f: float = field(init=False)
@@ -168,6 +172,8 @@ def build_corner_model(
         heave_chas=_pt("heave_chassis_pnt", required=False),
         roll_rck_0=_pt("roll_rocker_pnt", required=False),
         roll_chas=_pt("roll_chassis_pnt", required=False),
+        nominal_wheel_radius_m=float(hp_schema.nominal_wheel_radius_m),
+        static_spin_outward_0=np.array([0.0, -1.0 if is_right else 1.0, 0.0], dtype=np.float64),
     )
 
 
@@ -197,6 +203,12 @@ class UprightSolveState:
     rocker_angle_rad: Optional[float] = None
     spring_length_m: Optional[float] = None
     spring_stroke_m: Optional[float] = None
+    heave_stroke_m: Optional[float] = None
+    roll_stroke_m: Optional[float] = None
+    dm_rck: Optional[NDArray[np.float64]] = None
+    arb_rck: Optional[NDArray[np.float64]] = None
+    heave_rck: Optional[NDArray[np.float64]] = None
+    roll_rck: Optional[NDArray[np.float64]] = None
 
 
 def _eval_constraints_and_jacobian(
@@ -242,6 +254,24 @@ def _eval_constraints_and_jacobian(
     if z_target_mode == "wheel_center":
         g[5] = float(wc[2]) - (float(model.wheel_center_0[2]) + z_w)
         J[5, 2] = 1.0
+    elif z_target_mode == "tire_bottom_plane":
+        s_vec = normalize(R_u @ model.static_spin_outward_0)
+        sz = float(s_vec[2])
+        denom_s = math.sqrt(max(1.0 - sz * sz, 1e-12))
+        r_w = model.nominal_wheel_radius_m
+        z_bottom = float(wc[2]) - r_w * denom_s
+        z_bottom_0 = float(model.wheel_center_0[2]) - r_w * math.sqrt(
+            max(1.0 - float(model.static_spin_outward_0[2]) ** 2, 1e-12)
+        )
+        g[5] = z_bottom - (z_bottom_0 + z_w)
+        J[5, 2] = 1.0
+        # d(z_bottom)/d(theta) = r_w * (sz / denom_s) * [-sy, sx, 0]
+        coeff = r_w * (sz / denom_s)
+        J[5, 3:6] = np.array([-coeff * float(s_vec[1]), coeff * float(s_vec[0]), 0.0], dtype=np.float64)
+        # Update contact_patch to true tire bottom point
+        ez = np.array([0.0, 0.0, 1.0], dtype=np.float64)
+        r_down = normalize(-ez + sz * s_vec)
+        cp = wc + r_w * r_down
     else:
         g[5] = float(cp[2]) - (float(model.contact_patch_0[2]) + z_w)
         J[5, 2] = 1.0
@@ -335,6 +365,12 @@ def solve_upright_6dof(
     theta_rck: Optional[float] = None
     spring_len: Optional[float] = None
     spring_stroke: Optional[float] = None
+    heave_stroke: Optional[float] = None
+    roll_stroke: Optional[float] = None
+    dm_rck_pt: Optional[NDArray[np.float64]] = None
+    arb_rck_pt: Optional[NDArray[np.float64]] = None
+    heave_rck_pt: Optional[NDArray[np.float64]] = None
+    roll_rck_pt: Optional[NDArray[np.float64]] = None
 
     if converged and model.pr_wb_0 is not None and model.len_pr is not None:
         if model.pushrod_attachment == "lower_wishbone":
@@ -372,9 +408,17 @@ def solve_upright_6dof(
                     theta_ref=theta_rck_ref,
                 )
                 if model.dm_rck_0 is not None and model.dm_chas is not None and model.len_dm_0 is not None:
-                    dm_rck = rot_point_axis(model.dm_rck_0, model.rck_piv, model.u_rck, theta_rck)
-                    spring_len = float(np.linalg.norm(dm_rck - model.dm_chas))
+                    dm_rck_pt = rot_point_axis(model.dm_rck_0, model.rck_piv, model.u_rck, theta_rck)
+                    spring_len = float(np.linalg.norm(dm_rck_pt - model.dm_chas))
                     spring_stroke = model.len_dm_0 - spring_len
+                if model.arb_rck_0 is not None:
+                    arb_rck_pt = rot_point_axis(model.arb_rck_0, model.rck_piv, model.u_rck, theta_rck)
+                if model.heave_rck_0 is not None and model.heave_chas is not None and model.len_heave_0 is not None:
+                    heave_rck_pt = rot_point_axis(model.heave_rck_0, model.rck_piv, model.u_rck, theta_rck)
+                    heave_stroke = model.len_heave_0 - float(np.linalg.norm(heave_rck_pt - model.heave_chas))
+                if model.roll_rck_0 is not None and model.roll_chas is not None and model.len_roll_0 is not None:
+                    roll_rck_pt = rot_point_axis(model.roll_rck_0, model.rck_piv, model.u_rck, theta_rck)
+                    roll_stroke = model.len_roll_0 - float(np.linalg.norm(roll_rck_pt - model.roll_chas))
             except ValueError as exc:
                 converged = False
                 reason = str(exc)
@@ -400,6 +444,12 @@ def solve_upright_6dof(
         rocker_angle_rad=theta_rck,
         spring_length_m=spring_len,
         spring_stroke_m=spring_stroke,
+        heave_stroke_m=heave_stroke,
+        roll_stroke_m=roll_stroke,
+        dm_rck=dm_rck_pt,
+        arb_rck=arb_rck_pt,
+        heave_rck=heave_rck_pt,
+        roll_rck=roll_rck_pt,
     )
 
 

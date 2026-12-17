@@ -14,7 +14,38 @@ from kinematics_core.schemas.manifest import (
     VehicleManifest,
     VehicleStatus,
 )
+from kinematics_core.schemas.optimization import (
+    ActiveConstraintStatus,
+    ConstraintSpec,
+    DesignVariableSpec,
+    ObjectiveSpec,
+    OptimizationCandidate,
+    OptimizationJobCreate,
+    OptimizationJobRecord,
+    OptimizationJobStatus,
+    OptimizationSolverConfig,
+    OptimizationSolverMode,
+)
+from kinematics_core.schemas.packaging import (
+    BallJointConeConstraint,
+    CoplanarityGroupConstraint,
+    CylinderEnvelopeConstraint,
+    HalfspacePolytopeConstraint,
+    ManufacturingToleranceSpec,
+    PackagingConstraintsSchema,
+    SdfMeshRef,
+    SegmentClearanceConstraint,
+    SphereKeepoutConstraint,
+    SymmetryLinkConstraint,
+    ToleranceClass,
+)
 from kinematics_core.schemas.provenance import Provenance, ProvenanceTag
+from kinematics_core.schemas.revisions import (
+    HardpointDelta,
+    RevisionDiffResponse,
+    VehicleRevisionCreate,
+    VehicleRevisionRecord,
+)
 from kinematics_core.schemas.subsystems import (
     AeroSchema,
     BrakesSchema,

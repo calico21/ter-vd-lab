@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from kinematics_core.schemas.compliance import ComplianceSchema
 from kinematics_core.schemas.hardpoints import Hardpoints3DSchema
 from kinematics_core.schemas.manifest import TireVariant, VehicleManifest
+from kinematics_core.schemas.packaging import PackagingConstraintsSchema
 
 
 class InertiaTensorSchema(BaseModel):
@@ -128,6 +129,9 @@ class VehicleSSOTBundle(BaseModel):
     aero: AeroSchema
     compliance: ComplianceSchema
     sensor_calibration: SensorCalibrationSchema
+    packaging_constraints: PackagingConstraintsSchema = Field(
+        default_factory=PackagingConstraintsSchema
+    )
 
     @model_validator(mode="after")
     def _cross_validate(self) -> "VehicleSSOTBundle":

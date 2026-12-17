@@ -54,6 +54,9 @@ def load_vehicle_ssot(vehicle_dir: Path) -> VehicleSSOTBundle:
             f"Vehicle SSOT '{vehicle_dir.name}' is missing required files: {missing}"
         )
 
+    pkg_path = vehicle_dir / "packaging_constraints.json"
+    pkg_data = _read_json(pkg_path) if pkg_path.is_file() else {}
+
     return VehicleSSOTBundle(
         manifest=_read_json(vehicle_dir / "manifest.json"),
         hardpoints_3d=_read_json(vehicle_dir / "hardpoints_3d.json"),
@@ -66,6 +69,7 @@ def load_vehicle_ssot(vehicle_dir: Path) -> VehicleSSOTBundle:
         aero=_read_json(vehicle_dir / "aero.json"),
         compliance=_read_json(vehicle_dir / "compliance.json"),
         sensor_calibration=_read_json(vehicle_dir / "sensor_calibration.json"),
+        packaging_constraints=pkg_data,
     )
 
 

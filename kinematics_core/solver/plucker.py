@@ -14,10 +14,12 @@ from kinematics_core.solver.upright_6dof import CornerModel3D, UprightSolveState
 
 @dataclass
 class PluckerEquilibriumResult:
-    """Internal link axial forces, rocker forces/reactions, and condition number."""
+    """Internal link axial forces (+ tension / - compression), unit vectors, and rocker reactions."""
 
     axial_forces_n: Dict[str, float]
+    unit_vectors: Dict[str, Tuple[float, float, float]]
     spring_force_n: float
+    heave_force_n: float
     rocker_reaction_n: Tuple[float, float, float]
     rocker_moment_nm: Tuple[float, float, float]
     equilibrium_residual: float
@@ -106,12 +108,6 @@ def solve_plucker_equilibrium(
                 model.dm_rck_0, model.rck_piv, model.u_rck, state.rocker_angle_rad
             )
             u_dm = normalize(dm_rck - model.dm_chas)
-            # Positive spring_force (compression) pushes rocker along +u_dm?
-            # Actually dm_chas -> dm_rck is u_dm; a compressed damper pushes dm_rck AWAY from dm_chas (+u_dm).
-            # Wait: spring_stroke = len_dm_0 - spring_len (>0 when compressed).
-            # Virtual work: F_spring * d(len_dm) + ... -> force on rocker in direction of shortening is -u_dm!
-            # Wait: d(len_dm)/d(theta) = dot(u_dm, cross(u_rck, dm_rck - rck_piv)).
-            # Force exerted by compressed spring ON rocker is +u_dm (pushing dm_rck away from dm_chas).
             tau_dm_unit = float(np.dot(model.u_rck, np.cross(dm_rck - model.rck_piv, u_dm)))
             if abs(tau_dm_unit) > 1e-12:
                 spring_force = -tau_pr / tau_dm_unit
@@ -122,16 +118,41 @@ def solve_plucker_equilibrium(
         else:
             m_reaction = -m_pr_rck
 
+        heave_force = 0.0
+        if model.heave_rck_0 is not None and model.heave_chas is not None:
+            hv_rck = rot_point_axis(
+                model.heave_rck_0, model.rck_piv, model.u_rck, state.rocker_angle_rad
+            )
+            u_hv = normalize(hv_rck - model.heave_chas)
+            tau_hv_unit = float(np.dot(model.u_rck, np.cross(hv_rck - model.rck_piv, u_hv)))
+            if abs(tau_hv_unit) > 1e-12:
+                heave_force = -tau_pr / tau_hv_unit
+    else:
+        heave_force = 0.0
+
+    # Sign convention: + tension, - compression (f_comp > 0 -> f_signed = -f_comp)
+    def _v3(v: NDArray[np.float64]) -> Tuple[float, float, float]:
+        return (float(v[0]), float(v[1]), float(v[2]))
+
     return PluckerEquilibriumResult(
         axial_forces_n={
-            "lca_front": float(f[0]),
-            "lca_rear": float(f[1]),
-            "uca_front": float(f[2]),
-            "uca_rear": float(f[3]),
-            "tie_rod": float(f[4]),
-            "pushrod": f_pr,
+            "lca_front": -float(f[0]),
+            "lca_rear": -float(f[1]),
+            "uca_front": -float(f[2]),
+            "uca_rear": -float(f[3]),
+            "tie_rod": -float(f[4]),
+            "pushrod": -f_pr,
+        },
+        unit_vectors={
+            "lca_front": _v3(-u_lca_f),
+            "lca_rear": _v3(-u_lca_r),
+            "uca_front": _v3(-u_uca_f),
+            "uca_rear": _v3(-u_uca_r),
+            "tie_rod": _v3(-u_tie),
+            "pushrod": _v3(-u_pr),
         },
         spring_force_n=spring_force,
+        heave_force_n=heave_force,
         rocker_reaction_n=(float(r_reaction[0]), float(r_reaction[1]), float(r_reaction[2])),
         rocker_moment_nm=(float(m_reaction[0]), float(m_reaction[1]), float(m_reaction[2])),
         equilibrium_residual=residual,
