@@ -45,6 +45,72 @@ from kinematics_core.sweep.contracts import (
 )
 
 
+def _build_live_sample() -> Dict[str, Any]:
+    import math
+    n_pts = 120
+    dist = [round(i * (300.0 / (n_pts - 1)), 2) for i in range(n_pts)]
+    lap1_t = [round(i * (22.4 / (n_pts - 1)), 4) for i in range(n_pts)]
+    lap2_t = [round(i * (21.9 / (n_pts - 1)), 4) for i in range(n_pts)]
+    vx1 = [round(18.0 + 7.0 * math.sin(2.0 * math.pi * i / n_pts), 3) for i in range(n_pts)]
+    vx2 = [round(18.5 + 7.2 * math.sin(2.0 * math.pi * i / n_pts), 3) for i in range(n_pts)]
+    ay1 = [round(1.35 * math.sin(4.0 * math.pi * i / n_pts), 3) for i in range(n_pts)]
+    ay2 = [round(1.42 * math.sin(4.0 * math.pi * i / n_pts), 3) for i in range(n_pts)]
+    pos_x = [round(45.0 * math.cos(2.0 * math.pi * i / n_pts), 2) for i in range(n_pts)]
+    pos_y = [round(25.0 * math.sin(2.0 * math.pi * i / n_pts), 2) for i in range(n_pts)]
+
+    return {
+        "synthetic_preview": True,
+        "status": {
+            "listening": True,
+            "connected": True,
+            "bind_host": "127.0.0.1",
+            "bind_port": 9876,
+            "packets_received": 240,
+            "packets_dropped": 0,
+            "last_packet_age_s": 0.016,
+            "effective_hz": 60.0,
+            "active_vehicle_id": "ter27_4wd",
+            "active_setup_name": "skidpad",
+            "active_track": "FSG Autocross (Preview)",
+            "current_lap": 2,
+            "recording_enabled": False,
+        },
+        "laps": [
+            {
+                "summary": {
+                    "lap_number": 1, "lap_time_s": 22.4, "sample_count": n_pts, "distance_m": 300.0,
+                    "v_max_ms": 25.0, "peak_ay_g": 1.35, "peak_brake_g": 1.28, "energy_kwh": 0.142,
+                    "diffuser_stall_pct": 4.2, "front_sat_pct": 8.3, "rear_sat_pct": 5.0,
+                    "cones_hit": 0, "best_lap": False, "synthetic_preview": True,
+                },
+                "dist_m": dist, "t_s": lap1_t, "vx_ms": vx1, "ay_g": ay1,
+                "pos_x": pos_x, "pos_y": pos_y,
+            },
+            {
+                "summary": {
+                    "lap_number": 2, "lap_time_s": 21.9, "sample_count": n_pts, "distance_m": 300.0,
+                    "v_max_ms": 25.7, "peak_ay_g": 1.42, "peak_brake_g": 1.34, "energy_kwh": 0.145,
+                    "diffuser_stall_pct": 2.5, "front_sat_pct": 6.7, "rear_sat_pct": 4.1,
+                    "cones_hit": 0, "best_lap": True, "synthetic_preview": True,
+                },
+                "dist_m": dist, "t_s": lap2_t, "vx_ms": vx2, "ay_g": ay2,
+                "pos_x": pos_x, "pos_y": pos_y,
+            },
+        ],
+        "lap_compare": {
+            "lap_a": 1, "lap_b": 2, "dist_m": dist,
+            "delta_t_s": [round(b - a, 4) for a, b in zip(lap1_t, lap2_t)],
+            "vx_a_ms": vx1, "vx_b_ms": vx2, "ay_a_g": ay1, "ay_b_g": ay2,
+        },
+        "latest": {
+            "schema_version": 1, "t_sim_s": 44.3, "seq": 240, "vehicle_id": "ter27_4wd",
+            "setup_name": "skidpad", "lap_number": 2, "lap_time_s": 21.9, "dist_m": 300.0,
+            "vx": 24.5, "ay": 12.2, "throttle": 0.88, "brake": 0.0, "steer_rad": 0.14,
+            "delta_z_m": [0.008, 0.014, 0.006, 0.012], "fz_n": [720.0, 1180.0, 810.0, 1290.0],
+        },
+    }
+
+
 def main() -> int:
     out_dir = LAB_ROOT / "exports" / "ai_studio_contract"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -227,6 +293,7 @@ def main() -> int:
         "vehicles": vehicles_payload,
         "kinematics": kinematics_payload,
         "optimization_jobs_preview": [sample_job.model_dump(mode="json")],
+        "live_sample": _build_live_sample(),
     }
     bundle_path = out_dir / "mock_snapshot_bundle.json"
     bundle_path.write_text(json.dumps(bundle_out, separators=(",", ":")) + "\n", encoding="utf-8")
@@ -234,14 +301,17 @@ def main() -> int:
     readme_path = out_dir / "README_AI_STUDIO.md"
     readme_path.write_text(
         "# Google AI Studio Contract Bundle\n\n"
-        "- `openapi.json`: Full FastAPI OpenAPI 3.1 contract (`/api/v1/...`).\n"
-        "- `mock_snapshot_bundle.json`: Real `kinematics_core` solver outputs for `ter26_rwd` and `ter27_4wd` (optimization Pareto candidates marked `synthetic_preview: true`).\n\n"
-        "## Environment Variables\n"
-        "- `VITE_USE_MOCK=true` (preview with `mock_snapshot_bundle.json` inside AI Studio)\n"
-        "- `VITE_API_BASE_URL=http://localhost:8000` (live FastAPI backend)\n\n"
+        "- `openapi.json`: Full FastAPI OpenAPI 3.1 contract (`/api/v1/...`, including `/api/v1/live/...`).\n"
+        "- `mock_snapshot_bundle.json`: Real `kinematics_core` solver outputs for `ter26_rwd` and `ter27_4wd`; optimization Pareto candidates and `live_sample` laps carry `\"synthetic_preview\": true`.\n\n"
+        "## Environment Variables & Windows <-> WSL2 Networking\n"
+        "- `VITE_USE_MOCK=true` (preview offline with `mock_snapshot_bundle.json`)\n"
+        "- `VITE_API_BASE_URL=http://localhost:8000` (REST API)\n"
+        "- `VITE_WS_URL=ws://localhost:8000/api/v1/live/ws` (WebSocket stream; Vite proxy forwards `/api` with `ws: true`)\n\n"
+        "## WebSocket `/api/v1/live/ws` Message Format\n"
+        "- `{\"type\": \"frame\", \"data\": LiveTelemetryPacket}` (30-60 Hz throttled)\n"
+        "- `{\"type\": \"lap_completed\", \"data\": LapSummary}`\n\n"
         "## Integration Rule\n"
-        "- Zero physical or kinematic math in TypeScript/React/Three.js: render only coordinates, vectors, and KPIs returned by Python.\n"
-        "- Export generated UI from AI Studio into `ter-vd-lab/frontend/src/`.\n",
+        "- Zero physical or kinematic math in TypeScript/React/Three.js.\n",
         encoding="utf-8",
     )
 

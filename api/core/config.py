@@ -53,7 +53,12 @@ class ApiSettings(BaseModel):
     exports_dir: Path = Field(default_factory=lambda: _resolve_rel(_env("EXPORTS_DIR", "./exports")))
     cache_dir: Path = Field(default_factory=lambda: _resolve_rel(_env("CACHE_DIR", "./outputs/cache")))
     dil_sessions_dir: Path = Field(default_factory=lambda: _resolve_rel(_env("DIL_SESSIONS_DIR", "./outputs/dil_sessions")))
+    live_sessions_dir: Path = Field(default_factory=lambda: _resolve_rel(_env("LIVE_SESSIONS_DIR", "./outputs/live_sessions")))
     lab_index_db: Path = Field(default_factory=lambda: _resolve_rel(_env("LAB_INDEX_DB", "./outputs/lab_index.db")))
+    live_udp_host: str = Field(default_factory=lambda: _env("LIVE_UDP_HOST", "127.0.0.1"))
+    live_udp_port: int = Field(default_factory=lambda: int(_env("LIVE_UDP_PORT", "9876")))
+    live_autostart: bool = Field(default_factory=lambda: _env("LIVE_AUTOSTART", "false").lower() == "true")
+    live_ring_buffer_size: int = Field(default_factory=lambda: int(_env("LIVE_RING_BUFFER_SIZE", "6000")))
     cors_allow_origins: Tuple[str, ...] = Field(
         default_factory=lambda: tuple(
             o.strip()

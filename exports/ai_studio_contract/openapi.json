@@ -1321,6 +1321,349 @@
         }
       }
     },
+    "/api/v1/live/status": {
+      "get": {
+        "tags": [
+          "live"
+        ],
+        "summary": "Get Live Status",
+        "operationId": "getLiveStatus",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveSessionStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/live/latest": {
+      "get": {
+        "tags": [
+          "live"
+        ],
+        "summary": "Get Live Latest",
+        "operationId": "getLiveLatest",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/LiveTelemetryPacket"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Getlivelatest"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/live/buffer": {
+      "get": {
+        "tags": [
+          "live"
+        ],
+        "summary": "Get Live Buffer",
+        "operationId": "getLiveBuffer",
+        "parameters": [
+          {
+            "name": "seconds",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 120.0,
+              "exclusiveMinimum": 0.0,
+              "default": 10.0,
+              "title": "Seconds"
+            }
+          },
+          {
+            "name": "max_points",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 6000,
+              "minimum": 10,
+              "default": 600,
+              "title": "Max Points"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LiveTelemetryPacket"
+                  },
+                  "title": "Response Getlivebuffer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/live/laps": {
+      "get": {
+        "tags": [
+          "live"
+        ],
+        "summary": "List Live Laps",
+        "operationId": "listLiveLaps",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/LapSummary"
+                  },
+                  "type": "array",
+                  "title": "Response Listlivelaps"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/live/laps/compare": {
+      "get": {
+        "tags": [
+          "live"
+        ],
+        "summary": "Compare Live Laps",
+        "operationId": "compareLiveLaps",
+        "parameters": [
+          {
+            "name": "lap_a",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Lap A"
+            }
+          },
+          {
+            "name": "lap_b",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Lap B"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LapCompareResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/live/laps/{lap_number}": {
+      "get": {
+        "tags": [
+          "live"
+        ],
+        "summary": "Get Live Lap",
+        "operationId": "getLiveLap",
+        "parameters": [
+          {
+            "name": "lap_number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Lap Number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LapData"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/live/lap-reset": {
+      "post": {
+        "tags": [
+          "live"
+        ],
+        "summary": "Post Live Lap Reset",
+        "operationId": "resetLiveLap",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/LapSummary"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Resetlivelap"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/live/recording": {
+      "post": {
+        "tags": [
+          "live"
+        ],
+        "summary": "Post Live Recording",
+        "operationId": "setLiveRecording",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LiveRecordingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveSessionStatus"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/live/clear": {
+      "post": {
+        "tags": [
+          "live"
+        ],
+        "summary": "Post Live Clear",
+        "operationId": "clearLiveBuffer",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveSessionStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/live/kinematics-pose": {
+      "post": {
+        "tags": [
+          "live"
+        ],
+        "summary": "Post Live Kinematics Pose",
+        "operationId": "resolveLiveKinematicsPose",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Resolvelivekinematicspose"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/setups": {
       "get": {
         "tags": [
@@ -4150,6 +4493,709 @@
         ],
         "title": "KinematicsPointRequest",
         "description": "Single-point 3D kinematic solve request."
+      },
+      "LapCompareResponse": {
+        "properties": {
+          "lap_a": {
+            "type": "integer",
+            "title": "Lap A"
+          },
+          "lap_b": {
+            "type": "integer",
+            "title": "Lap B"
+          },
+          "dist_m": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Dist M"
+          },
+          "delta_t_s": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Delta T S"
+          },
+          "vx_a_ms": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Vx A Ms"
+          },
+          "vx_b_ms": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Vx B Ms"
+          },
+          "ay_a_g": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Ay A G"
+          },
+          "ay_b_g": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Ay B G"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lap_a",
+          "lap_b",
+          "dist_m",
+          "delta_t_s",
+          "vx_a_ms",
+          "vx_b_ms",
+          "ay_a_g",
+          "ay_b_g"
+        ],
+        "title": "LapCompareResponse"
+      },
+      "LapData": {
+        "properties": {
+          "summary": {
+            "$ref": "#/components/schemas/LapSummary"
+          },
+          "dist_m": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Dist M"
+          },
+          "t_s": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "T S"
+          },
+          "vx_ms": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Vx Ms"
+          },
+          "ay_g": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Ay G"
+          },
+          "ax_g": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Ax G"
+          },
+          "steer_rad": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Steer Rad"
+          },
+          "throttle": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Throttle"
+          },
+          "brake": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Brake"
+          },
+          "pos_x": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Pos X"
+          },
+          "pos_y": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Pos Y"
+          },
+          "delta_z_m": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Delta Z M"
+          }
+        },
+        "type": "object",
+        "required": [
+          "summary",
+          "dist_m",
+          "t_s",
+          "vx_ms",
+          "ay_g",
+          "ax_g",
+          "steer_rad",
+          "throttle",
+          "brake",
+          "pos_x",
+          "pos_y",
+          "delta_z_m"
+        ],
+        "title": "LapData"
+      },
+      "LapSummary": {
+        "properties": {
+          "lap_number": {
+            "type": "integer",
+            "title": "Lap Number"
+          },
+          "lap_time_s": {
+            "type": "number",
+            "title": "Lap Time S"
+          },
+          "sample_count": {
+            "type": "integer",
+            "title": "Sample Count"
+          },
+          "distance_m": {
+            "type": "number",
+            "title": "Distance M"
+          },
+          "v_max_ms": {
+            "type": "number",
+            "title": "V Max Ms"
+          },
+          "peak_ay_g": {
+            "type": "number",
+            "title": "Peak Ay G"
+          },
+          "peak_brake_g": {
+            "type": "number",
+            "title": "Peak Brake G"
+          },
+          "energy_kwh": {
+            "type": "number",
+            "title": "Energy Kwh"
+          },
+          "diffuser_stall_pct": {
+            "type": "number",
+            "title": "Diffuser Stall Pct"
+          },
+          "front_sat_pct": {
+            "type": "number",
+            "title": "Front Sat Pct"
+          },
+          "rear_sat_pct": {
+            "type": "number",
+            "title": "Rear Sat Pct"
+          },
+          "cones_hit": {
+            "type": "integer",
+            "title": "Cones Hit"
+          },
+          "best_lap": {
+            "type": "boolean",
+            "title": "Best Lap",
+            "default": false
+          },
+          "synthetic_preview": {
+            "type": "boolean",
+            "title": "Synthetic Preview",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "lap_number",
+          "lap_time_s",
+          "sample_count",
+          "distance_m",
+          "v_max_ms",
+          "peak_ay_g",
+          "peak_brake_g",
+          "energy_kwh",
+          "diffuser_stall_pct",
+          "front_sat_pct",
+          "rear_sat_pct",
+          "cones_hit"
+        ],
+        "title": "LapSummary"
+      },
+      "LiveRecordingRequest": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "enabled"
+        ],
+        "title": "LiveRecordingRequest"
+      },
+      "LiveSessionStatus": {
+        "properties": {
+          "listening": {
+            "type": "boolean",
+            "title": "Listening"
+          },
+          "connected": {
+            "type": "boolean",
+            "title": "Connected"
+          },
+          "bind_host": {
+            "type": "string",
+            "title": "Bind Host"
+          },
+          "bind_port": {
+            "type": "integer",
+            "title": "Bind Port"
+          },
+          "packets_received": {
+            "type": "integer",
+            "title": "Packets Received"
+          },
+          "packets_dropped": {
+            "type": "integer",
+            "title": "Packets Dropped"
+          },
+          "last_packet_age_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Packet Age S"
+          },
+          "effective_hz": {
+            "type": "number",
+            "title": "Effective Hz",
+            "default": 0.0
+          },
+          "active_vehicle_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active Vehicle Id"
+          },
+          "active_setup_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active Setup Name"
+          },
+          "export_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Export Sha256"
+          },
+          "active_track": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active Track"
+          },
+          "current_lap": {
+            "type": "integer",
+            "title": "Current Lap",
+            "default": 1
+          },
+          "recording_enabled": {
+            "type": "boolean",
+            "title": "Recording Enabled",
+            "default": false
+          },
+          "recording_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recording Path"
+          }
+        },
+        "type": "object",
+        "required": [
+          "listening",
+          "connected",
+          "bind_host",
+          "bind_port",
+          "packets_received",
+          "packets_dropped"
+        ],
+        "title": "LiveSessionStatus"
+      },
+      "LiveTelemetryPacket": {
+        "properties": {
+          "schema_version": {
+            "type": "integer",
+            "title": "Schema Version",
+            "default": 1
+          },
+          "t_sim_s": {
+            "type": "number",
+            "title": "T Sim S",
+            "default": 0.0
+          },
+          "seq": {
+            "type": "integer",
+            "title": "Seq",
+            "default": 0
+          },
+          "vehicle_id": {
+            "type": "string",
+            "title": "Vehicle Id",
+            "default": "ter27_4wd"
+          },
+          "setup_name": {
+            "type": "string",
+            "title": "Setup Name",
+            "default": "default"
+          },
+          "export_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Export Sha256"
+          },
+          "track_name": {
+            "type": "string",
+            "title": "Track Name",
+            "default": "unknown"
+          },
+          "drive_mode": {
+            "type": "string",
+            "title": "Drive Mode",
+            "default": "unknown"
+          },
+          "lap_number": {
+            "type": "integer",
+            "title": "Lap Number",
+            "default": 1
+          },
+          "lap_time_s": {
+            "type": "number",
+            "title": "Lap Time S",
+            "default": 0.0
+          },
+          "dist_m": {
+            "type": "number",
+            "title": "Dist M",
+            "default": 0.0
+          },
+          "pos_ros": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Pos Ros",
+            "default": [
+              0.0,
+              0.0
+            ]
+          },
+          "yaw_rad": {
+            "type": "number",
+            "title": "Yaw Rad",
+            "default": 0.0
+          },
+          "cones_hit": {
+            "type": "integer",
+            "title": "Cones Hit",
+            "default": 0
+          },
+          "vx": {
+            "type": "number",
+            "title": "Vx",
+            "default": 0.0
+          },
+          "vy": {
+            "type": "number",
+            "title": "Vy",
+            "default": 0.0
+          },
+          "wz": {
+            "type": "number",
+            "title": "Wz",
+            "default": 0.0
+          },
+          "ax": {
+            "type": "number",
+            "title": "Ax",
+            "default": 0.0
+          },
+          "ay": {
+            "type": "number",
+            "title": "Ay",
+            "default": 0.0
+          },
+          "az": {
+            "type": "number",
+            "title": "Az",
+            "default": 0.0
+          },
+          "roll_rad": {
+            "type": "number",
+            "title": "Roll Rad",
+            "default": 0.0
+          },
+          "pitch_rad": {
+            "type": "number",
+            "title": "Pitch Rad",
+            "default": 0.0
+          },
+          "throttle": {
+            "type": "number",
+            "title": "Throttle",
+            "default": 0.0
+          },
+          "brake": {
+            "type": "number",
+            "title": "Brake",
+            "default": 0.0
+          },
+          "steer_rad": {
+            "type": "number",
+            "title": "Steer Rad",
+            "default": 0.0
+          },
+          "delta_z_m": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Delta Z M"
+          },
+          "wheel_steer_rad": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Wheel Steer Rad"
+          },
+          "camber_rad": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Camber Rad"
+          },
+          "fz_n": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Fz N"
+          },
+          "fx_n": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Fx N"
+          },
+          "fy_n": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Fy N"
+          },
+          "mz_nm": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Mz Nm"
+          },
+          "kappa": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Kappa"
+          },
+          "alpha_rad": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Alpha Rad"
+          },
+          "omega_rads": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Omega Rads"
+          },
+          "t_tire_c": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "T Tire C"
+          },
+          "t_disc_c": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "T Disc C"
+          },
+          "t_drive_nm": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "T Drive Nm"
+          },
+          "t_regen_nm": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "T Regen Nm"
+          },
+          "t_mech_nm": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "T Mech Nm"
+          },
+          "z_front_m": {
+            "type": "number",
+            "title": "Z Front M",
+            "default": 0.0
+          },
+          "z_rear_m": {
+            "type": "number",
+            "title": "Z Rear M",
+            "default": 0.0
+          },
+          "front_stalled": {
+            "type": "boolean",
+            "title": "Front Stalled",
+            "default": false
+          },
+          "p_dc_kw": {
+            "type": "number",
+            "title": "P Dc Kw",
+            "default": 0.0
+          },
+          "v_dc_v": {
+            "type": "number",
+            "title": "V Dc V",
+            "default": 540.0
+          },
+          "soc": {
+            "type": "number",
+            "title": "Soc",
+            "default": 0.95
+          },
+          "mz_req_nm": {
+            "type": "number",
+            "title": "Mz Req Nm",
+            "default": 0.0
+          },
+          "wz_ref_rads": {
+            "type": "number",
+            "title": "Wz Ref Rads",
+            "default": 0.0
+          },
+          "tc_active": {
+            "type": "boolean",
+            "title": "Tc Active",
+            "default": false
+          },
+          "abs_active": {
+            "type": "boolean",
+            "title": "Abs Active",
+            "default": false
+          },
+          "mu_hat": {
+            "type": "number",
+            "title": "Mu Hat",
+            "default": 1.5
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "title": "LiveTelemetryPacket",
+        "description": "Schema v1 UDP telemetry packet from Godot (`TelemetryUdpSender.gd`)."
       },
       "ManufacturingToleranceSpec": {
         "properties": {
