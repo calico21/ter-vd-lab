@@ -46,6 +46,17 @@ from kinematics_core.schemas.revisions import (
     VehicleRevisionCreate,
     VehicleRevisionRecord,
 )
+from kinematics_core.schemas.targets import (
+    ConditionEvaluationResult,
+    ConditionSpec,
+    FreeVariableSpec,
+    PoseContext,
+    ReferenceGeometry,
+    ReferenceGeometryType,
+    TargetMetricMetadata,
+    TargetSolveRequest,
+    TargetSolveResponse,
+)
 from kinematics_core.schemas.subsystems import (
     AeroSchema,
     BrakesSchema,

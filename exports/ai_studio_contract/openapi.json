@@ -993,6 +993,116 @@
         }
       }
     },
+    "/api/v1/kinematics/target-metrics": {
+      "get": {
+        "tags": [
+          "kinematics"
+        ],
+        "summary": "Get Target Metrics",
+        "description": "Return self-describing catalog of all physical KPI, Plucker, and geometric target metrics.",
+        "operationId": "listTargetMetrics",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TargetMetricMetadata"
+                  },
+                  "type": "array",
+                  "title": "Response Listtargetmetrics"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/kinematics/solve-targets": {
+      "post": {
+        "tags": [
+          "kinematics"
+        ],
+        "summary": "Post Solve Targets",
+        "description": "Inverse hardpoint & geometric constraint solver (cached when multi_start == 1).",
+        "operationId": "solveKinematicsTargets",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TargetSolveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KinematicsEndpointResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/kinematics/trace-iso-curve": {
+      "post": {
+        "tags": [
+          "kinematics"
+        ],
+        "summary": "Post Trace Iso Curve",
+        "description": "Solve target constraints and trace a 3D iso-solution curve in nullspace.",
+        "operationId": "traceIsoCurve",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TargetSolveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KinematicsEndpointResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/optimizations": {
       "get": {
         "tags": [
@@ -3271,6 +3381,150 @@
         ],
         "title": "BallJointConeConstraint"
       },
+      "ConditionSpec": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Id"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "kpi",
+              "geometry",
+              "plucker"
+            ],
+            "title": "Kind"
+          },
+          "metric": {
+            "type": "string",
+            "title": "Metric"
+          },
+          "corner": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "FL",
+                  "FR",
+                  "RL",
+                  "RR",
+                  "front_axle",
+                  "rear_axle"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Corner",
+            "default": "FL"
+          },
+          "hardpoints_involved": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Hardpoints Involved"
+          },
+          "operator": {
+            "type": "string",
+            "enum": [
+              "==",
+              "<=",
+              ">=",
+              "between"
+            ],
+            "title": "Operator",
+            "default": "=="
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              }
+            ],
+            "title": "Target",
+            "default": 0.0
+          },
+          "scale": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scale"
+          },
+          "hard": {
+            "type": "boolean",
+            "title": "Hard",
+            "default": true
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Weight",
+            "default": 1.0
+          },
+          "pose_context": {
+            "$ref": "#/components/schemas/PoseContext"
+          },
+          "reference_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Id"
+          },
+          "params": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Params"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "metric"
+        ],
+        "title": "ConditionSpec",
+        "description": "Physical KPI, geometric membership, or Plucker load condition."
+      },
       "ConstraintSpec": {
         "properties": {
           "name": {
@@ -3803,6 +4057,107 @@
         ],
         "title": "FrameId",
         "description": "Supported 3D coordinate frames (all right-handed)."
+      },
+      "FreeVariableSpec": {
+        "properties": {
+          "corner": {
+            "type": "string",
+            "enum": [
+              "FL",
+              "FR",
+              "RL",
+              "RR",
+              "front_axle",
+              "rear_axle"
+            ],
+            "title": "Corner",
+            "default": "front_axle"
+          },
+          "hardpoint": {
+            "type": "string",
+            "title": "Hardpoint"
+          },
+          "axes": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "x",
+                "y",
+                "z"
+              ]
+            },
+            "type": "array",
+            "title": "Axes"
+          },
+          "symmetry_mirror_y": {
+            "type": "boolean",
+            "title": "Symmetry Mirror Y",
+            "default": true
+          },
+          "bounds_mm": {
+            "additionalProperties": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "propertyNames": {
+              "enum": [
+                "x",
+                "y",
+                "z"
+              ]
+            },
+            "type": "object",
+            "title": "Bounds Mm"
+          },
+          "step_weight": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Step Weight",
+            "default": 1.0
+          },
+          "fixed_manifold": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "plane",
+                  "line"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fixed Manifold"
+          },
+          "manifold_ref_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Manifold Ref Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "hardpoint"
+        ],
+        "title": "FreeVariableSpec",
+        "description": "Free design variable (hardpoint + allowed axes + bounds in mm relative to nominal)."
       },
       "FrictionEllipsePoint": {
         "properties": {
@@ -6025,6 +6380,92 @@
         ],
         "title": "PitBoxAdjustmentSchema"
       },
+      "PoseContext": {
+        "properties": {
+          "heave_m": {
+            "type": "number",
+            "title": "Heave M",
+            "default": 0.0
+          },
+          "roll_rad": {
+            "type": "number",
+            "title": "Roll Rad",
+            "default": 0.0
+          },
+          "pitch_rad": {
+            "type": "number",
+            "title": "Pitch Rad",
+            "default": 0.0
+          },
+          "steer_rad": {
+            "type": "number",
+            "title": "Steer Rad",
+            "default": 0.0
+          },
+          "contact_mode": {
+            "type": "string",
+            "enum": [
+              "wheel_center",
+              "rigid_contact_patch",
+              "tire_bottom_plane"
+            ],
+            "title": "Contact Mode",
+            "default": "rigid_contact_patch"
+          },
+          "ext_force_n": {
+            "anyOf": [
+              {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 3,
+                "minItems": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ext Force N"
+          },
+          "ext_moment_nm": {
+            "anyOf": [
+              {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 3,
+                "minItems": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ext Moment Nm"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PoseContext",
+        "description": "Pose & load context at which a condition is evaluated."
+      },
       "PromoteCandidateRequest": {
         "properties": {
           "candidate_id": {
@@ -6055,6 +6496,57 @@
         ],
         "title": "Provenance",
         "description": "Origin / confidence classification of a physical parameter or hardpoint."
+      },
+      "ReferenceGeometry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Id"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "type": {
+            "$ref": "#/components/schemas/ReferenceGeometryType"
+          },
+          "definition": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Definition",
+            "description": "Plane: {point, normal} or {p1, p2, p3} or {a, b, c, d}; Line: {origin, direction}; Cylinder: {axis_origin, axis_dir, radius_m}."
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/Provenance",
+            "default": "cad_nominal"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "definition"
+        ],
+        "title": "ReferenceGeometry",
+        "description": "Named geometric reference entity (plane, line, or cylinder) in ISO 8855 (m)."
+      },
+      "ReferenceGeometryType": {
+        "type": "string",
+        "enum": [
+          "plane",
+          "line",
+          "cylinder"
+        ],
+        "title": "ReferenceGeometryType"
       },
       "RevisionDiffResponse": {
         "properties": {
@@ -7284,6 +7776,175 @@
           "loss_reduction_pct"
         ],
         "title": "SysIdSummarySchema"
+      },
+      "TargetMetricMetadata": {
+        "properties": {
+          "metric": {
+            "type": "string",
+            "title": "Metric"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "kpi",
+              "geometry",
+              "plucker"
+            ],
+            "title": "Kind"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "typical_range": {
+            "anyOf": [
+              {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Typical Range"
+          },
+          "requires_pose_context": {
+            "type": "boolean",
+            "title": "Requires Pose Context",
+            "default": false
+          },
+          "requires_reference_geometry": {
+            "type": "boolean",
+            "title": "Requires Reference Geometry",
+            "default": false
+          },
+          "external_params": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "External Params"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "metric",
+          "kind",
+          "unit",
+          "description"
+        ],
+        "title": "TargetMetricMetadata",
+        "description": "Self-describing metadata for `/api/v1/kinematics/target-metrics`."
+      },
+      "TargetSolveRequest": {
+        "properties": {
+          "vehicle_id": {
+            "type": "string",
+            "title": "Vehicle Id"
+          },
+          "hardpoints_override": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Hardpoints3DSchema-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "free_variables": {
+            "items": {
+              "$ref": "#/components/schemas/FreeVariableSpec"
+            },
+            "type": "array",
+            "title": "Free Variables"
+          },
+          "conditions": {
+            "items": {
+              "$ref": "#/components/schemas/ConditionSpec"
+            },
+            "type": "array",
+            "title": "Conditions"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "min_perturbation",
+              "best_compromise_lsq",
+              "feasibility_restoration"
+            ],
+            "title": "Mode",
+            "default": "min_perturbation"
+          },
+          "multi_start": {
+            "type": "integer",
+            "maximum": 16.0,
+            "minimum": 1.0,
+            "title": "Multi Start",
+            "default": 1
+          },
+          "max_iters": {
+            "type": "integer",
+            "maximum": 2000.0,
+            "minimum": 10.0,
+            "title": "Max Iters",
+            "default": 200
+          },
+          "tol": {
+            "type": "number",
+            "maximum": 0.01,
+            "exclusiveMinimum": 0.0,
+            "title": "Tol",
+            "default": 1e-08
+          },
+          "reference_geometries": {
+            "items": {
+              "$ref": "#/components/schemas/ReferenceGeometry"
+            },
+            "type": "array",
+            "title": "Reference Geometries"
+          },
+          "trace_iso_curve": {
+            "type": "boolean",
+            "title": "Trace Iso Curve",
+            "default": false
+          },
+          "iso_curve_points": {
+            "type": "integer",
+            "maximum": 101.0,
+            "minimum": 5.0,
+            "title": "Iso Curve Points",
+            "default": 31
+          },
+          "compute_sensitivity": {
+            "type": "boolean",
+            "title": "Compute Sensitivity",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "vehicle_id",
+          "free_variables",
+          "conditions"
+        ],
+        "title": "TargetSolveRequest",
+        "description": "Request payload for inverse hardpoint / target constraint solving."
       },
       "TelemetryReplayRequest": {
         "properties": {

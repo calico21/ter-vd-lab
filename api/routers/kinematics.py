@@ -17,7 +17,14 @@ from kinematics_core.analysis.contracts import (
     run_sensitivity,
 )
 from kinematics_core.io.ssot_loader import compute_vehicle_sha256, load_vehicle_ssot
+from kinematics_core.optimizer.constraints_eval import TARGET_METRICS_CATALOG
+from kinematics_core.optimizer.target_solver import solve_targets
 from kinematics_core.schemas.subsystems import VehicleSSOTBundle
+from kinematics_core.schemas.targets import (
+    TargetMetricMetadata,
+    TargetSolveRequest,
+    TargetSolveResponse,
+)
 from kinematics_core.solver.contracts import (
     KinematicsPointRequest,
     solve_kinematics_point,
@@ -194,3 +201,50 @@ def post_montecarlo(request: MonteCarloRequest) -> KinematicsEndpointResponse:
         "rigid",
         _run,
     )
+
+
+@router.get("/target-metrics", response_model=list[TargetMetricMetadata], operation_id="listTargetMetrics")
+def get_target_metrics() -> list[TargetMetricMetadata]:
+    """Return self-describing catalog of all physical KPI, Plucker, and geometric target metrics."""
+    return TARGET_METRICS_CATALOG
+
+
+@router.post("/solve-targets", response_model=KinematicsEndpointResponse, operation_id="solveKinematicsTargets")
+def post_solve_targets(request: TargetSolveRequest) -> KinematicsEndpointResponse:
+    """Inverse hardpoint & geometric constraint solver (cached when multi_start == 1)."""
+    def _run(bundle: VehicleSSOTBundle):
+        res = solve_targets(bundle, request)
+        max_res = max((abs(c.residual) for c in res.condition_results), default=0.0)
+        return res, max_res
+
+    if request.multi_start > 1:
+        bundle, _ = _load_bundle(request.vehicle_id)
+        try:
+            res, max_res = _run(bundle)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        return KinematicsEndpointResponse(
+            vehicle_id=request.vehicle_id,
+            model_level=request.mode,
+            schema_version=bundle.manifest.schema_version,
+            cache_hit=False,
+            solve_time_ms=res.solve_time_ms,
+            max_residual_m=max_res,
+            result=res.model_dump(mode="json"),
+        )
+
+    return _execute_cached(
+        "solve_targets",
+        "/api/v1/kinematics/solve-targets",
+        request,
+        request.vehicle_id,
+        request.mode,
+        _run,
+    )
+
+
+@router.post("/trace-iso-curve", response_model=KinematicsEndpointResponse, operation_id="traceIsoCurve")
+def post_trace_iso_curve(request: TargetSolveRequest) -> KinematicsEndpointResponse:
+    """Solve target constraints and trace a 3D iso-solution curve in nullspace."""
+    req_iso = request.model_copy(update={"trace_iso_curve": True})
+    return post_solve_targets(req_iso)

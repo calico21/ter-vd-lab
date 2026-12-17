@@ -22,6 +22,15 @@ from kinematics_core.analysis.contracts import (
 )
 from kinematics_core.frames.conventions import CornerOrder
 from kinematics_core.io.ssot_loader import compute_vehicle_sha256, load_vehicle_ssot
+from kinematics_core.optimizer.constraints_eval import TARGET_METRICS_CATALOG
+from kinematics_core.optimizer.target_solver import solve_targets
+from kinematics_core.schemas.targets import (
+    ConditionSpec,
+    FreeVariableSpec,
+    ReferenceGeometry,
+    ReferenceGeometryType,
+    TargetSolveRequest,
+)
 from kinematics_core.schemas.optimization import (
     ActiveConstraintStatus,
     ConstraintSpec,
@@ -43,6 +52,62 @@ from kinematics_core.sweep.contracts import (
     SweepMode,
     run_sweep,
 )
+
+
+def _build_target_solver_samples(vdir_26: Path) -> Dict[str, Any]:
+    bundle = load_vehicle_ssot(vdir_26)
+    uca_f = bundle.hardpoints_3d.front_left.uca_front.coords_m
+    plane_ref = ReferenceGeometry(
+        id="chassis_bulkhead_plane",
+        label="Inclined Chassis Plane (Y=0.245)",
+        type=ReferenceGeometryType.PLANE,
+        definition={"point": list(uca_f), "normal": [0.0, 1.0, 0.0]},
+    )
+
+    # Sample 1: Move uca_front & uca_rear for anti_dive_pct == 45% + on_plane
+    res_ad = solve_targets(
+        bundle,
+        TargetSolveRequest(
+            vehicle_id="ter26_rwd",
+            free_variables=[
+                FreeVariableSpec(corner="front_axle", hardpoint="uca_front", axes=["x", "y", "z"]),
+                FreeVariableSpec(corner="front_axle", hardpoint="uca_rear", axes=["x", "y", "z"]),
+            ],
+            conditions=[
+                ConditionSpec(id="ad_45", kind="kpi", metric="anti_dive_pct", corner="FL", operator="==", target=45.0),
+                ConditionSpec(id="pl_f", kind="geometry", metric="on_plane", corner="FL", hardpoints_involved=["uca_front"], operator="==", target=0.0, reference_id="chassis_bulkhead_plane"),
+                ConditionSpec(id="pl_r", kind="geometry", metric="on_plane", corner="FL", hardpoints_involved=["uca_rear"], operator="==", target=0.0, reference_id="chassis_bulkhead_plane"),
+            ],
+            reference_geometries=[plane_ref],
+        ),
+    )
+
+    # Sample 2: Iso-curve on plane (1 point on plane = 2 DOF, 1 equality = 1 DOF surplus)
+    res_iso = solve_targets(
+        bundle,
+        TargetSolveRequest(
+            vehicle_id="ter26_rwd",
+            free_variables=[
+                FreeVariableSpec(
+                    corner="front_axle",
+                    hardpoint="uca_front",
+                    fixed_manifold="plane",
+                    manifold_ref_id="chassis_bulkhead_plane",
+                )
+            ],
+            conditions=[
+                ConditionSpec(id="ad_45", kind="kpi", metric="anti_dive_pct", corner="FL", operator="==", target=45.0),
+            ],
+            reference_geometries=[plane_ref],
+            trace_iso_curve=True,
+            iso_curve_points=25,
+        ),
+    )
+
+    return {
+        "anti_dive_on_plane": res_ad.model_dump(mode="json"),
+        "anti_dive_iso_curve": res_iso.model_dump(mode="json"),
+    }
 
 
 def _build_live_sample() -> Dict[str, Any]:
@@ -293,6 +358,8 @@ def main() -> int:
         "vehicles": vehicles_payload,
         "kinematics": kinematics_payload,
         "optimization_jobs_preview": [sample_job.model_dump(mode="json")],
+        "target_metrics_catalog": [m.model_dump(mode="json") for m in TARGET_METRICS_CATALOG],
+        "target_solver_samples": _build_target_solver_samples(vehicles_dir / "ter26_rwd"),
         "live_sample": _build_live_sample(),
     }
     bundle_path = out_dir / "mock_snapshot_bundle.json"
