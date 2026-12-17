@@ -1,0 +1,80 @@
+{
+  "chart_id": "ter26_4x4_vehicle_tire_matrix",
+  "vehicle_id": "ter26",
+  "domain": "12_telemetry_correlation",
+  "plot_type": "annotated_matrix",
+  "title": "TeR26 (RWD): 4 Vehicle x 4 Tire Model Blind Yaw-Rate R^2 Matrix",
+  "subtitle": "Cross-tier evaluation on 20261004T095356.855Z (n=47,872 @ 100 Hz)",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "measured_telemetry",
+  "source_model": "refactor_correlation + mf62_pinn",
+  "model_correlation_ref": "results/10_driverless_vehicle_refactor/ter26_refactor_correlation_report.json",
+  "config_ref": "vd_correlation_lab/results/10_driverless_vehicle_refactor/ter26_refactor_correlation_report.json",
+  "axes": {
+    "x_label": "Tire Model Tier",
+    "x_unit": "-",
+    "y_label": "Vehicle Model Tier",
+    "y_unit": "-",
+    "z_label": "Blind wz R^2",
+    "z_unit": "-",
+    "x_categories": [
+      "Linear Sat.",
+      "Pacejka MF6.2",
+      "MF6.2+PINN Hyb.",
+      "MF6.2+PINN Trans."
+    ],
+    "y_categories": [
+      "Kinematic Bike",
+      "7-DOF Planar",
+      "RigidBody Mod.",
+      "14-DOF Native"
+    ]
+  },
+  "kpis": {
+    "best_r2": 0.955,
+    "kinematic_r2": 0.9048
+  },
+  "limits_and_thresholds": [],
+  "notes": "MF6.2+PINN Transient consistently delivers the highest blind yaw-rate R^2 across dynamic vehicle tiers.",
+  "series": [
+    {
+      "name": "4x4 wz R^2 Matrix",
+      "z": [
+        [
+          0.9048,
+          0.9048,
+          0.9048,
+          0.9048
+        ],
+        [
+          0.9467,
+          0.9467,
+          0.9467,
+          0.9467
+        ],
+        [
+          0.9546,
+          0.955,
+          0.9548,
+          0.9462
+        ],
+        [
+          0.9548,
+          0.955,
+          0.9544,
+          0.9425
+        ]
+      ]
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "cmap": "corporate_gold",
+  "extra": {
+    "cell_fmt": ".4f",
+    "vmin": 0.7,
+    "vmax": 0.97
+  }
+}

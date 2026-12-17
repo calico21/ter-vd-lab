@@ -1,0 +1,67 @@
+{
+  "chart_id": "ter27_combined_corner_load_closure",
+  "vehicle_id": "ter27",
+  "domain": "01_mass_inertia_packaging",
+  "plot_type": "waterfall_cascade",
+  "title": "TeR27: Exact Inside-Front (FL) Normal Load Closure Cascade (Static + Aero + Lat + Long)",
+  "subtitle": "FL Static (618.0 N) + 25 m/s Aero (+430.0 N) - 2.0g Lat (-576.8 N) + 1.0g Brk (+258.6 N) = 729.8 N",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "parametric_audit_closure_ssot",
+  "model_correlation_ref": "results/06_master_vehicle_closure/PARAMETRIC_AUDIT_AND_CLOSURE_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/chassis/vehicle.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Load-Transfer Force Closure Term (FL Inside Front)",
+    "x_unit": "-",
+    "y_label": "Vertical Corner Load Fz_FL",
+    "y_unit": "N",
+    "categories": [
+      "Static FL\n(0g, 0 m/s)",
+      "+25 m/s Aero\n(ClA=4.68)",
+      "-2.0g Lateral\nTransfer",
+      "+1.0g Braking\nTransfer",
+      "Net FL Load\n(Comb Closure)"
+    ]
+  },
+  "kpis": {
+    "static_sum_n": 2746.8,
+    "max_closure_residual_n": 0.0,
+    "lat_2g_vx25_fl_n": 471.193,
+    "lat_2g_vx25_rr_n": 1953.176,
+    "comb_fl_net_n": 729.8
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Wheel Lift-Off Threshold (Fz = 0 N)",
+      "axis": "y",
+      "value": 0.0,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "series": [
+    {
+      "name": "FL Load Closure Bridge [N]",
+      "kind": "bar",
+      "y": [
+        618.0,
+        430.0,
+        -576.8,
+        258.6,
+        729.8
+      ],
+      "step_types": [
+        "total",
+        "pos",
+        "neg",
+        "pos",
+        "total"
+      ]
+    }
+  ],
+  "notes": "25 m/s aero (ClA=4.68 m^2) adds +430.0 N on FL, preventing lift-off at 2.0g lateral (471.2 N) and closing to 765.3 N under -1.0g trail braking."
+}

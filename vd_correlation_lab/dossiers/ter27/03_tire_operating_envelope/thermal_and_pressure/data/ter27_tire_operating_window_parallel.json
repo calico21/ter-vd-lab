@@ -1,0 +1,123 @@
+{
+  "chart_id": "ter27_tire_operating_window_parallel",
+  "vehicle_id": "ter27",
+  "domain": "03_tire_operating_envelope",
+  "plot_type": "parallel_coordinates",
+  "title": "TeR27: Multi-Axis Tire Operating Envelope Across Track Regimes",
+  "subtitle": "Cold Pressure, Surface/Core Temp, Peak mu_y, C_alpha & CPLV Grip Retention",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "tire_mf62_pinn_operating_window",
+  "model_correlation_ref": "results/01_tire_universal_v2/DEEP_TIRE_PHYSICS_AUDIT_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/chassis/vehicle.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Tire Operating Axis",
+    "x_unit": "-",
+    "y_label": "Normalized Axis",
+    "y_unit": "-",
+    "categories": [
+      "Cold Press\n[kPa]",
+      "T_surface\n[C]",
+      "T_core\n[C]",
+      "Peak mu_y\n[-]",
+      "C_alpha\n[N/deg]",
+      "CPLV Loss\n[%]"
+    ],
+    "bounds": [
+      [
+        65.0,
+        95.0
+      ],
+      [
+        45.0,
+        105.0
+      ],
+      [
+        40.0,
+        95.0
+      ],
+      [
+        1.2,
+        1.65
+      ],
+      [
+        260.0,
+        420.0
+      ],
+      [
+        0.5,
+        4.5
+      ]
+    ]
+  },
+  "kpis": {
+    "peak_mu_y_window": 1.54,
+    "optimal_t_surf_c": 78.0,
+    "optimal_t_core_c": 72.0,
+    "cplv_loss_soft_hsc_pct": 1.48
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "Cold Out-Lap (48 C)",
+      "kind": "line",
+      "y": [
+        74.0,
+        48.0,
+        42.0,
+        1.28,
+        310.0,
+        1.9
+      ],
+      "color": "#7A7A7A",
+      "linewidth": 2.0
+    },
+    {
+      "name": "Endurance Sweet-Spot (78 C, 74 kPa)",
+      "kind": "line",
+      "y": [
+        74.0,
+        78.0,
+        72.0,
+        1.54,
+        385.0,
+        1.48
+      ],
+      "highlight": true,
+      "color": "#B8860B"
+    },
+    {
+      "name": "Autocross Peak Attack (84 C)",
+      "kind": "line",
+      "y": [
+        72.0,
+        84.0,
+        76.0,
+        1.56,
+        392.0,
+        1.52
+      ],
+      "color": "#1E6B52",
+      "linewidth": 2.1
+    },
+    {
+      "name": "Overheated / Overpressured (100 C)",
+      "kind": "line",
+      "y": [
+        86.0,
+        100.0,
+        91.0,
+        1.33,
+        338.0,
+        2.8
+      ],
+      "color": "#B22222",
+      "linewidth": 2.0
+    }
+  ],
+  "notes": "Keeping surface temp at 75..85 C and cold pressure at 74 kPa maximizes mu_y (1.54) while soft HSC/HSR caps CPLV grip loss at 1.48%."
+}

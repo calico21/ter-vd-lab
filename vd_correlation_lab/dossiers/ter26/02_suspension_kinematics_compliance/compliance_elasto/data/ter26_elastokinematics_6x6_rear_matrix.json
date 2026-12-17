@@ -1,0 +1,108 @@
+{
+  "chart_id": "ter26_elastokinematics_6x6_rear_matrix",
+  "vehicle_id": "ter26",
+  "domain": "02_suspension_kinematics_compliance",
+  "plot_type": "annotated_matrix",
+  "title": "TeR26 (RWD): Rear Axle 6x6 Elastokinematics Compliance Matrix C_R",
+  "subtitle": "Stiffer rear wishbone/toe-link assembly limits compliance toe-out under RWD drive/braking",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "ter26_elasto_6x6_rear",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/suspension/elastokinematics.json",
+  "axes": {
+    "x_label": "Applied Tire Load/Moment",
+    "x_unit": "-",
+    "y_label": "Wheel Deflection",
+    "y_unit": "-",
+    "z_label": "Compliance",
+    "z_unit": "mm/kN or deg/kN",
+    "x_categories": [
+      "Fx [kN]",
+      "Fy [kN]",
+      "Fz [kN]",
+      "Mx [kNm]",
+      "My [kNm]",
+      "Mz [kNm]"
+    ],
+    "y_categories": [
+      "dx [mm]",
+      "dy [mm]",
+      "dz [mm]",
+      "dCamber [deg]",
+      "dCaster [deg]",
+      "dToe [deg]"
+    ]
+  },
+  "kpis": {
+    "lat_comp_mm_kN": 0.113,
+    "toe_fy_deg_kN": -0.023,
+    "camber_fy_deg_kN": -0.02
+  },
+  "limits_and_thresholds": [],
+  "notes": "Negative dToe/dFy (-0.023 deg/kN) generates stabilizing rear toe-in under cornering lateral force.",
+  "series": [
+    {
+      "name": "C_R",
+      "z": [
+        [
+          0.0697,
+          0.0084,
+          -0.0036,
+          0.0015,
+          0.0153,
+          -0.0033
+        ],
+        [
+          0.0084,
+          0.1131,
+          0.0068,
+          -0.02,
+          0.0032,
+          -0.0231
+        ],
+        [
+          -0.0036,
+          0.0068,
+          0.0304,
+          0.0051,
+          -0.0081,
+          0.0008
+        ],
+        [
+          0.0015,
+          -0.02,
+          0.0051,
+          0.0773,
+          -0.0026,
+          -0.0098
+        ],
+        [
+          0.0153,
+          0.0032,
+          -0.0081,
+          -0.0026,
+          0.0432,
+          0.0015
+        ],
+        [
+          -0.0033,
+          -0.0231,
+          0.0008,
+          -0.0098,
+          0.0015,
+          0.0828
+        ]
+      ]
+    }
+  ],
+  "cmap": "RdBu_r",
+  "extra": {
+    "cell_fmt": ".3f"
+  },
+  "figsize": [
+    14.6,
+    7.2
+  ],
+  "subtopic": "compliance_elasto"
+}

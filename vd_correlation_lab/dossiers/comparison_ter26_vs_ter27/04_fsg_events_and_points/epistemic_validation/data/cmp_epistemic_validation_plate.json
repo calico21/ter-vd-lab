@@ -1,0 +1,258 @@
+{
+  "chart_id": "cmp_epistemic_validation_plate",
+  "vehicle_id": "comparison_ter26_vs_ter27",
+  "domain": "04_fsg_events_and_points",
+  "subtopic": "epistemic_validation",
+  "plot_type": "panel_grid_2x2",
+  "title": "Epistemic Validation Boundary: TeR26 Blind Telemetry vs TeR27 Pre-Track Twin",
+  "subtitle": "TeR26 blind-achieved (47,872 samples) vs TeR27 T1-T5 signoff gates, FIM CRB uncertainty & 0 track runs",
+  "badge": "TeR26 (RWD 300kg) vs TeR27 (4WD 280kg)",
+  "evidence_level": "pending_track_telemetry",
+  "source_model": "44-DOF Blind Validation + Pre-Track Fisher Information Matrix (FIM)",
+  "model_correlation_ref": "TeR26 Run 20261004T095356.855Z vs TeR27 telemetry_status.json",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/manifest.json"
+  ],
+  "axes": {
+    "x_label": "Gate / Metric",
+    "x_unit": "-",
+    "y_label": "Value",
+    "y_unit": "-"
+  },
+  "kpis": {
+    "ter26_samples": 47872,
+    "ter27_track_runs": 0,
+    "fim_cond_number": 2999025.2,
+    "telemetry_status": "pending_track_telemetry"
+  },
+  "limits_and_thresholds": [],
+  "notes": "Strict epistemic boundary: TeR26 is validated against 47,872 blind samples (wz R^2=0.949), whereas TeR27 has 0 track sessions and awaits T1-T5 shakedown.",
+  "panels": [
+    {
+      "panel_type": "hbar",
+      "title": "A: TeR26 Blind-Achieved vs TeR27 Signoff Gates",
+      "axes": {
+        "x_label": "Metric (Scaled)",
+        "x_unit": "% | 0.1s | 0.01rad/s",
+        "y_label": "Acceptance Gate",
+        "y_unit": "-",
+        "categories": [
+          "CdA CI (%)",
+          "LLTD CI (%)",
+          "Izz CI (%)",
+          "Skidpad (0.1s)",
+          "wz RMSE (0.01rad/s)"
+        ]
+      },
+      "series": [
+        {
+          "name": "TeR26 Blind Achieved",
+          "y": [
+            3.1,
+            2.4,
+            3.8,
+            49.46,
+            17.89
+          ],
+          "color": "#1E6B52",
+          "kind": "hbar",
+          "x": [
+            "CdA CI (%)",
+            "LLTD CI (%)",
+            "Izz CI (%)",
+            "Skidpad (0.1s)",
+            "wz RMSE (0.01rad/s)"
+          ]
+        },
+        {
+          "name": "TeR27 Signoff Gate",
+          "y": [
+            5.0,
+            4.0,
+            8.0,
+            48.5,
+            12.0
+          ],
+          "color": "#B8860B",
+          "kind": "hbar",
+          "x": [
+            "CdA CI (%)",
+            "LLTD CI (%)",
+            "Izz CI (%)",
+            "Skidpad (0.1s)",
+            "wz RMSE (0.01rad/s)"
+          ]
+        }
+      ],
+      "limits_and_thresholds": [],
+      "legend_loc": "lower right"
+    },
+    {
+      "panel_type": "hbar",
+      "title": "B: V-Model T1-T5 Shakedown Target Speeds [km/h]",
+      "axes": {
+        "x_label": "Target Speed",
+        "x_unit": "km/h",
+        "y_label": "Shakedown Test",
+        "y_unit": "-",
+        "categories": [
+          "T1 Coast-Down",
+          "T2 Kerbs/RH",
+          "T3 Skidpad",
+          "T4 Slalom/Step",
+          "T5 Shadow Mode"
+        ]
+      },
+      "series": [
+        {
+          "name": "T1-T5 Target vx [km/h]",
+          "y": [
+            100.0,
+            100.0,
+            47.5,
+            85.0,
+            110.0
+          ],
+          "color": "#B8860B",
+          "kind": "hbar",
+          "x": [
+            "T1 Coast-Down",
+            "T2 Kerbs/RH",
+            "T3 Skidpad",
+            "T4 Slalom/Step",
+            "T5 Shadow Mode"
+          ]
+        }
+      ],
+      "limits_and_thresholds": [],
+      "legend_loc": "lower right"
+    },
+    {
+      "panel_type": "hbar",
+      "title": "C: Pre-Track FIM CRB log10(95% CI %) vs Post-Shakedown Target",
+      "axes": {
+        "x_label": "log10(95% CI Relative %)",
+        "x_unit": "log10(%)",
+        "y_label": "Twin Parameter",
+        "y_unit": "-",
+        "categories": [
+          "Izz",
+          "mu_track",
+          "ClA",
+          "LLTD",
+          "C_alpha",
+          "re_scale"
+        ]
+      },
+      "series": [
+        {
+          "name": "Pre-Track FIM CRB",
+          "y": [
+            1.6532,
+            0.9586,
+            2.5484,
+            1.7676,
+            1.1498,
+            -0.6021
+          ],
+          "color": "#B22222",
+          "kind": "hbar",
+          "x": [
+            "Izz",
+            "mu_track",
+            "ClA",
+            "LLTD",
+            "C_alpha",
+            "re_scale"
+          ]
+        },
+        {
+          "name": "Post-T1-T5 Target",
+          "y": [
+            0.6,
+            0.3,
+            0.7,
+            0.48,
+            0.4,
+            -0.7
+          ],
+          "color": "#1E6B52",
+          "kind": "hbar",
+          "x": [
+            "Izz",
+            "mu_track",
+            "ClA",
+            "LLTD",
+            "C_alpha",
+            "re_scale"
+          ]
+        }
+      ],
+      "limits_and_thresholds": [],
+      "legend_loc": "lower right"
+    },
+    {
+      "panel_type": "hbar",
+      "title": "D: Epistemic Telemetry Boundary (47,872 vs 0 Runs)",
+      "axes": {
+        "x_label": "Audit Value",
+        "x_unit": "k samples | runs | log10 | %",
+        "y_label": "Epistemic Indicator",
+        "y_unit": "-",
+        "categories": [
+          "Blind Samples [k]",
+          "Track Sessions [n]",
+          "log10(FIM Cond)",
+          "44-DOF wz R^2 [%]"
+        ]
+      },
+      "series": [
+        {
+          "name": "TeR26 Validated Blind",
+          "y": [
+            47.872,
+            1.0,
+            1.8,
+            94.92
+          ],
+          "color": "#1E6B52",
+          "kind": "hbar",
+          "x": [
+            "Blind Samples [k]",
+            "Track Sessions [n]",
+            "log10(FIM Cond)",
+            "44-DOF wz R^2 [%]"
+          ]
+        },
+        {
+          "name": "TeR27 Pending Track",
+          "y": [
+            0.0,
+            0.0,
+            6.477,
+            0.0
+          ],
+          "color": "#B22222",
+          "kind": "hbar",
+          "x": [
+            "Blind Samples [k]",
+            "Track Sessions [n]",
+            "log10(FIM Cond)",
+            "44-DOF wz R^2 [%]"
+          ]
+        }
+      ],
+      "limits_and_thresholds": [],
+      "legend_loc": "lower right"
+    }
+  ],
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  },
+  "figsize": [
+    15.4,
+    9.8
+  ]
+}

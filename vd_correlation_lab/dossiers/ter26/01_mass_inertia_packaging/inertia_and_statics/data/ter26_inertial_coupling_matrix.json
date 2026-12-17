@@ -1,0 +1,108 @@
+{
+  "chart_id": "ter26_inertial_coupling_matrix",
+  "vehicle_id": "ter26",
+  "domain": "01_mass_inertia_packaging",
+  "plot_type": "annotated_matrix",
+  "title": "TeR26 (RWD): 6-DOF Rigid-Body Mass & Inertia Coupling Matrix M_rb",
+  "subtitle": "Generalized coordinates [u, v, w, p, q, r] about road-plane CG projection | Ixz=-5.5 kg*m^2",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "ter26_6dof_mass_matrix",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/chassis/vehicle.json",
+  "axes": {
+    "x_label": "Generalized Velocity",
+    "x_unit": "-",
+    "y_label": "Generalized Force/Moment",
+    "y_unit": "-",
+    "z_label": "Matrix Entry",
+    "z_unit": "kg / kg*m / kg*m^2",
+    "x_categories": [
+      "u (Surge)",
+      "v (Sway)",
+      "w (Heave)",
+      "p (Roll)",
+      "q (Pitch)",
+      "r (Yaw)"
+    ],
+    "y_categories": [
+      "Fx",
+      "Fy",
+      "Fz",
+      "Mx",
+      "My",
+      "Mz"
+    ]
+  },
+  "kpis": {
+    "mass_kg": 300.0,
+    "m_hcg_kgm": 63.0,
+    "izz_kgm2": 63.14
+  },
+  "limits_and_thresholds": [],
+  "notes": "Off-diagonal +/-63.0 kg*m terms drive longitudinal/lateral load transfer; Ixz=-5.5 couples roll rate p and yaw moment Mz.",
+  "series": [
+    {
+      "name": "M_rb",
+      "z": [
+        [
+          300.0,
+          0.0,
+          0.0,
+          0.0,
+          63.0,
+          0.0
+        ],
+        [
+          0.0,
+          300.0,
+          0.0,
+          -63.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          300.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -63.0,
+          0.0,
+          13.8,
+          0.0,
+          5.5
+        ],
+        [
+          63.0,
+          0.0,
+          0.0,
+          0.0,
+          74.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          5.5,
+          0.0,
+          63.14
+        ]
+      ]
+    }
+  ],
+  "cmap": "RdBu_r",
+  "extra": {
+    "cell_fmt": ".1f"
+  },
+  "figsize": [
+    14.6,
+    7.2
+  ],
+  "subtopic": "inertia_and_statics"
+}

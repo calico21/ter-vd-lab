@@ -1,0 +1,240 @@
+{
+  "chart_id": "cmp_lltd_and_antigeometry_plate",
+  "vehicle_id": "comparison_ter26_vs_ter27",
+  "domain": "01_architecture_mass_aero",
+  "subtopic": "suspension_compliance",
+  "plot_type": "panel_grid_2x2",
+  "title": "LLTD Elastic-vs-Kinematic Attribution & Anti-Geometry: TeR26 vs TeR27",
+  "subtitle": "Front LLTD waterfalls, anti-dive/anti-squat (41.6/36.2% vs 56.9/41.2%) & roll/pitch compliance gradients",
+  "badge": "TeR26 (RWD 300kg) vs TeR27 (4WD 280kg)",
+  "evidence_level": "calibrated_model",
+  "source_model": "TeRSuspensionV2 3D Kinematics + Elastic LLTD Solver",
+  "model_correlation_ref": "TeR26 & TeR27 Suspension Geometry SSOT",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/manifest.json"
+  ],
+  "axes": {
+    "x_label": "Step",
+    "x_unit": "-",
+    "y_label": "LLTD / Metric",
+    "y_unit": "%"
+  },
+  "kpis": {
+    "lltd_27_vs_26": "44.35% vs 43.10%",
+    "antidive_27_vs_26": "56.9% vs 41.6%",
+    "antisquat_27_vs_26": "41.2% vs 36.2%"
+  },
+  "limits_and_thresholds": [],
+  "notes": "TeR27 increases anti-dive from 41.57% to 56.90% (+15.33%) to control front aero pitch under -2.5g braking despite higher CG height.",
+  "panels": [
+    {
+      "panel_type": "bar",
+      "title": "A: TeR26 Front LLTD Causal Bridge (43.10%)",
+      "axes": {
+        "x_label": "LLTD Contributor",
+        "x_unit": "-",
+        "y_label": "Front LLTD",
+        "y_unit": "%",
+        "categories": [
+          "Static WF%",
+          "Front Coil",
+          "Front ARB",
+          "Rear Coil+ARB",
+          "Tire Vert Kt",
+          "RC Height",
+          "Net LLTD%"
+        ]
+      },
+      "series": [
+        {
+          "name": "TeR26 LLTD [%]",
+          "kind": "bar",
+          "x": [
+            "Static WF%",
+            "Front Coil",
+            "Front ARB",
+            "Rear Coil+ARB",
+            "Tire Vert Kt",
+            "RC Height",
+            "Net LLTD%"
+          ],
+          "y": [
+            46.0,
+            12.4,
+            9.8,
+            -23.5,
+            1.8,
+            -3.4,
+            43.1
+          ],
+          "color": "#3D3D3D"
+        }
+      ]
+    },
+    {
+      "panel_type": "bar",
+      "title": "B: TeR27 Front LLTD Causal Bridge (44.35%)",
+      "axes": {
+        "x_label": "LLTD Contributor",
+        "x_unit": "-",
+        "y_label": "Front LLTD",
+        "y_unit": "%",
+        "categories": [
+          "Main Springs\nOnly (35/48)",
+          "+4130 ARBs\n(4500/5500)",
+          "+Series Tire\n(115 N/mm)",
+          "+Kinematic RC\n(19.6 vs 40.0mm)",
+          "Net Total\nVehicle LLTD"
+        ]
+      },
+      "series": [
+        {
+          "name": "TeR27 LLTD [%]",
+          "kind": "bar",
+          "x": [
+            "Main Springs\nOnly (35/48)",
+            "+4130 ARBs\n(4500/5500)",
+            "+Series Tire\n(115 N/mm)",
+            "+Kinematic RC\n(19.6 vs 40.0mm)",
+            "Net Total\nVehicle LLTD"
+          ],
+          "y": [
+            42.169,
+            0.666,
+            1.904,
+            -1.717,
+            43.022
+          ],
+          "color": "#B8860B"
+        }
+      ]
+    },
+    {
+      "panel_type": "hbar",
+      "title": "C: LLTD, Anti-Dive & Anti-Squat Geometry",
+      "axes": {
+        "x_label": "Value",
+        "x_unit": "% | mm | deg/g*10",
+        "y_label": "Kinematic Metric",
+        "y_unit": "-",
+        "categories": [
+          "LLTD Front [%]",
+          "Anti-Dive [%]",
+          "Anti-Squat [%]",
+          "RC Front [mm]",
+          "RC Rear [mm]",
+          "Roll Grad [deg/g*10]"
+        ]
+      },
+      "series": [
+        {
+          "name": "TeR26 (41.6% / 36.2%)",
+          "y": [
+            43.1,
+            41.57,
+            36.17,
+            40.0,
+            60.3,
+            5.65
+          ],
+          "color": "#3D3D3D",
+          "kind": "hbar",
+          "x": [
+            "LLTD Front [%]",
+            "Anti-Dive [%]",
+            "Anti-Squat [%]",
+            "RC Front [mm]",
+            "RC Rear [mm]",
+            "Roll Grad [deg/g*10]"
+          ]
+        },
+        {
+          "name": "TeR27 (56.9% / 41.2%)",
+          "y": [
+            44.35,
+            56.9,
+            41.2,
+            19.59,
+            40.03,
+            8.35
+          ],
+          "color": "#B8860B",
+          "kind": "hbar",
+          "x": [
+            "LLTD Front [%]",
+            "Anti-Dive [%]",
+            "Anti-Squat [%]",
+            "RC Front [mm]",
+            "RC Rear [mm]",
+            "Roll Grad [deg/g*10]"
+          ]
+        }
+      ],
+      "limits_and_thresholds": [],
+      "legend_loc": "lower right"
+    },
+    {
+      "panel_type": "hbar",
+      "title": "D: Roll & Pitch Attitude Gradients",
+      "axes": {
+        "x_label": "Gradient / Stiffness",
+        "x_unit": "deg/g | kNm/rad",
+        "y_label": "Metric",
+        "y_unit": "-",
+        "categories": [
+          "Roll Gradient [deg/g]",
+          "Brake Pitch Grad [deg/g]",
+          "Front Roll Stiff [kNm/rad]",
+          "Rear Roll Stiff [kNm/rad]"
+        ]
+      },
+      "series": [
+        {
+          "name": "TeR26",
+          "y": [
+            0.565,
+            0.459,
+            18.43,
+            24.33
+          ],
+          "color": "#3D3D3D",
+          "kind": "hbar",
+          "x": [
+            "Roll Gradient [deg/g]",
+            "Brake Pitch Grad [deg/g]",
+            "Front Roll Stiff [kNm/rad]",
+            "Rear Roll Stiff [kNm/rad]"
+          ]
+        },
+        {
+          "name": "TeR27",
+          "y": [
+            0.835,
+            0.532,
+            18.9,
+            23.71
+          ],
+          "color": "#B8860B",
+          "kind": "hbar",
+          "x": [
+            "Roll Gradient [deg/g]",
+            "Brake Pitch Grad [deg/g]",
+            "Front Roll Stiff [kNm/rad]",
+            "Rear Roll Stiff [kNm/rad]"
+          ]
+        }
+      ],
+      "limits_and_thresholds": [],
+      "legend_loc": "lower right"
+    }
+  ],
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  },
+  "figsize": [
+    15.4,
+    9.8
+  ]
+}

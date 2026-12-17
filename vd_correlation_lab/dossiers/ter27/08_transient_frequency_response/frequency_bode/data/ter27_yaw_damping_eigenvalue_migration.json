@@ -1,0 +1,193 @@
+{
+  "chart_id": "ter27_yaw_damping_eigenvalue_migration",
+  "vehicle_id": "ter27",
+  "domain": "08_transient_frequency_response",
+  "plot_type": "multi_line",
+  "title": "TeR27 (4WD): Yaw-Sideslip Eigenvalue Migration (40 -> 120 km/h)",
+  "subtitle": "NOVEL #2: Complex s-plane root locus comparing 7-DOF, 14-DOF Passive, and AL-QP yaw-damping augmentation",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "Linearized 7-DOF vs 14-DOF Jacobian Eigenvalue Sweep",
+  "model_correlation_ref": "DEEP_VD_YMD_HANDLING_AUDIT_TER27.json (yaw_damping_eigenvalues_7dof_vs_14dof)",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/chassis.yaml",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Real Part Re(lambda)",
+    "x_unit": "1/s",
+    "y_label": "Damped Frequency Im(lambda)",
+    "y_unit": "rad/s"
+  },
+  "kpis": {
+    "zeta_14dof_min": 0.899,
+    "zeta_7dof_min": 1.0,
+    "speeds_range_kmh": "20-120"
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Stability Boundary Re=0",
+      "axis": "x",
+      "value": 0.0,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "series": [
+    {
+      "name": "7-DOF Passive Locus",
+      "kind": "line",
+      "x": [
+        -0.034,
+        -39.192,
+        -36.192,
+        -29.259,
+        -25.722,
+        -23.623,
+        -21.757,
+        -20.629
+      ],
+      "y": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": "#7A7A7A",
+      "linestyle": "--",
+      "marker": "s"
+    },
+    {
+      "name": "14-DOF Passive Locus",
+      "kind": "line",
+      "x": [
+        -20.208,
+        -21.708,
+        -22.622,
+        -25.527,
+        -18.649,
+        -30.866,
+        -13.148,
+        -11.606
+      ],
+      "y": [
+        0.0,
+        0.0,
+        0.0,
+        7.166,
+        7.775,
+        0.0,
+        6.188,
+        5.652
+      ],
+      "color": "#111111",
+      "linewidth": 2.2,
+      "marker": "o"
+    },
+    {
+      "name": "14-DOF + AL-QP Augmented",
+      "kind": "line",
+      "x": [
+        -24.695,
+        -26.466,
+        -27.544,
+        -30.972,
+        -22.856,
+        -37.272,
+        -16.365,
+        -14.545
+      ],
+      "y": [
+        0.0,
+        0.0,
+        0.0,
+        6.736,
+        7.308,
+        0.0,
+        5.817,
+        5.313
+      ],
+      "color": "#1E6B52",
+      "linewidth": 2.2,
+      "marker": "^"
+    }
+  ],
+  "notes": "NOVEL #2: 14-DOF compliance reduces passive yaw damping at high speed relative to 7-DOF; AL-QP shifts eigenvalues leftward into deeper stability margin.",
+  "kpi_loc": "lower right",
+  "regime_zones": [
+    {
+      "axis": "x",
+      "low": -40.0,
+      "high": -20.0,
+      "banner": "High-Margin Stability (Re < -20 s^-1)",
+      "color": "#1E6B52",
+      "alpha": 0.08,
+      "text_color": "#1E6B52"
+    },
+    {
+      "axis": "x",
+      "low": -20.0,
+      "high": -5.0,
+      "banner": "Compliance-Damped (-20 to -5 s^-1)",
+      "color": "#B8860B",
+      "alpha": 0.1,
+      "text_color": "#8C6200"
+    },
+    {
+      "axis": "x",
+      "low": -5.0,
+      "high": 0.0,
+      "banner": "Low Margin",
+      "color": "#B22222",
+      "alpha": 0.11,
+      "text_color": "#B22222"
+    }
+  ],
+  "design_points": [
+    {
+      "x": -11.606,
+      "y": 5.652,
+      "label": "120 km/h Passive (zeta=0.899): compliance lowers damping",
+      "marker": "o",
+      "color": "#B22222",
+      "xytext": [
+        -10,
+        22
+      ],
+      "ha": "right",
+      "va": "bottom"
+    },
+    {
+      "x": -14.545,
+      "y": 5.313,
+      "label": "120 km/h AL-QP: +25% Re margin (-14.55 s^-1)",
+      "marker": "*",
+      "color": "#1E6B52",
+      "xytext": [
+        -12,
+        -26
+      ],
+      "ha": "right",
+      "va": "top"
+    },
+    {
+      "x": -18.649,
+      "y": 7.775,
+      "label": "Peak Im(lambda)=7.78 rad/s (1.24 Hz yaw mode)",
+      "marker": "D",
+      "color": "#8C6200",
+      "xytext": [
+        10,
+        14
+      ],
+      "ha": "left",
+      "va": "bottom"
+    }
+  ],
+  "subtopic": "frequency_bode"
+}

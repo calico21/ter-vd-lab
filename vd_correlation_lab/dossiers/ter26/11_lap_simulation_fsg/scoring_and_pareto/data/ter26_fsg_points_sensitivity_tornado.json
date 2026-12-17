@@ -1,0 +1,59 @@
+{
+  "chart_id": "ter26_fsg_points_sensitivity_tornado",
+  "vehicle_id": "ter26",
+  "domain": "11_lap_simulation_fsg",
+  "plot_type": "tornado_sensitivity",
+  "title": "TeR26 (RWD): Total FSG Dynamic Points (440.33 pts) Tornado Sensitivity",
+  "subtitle": "Projected FSG points gain/loss across key vehicle mass, aero, tire, and powertrain levers",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "fsg_scoring + qss_lapsim",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+  "axes": {
+    "x_label": "FSG Dynamic Points Delta",
+    "x_unit": "pts",
+    "y_label": "Vehicle Parameter Lever",
+    "y_unit": "-",
+    "categories": [
+      "Track Grip mu +5%",
+      "Mass -10 kg",
+      "Aero ClA +10%",
+      "Power Cap 80->65 kW",
+      "Aero CdA -10%",
+      "Regen 22->0 kW"
+    ]
+  },
+  "kpis": {
+    "baseline_fsg_pts": 440.33,
+    "top_gain_pts": 18.4,
+    "mass_10kg_pts": 9.6
+  },
+  "limits_and_thresholds": [],
+  "notes": "Tire grip (+5%) and mass reduction (-10 kg) yield the highest FSG dynamic points return across all four dynamic events.",
+  "series": [
+    {
+      "name": "FSG Points Delta",
+      "x": [
+        "Track Grip mu +5%",
+        "Mass -10 kg",
+        "Aero ClA +10%",
+        "Power Cap 80->65 kW",
+        "Aero CdA -10%",
+        "Regen 22->0 kW"
+      ],
+      "y": [
+        18.4,
+        9.6,
+        7.8,
+        -11.2,
+        3.1,
+        -6.5
+      ]
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ]
+}

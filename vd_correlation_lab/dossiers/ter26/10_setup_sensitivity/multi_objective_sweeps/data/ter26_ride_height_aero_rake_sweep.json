@@ -1,0 +1,246 @@
+{
+  "chart_id": "ter26_ride_height_aero_rake_sweep",
+  "vehicle_id": "ter26",
+  "domain": "10_setup_sensitivity",
+  "plot_type": "panel_grid_2x2",
+  "title": "TeR26 (RWD): Ride-Height Delta (-10 to +14 mm) Aero & Laptime Sensitivity Plate",
+  "subtitle": "Ground-effect ClA, drag CdA, aero balance AB_F, and FSG Autocross laptime impact",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "aero_map + qss_lapsim",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+  "axes": {
+    "x_label": "Ride-Height Delta",
+    "x_unit": "mm",
+    "y_label": "Aero / Lap Metric",
+    "y_unit": "-"
+  },
+  "kpis": {
+    "cla_nom_m2": 4.09,
+    "dt_minus6mm_s": -0.1758,
+    "dt_plus10mm_s": 0.3068
+  },
+  "limits_and_thresholds": [],
+  "notes": "Lowering ride height by 6 mm gains ~0.20 m^2 ClA and cuts Autocross laptime, bounded by the 18 mm bump-stall clearance gate.",
+  "panels": [
+    {
+      "title": "A: Downforce Area ClA(dRH)",
+      "axes": {
+        "x_label": "Ride-Height Delta",
+        "x_unit": "mm",
+        "y_label": "ClA",
+        "y_unit": "m^2"
+      },
+      "series": [
+        {
+          "name": "ClA [m^2]",
+          "kind": "line",
+          "x": [
+            -10.0,
+            -8.0,
+            -6.0,
+            -4.0,
+            -2.0,
+            0.0,
+            2.0,
+            4.0,
+            6.0,
+            8.0,
+            10.0,
+            12.0,
+            14.0
+          ],
+          "y": [
+            4.415,
+            4.35,
+            4.285,
+            4.219,
+            4.154,
+            4.088,
+            4.023,
+            3.957,
+            3.892,
+            3.827,
+            3.761,
+            3.696,
+            3.63
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "linewidth": 2.3
+        }
+      ],
+      "limits_and_thresholds": [
+        {
+          "label": "Nominal RH=0",
+          "axis": "x",
+          "value": 0.0,
+          "color": "#1E6B52",
+          "linestyle": "--"
+        }
+      ]
+    },
+    {
+      "title": "B: Drag Area CdA(dRH)",
+      "axes": {
+        "x_label": "Ride-Height Delta",
+        "x_unit": "mm",
+        "y_label": "CdA",
+        "y_unit": "m^2"
+      },
+      "series": [
+        {
+          "name": "CdA [m^2]",
+          "kind": "line",
+          "x": [
+            -10.0,
+            -8.0,
+            -6.0,
+            -4.0,
+            -2.0,
+            0.0,
+            2.0,
+            4.0,
+            6.0,
+            8.0,
+            10.0,
+            12.0,
+            14.0
+          ],
+          "y": [
+            1.052,
+            1.048,
+            1.044,
+            1.04,
+            1.036,
+            1.032,
+            1.028,
+            1.023,
+            1.019,
+            1.015,
+            1.011,
+            1.007,
+            1.003
+          ],
+          "color": "#B8860B",
+          "marker": "s",
+          "linewidth": 2.3
+        }
+      ]
+    },
+    {
+      "title": "C: Front Aero Balance AB_F(dRH)",
+      "axes": {
+        "x_label": "Ride-Height Delta",
+        "x_unit": "mm",
+        "y_label": "AB_F",
+        "y_unit": "%"
+      },
+      "series": [
+        {
+          "name": "Front Aero Balance [%]",
+          "kind": "line",
+          "x": [
+            -10.0,
+            -8.0,
+            -6.0,
+            -4.0,
+            -2.0,
+            0.0,
+            2.0,
+            4.0,
+            6.0,
+            8.0,
+            10.0,
+            12.0,
+            14.0
+          ],
+          "y": [
+            47.8,
+            47.24,
+            46.68,
+            46.12,
+            45.56,
+            45.0,
+            44.44,
+            43.88,
+            43.32,
+            42.76,
+            42.2,
+            41.64,
+            41.08
+          ],
+          "color": "#1E6B52",
+          "marker": "D",
+          "linewidth": 2.2
+        }
+      ]
+    },
+    {
+      "title": "D: Autocross Laptime Delta dt(dRH)",
+      "axes": {
+        "x_label": "Ride-Height Delta",
+        "x_unit": "mm",
+        "y_label": "Laptime Delta dt",
+        "y_unit": "s"
+      },
+      "series": [
+        {
+          "name": "Autocross dt [s]",
+          "kind": "line",
+          "x": [
+            -10.0,
+            -8.0,
+            -6.0,
+            -4.0,
+            -2.0,
+            0.0,
+            2.0,
+            4.0,
+            6.0,
+            8.0,
+            10.0,
+            12.0,
+            14.0
+          ],
+          "y": [
+            -0.2909,
+            -0.2334,
+            -0.1758,
+            -0.1178,
+            -0.0596,
+            0.0,
+            0.0608,
+            0.1219,
+            0.1833,
+            0.2449,
+            0.3068,
+            0.3689,
+            0.4311
+          ],
+          "color": "#111111",
+          "marker": "^",
+          "linewidth": 2.3
+        }
+      ],
+      "limits_and_thresholds": [
+        {
+          "label": "Baseline dt=0",
+          "axis": "y",
+          "value": 0.0,
+          "color": "#B22222",
+          "linestyle": ":"
+        }
+      ]
+    }
+  ],
+  "figsize": [
+    15.4,
+    9.8
+  ],
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  }
+}

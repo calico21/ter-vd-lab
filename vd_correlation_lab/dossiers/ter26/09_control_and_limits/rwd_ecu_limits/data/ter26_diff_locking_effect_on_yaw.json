@@ -1,0 +1,268 @@
+{
+  "chart_id": "ter26_diff_locking_effect_on_yaw",
+  "vehicle_id": "ter26",
+  "domain": "09_control_and_limits",
+  "plot_type": "multi_line",
+  "title": "TeR26 (RWD): Electronic/Mechanical Differential Locking Trade-Off (0 to 100% Spool)",
+  "subtitle": "Restoring yaw moment Mz_diff, corner-exit traction ax_exit, and mid-corner ay_max penalty",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "rwd_dual_motor_diff_model",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+  "axes": {
+    "x_label": "Differential Locking Ratio",
+    "x_unit": "%",
+    "y_label": "Exit ax [g] / Peak ay [g]",
+    "y_unit": "g",
+    "y2_label": "Locking Yaw Moment Mz",
+    "y2_unit": "Nm"
+  },
+  "kpis": {
+    "ax_open_g": 0.46,
+    "ax_spool_g": 0.7,
+    "ay_penalty_spool_g": 0.08
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Optimal e-LSD Zone (45%)",
+      "axis": "x",
+      "value": 45.0,
+      "color": "#B22222",
+      "linestyle": ":"
+    }
+  ],
+  "notes": "A 35-50% electronic locking map captures >70% of spool exit traction while avoiding mid-corner push understeer.",
+  "series": [
+    {
+      "name": "Corner-Exit ax (1.2 g) [g]",
+      "kind": "line",
+      "x": [
+        0.0,
+        5.0,
+        10.0,
+        15.0,
+        20.0,
+        25.0,
+        30.0,
+        35.0,
+        40.0,
+        45.0,
+        50.0,
+        55.0,
+        60.0,
+        65.0,
+        70.0,
+        75.0,
+        80.0,
+        85.0,
+        90.0,
+        95.0,
+        100.0
+      ],
+      "y": [
+        0.46,
+        0.514,
+        0.536,
+        0.553,
+        0.567,
+        0.58,
+        0.591,
+        0.602,
+        0.612,
+        0.621,
+        0.63,
+        0.638,
+        0.646,
+        0.653,
+        0.661,
+        0.668,
+        0.675,
+        0.681,
+        0.688,
+        0.694,
+        0.7
+      ],
+      "color": "#B8860B",
+      "marker": "o",
+      "linewidth": 2.3
+    },
+    {
+      "name": "Mid-Corner Peak ay_max [g]",
+      "kind": "line",
+      "x": [
+        0.0,
+        5.0,
+        10.0,
+        15.0,
+        20.0,
+        25.0,
+        30.0,
+        35.0,
+        40.0,
+        45.0,
+        50.0,
+        55.0,
+        60.0,
+        65.0,
+        70.0,
+        75.0,
+        80.0,
+        85.0,
+        90.0,
+        95.0,
+        100.0
+      ],
+      "y": [
+        1.62,
+        1.618,
+        1.616,
+        1.613,
+        1.61,
+        1.607,
+        1.603,
+        1.6,
+        1.596,
+        1.592,
+        1.588,
+        1.583,
+        1.579,
+        1.574,
+        1.57,
+        1.565,
+        1.56,
+        1.555,
+        1.55,
+        1.545,
+        1.54
+      ],
+      "color": "#111111",
+      "marker": "s",
+      "linewidth": 2.2
+    },
+    {
+      "name": "Locking Yaw Moment Mz [Nm]",
+      "kind": "line",
+      "x": [
+        0.0,
+        5.0,
+        10.0,
+        15.0,
+        20.0,
+        25.0,
+        30.0,
+        35.0,
+        40.0,
+        45.0,
+        50.0,
+        55.0,
+        60.0,
+        65.0,
+        70.0,
+        75.0,
+        80.0,
+        85.0,
+        90.0,
+        95.0,
+        100.0
+      ],
+      "y": [
+        0.0,
+        21.0,
+        42.0,
+        63.0,
+        84.0,
+        105.0,
+        126.0,
+        147.0,
+        168.0,
+        189.0,
+        210.0,
+        231.0,
+        252.0,
+        273.0,
+        294.0,
+        315.0,
+        336.0,
+        357.0,
+        378.0,
+        399.0,
+        420.0
+      ],
+      "color": "#1E6B52",
+      "linestyle": "--",
+      "secondary_y": true
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "design_points": [
+    {
+      "x": 0.0,
+      "y": 0.46,
+      "label": "0% Open: ax_exit=0.46 g",
+      "marker": "o",
+      "color": "#7A7A7A",
+      "xytext": [
+        10,
+        12
+      ],
+      "ha": "left",
+      "va": "bottom"
+    },
+    {
+      "x": 45.0,
+      "y": 0.621,
+      "label": "45% e-LSD: ax=0.62 g, ay=1.59 g",
+      "marker": "*",
+      "color": "#1E6B52",
+      "xytext": [
+        10,
+        -14
+      ],
+      "ha": "left",
+      "va": "top"
+    },
+    {
+      "x": 100.0,
+      "y": 1.54,
+      "label": "100% Spool: ay_max=1.54 g",
+      "marker": "s",
+      "color": "#B22222",
+      "xytext": [
+        -12,
+        -14
+      ],
+      "ha": "right",
+      "va": "top"
+    }
+  ],
+  "target_bands": [
+    {
+      "axis": "x",
+      "low": 0.0,
+      "high": 30.0,
+      "banner": "Open Diff (Inside-Wheel Spin)",
+      "color": "#7A7A7A",
+      "alpha": 0.1
+    },
+    {
+      "axis": "x",
+      "low": 30.0,
+      "high": 55.0,
+      "banner": "Optimal e-LSD Zone (30-55%)",
+      "color": "#1E6B52",
+      "alpha": 0.1
+    },
+    {
+      "axis": "x",
+      "low": 55.0,
+      "high": 100.0,
+      "banner": "High-Lock Push Understeer",
+      "color": "#B8860B",
+      "alpha": 0.09
+    }
+  ]
+}

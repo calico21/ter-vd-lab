@@ -1,0 +1,69 @@
+{
+  "chart_id": "ter26_ir_swap_and_iso8855_audit",
+  "vehicle_id": "ter26",
+  "domain": "12_telemetry_correlation",
+  "plot_type": "lollipop_range",
+  "title": "TeR26 (RWD): IR Tire Temp Channel Swap (FR <-> RL) & ISO 8855 Sign Parity Audit",
+  "subtitle": "Pearson correlation before vs after channel remap and asynchronous CAN time alignment",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "measured_telemetry",
+  "source_model": "telemety_correlation_audit",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TELEMETRY_CORRELATION_AUDIT.json",
+  "config_ref": "data/telemetry_ter26_corrected/20261004T095356.855Z_corrected.parquet",
+  "axes": {
+    "x_label": "Pearson Correlation R",
+    "x_unit": "-",
+    "y_label": "Channel Audit Check",
+    "y_unit": "-",
+    "categories": [
+      "IR FR vs True FR",
+      "IR RL vs True RL",
+      "ISO8855 delta vs wz",
+      "ISO8855 ay vs vx*wz"
+    ]
+  },
+  "kpis": {
+    "ir_fr_after": 1.0,
+    "ir_rl_after": 1.0,
+    "delta_wz_r": 0.9651,
+    "ay_vxwz_r": 0.9789
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Zero Parity",
+      "axis": "x",
+      "value": 0.0,
+      "color": "#111111",
+      "linestyle": ":"
+    }
+  ],
+  "notes": "Remapping swapped FR <-> RL IR thermopiles and enforcing ISO 8855 signs restores positive physical energy correlation across all corners.",
+  "series": [
+    {
+      "name": "Raw Uncorrected",
+      "y": [
+        -0.5159,
+        -0.5159,
+        0.0,
+        0.0
+      ],
+      "color": "#B22222",
+      "marker": "o"
+    },
+    {
+      "name": "After Hygiene Remap",
+      "y": [
+        1.0,
+        1.0,
+        0.9651,
+        0.9789
+      ],
+      "color": "#1E6B52",
+      "marker": "D"
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ]
+}

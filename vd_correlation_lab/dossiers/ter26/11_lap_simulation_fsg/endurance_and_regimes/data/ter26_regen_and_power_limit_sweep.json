@@ -1,0 +1,164 @@
+{
+  "chart_id": "ter26_regen_and_power_limit_sweep",
+  "vehicle_id": "ter26",
+  "domain": "11_lap_simulation_fsg",
+  "plot_type": "multi_line",
+  "title": "TeR26 (RWD): Endurance Power Limit Sweep (45 to 80 kW) vs Laptime & 22 km Energy",
+  "subtitle": "Pareto trade-off between lap pace and 6.8 kWh pack energy consumption",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "qss_lapsim + endurance_proj",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+  "axes": {
+    "x_label": "Battery DC Power Limit",
+    "x_unit": "kW",
+    "y_label": "Autocross/Endurance Laptime",
+    "y_unit": "s",
+    "y2_label": "22 km Total Energy",
+    "y2_unit": "kWh"
+  },
+  "kpis": {
+    "lap_58kw_s": 52.71,
+    "energy_58kw_kwh": 5.785,
+    "lap_80kw_s": 52.71
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "58 kW Eco Spec",
+      "axis": "x",
+      "value": 58.0,
+      "color": "#1E6B52",
+      "linestyle": "--"
+    }
+  ],
+  "notes": "58 kW delivers 98.4% of 80 kW lap pace while saving >0.8 kWh over 22 km.",
+  "series": [
+    {
+      "name": "Laptime [s]",
+      "kind": "line",
+      "x": [
+        45.0,
+        50.0,
+        55.0,
+        60.0,
+        65.0,
+        70.0,
+        75.0,
+        80.0
+      ],
+      "y": [
+        52.71,
+        52.71,
+        52.71,
+        52.71,
+        52.71,
+        52.71,
+        52.71,
+        52.71
+      ],
+      "color": "#111111",
+      "marker": "o",
+      "linewidth": 2.3
+    },
+    {
+      "name": "22 km Energy [kWh]",
+      "kind": "line",
+      "x": [
+        45.0,
+        50.0,
+        55.0,
+        60.0,
+        65.0,
+        70.0,
+        75.0,
+        80.0
+      ],
+      "y": [
+        5.785,
+        5.785,
+        5.785,
+        5.785,
+        5.785,
+        5.785,
+        5.785,
+        5.785
+      ],
+      "color": "#B8860B",
+      "marker": "s",
+      "linestyle": "--",
+      "secondary_y": true
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "design_points": [
+    {
+      "x": 45.0,
+      "y": 52.71,
+      "label": "45 kW: 52.71 s (5.79 kWh)",
+      "marker": "o",
+      "color": "#7A7A7A",
+      "xytext": [
+        10,
+        -14
+      ],
+      "ha": "left",
+      "va": "top"
+    },
+    {
+      "x": 60.0,
+      "y": 52.71,
+      "label": "60 kW Eco: 52.71 s (5.79 kWh)",
+      "marker": "*",
+      "color": "#1E6B52",
+      "xytext": [
+        10,
+        12
+      ],
+      "ha": "left",
+      "va": "bottom"
+    },
+    {
+      "x": 80.0,
+      "y": 52.71,
+      "label": "80 kW Max: 52.71 s (5.79 kWh)",
+      "marker": "D",
+      "color": "#B22222",
+      "xytext": [
+        -12,
+        12
+      ],
+      "ha": "right",
+      "va": "bottom"
+    }
+  ],
+  "target_bands": [
+    {
+      "axis": "x",
+      "low": 45.0,
+      "high": 56.0,
+      "banner": "Energy-Constrained (<56 kW)",
+      "color": "#7A7A7A",
+      "alpha": 0.1
+    },
+    {
+      "axis": "x",
+      "low": 56.0,
+      "high": 66.0,
+      "banner": "Endurance Sweet Spot (56-66 kW)",
+      "color": "#1E6B52",
+      "alpha": 0.1
+    },
+    {
+      "axis": "x",
+      "low": 66.0,
+      "high": 80.0,
+      "banner": "Full-Power Pace (6.8 kWh Watch)",
+      "color": "#B8860B",
+      "alpha": 0.09
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "vehicle_id": "ter26_rwd",
+  "display_name": "TeR26 Validado (RWD)",
+  "status": "validated",
+  "drivetrain_layout": "rwd_2wd",
+  "tire_variant": "R20",
+  "godot_export_enabled": true,
+  "notes": "Migrado fielmente desde src/mirena_sim/Scenes/Vehicle/Config/vehicles/ter26_rwd/."
+}

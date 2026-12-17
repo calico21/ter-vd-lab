@@ -1,0 +1,662 @@
+{
+  "chart_id": "ter26_setup_maps_and_tornado_plate",
+  "vehicle_id": "ter26",
+  "domain": "10_setup_sensitivity",
+  "plot_type": "panel_grid_2x2",
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  },
+  "figsize": [
+    15.6,
+    10.2
+  ],
+  "title": "TeR26 (RWD): 2D ARB/Camber Maps, Autocross Tornado & Spring/RH Pareto Plate",
+  "subtitle": "QSS sensitivity on 1017 m FSG Autocross (baseline = 52.71 s)",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "qss_lapsim + ter_suspension_v2 + universal_hybrid_tire",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/setups/default.json",
+  "axes": {
+    "x_label": "Setup Space",
+    "x_unit": "-",
+    "y_label": "Performance",
+    "y_unit": "-"
+  },
+  "kpis": {
+    "baseline_autocross_s": 52.71,
+    "opt_arb_fr_knm": "20.0 / 5.0",
+    "peak_ay_camber_g": 1.75,
+    "top_tornado_delta_s": -1.0745
+  },
+  "limits_and_thresholds": [],
+  "panels": [
+    {
+      "title": "A: 2D (ARB_F x ARB_R) Autocross Lap Delta [s]",
+      "axes": {
+        "x_label": "Front ARB Stiffness",
+        "x_unit": "kN/m",
+        "y_label": "Rear ARB Stiffness",
+        "y_unit": "kN/m",
+        "z_label": "Lap Delta",
+        "z_unit": "s"
+      },
+      "cmap": "RdBu_r",
+      "series": [
+        {
+          "name": "Lap Delta [s]",
+          "kind": "contour",
+          "x": [
+            3.0,
+            4.7,
+            6.4,
+            8.1,
+            9.8,
+            11.5,
+            13.2,
+            14.9,
+            16.6,
+            18.3,
+            20.0
+          ],
+          "y": [
+            5.0,
+            6.9,
+            8.8,
+            10.7,
+            12.6,
+            14.5,
+            16.4,
+            18.3,
+            20.2,
+            22.1,
+            24.0
+          ],
+          "z": [
+            [
+              0.0014,
+              0.002,
+              0.0024,
+              0.0027,
+              0.0019,
+              0.0013,
+              0.0008,
+              0.0002,
+              -0.0002,
+              -0.0004,
+              -0.0004
+            ],
+            [
+              0.0009,
+              0.0014,
+              0.002,
+              0.0024,
+              0.0028,
+              0.002,
+              0.0015,
+              0.001,
+              0.0004,
+              -0.0001,
+              -0.0003
+            ],
+            [
+              0.0002,
+              0.0009,
+              0.0015,
+              0.002,
+              0.0024,
+              0.0028,
+              0.0022,
+              0.0016,
+              0.0012,
+              0.0006,
+              0.0001
+            ],
+            [
+              -0.0001,
+              0.0003,
+              0.001,
+              0.0015,
+              0.002,
+              0.0023,
+              0.0028,
+              0.0023,
+              0.0017,
+              0.0013,
+              0.0009
+            ],
+            [
+              0.0011,
+              -0.0002,
+              0.0005,
+              0.001,
+              0.0015,
+              0.002,
+              0.0023,
+              0.0027,
+              0.0024,
+              0.0018,
+              0.0014
+            ],
+            [
+              0.0026,
+              0.0008,
+              -0.0001,
+              0.0006,
+              0.001,
+              0.0015,
+              0.002,
+              0.0023,
+              0.0027,
+              0.0026,
+              0.002
+            ],
+            [
+              0.0041,
+              0.0021,
+              0.0004,
+              -0.0,
+              0.0006,
+              0.0011,
+              0.0015,
+              0.002,
+              0.0022,
+              0.0026,
+              0.0027
+            ],
+            [
+              0.0058,
+              0.0035,
+              0.0016,
+              0.0002,
+              0.0001,
+              0.0007,
+              0.0011,
+              0.0015,
+              0.002,
+              0.0022,
+              0.0025
+            ],
+            [
+              0.0076,
+              0.005,
+              0.0029,
+              0.0013,
+              -0.0001,
+              0.0001,
+              0.0008,
+              0.0011,
+              0.0015,
+              0.002,
+              0.0022
+            ],
+            [
+              0.0094,
+              0.0066,
+              0.0043,
+              0.0025,
+              0.0009,
+              -0.0003,
+              0.0002,
+              0.0008,
+              0.0011,
+              0.0015,
+              0.002
+            ],
+            [
+              0.0113,
+              0.0083,
+              0.0058,
+              0.0037,
+              0.002,
+              0.0006,
+              -0.0002,
+              0.0003,
+              0.0009,
+              0.0011,
+              0.0015
+            ]
+          ]
+        }
+      ],
+      "design_points": [
+        {
+          "x": 8.08,
+          "y": 16.23,
+          "label": "Default",
+          "marker": "o",
+          "color": "#111111",
+          "xytext": [
+            6,
+            6
+          ]
+        },
+        {
+          "x": 20.0,
+          "y": 5.0,
+          "label": "Opt (-0.00s)",
+          "marker": "*",
+          "color": "#C59B27",
+          "xytext": [
+            -35,
+            -14
+          ]
+        }
+      ],
+      "legend_loc": "upper left"
+    },
+    {
+      "title": "B: 2D (Camber_F x Camber_R) Peak Grip @ 70 km/h [g]",
+      "axes": {
+        "x_label": "Front Static Camber",
+        "x_unit": "deg",
+        "y_label": "Rear Static Camber",
+        "y_unit": "deg",
+        "z_label": "Max ay",
+        "z_unit": "g"
+      },
+      "cmap": "cividis",
+      "series": [
+        {
+          "name": "Max ay [g]",
+          "kind": "contour",
+          "x": [
+            -3.5,
+            -3.15,
+            -2.8,
+            -2.45,
+            -2.1,
+            -1.75,
+            -1.4,
+            -1.05,
+            -0.7,
+            -0.35,
+            0.0
+          ],
+          "y": [
+            -3.0,
+            -2.7,
+            -2.4,
+            -2.1,
+            -1.8,
+            -1.5,
+            -1.2,
+            -0.9,
+            -0.6,
+            -0.3,
+            0.0
+          ],
+          "z": [
+            [
+              1.7,
+              1.7,
+              1.7,
+              1.7,
+              1.7,
+              1.7,
+              1.7,
+              1.7,
+              1.7,
+              1.7,
+              1.7
+            ],
+            [
+              1.7,
+              1.7,
+              1.7,
+              1.7,
+              1.7,
+              1.7,
+              1.7,
+              1.7,
+              1.7,
+              1.7,
+              1.7
+            ],
+            [
+              1.7,
+              1.7,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75
+            ],
+            [
+              1.7,
+              1.7,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75
+            ],
+            [
+              1.7,
+              1.7,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75
+            ],
+            [
+              1.7,
+              1.7,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75
+            ],
+            [
+              1.7,
+              1.7,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75
+            ],
+            [
+              1.7,
+              1.7,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75
+            ],
+            [
+              1.7,
+              1.7,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75
+            ],
+            [
+              1.7,
+              1.7,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75
+            ],
+            [
+              1.7,
+              1.7,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75,
+              1.75
+            ]
+          ]
+        }
+      ],
+      "design_points": [
+        {
+          "x": -0.5,
+          "y": -1.0,
+          "label": "Default",
+          "marker": "o",
+          "color": "#7A7A7A",
+          "xytext": [
+            -25,
+            6
+          ]
+        },
+        {
+          "x": -2.4,
+          "y": -1.6,
+          "label": "Skidpad",
+          "marker": "*",
+          "color": "#C59B27",
+          "xytext": [
+            6,
+            6
+          ]
+        }
+      ],
+      "legend_loc": "lower left"
+    },
+    {
+      "title": "C: Autocross Lap-Time Tornado Sensitivity (- Faster / + Slower)",
+      "axes": {
+        "x_label": "Lap-Time Delta dt_lap",
+        "x_unit": "s",
+        "y_label": "Perturbation",
+        "y_unit": "-",
+        "categories": [
+          "Rear ARB +25%",
+          "Front Spring +20%",
+          "Ride Height -4 mm",
+          "Front Camber -1.5 deg",
+          "Front Weight +2%",
+          "Mass -10 kg",
+          "Aero ClA +10%",
+          "Track Grip +5%"
+        ]
+      },
+      "series": [
+        {
+          "name": "Autocross dt_lap [s]",
+          "kind": "hbar",
+          "x": [
+            "Rear ARB +25%",
+            "Front Spring +20%",
+            "Ride Height -4 mm",
+            "Front Camber -1.5 deg",
+            "Front Weight +2%",
+            "Mass -10 kg",
+            "Aero ClA +10%",
+            "Track Grip +5%"
+          ],
+          "y": [
+            0.0013,
+            0.002,
+            -0.1178,
+            0.1297,
+            0.1578,
+            -0.3226,
+            -0.3626,
+            -1.0745
+          ],
+          "color": "#B8860B"
+        }
+      ],
+      "limits_and_thresholds": [
+        {
+          "label": "Baseline (0.0 s)",
+          "axis": "x",
+          "value": 0.0,
+          "color": "#B22222",
+          "linestyle": "--"
+        }
+      ],
+      "legend_loc": "lower left"
+    },
+    {
+      "title": "D: Spring Rate vs Static Ride Height Pareto (Colored by Lap Time)",
+      "axes": {
+        "x_label": "Front Spring Rate k_sf",
+        "x_unit": "kN/m",
+        "y_label": "Static Ride Height",
+        "y_unit": "mm",
+        "z_label": "Autocross Lap",
+        "z_unit": "s"
+      },
+      "cmap": "viridis",
+      "series": [
+        {
+          "name": "Setup Grid",
+          "kind": "scatter",
+          "x": [
+            28.0,
+            28.0,
+            28.0,
+            28.0,
+            28.0,
+            36.0,
+            36.0,
+            36.0,
+            36.0,
+            36.0,
+            44.0,
+            44.0,
+            44.0,
+            44.0,
+            44.0,
+            52.0,
+            52.0,
+            52.0,
+            52.0,
+            52.0,
+            60.0,
+            60.0,
+            60.0,
+            60.0,
+            60.0,
+            68.0,
+            68.0,
+            68.0,
+            68.0,
+            68.0
+          ],
+          "y": [
+            30.0,
+            32.5,
+            35.0,
+            37.5,
+            40.0,
+            30.0,
+            32.5,
+            35.0,
+            37.5,
+            40.0,
+            30.0,
+            32.5,
+            35.0,
+            37.5,
+            40.0,
+            30.0,
+            32.5,
+            35.0,
+            37.5,
+            40.0,
+            30.0,
+            32.5,
+            35.0,
+            37.5,
+            40.0,
+            30.0,
+            32.5,
+            35.0,
+            37.5,
+            40.0
+          ],
+          "c": [
+            52.538,
+            52.611,
+            52.683,
+            52.757,
+            52.831,
+            52.535,
+            52.608,
+            52.681,
+            52.755,
+            52.831,
+            52.534,
+            52.606,
+            52.679,
+            52.755,
+            52.831,
+            52.533,
+            52.605,
+            52.68,
+            52.756,
+            52.832,
+            52.532,
+            52.605,
+            52.68,
+            52.756,
+            52.832,
+            52.531,
+            52.606,
+            52.68,
+            52.756,
+            52.832
+          ],
+          "c_label": "Autocross [s]",
+          "markersize": 8.0
+        }
+      ],
+      "design_points": [
+        {
+          "x": 44.0,
+          "y": 36.0,
+          "label": "Default (52.71s)",
+          "marker": "o",
+          "color": "#7A7A7A",
+          "xytext": [
+            6,
+            6
+          ]
+        },
+        {
+          "x": 68.0,
+          "y": 30.0,
+          "label": "Best (52.53s)",
+          "marker": "*",
+          "color": "#C59B27",
+          "xytext": [
+            -40,
+            8
+          ]
+        }
+      ],
+      "legend_loc": "upper left"
+    }
+  ],
+  "notes": "Track grip (+5%) and mass (-10 kg) dominate lap time, while -2.4/-1.6 deg camber and lower ride height maximize combined aero-mechanical grip."
+}

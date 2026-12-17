@@ -1,0 +1,96 @@
+{
+  "chart_id": "ter27_wheel_rates_and_modal_freqs",
+  "vehicle_id": "ter27",
+  "domain": "02_suspension_kinematics_compliance",
+  "plot_type": "lollipop_range",
+  "title": "TeR27: Front vs Rear Wheel Rates, Series Ride Rates & Modal Frequencies",
+  "subtitle": "Wheel rates: 27.41/37.59 N/mm | Ride: 3.32/3.40 Hz | Hop: 16.3/16.9 Hz",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "quarter_car_modal_series_ssot",
+  "model_correlation_ref": "results/02_suspension_elastokinematics_v2/KINEMATICS_ELASTOKINEMATICS_SWEEP_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/suspension/springs_dampers.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Rate [N/mm] or Modal Frequency [Hz]",
+    "x_unit": "N/mm | Hz",
+    "y_label": "Suspension Stiffness & Modal Metric",
+    "y_unit": "-",
+    "categories": [
+      "Main Spring [N/mm]",
+      "Static Wheel Rate [N/mm]",
+      "Series Ride Rate [N/mm]",
+      "Droop Helper Rate [N/mm]",
+      "Sprung Ride Freq [Hz]",
+      "Unsprung Hop Freq [Hz]"
+    ]
+  },
+  "kpis": {
+    "k_wheel_f_n_mm": 27.4101,
+    "k_wheel_r_n_mm": 37.5911,
+    "f_ride_f_hz": 3.3205,
+    "f_ride_r_hz": 3.398,
+    "f_hop_f_hz": 16.3465,
+    "f_hop_r_hz": 16.9207
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Aero Ride Frequency Target (3.30 Hz)",
+      "axis": "x",
+      "value": 3.3,
+      "color": "#1E6B52",
+      "linestyle": "--"
+    },
+    {
+      "label": "Min Unsprung Hop Separation (15.0 Hz)",
+      "axis": "x",
+      "value": 15.0,
+      "color": "#B22222",
+      "linestyle": ":"
+    }
+  ],
+  "series": [
+    {
+      "name": "Front Axle (50.85 kg sprung / 13.5 kg unsprung)",
+      "kind": "scatter",
+      "y": [
+        35.0,
+        27.4101,
+        22.1344,
+        9.9673,
+        3.3205,
+        16.3465
+      ],
+      "color": "#111111",
+      "marker": "o"
+    },
+    {
+      "name": "Rear Axle (62.15 kg sprung / 13.5 kg unsprung)",
+      "kind": "scatter",
+      "y": [
+        48.0,
+        37.5911,
+        28.3304,
+        11.0562,
+        3.398,
+        16.9207
+      ],
+      "color": "#B8860B",
+      "marker": "D"
+    }
+  ],
+  "notes": "13.5 kg in-hub unsprung mass maintains ~5:1 modal separation between sprung ride (3.32/3.40 Hz) and wheel hop (16.35/16.92 Hz).",
+  "extra": {
+    "delta_labels": [
+      "F=35.00 -> R=48.00 N/mm (+37.1%)",
+      "F=27.41 -> R=37.59 N/mm (+37.1%)",
+      "F=22.13 -> R=28.33 N/mm (+28.0%)",
+      "F=9.97 -> R=11.06 N/mm (+10.9%)",
+      "F=3.32 -> R=3.40 Hz (+2.3%)",
+      "F=16.35 -> R=16.92 Hz (+3.5%)"
+    ]
+  }
+}

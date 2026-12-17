@@ -1,0 +1,92 @@
+{
+  "chart_id": "ter27_ap_racing_caliper_sizing_bars",
+  "vehicle_id": "ter27",
+  "domain": "05_braking_hydraulics_regen",
+  "plot_type": "lollipop_range",
+  "title": "TeR27: AP Racing CP4227/CP4226 Calipers & CP7855 Master Cylinder Sizing",
+  "subtitle": "4-pot F (20.27 cm^2) vs 2-pot R (10.13 cm^2) | Twin 19mm +10% trim=75.0% bias (56.8/37.9 bar @ 600N)",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "ap_racing_hydraulic_sizing_ssot",
+  "model_correlation_ref": "results/06_master_vehicle_closure/BRAKE_SYSTEM_BLENDING_AUDIT_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/brakes/brakes.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Hydraulic Sizing Value [cm^2 | bar | % | N/10]",
+    "x_unit": "mixed",
+    "y_label": "Hydraulic Hardware & Balance-Bar Metric",
+    "y_unit": "-",
+    "categories": [
+      "Caliper Piston Area [cm^2]",
+      "Line Pressure @ 600N [bar]",
+      "Twin 19mm +10% Bias Share [%]",
+      "Staggered 19/16 Bias Share [%]",
+      "BSPD 25bar Pedal Force [N/10]"
+    ]
+  },
+  "kpis": {
+    "a_cal_front_cm2": 20.268,
+    "a_cal_rear_cm2": 10.134,
+    "twin19_plus10_bias_pct": 75.0,
+    "staggered_19_16_bias_pct": 58.14,
+    "bspd_pedal_75_25_n": 263.9,
+    "lockup_pedal_1p45g_n": 556.7
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Twin-19mm +10% Front Bias (75.0%)",
+      "axis": "x",
+      "value": 75.0,
+      "color": "#8C6200",
+      "linestyle": "--"
+    },
+    {
+      "label": "BSPD 25 bar Trigger Threshold",
+      "axis": "x",
+      "value": 25.0,
+      "color": "#B22222",
+      "linestyle": ":"
+    }
+  ],
+  "series": [
+    {
+      "name": "Front Axle (CP4227-2S0 4x25.4mm)",
+      "kind": "scatter",
+      "y": [
+        20.268,
+        56.84,
+        75.0,
+        58.14,
+        26.4
+      ],
+      "color": "#111111",
+      "marker": "o"
+    },
+    {
+      "name": "Rear Axle (CP4226-2S0 2x25.4mm)",
+      "kind": "scatter",
+      "y": [
+        10.134,
+        37.89,
+        25.0,
+        41.86,
+        31.8
+      ],
+      "color": "#B8860B",
+      "marker": "D"
+    }
+  ],
+  "notes": "2:1 F/R caliper area ratio naturally pairs with twin 19.05 mm CP7855 masters (+10% bar trim -> 75/25%) for high-g FSG stops.",
+  "extra": {
+    "delta_labels": [
+      "R=10.1 -> F=20.3 cm^2 (Ratio 2.00:1)",
+      "R=37.9 -> F=56.8 bar (Ratio 1.50:1)",
+      "R=25.0 -> F=75.0 % (Ratio 3.00:1)",
+      "R=41.9 -> F=58.1 % (Ratio 1.39:1)",
+      "R=31.8 -> F=26.4 x10 N (Ratio 0.83:1)"
+    ]
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "chart_id": "ter27_inhub_unsprung_cplv_sensitivity",
+  "vehicle_id": "ter27",
+  "domain": "03_tire_operating_envelope",
+  "plot_type": "multi_line",
+  "title": "TeR27 NOVEL: In-Hub Unsprung Mass (13.5 kg) Impact on ISO 8608 Class B/C CPLV",
+  "subtitle": "10->13.5 kg raises Class B CPLV 0.3556->0.3609; softening HSC/HSR (10->4 clicks) cuts CPLV to 0.3340 (3.93% loss)",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "TeRSuspensionV2_2dof_iso8608_road",
+  "model_correlation_ref": "results/02_suspension_elastokinematics_v2/SUSPENSION_V2_REPORT.json",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/chassis/vehicle.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/suspension/springs_dampers.json"
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Unsprung Corner Mass m_u",
+    "x_unit": "kg",
+    "y_label": "Contact Patch Load Variation (CPLV = std(Fz)/mean(Fz))",
+    "y_unit": "-",
+    "y2_label": "Effective Tire Grip Loss (Class B Base)",
+    "y2_unit": "%"
+  },
+  "kpis": {
+    "cplv_B_10kg_base": 0.3556,
+    "cplv_B_13p5kg_base": 0.3609,
+    "cplv_B_13p5kg_soft_hsc": 0.334,
+    "cplv_C_13p5kg_base": 0.6169,
+    "cplv_C_13p5kg_soft_hsc": 0.5836,
+    "grip_loss_B_saved_pct": 0.62
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "TeR26 Inboard Ref (10.0 kg)",
+      "axis": "x",
+      "value": 10.0,
+      "color": "#7A7A7A",
+      "linestyle": ":"
+    },
+    {
+      "label": "TeR27 In-Hub (13.5 kg)",
+      "axis": "x",
+      "value": 13.5,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "series": [
+    {
+      "name": "ISO 8608 Class B (Base 10/10/11/10)",
+      "kind": "line",
+      "x": [
+        8.0,
+        9.0,
+        10.0,
+        11.5,
+        13.5,
+        15.0,
+        17.0,
+        18.5
+      ],
+      "y": [
+        0.35,
+        0.3533,
+        0.3556,
+        0.3582,
+        0.3609,
+        0.3624,
+        0.3641,
+        0.3652
+      ],
+      "color": "#111111",
+      "marker": "o",
+      "linewidth": 2.3
+    },
+    {
+      "name": "ISO 8608 Class B (Soft HSC/HSR 10/4/11/4)",
+      "kind": "line",
+      "x": [
+        8.0,
+        9.0,
+        10.0,
+        11.5,
+        13.5,
+        15.0,
+        17.0,
+        18.5
+      ],
+      "y": [
+        0.3217,
+        0.3249,
+        0.3275,
+        0.3307,
+        0.334,
+        0.3361,
+        0.3382,
+        0.3395
+      ],
+      "color": "#1E6B52",
+      "marker": "s",
+      "linewidth": 2.3
+    },
+    {
+      "name": "ISO 8608 Class C (Base 10/10/11/10)",
+      "kind": "line",
+      "x": [
+        8.0,
+        9.0,
+        10.0,
+        11.5,
+        13.5,
+        15.0,
+        17.0,
+        18.5
+      ],
+      "y": [
+        0.6011,
+        0.605,
+        0.6083,
+        0.6125,
+        0.6169,
+        0.6194,
+        0.6222,
+        0.6239
+      ],
+      "color": "#B22222",
+      "marker": "^",
+      "linestyle": "--",
+      "linewidth": 2.1
+    },
+    {
+      "name": "ISO 8608 Class C (Soft HSC/HSR 10/4/11/4)",
+      "kind": "line",
+      "x": [
+        8.0,
+        9.0,
+        10.0,
+        11.5,
+        13.5,
+        15.0,
+        17.0,
+        18.5
+      ],
+      "y": [
+        0.5654,
+        0.5698,
+        0.5734,
+        0.5781,
+        0.5836,
+        0.5872,
+        0.5912,
+        0.594
+      ],
+      "color": "#B8860B",
+      "marker": "d",
+      "linestyle": "--",
+      "linewidth": 2.1
+    },
+    {
+      "name": "Class B Grip Loss [%] (Right Axis)",
+      "kind": "line",
+      "x": [
+        8.0,
+        9.0,
+        10.0,
+        11.5,
+        13.5,
+        15.0,
+        17.0,
+        18.5
+      ],
+      "y": [
+        4.3,
+        4.37,
+        4.43,
+        4.49,
+        4.55,
+        4.59,
+        4.63,
+        4.66
+      ],
+      "color": "#3D3D3D",
+      "linestyle": ":",
+      "linewidth": 1.8,
+      "secondary_y": true
+    }
+  ],
+  "notes": "Opening high-speed damper blow-off (HSC/HSR 10->4) prevents wheel-hop transmission on rough tracks, recovering -0.62% grip.",
+  "regime_zones": [
+    {
+      "axis": "x",
+      "low": 6.0,
+      "high": 10.5,
+      "banner": "Inboard Baseline Band (6-10.5 kg)",
+      "color": "#1E6B52",
+      "alpha": 0.09
+    },
+    {
+      "axis": "x",
+      "low": 12.0,
+      "high": 16.0,
+      "banner": "In-Hub Motor Penalty Band (12-16 kg)",
+      "color": "#C59B27",
+      "alpha": 0.11
+    }
+  ],
+  "design_points": [
+    {
+      "x": 10.0,
+      "y": 0.3556,
+      "label": "TeR26 10 kg Class B (0.356)",
+      "marker": "o",
+      "color": "#7A7A7A",
+      "xytext": [
+        12,
+        -16
+      ]
+    },
+    {
+      "x": 13.5,
+      "y": 0.3609,
+      "label": "TeR27 Base HSC=10 (0.361)",
+      "marker": "X",
+      "color": "#B22222",
+      "xytext": [
+        -145,
+        14
+      ]
+    },
+    {
+      "x": 13.5,
+      "y": 0.334,
+      "label": "TeR27 Soft HSC=4 (0.334, -0.62% loss)",
+      "marker": "*",
+      "color": "#1E6B52",
+      "xytext": [
+        -160,
+        -20
+      ]
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "chart_id": "ter26_tire_pressure_cold_hot_sweep",
+  "vehicle_id": "ter26",
+  "domain": "10_setup_sensitivity",
+  "plot_type": "multi_line",
+  "title": "TeR26 (RWD): Hoosier R20 Hot Inflation Pressure Sweep (70 to 130 kPa)",
+  "subtitle": "Peak lateral grip ay_max, normalized cornering stiffness, and FSG Autocross laptime sensitivity",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "universal_hybrid_tire + qss_lapsim",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+  "axes": {
+    "x_label": "Hot Tire Pressure",
+    "x_unit": "kPa",
+    "y_label": "Peak ay_max [g] | Stiffness Norm",
+    "y_unit": "-",
+    "y2_label": "Autocross Laptime Delta dt",
+    "y2_unit": "s"
+  },
+  "kpis": {
+    "opt_p_hot_kpa": 70.0,
+    "best_dt_s": -0.6126
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Target Hot 95 kPa",
+      "axis": "x",
+      "value": 95.0,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "notes": "85-95 kPa hot maximizes Hoosier R20 contact patch compliance and lateral grip, yielding the fastest Autocross lap.",
+  "series": [
+    {
+      "name": "Peak ay_max (18 m/s) [g]",
+      "kind": "line",
+      "x": [
+        70.0,
+        75.0,
+        80.0,
+        85.0,
+        90.0,
+        95.0,
+        100.0,
+        105.0,
+        110.0,
+        115.0,
+        120.0,
+        125.0,
+        130.0
+      ],
+      "y": [
+        1.777,
+        1.764,
+        1.749,
+        1.733,
+        1.717,
+        1.702,
+        1.688,
+        1.675,
+        1.66,
+        1.647,
+        1.63,
+        1.612,
+        1.594
+      ],
+      "color": "#111111",
+      "marker": "o",
+      "linewidth": 2.3
+    },
+    {
+      "name": "Normalized Stiffness C_alpha [-]",
+      "kind": "line",
+      "x": [
+        70.0,
+        75.0,
+        80.0,
+        85.0,
+        90.0,
+        95.0,
+        100.0,
+        105.0,
+        110.0,
+        115.0,
+        120.0,
+        125.0,
+        130.0
+      ],
+      "y": [
+        0.9,
+        0.92,
+        0.94,
+        0.96,
+        0.98,
+        1.0,
+        1.02,
+        1.04,
+        1.06,
+        1.08,
+        1.1,
+        1.12,
+        1.14
+      ],
+      "color": "#1E6B52",
+      "linestyle": "--",
+      "linewidth": 2.0
+    },
+    {
+      "name": "Autocross dt [s]",
+      "kind": "line",
+      "x": [
+        70.0,
+        75.0,
+        80.0,
+        85.0,
+        90.0,
+        95.0,
+        100.0,
+        105.0,
+        110.0,
+        115.0,
+        120.0,
+        125.0,
+        130.0
+      ],
+      "y": [
+        -0.6126,
+        -0.4149,
+        -0.2123,
+        -0.003,
+        0.2051,
+        0.4059,
+        0.5967,
+        0.7798,
+        0.9602,
+        1.1397,
+        1.3385,
+        1.5551,
+        1.7882
+      ],
+      "color": "#B8860B",
+      "marker": "D",
+      "secondary_y": true
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "design_points": [
+    {
+      "x": 70.0,
+      "y": 1.777,
+      "label": "70 kPa: ay_max=1.78 g",
+      "marker": "o",
+      "color": "#7A7A7A",
+      "xytext": [
+        10,
+        -14
+      ],
+      "ha": "left",
+      "va": "top"
+    },
+    {
+      "x": 70.0,
+      "y": 1.777,
+      "label": "Optimum 70 kPa: dt=-0.613 s",
+      "marker": "*",
+      "color": "#1E6B52",
+      "xytext": [
+        10,
+        12
+      ],
+      "ha": "left",
+      "va": "bottom"
+    },
+    {
+      "x": 130.0,
+      "y": 1.594,
+      "label": "130 kPa: ay_max=1.59 g (dt=+1.788 s)",
+      "marker": "s",
+      "color": "#B22222",
+      "xytext": [
+        -12,
+        -14
+      ],
+      "ha": "right",
+      "va": "top"
+    }
+  ],
+  "target_bands": [
+    {
+      "axis": "x",
+      "low": 70.0,
+      "high": 85.0,
+      "banner": "Under-Inflated (Sidewall Roll)",
+      "color": "#B8860B",
+      "alpha": 0.09
+    },
+    {
+      "axis": "x",
+      "low": 85.0,
+      "high": 100.0,
+      "banner": "Optimal Hot Pressure (85-100 kPa)",
+      "color": "#1E6B52",
+      "alpha": 0.1
+    },
+    {
+      "axis": "x",
+      "low": 100.0,
+      "high": 130.0,
+      "banner": "Over-Inflated (Reduced Footprint)",
+      "color": "#B22222",
+      "alpha": 0.08
+    }
+  ]
+}

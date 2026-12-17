@@ -1,0 +1,165 @@
+{
+  "schema_version": "ter27_aero_validation_and_platform_v1",
+  "vehicle_id": "ter27_4wd",
+  "canonical_parameters": {
+    "mass_kg": 280.0,
+    "front_weight_dist": 0.45,
+    "wheelbase_m": 1.54,
+    "gear_ratio": 12.5,
+    "hv_power_limits_kw": [
+      -25.0,
+      80.0
+    ],
+    "cla_fsg_rubbered_m2": 4.68,
+    "cda_m2": 1.5,
+    "l_over_d": 3.12,
+    "aero_balance_front_pct": 48.0,
+    "anti_dive_front_pct": 56.9,
+    "anti_squat_rear_pct": 41.2,
+    "mr_front_3d": 0.888959,
+    "mr_rear_3d": 0.875034,
+    "mr_cal": 0.884956,
+    "k_wheel_front_n_mm": 27.4101,
+    "k_wheel_rear_n_mm": 37.5911,
+    "k_tire_n_mm": 115.0,
+    "static_rh_mm": [
+      35.0,
+      35.0
+    ],
+    "aero_floor_rh_mm": [
+      28.0,
+      30.0
+    ],
+    "diffuser_stall_onset_mm": 18.0,
+    "diffuser_hard_floor_mm": 10.0
+  },
+  "analyses": {
+    "01_ride_height_map_2d": {
+      "png": "vd_correlation_lab/results/06_master_vehicle_closure/figures/ed_ter27_deep_aero_ride_height_map_2d.png",
+      "csv": "vd_correlation_lab/results/06_master_vehicle_closure/aero_rh_map_2d.csv",
+      "static_cla_m2": 4.68,
+      "peak_ge_20_18_cla_m2": 5.5908,
+      "peak_ge_20_18_ld": 3.6702,
+      "stall_10_18_cla_m2": 4.1648,
+      "stall_10_18_bal_front_pct": 28.37
+    },
+    "02_pitch_roll_yaw_sensitivity": {
+      "png": "vd_correlation_lab/results/06_master_vehicle_closure/figures/ed_ter27_deep_aero_pitch_roll_yaw_sensitivity.png",
+      "pitch_minus_1deg_80kmh_cla": 3.724,
+      "roll_2p5deg_cla_retention_pct": 87.81,
+      "yaw_10deg_cla_m2": 4.45,
+      "yaw_10deg_mz_105kmh_nm": 51.9
+    },
+    "03_coupled_aero_suspension_equilibrium": {
+      "png": "vd_correlation_lab/results/06_master_vehicle_closure/figures/ed_ter27_deep_aero_suspension_coupled_equilibrium.png",
+      "v105_unmitigated": {
+        "h_f_mm": 13.574,
+        "h_r_mm": 9.835,
+        "theta_pitch_deg": 0.139,
+        "cla_eff": 4.557,
+        "fz_aero_total_n": 2374.366,
+        "aero_bal_front_pct": 43.263
+      },
+      "v105_base_bumpstop": {
+        "h_f_mm": 13.574,
+        "h_r_mm": 9.835,
+        "theta_pitch_deg": 0.139,
+        "cla_eff": 4.557,
+        "fz_aero_total_n": 2374.366,
+        "aero_bal_front_pct": 43.263
+      },
+      "v105_packer_14mm": {
+        "h_f_mm": 14.979,
+        "h_r_mm": 12.474,
+        "theta_pitch_deg": 0.093,
+        "cla_eff": 5.252,
+        "fz_aero_total_n": 2736.605,
+        "aero_bal_front_pct": 43.644
+      },
+      "v105_base_final_res_mm": 8.3e-05
+    },
+    "04_ground_clearance_margin": {
+      "png": "vd_correlation_lab/results/06_master_vehicle_closure/figures/ed_ter27_deep_aero_ground_clearance_margin.png",
+      "phi_2p5g_base_deg": 1.927,
+      "phi_2p5g_stiff_deg": 1.095,
+      "worst_case_unmitigated_mm": {
+        "Front Splitter": -32.66,
+        "Flat Floor Edge": -16.89,
+        "Diffuser Throat": -2.81,
+        "Belly Pan (CL)": 3.38
+      },
+      "worst_case_base_bumpstop_mm": {
+        "Front Splitter": -17.83,
+        "Flat Floor Edge": -12.05,
+        "Diffuser Throat": -3.16,
+        "Belly Pan (CL)": 7.75
+      },
+      "worst_case_protected_packer_mm": {
+        "Front Splitter": 1.24,
+        "Flat Floor Edge": 10.22,
+        "Diffuser Throat": 18.23,
+        "Belly Pan (CL)": 21.74
+      }
+    },
+    "05_coastdown_validation_model": {
+      "png": "vd_correlation_lab/results/06_master_vehicle_closure/figures/ed_ter27_deep_aero_coastdown_validation_model.png",
+      "m_eff_kg": 330.14,
+      "cda_id_m2": 1.4899,
+      "cda_ci95_m2": 0.0512,
+      "cda_precision_pct": 3.41,
+      "crr_cla_bias_pct": 4.68,
+      "m_eff_neglect_bias_pct": -15.19
+    },
+    "06_potentiometer_cla_validation": {
+      "png": "vd_correlation_lab/results/06_master_vehicle_closure/figures/ed_ter27_deep_aero_potentiometer_cla_validation.png",
+      "v_end_100m_kmh": 85.18,
+      "cla_hat_1pass_m2": 4.7181,
+      "cla_hat_6pass_m2": 4.6877,
+      "ci95_1pass_pct": 11.86,
+      "ci95_6pass_pct": 4.84,
+      "iso_b_rms_mm": 5.64
+    },
+    "07_aero_vs_mechanical_balance": {
+      "png": "vd_correlation_lab/results/04_setup_and_fsg_optimization/figures/ed_ter27_deep_aero_balance_vs_mechanical_balance.png",
+      "kus_30kmh_1p5g_deg_g": -0.0384,
+      "kus_110kmh_1p5g_deg_g": -0.0078,
+      "sm_30kmh_1p5g_pct": -0.46,
+      "sm_110kmh_1p5g_pct": -0.13
+    },
+    "08_fsg_events_tradeoff": {
+      "png": "vd_correlation_lab/results/04_setup_and_fsg_optimization/figures/ed_ter27_deep_aero_fsg_events_tradeoff.png",
+      "optimal_cla_m2": 4.75,
+      "fsg_pts_gain_vs_no_aero_at_4p68": 55.78,
+      "autocross_gain_vs_no_aero_s": -4.242,
+      "endurance_gain_vs_no_aero_s": -46.02,
+      "accel_gain_vs_no_aero_s": 0.012,
+      "endurance_e22_at_4p68_kwh": 3.4277
+    },
+    "09_braking_distance_and_stability": {
+      "png": "vd_correlation_lab/results/04_setup_and_fsg_optimization/figures/ed_ter27_deep_aero_braking_distance_stability.png",
+      "stop_dist_105_0_active_m": 21.32,
+      "stop_dist_105_0_passive_m": 23.65,
+      "stop_dist_105_0_no_aero_m": 29.99,
+      "peak_decel_active_g": -2.855,
+      "min_hf_active_mm": 11.49,
+      "min_hf_passive_mm": 3.67,
+      "split_mu_max_beta_active_deg": 0.134,
+      "split_mu_max_beta_no_aero_deg": 0.271
+    },
+    "10_cfd_to_track_uncertainty_and_aoa": {
+      "png": "vd_correlation_lab/results/04_setup_and_fsg_optimization/figures/ed_ter27_deep_aero_sensitivity_uncertainty_bands.png",
+      "autocross_95ci_s": [
+        43.692,
+        44.693
+      ],
+      "endurance_e22_95ci_kwh": [
+        3.1879,
+        3.6076
+      ],
+      "endurance_open_loop_budget_pass_pct": 83.47,
+      "aoa_high_df_balanced_cla_m2": 5.092,
+      "aoa_high_df_balanced_cop_pct": 47.9
+    }
+  },
+  "wall_time_s": 15.22
+}

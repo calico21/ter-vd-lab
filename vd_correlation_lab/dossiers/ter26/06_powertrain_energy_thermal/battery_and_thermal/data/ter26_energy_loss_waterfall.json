@@ -1,0 +1,74 @@
+{
+  "chart_id": "ter26_energy_loss_waterfall",
+  "vehicle_id": "ter26",
+  "domain": "06_powertrain_energy_thermal",
+  "plot_type": "waterfall_cascade",
+  "title": "TeR26 (RWD): 22 km Endurance Energy Budget & Loss Attribution Waterfall [kWh]",
+  "subtitle": "7.20 kWh Pack Capacity -> 5.82 kWh Net Consumed (19.2% End SoC) with 1.18 kWh 22 kW Regen Recovery",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "ter26_endurance_energy_audit",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter26/powertrain/drivetrain.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter26/powertrain/ecu_control.json"
+  ],
+  "axes": {
+    "x_label": "Energy Flow Stage",
+    "x_unit": "-",
+    "y_label": "Energy",
+    "y_unit": "kWh",
+    "categories": [
+      "Gross Traction",
+      "Pack I^2R",
+      "SiC + Motor",
+      "Gearbox",
+      "Aero + Rolling",
+      "22 kW Regen",
+      "Net Pack Draw"
+    ]
+  },
+  "kpis": {
+    "net_kwh": 5.82,
+    "regen_kwh": 1.18,
+    "specific_wh_km": 264.5
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Pack Usable Cap (6.80 kWh)",
+      "axis": "y",
+      "value": 6.8,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "notes": "22 kW RWD regeneration recovers 1.18 kWh over 22 km, lowering net specific energy to 264.5 Wh/km.",
+  "series": [
+    {
+      "name": "Endurance Energy [kWh]",
+      "y": [
+        5.75,
+        0.34,
+        0.56,
+        0.35,
+        0.0,
+        -1.18,
+        5.82
+      ],
+      "step_types": [
+        "total",
+        "pos",
+        "pos",
+        "pos",
+        "pos",
+        "neg",
+        "total"
+      ]
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.2
+  ],
+  "subtopic": "battery_and_thermal"
+}

@@ -1,0 +1,416 @@
+{
+  "chart_id": "cmp_endurance_22km_soc_plate",
+  "vehicle_id": "comparison_ter26_vs_ter27",
+  "domain": "03_braking_powertrain_energy",
+  "subtopic": "endurance_thermal_soc",
+  "plot_type": "panel_grid_2x2",
+  "title": "22 km Endurance SoC Trajectory & Energy Consumption: TeR26 vs TeR27",
+  "subtitle": "Distance-domain SoC depletion, cumulative net kWh, loaded DC voltage & specific energy",
+  "badge": "TeR26 (RWD 300kg) vs TeR27 (4WD 280kg)",
+  "evidence_level": "predicted_sim",
+  "source_model": "22 km Endurance Quasi-Steady-State Electrothermal Sim",
+  "model_correlation_ref": "TeR26 58 kW Eco vs TeR27 3.39 kWh 4WD",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/manifest.json"
+  ],
+  "axes": {
+    "x_label": "Endurance Distance",
+    "x_unit": "km",
+    "y_label": "SoC / Energy",
+    "y_unit": "% | kWh"
+  },
+  "kpis": {
+    "e_net_27_kwh": 3.3855,
+    "e_net_26_kwh": 5.785,
+    "soc_end_27_pct": 48.0
+  },
+  "limits_and_thresholds": [],
+  "notes": "TeR27 achieves 154 Wh/km net consumption (3.39 kWh over 22 km) vs 263 Wh/km on TeR26, boosting Efficiency score from 84.06 to 93.56 pts.",
+  "panels": [
+    {
+      "panel_type": "line",
+      "title": "A: TeR27 22 km SoC & Loaded 80 kW Voltage Trajectory",
+      "axes": {
+        "x_label": "Endurance Race Lap (19 Laps = 22.0 km)",
+        "x_unit": "lap",
+        "y_label": "Accumulator Voltage (V_ocv / V_dc @ 80 kW)",
+        "y_unit": "V",
+        "y2_label": "Pack SoC [%] / Net Energy x10 [kWh]",
+        "y2_unit": "% | kWh*10"
+      },
+      "series": [
+        {
+          "name": "Open-Circuit Pack Voltage V_ocv [V]",
+          "kind": "line",
+          "x": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "y": [
+            593.44,
+            590.11,
+            586.8,
+            583.48,
+            580.16,
+            576.84,
+            573.52,
+            570.21,
+            566.88,
+            563.54,
+            560.21,
+            556.87,
+            553.53,
+            550.2,
+            546.86,
+            543.52,
+            540.18,
+            536.85,
+            533.48,
+            531.43
+          ],
+          "color": "#111111",
+          "linewidth": 2.4
+        },
+        {
+          "name": "Loaded Terminal Voltage V_dc @ 80 kW [V]",
+          "kind": "line",
+          "x": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "y": [
+            573.91,
+            570.46,
+            567.02,
+            563.59,
+            560.15,
+            556.7,
+            553.26,
+            549.83,
+            546.38,
+            542.9,
+            539.43,
+            535.95,
+            532.47,
+            529.0,
+            525.53,
+            522.05,
+            518.57,
+            515.1,
+            511.58,
+            509.44
+          ],
+          "color": "#B8860B",
+          "linewidth": 2.4
+        }
+      ],
+      "legend_loc": "lower left"
+    },
+    {
+      "panel_type": "line",
+      "title": "B: 22 km Cumulative Net Energy (TeR26 vs TeR27)",
+      "axes": {
+        "x_label": "Endurance Distance",
+        "x_unit": "km",
+        "y_label": "Cumulative Net Energy",
+        "y_unit": "kWh"
+      },
+      "series": [
+        {
+          "name": "TeR26 58 kW Eco (5.79 kWh)",
+          "x": [
+            0.0,
+            1.02,
+            2.03,
+            3.05,
+            4.07,
+            5.09,
+            6.1,
+            7.12,
+            8.14,
+            9.16,
+            10.17,
+            11.19,
+            12.21,
+            13.22,
+            14.24,
+            15.26,
+            16.28,
+            17.29,
+            18.31,
+            19.33,
+            20.34,
+            21.36
+          ],
+          "y": [
+            0.0,
+            0.267,
+            0.535,
+            0.802,
+            1.07,
+            1.337,
+            1.605,
+            1.872,
+            2.14,
+            2.407,
+            2.675,
+            2.942,
+            3.21,
+            3.477,
+            3.745,
+            4.012,
+            4.28,
+            4.547,
+            4.815,
+            5.082,
+            5.349,
+            5.617
+          ],
+          "color": "#3D3D3D",
+          "linestyle": "--",
+          "linewidth": 2.1
+        },
+        {
+          "name": "TeR27 4WD -25 kW Regen (3.39 kWh)",
+          "x": [
+            0.0,
+            5.5,
+            11.0,
+            16.5,
+            22.0
+          ],
+          "y": [
+            0.0,
+            0.85,
+            1.7,
+            2.54,
+            3.3855
+          ],
+          "color": "#B8860B",
+          "linewidth": 2.4
+        }
+      ],
+      "legend_loc": "upper left"
+    },
+    {
+      "panel_type": "line",
+      "title": "C: TeR26 Eco vs Race 22 km Energy Evolution",
+      "axes": {
+        "x_label": "Distance",
+        "x_unit": "km",
+        "y_label": "Cumulative Energy",
+        "y_unit": "kWh"
+      },
+      "series": [
+        {
+          "name": "80 kW Race",
+          "kind": "line",
+          "x": [
+            0.0,
+            1.02,
+            2.03,
+            3.05,
+            4.07,
+            5.09,
+            6.1,
+            7.12,
+            8.14,
+            9.16,
+            10.17,
+            11.19,
+            12.21,
+            13.22,
+            14.24,
+            15.26,
+            16.28,
+            17.29,
+            18.31,
+            19.33,
+            20.34,
+            21.36
+          ],
+          "y": [
+            0.0,
+            0.267,
+            0.535,
+            0.802,
+            1.07,
+            1.337,
+            1.605,
+            1.872,
+            2.14,
+            2.407,
+            2.675,
+            2.942,
+            3.21,
+            3.477,
+            3.745,
+            4.012,
+            4.28,
+            4.547,
+            4.815,
+            5.082,
+            5.349,
+            5.617
+          ],
+          "color": "#B22222",
+          "linewidth": 2.2
+        },
+        {
+          "name": "58 kW Eco (Finishes)",
+          "kind": "line",
+          "x": [
+            0.0,
+            1.02,
+            2.03,
+            3.05,
+            4.07,
+            5.09,
+            6.1,
+            7.12,
+            8.14,
+            9.16,
+            10.17,
+            11.19,
+            12.21,
+            13.22,
+            14.24,
+            15.26,
+            16.28,
+            17.29,
+            18.31,
+            19.33,
+            20.34,
+            21.36
+          ],
+          "y": [
+            0.0,
+            0.267,
+            0.535,
+            0.802,
+            1.07,
+            1.337,
+            1.605,
+            1.872,
+            2.14,
+            2.407,
+            2.675,
+            2.942,
+            3.21,
+            3.477,
+            3.745,
+            4.012,
+            4.28,
+            4.547,
+            4.815,
+            5.082,
+            5.349,
+            5.617
+          ],
+          "color": "#1E6B52",
+          "linewidth": 2.3
+        }
+      ],
+      "legend_loc": "upper left"
+    },
+    {
+      "panel_type": "hbar",
+      "title": "D: 22 km Endurance Energy & Efficiency Summary",
+      "axes": {
+        "x_label": "Value",
+        "x_unit": "kWh | Wh/km/10 | pts/10",
+        "y_label": "Endurance Metric",
+        "y_unit": "-",
+        "categories": [
+          "Net 22 km Energy [kWh]",
+          "Specific Energy [Wh/km / 50]",
+          "End SoC [%/10]",
+          "FSG Efficiency [pts/10]"
+        ]
+      },
+      "series": [
+        {
+          "name": "TeR26 (58 kW Eco)",
+          "y": [
+            5.785,
+            5.26,
+            2.1,
+            8.41
+          ],
+          "color": "#3D3D3D",
+          "kind": "hbar",
+          "x": [
+            "Net 22 km Energy [kWh]",
+            "Specific Energy [Wh/km / 50]",
+            "End SoC [%/10]",
+            "FSG Efficiency [pts/10]"
+          ]
+        },
+        {
+          "name": "TeR27 (4WD -25 kW)",
+          "y": [
+            3.3855,
+            3.08,
+            4.8,
+            9.36
+          ],
+          "color": "#B8860B",
+          "kind": "hbar",
+          "x": [
+            "Net 22 km Energy [kWh]",
+            "Specific Energy [Wh/km / 50]",
+            "End SoC [%/10]",
+            "FSG Efficiency [pts/10]"
+          ]
+        }
+      ],
+      "limits_and_thresholds": [],
+      "legend_loc": "lower right"
+    }
+  ],
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  },
+  "figsize": [
+    15.4,
+    9.8
+  ]
+}

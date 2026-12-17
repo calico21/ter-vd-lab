@@ -1,0 +1,183 @@
+{
+  "chart_id": "cmp_18metric_parallel_coordinates",
+  "vehicle_id": "comparison_ter26_vs_ter27",
+  "domain": "01_architecture_mass_aero",
+  "subtopic": "global_synthesis",
+  "plot_type": "parallel_coordinates",
+  "title": "18-Metric Full-Vehicle Trade Study: TeR26 (RWD 300 kg) vs TeR27 (4WD 280 kg)",
+  "subtitle": "Extended 18-axis comparison adding LLTD, anti-dive/anti-squat, ride frequency, regen power & top speed",
+  "badge": "TeR26 (RWD 300kg) vs TeR27 (4WD 280kg)",
+  "evidence_level": "predicted_sim",
+  "source_model": "SSOT Vehicle Manifests + Full-Vehicle Dossier Synthesis",
+  "model_correlation_ref": "TeR26 Blind 44-DOF vs TeR27 4WD Digital Twin",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/manifest.json"
+  ],
+  "axes": {
+    "x_label": "Full-Vehicle Metric",
+    "x_unit": "-",
+    "y_label": "Normalized Scale",
+    "y_unit": "-",
+    "categories": [
+      "Mass\n[kg]",
+      "Unsprung\n[%]",
+      "z_CG\n[mm]",
+      "Izz\n[kg*m^2]",
+      "ClA\n[m^2]",
+      "CdA\n[m^2]",
+      "L/D\n[-]",
+      "Peak ax\n[g]",
+      "Peak |ay|\n[g]",
+      "Brake |ax|\n[g]",
+      "Stop Dist\n[m]",
+      "FSG Dyn\n[pts]",
+      "LLTD F\n[%]",
+      "Anti-Dive\n[%]",
+      "Anti-Squat\n[%]",
+      "f_ride F\n[Hz]",
+      "Regen\n[kW]",
+      "V_max\n[km/h]"
+    ],
+    "bounds": [
+      [
+        250.0,
+        320.0
+      ],
+      [
+        8.0,
+        22.0
+      ],
+      [
+        190.0,
+        310.0
+      ],
+      [
+        55.0,
+        85.0
+      ],
+      [
+        3.5,
+        5.2
+      ],
+      [
+        0.9,
+        1.7
+      ],
+      [
+        2.8,
+        4.3
+      ],
+      [
+        0.6,
+        1.6
+      ],
+      [
+        1.4,
+        2.7
+      ],
+      [
+        1.4,
+        3.0
+      ],
+      [
+        17.0,
+        26.0
+      ],
+      [
+        400.0,
+        600.0
+      ],
+      [
+        40.0,
+        50.0
+      ],
+      [
+        35.0,
+        65.0
+      ],
+      [
+        30.0,
+        50.0
+      ],
+      [
+        2.6,
+        3.8
+      ],
+      [
+        15.0,
+        30.0
+      ],
+      [
+        105.0,
+        145.0
+      ]
+    ]
+  },
+  "kpis": {
+    "n_axes": 18,
+    "anti_dive_gain": "+15.3%",
+    "regen_gain_kw": "+3.0",
+    "fsg_gain_pts": "+108.99"
+  },
+  "limits_and_thresholds": [],
+  "notes": "Across 18 orthogonal metrics, TeR27 trades top speed (133.2 -> 114.0 km/h) and L/D (3.96 -> 3.12) for higher launch traction, downforce, anti-dive, regen, and FSG score.",
+  "series": [
+    {
+      "name": "TeR26 (RWD 300 kg)",
+      "y": [
+        300.0,
+        10.33,
+        210.0,
+        63.14,
+        4.09,
+        1.03,
+        3.96,
+        0.767,
+        1.744,
+        2.306,
+        18.65,
+        440.33,
+        43.1,
+        41.57,
+        36.17,
+        3.02,
+        22.0,
+        133.2
+      ],
+      "color": "#3D3D3D",
+      "linewidth": 2.2,
+      "highlight": false
+    },
+    {
+      "name": "TeR27 (4WD 280 kg)",
+      "y": [
+        280.0,
+        19.29,
+        290.0,
+        79.58,
+        4.68,
+        1.5,
+        3.12,
+        1.398,
+        2.49,
+        2.855,
+        21.32,
+        549.32,
+        44.35,
+        56.9,
+        41.2,
+        3.32,
+        25.0,
+        114.0
+      ],
+      "color": "#B8860B",
+      "linewidth": 2.9,
+      "highlight": true
+    }
+  ],
+  "figsize": [
+    16.0,
+    7.8
+  ]
+}

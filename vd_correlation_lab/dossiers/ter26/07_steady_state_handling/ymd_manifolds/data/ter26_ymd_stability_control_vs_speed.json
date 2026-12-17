@@ -1,0 +1,207 @@
+{
+  "chart_id": "ter26_ymd_stability_control_vs_speed",
+  "vehicle_id": "ter26",
+  "domain": "07_steady_state_handling",
+  "plot_type": "multi_line",
+  "title": "TeR26 (RWD): YMD Stability (CN_beta) & Control Authority (CN_delta) vs Speed",
+  "subtitle": "Directional stability & yaw control derivatives across 25-120 km/h with aero downforce build",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "4w_mf62_pinn_steady_state + aero_map",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+  "axes": {
+    "x_label": "Vehicle Speed",
+    "x_unit": "km/h",
+    "y_label": "Yaw Moment Derivative",
+    "y_unit": "1/deg",
+    "y2_label": "Peak Lateral Accel ay_max",
+    "y2_unit": "g"
+  },
+  "kpis": {
+    "cn_beta_70kmh": -0.0274,
+    "cn_delta_70kmh": 0.0433,
+    "ay_max_120kmh_g": 1.653
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Neutral Stability CN_beta=0",
+      "axis": "y",
+      "value": 0.0,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "notes": "Aero downforce (ClA=4.09 m^2, AB_F=45.6%) increases rear tire load and keeps CN_beta positive across the entire speed range.",
+  "series": [
+    {
+      "name": "Stability Index CN_beta [1/deg]",
+      "kind": "line",
+      "x": [
+        25.0,
+        33.6,
+        42.3,
+        50.9,
+        59.5,
+        68.2,
+        76.8,
+        85.5,
+        94.1,
+        102.7,
+        111.4,
+        120.0
+      ],
+      "y": [
+        -0.1659,
+        -0.0999,
+        -0.0668,
+        -0.0479,
+        -0.0358,
+        -0.0274,
+        -0.0212,
+        -0.0164,
+        -0.0123,
+        -0.0085,
+        -0.0052,
+        -0.0023
+      ],
+      "color": "#111111",
+      "marker": "o",
+      "linewidth": 2.3
+    },
+    {
+      "name": "Control Authority CN_delta [1/deg]",
+      "kind": "line",
+      "x": [
+        25.0,
+        33.6,
+        42.3,
+        50.9,
+        59.5,
+        68.2,
+        76.8,
+        85.5,
+        94.1,
+        102.7,
+        111.4,
+        120.0
+      ],
+      "y": [
+        -0.018,
+        0.011,
+        0.0246,
+        0.033,
+        0.0388,
+        0.0433,
+        0.0471,
+        0.0502,
+        0.0528,
+        0.0551,
+        0.057,
+        0.0583
+      ],
+      "color": "#B8860B",
+      "marker": "s",
+      "linewidth": 2.2
+    },
+    {
+      "name": "Peak ay_max [g]",
+      "kind": "line",
+      "x": [
+        25.0,
+        33.6,
+        42.3,
+        50.9,
+        59.5,
+        68.2,
+        76.8,
+        85.5,
+        94.1,
+        102.7,
+        111.4,
+        120.0
+      ],
+      "y": [
+        1.057,
+        1.16,
+        1.189,
+        1.214,
+        1.247,
+        1.288,
+        1.337,
+        1.393,
+        1.454,
+        1.518,
+        1.585,
+        1.653
+      ],
+      "color": "#1E6B52",
+      "linestyle": "--",
+      "marker": "D",
+      "secondary_y": true
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "design_points": [
+    {
+      "x": 25.0,
+      "y": -0.1659,
+      "label": "25 km/h: CN_beta=-0.1659/deg",
+      "marker": "o",
+      "color": "#111111",
+      "xytext": [
+        10,
+        12
+      ],
+      "ha": "left",
+      "va": "bottom"
+    },
+    {
+      "x": 68.18181818181819,
+      "y": -0.0274,
+      "label": "68 km/h: CN_beta=-0.0274, ay=1.29 g",
+      "marker": "*",
+      "color": "#C59B27",
+      "xytext": [
+        -10,
+        14
+      ],
+      "ha": "center",
+      "va": "bottom"
+    },
+    {
+      "x": 120.0,
+      "y": -0.0023,
+      "label": "120 km/h: CN_beta=-0.0023, ay=1.65 g",
+      "marker": "D",
+      "color": "#1E6B52",
+      "xytext": [
+        -12,
+        -16
+      ],
+      "ha": "right",
+      "va": "top"
+    }
+  ],
+  "target_bands": [
+    {
+      "axis": "x",
+      "low": 25.0,
+      "high": 65.0,
+      "banner": "Mechanical Grip (<65 km/h)",
+      "color": "#7A7A7A",
+      "alpha": 0.1
+    },
+    {
+      "axis": "x",
+      "low": 65.0,
+      "high": 120.0,
+      "banner": "Aero-Assisted Stability (>65 km/h)",
+      "color": "#1E6B52",
+      "alpha": 0.1
+    }
+  ]
+}

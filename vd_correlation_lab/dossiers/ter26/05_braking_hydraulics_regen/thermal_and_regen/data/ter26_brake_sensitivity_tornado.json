@@ -1,0 +1,49 @@
+{
+  "chart_id": "ter26_brake_sensitivity_tornado",
+  "vehicle_id": "ter26",
+  "domain": "05_braking_hydraulics_regen",
+  "plot_type": "tornado_sensitivity",
+  "title": "TeR26 (RWD): 100->0 km/h Stopping Distance Sensitivity Tornado (+10% Perturbation)",
+  "subtitle": "Tire friction mu dominates stopping distance (-8.4%), followed by ClA (-2.9%) and mass (+2.1%)",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "ter26_braking_sensitivity",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/brakes/brakes.json",
+  "axes": {
+    "x_label": "Change in 100->0 km/h Distance",
+    "x_unit": "%",
+    "y_label": "Parameter (+10%)",
+    "y_unit": "-",
+    "categories": [
+      "Tire Friction mu",
+      "Downforce ClA",
+      "Vehicle Mass m",
+      "CG Height h_CG",
+      "Drag CdA"
+    ]
+  },
+  "kpis": {
+    "top_driver": "Tire Friction mu",
+    "mu_sens_pct": -8.4
+  },
+  "limits_and_thresholds": [],
+  "notes": "Tire grip and aero downforce govern threshold braking distance; mass reduction improves both mechanical and thermal margin.",
+  "series": [
+    {
+      "name": "d_dist_100 [%]",
+      "y": [
+        -8.4,
+        -2.9,
+        2.1,
+        1.4,
+        -0.8
+      ]
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.2
+  ],
+  "subtopic": "thermal_and_regen"
+}

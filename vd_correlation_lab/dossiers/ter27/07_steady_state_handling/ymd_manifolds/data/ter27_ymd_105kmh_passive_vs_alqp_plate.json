@@ -1,0 +1,503 @@
+{
+  "chart_id": "ter27_ymd_105kmh_passive_vs_alqp_plate",
+  "vehicle_id": "ter27",
+  "domain": "07_steady_state_handling",
+  "plot_type": "panel_grid_2x2",
+  "title": "TeR27 (4WD): Passive vs AL-QP Yaw Moment Diagram @ 105 km/h",
+  "subtitle": "14-DOF YMD envelope (+20.6% area, 1.14x yaw reserve), tire saturation & sideslip containment",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "DifferentiableVehicle14Dof + ConicTorqueAllocator",
+  "model_correlation_ref": "milliken_ymd_ter27.csv + DEEP_VD_YMD_HANDLING_AUDIT_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/chassis.yaml",
+  "figsize": [
+    15.4,
+    9.8
+  ],
+  "axes": {
+    "x_label": "ay",
+    "x_unit": "g",
+    "y_label": "Cn",
+    "y_unit": "-"
+  },
+  "kpis": {
+    "speed_kmh": 105,
+    "area_gain_pct": 20.6,
+    "reserve_ratio_x": 1.14,
+    "ay_max_alqp_g": 2.407
+  },
+  "limits_and_thresholds": [],
+  "series": [],
+  "notes": "At 105 km/h, AL-QP expands YMD area by +20.6% and yaw reserve by 1.14x while delaying front axle saturation.",
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  },
+  "panels": [
+    {
+      "title": "A. Milliken YMD Envelope @ 105 km/h",
+      "axes": {
+        "x_label": "Lateral Acceleration ay",
+        "x_unit": "g",
+        "y_label": "Normalized Yaw Moment Cn",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "Passive 35/65 Envelope",
+          "kind": "polygon",
+          "x": [
+            2.3386,
+            0.4547,
+            0.0053,
+            -0.1422,
+            -0.1662,
+            -1.0825,
+            -1.5073,
+            -1.8092,
+            -2.2613,
+            -2.2672,
+            -2.2871,
+            -2.1905,
+            -1.9585,
+            -1.0526,
+            -0.7321,
+            -0.0323,
+            0.1462,
+            1.1189,
+            1.5579,
+            1.867,
+            2.0604,
+            2.3129,
+            2.3386
+          ],
+          "y": [
+            0.0303,
+            0.9711,
+            1.1594,
+            1.2043,
+            1.1953,
+            0.6842,
+            0.4401,
+            0.2566,
+            -0.0327,
+            -0.0404,
+            -0.0664,
+            -0.1221,
+            -0.243,
+            -0.7015,
+            -0.8626,
+            -1.1896,
+            -1.2411,
+            -0.7339,
+            -0.4937,
+            -0.3057,
+            -0.1745,
+            0.0061,
+            0.0303
+          ],
+          "color": "#7A7A7A",
+          "linestyle": "--",
+          "linewidth": 1.8
+        },
+        {
+          "name": "AL-QP Active TV Envelope",
+          "kind": "polygon",
+          "x": [
+            -2.0463,
+            0.122,
+            1.1056,
+            1.5206,
+            1.8282,
+            2.0413,
+            2.1184,
+            2.2543,
+            2.2491,
+            2.2056,
+            2.0436,
+            0.6892,
+            -0.1237,
+            -1.5008,
+            -1.8171,
+            -2.0352,
+            -2.1822,
+            -2.241,
+            -2.2878,
+            -2.4066,
+            -2.2412,
+            -2.0463
+          ],
+          "y": [
+            -0.1502,
+            -1.4137,
+            -0.9777,
+            -0.7741,
+            -0.6089,
+            -0.476,
+            -0.4149,
+            -0.2994,
+            -0.2614,
+            -0.0458,
+            0.0995,
+            0.9026,
+            1.3836,
+            0.7643,
+            0.6189,
+            0.4912,
+            0.3702,
+            0.3088,
+            0.2554,
+            0.1155,
+            -0.0151,
+            -0.1502
+          ],
+          "color": "#111111",
+          "linewidth": 2.2
+        }
+      ],
+      "legend_loc": "lower right",
+      "limits_and_thresholds": [
+        {
+          "label": "Trim Cn=0",
+          "axis": "y",
+          "value": 0.0,
+          "color": "#B22222",
+          "linestyle": ":"
+        }
+      ],
+      "kpi_text": "Area +20.6%\nReserve 1.14x",
+      "kpi_loc": "upper left"
+    },
+    {
+      "title": "B. Front & Rear Axle Saturation Along YMD Trim",
+      "axes": {
+        "x_label": "Lateral Acceleration ay",
+        "x_unit": "g",
+        "y_label": "Axle Friction Saturation",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "Passive Front Sat",
+          "kind": "line",
+          "x": [
+            -2.261,
+            -2.204,
+            -2.164,
+            -2.022,
+            -1.966,
+            -1.761,
+            -1.583,
+            -1.182,
+            -0.8,
+            -0.016,
+            0.77,
+            1.163,
+            1.573,
+            1.778,
+            2.086,
+            2.281,
+            2.309,
+            2.313,
+            2.318,
+            2.327,
+            2.327,
+            2.339
+          ],
+          "y": [
+            0.96,
+            0.956,
+            0.922,
+            0.877,
+            0.83,
+            0.778,
+            0.713,
+            0.493,
+            0.363,
+            0.097,
+            0.354,
+            0.483,
+            0.703,
+            0.782,
+            0.914,
+            1.007,
+            0.98,
+            0.961,
+            0.971,
+            1.037,
+            1.014,
+            1.034
+          ],
+          "color": "#B22222",
+          "linestyle": "--",
+          "linewidth": 1.8
+        },
+        {
+          "name": "AL-QP Front Sat",
+          "kind": "line",
+          "x": [
+            -2.241,
+            -2.22,
+            -2.217,
+            -2.168,
+            -1.894,
+            -1.336,
+            -0.796,
+            -0.008,
+            0.769,
+            1.315,
+            1.578,
+            1.93
+          ],
+          "y": [
+            1.02,
+            1.022,
+            0.995,
+            0.993,
+            0.881,
+            0.621,
+            0.365,
+            0.101,
+            0.356,
+            0.611,
+            0.712,
+            0.923
+          ],
+          "color": "#111111",
+          "linewidth": 2.1
+        },
+        {
+          "name": "AL-QP Rear Sat",
+          "kind": "line",
+          "x": [
+            -2.241,
+            -2.22,
+            -2.217,
+            -2.168,
+            -1.894,
+            -1.336,
+            -0.796,
+            -0.008,
+            0.769,
+            1.315,
+            1.578,
+            1.93
+          ],
+          "y": [
+            0.828,
+            0.829,
+            0.828,
+            0.829,
+            0.713,
+            0.496,
+            0.3,
+            0.083,
+            0.288,
+            0.487,
+            0.629,
+            0.739
+          ],
+          "color": "#8C6200",
+          "linewidth": 1.9
+        }
+      ],
+      "legend_loc": "lower right",
+      "limits_and_thresholds": [
+        {
+          "label": "100% Grip Limit",
+          "axis": "y",
+          "value": 1.0,
+          "color": "#B22222",
+          "linestyle": ":"
+        }
+      ]
+    },
+    {
+      "title": "C. Trim Steering Angle delta vs Lateral Accel ay",
+      "axes": {
+        "x_label": "Lateral Acceleration ay",
+        "x_unit": "g",
+        "y_label": "Steer Angle delta",
+        "y_unit": "deg"
+      },
+      "series": [
+        {
+          "name": "Passive Trim delta",
+          "kind": "line",
+          "x": [
+            -2.261,
+            -2.204,
+            -2.164,
+            -2.022,
+            -1.966,
+            -1.761,
+            -1.583,
+            -1.182,
+            -0.8,
+            -0.016,
+            0.77,
+            1.163,
+            1.573,
+            1.778,
+            2.086,
+            2.281,
+            2.309,
+            2.313,
+            2.318,
+            2.327,
+            2.327,
+            2.339
+          ],
+          "y": [
+            -20.0,
+            -2.0,
+            -1.0,
+            -2.0,
+            -1.0,
+            -2.0,
+            -2.0,
+            -1.0,
+            -1.0,
+            0.0,
+            1.0,
+            1.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            12.0,
+            20.0,
+            16.0,
+            4.0,
+            8.0,
+            6.0
+          ],
+          "color": "#7A7A7A",
+          "linestyle": "--",
+          "linewidth": 1.8
+        },
+        {
+          "name": "AL-QP Trim delta",
+          "kind": "line",
+          "x": [
+            -2.241,
+            -2.22,
+            -2.217,
+            -2.168,
+            -1.894,
+            -1.336,
+            -0.796,
+            -0.008,
+            0.769,
+            1.315,
+            1.578,
+            1.93
+          ],
+          "y": [
+            -8.0,
+            -12.0,
+            -6.0,
+            -16.0,
+            -4.0,
+            -2.0,
+            -1.0,
+            0.0,
+            1.0,
+            2.0,
+            2.0,
+            4.0
+          ],
+          "color": "#1E6B52",
+          "linewidth": 2.1
+        }
+      ],
+      "legend_loc": "upper left"
+    },
+    {
+      "title": "D. Differential Yaw Torque Mz_TV & DC Power",
+      "axes": {
+        "x_label": "Lateral Acceleration ay",
+        "x_unit": "g",
+        "y_label": "AL-QP Mz_TV",
+        "y_unit": "Nm",
+        "y2_label": "HV DC Power",
+        "y2_unit": "kW",
+        "y2_color": "#8C6200"
+      },
+      "series": [
+        {
+          "name": "AL-QP Mz_TV (Nm)",
+          "kind": "line",
+          "x": [
+            -2.241,
+            -2.22,
+            -2.217,
+            -2.168,
+            -1.894,
+            -1.336,
+            -0.796,
+            -0.008,
+            0.769,
+            1.315,
+            1.578,
+            1.93
+          ],
+          "y": [
+            539.4,
+            546.9,
+            536.5,
+            539.5,
+            234.2,
+            81.3,
+            98.3,
+            3.8,
+            -87.0,
+            -69.7,
+            -214.1,
+            -249.3
+          ],
+          "color": "#111111",
+          "linewidth": 2.1
+        },
+        {
+          "name": "HV Power P_DC (kW)",
+          "kind": "line",
+          "x": [
+            -2.241,
+            -2.22,
+            -2.217,
+            -2.168,
+            -1.894,
+            -1.336,
+            -0.796,
+            -0.008,
+            0.769,
+            1.315,
+            1.578,
+            1.93
+          ],
+          "y": [
+            -1.77,
+            0.69,
+            1.14,
+            10.45,
+            28.67,
+            23.3,
+            21.3,
+            20.43,
+            21.29,
+            23.15,
+            25.37,
+            28.46
+          ],
+          "color": "#8C6200",
+          "linestyle": "--",
+          "linewidth": 1.8,
+          "secondary_y": true
+        }
+      ],
+      "legend_loc": "upper left"
+    }
+  ],
+  "subtopic": "ymd_manifolds"
+}

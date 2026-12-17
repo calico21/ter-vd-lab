@@ -1,0 +1,8 @@
+{
+  "spring_stiffness_front": 40000.0,
+  "spring_stiffness_rear": 50000.0,
+  "motion_ratio_front": 0.88,
+  "motion_ratio_rear": 0.88,
+  "arb_stiffness_front": 5000.0,
+  "arb_stiffness_rear": 6000.0
+}

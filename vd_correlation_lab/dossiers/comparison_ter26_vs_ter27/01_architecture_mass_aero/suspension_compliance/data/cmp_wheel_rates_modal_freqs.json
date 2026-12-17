@@ -1,0 +1,69 @@
+{
+  "chart_id": "cmp_wheel_rates_modal_freqs",
+  "vehicle_id": "comparison_ter26_vs_ter27",
+  "domain": "01_architecture_mass_aero",
+  "subtopic": "suspension_compliance",
+  "plot_type": "lollipop_range",
+  "title": "Wheel Rates, Sprung Ride Frequencies & Unsprung Hop Modes: TeR26 vs TeR27",
+  "subtitle": "Modal separation analysis showing lower unsprung hop frequencies from 13.5 kg in-hub corners",
+  "badge": "TeR26 (RWD 300kg) vs TeR27 (4WD 280kg)",
+  "evidence_level": "calibrated_model",
+  "source_model": "2-DOF Quarter-Car Modal Solver + TeRSuspensionV2",
+  "model_correlation_ref": "TeR26 & TeR27 Spring/Damper Manifests",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/manifest.json"
+  ],
+  "axes": {
+    "x_label": "Rate / Frequency Value",
+    "x_unit": "N/mm | Hz",
+    "y_label": "Modal Parameter",
+    "y_unit": "-",
+    "categories": [
+      "Front Wheel Rate [N/mm]",
+      "Rear Wheel Rate [N/mm]",
+      "Front Ride Freq [Hz]",
+      "Rear Ride Freq [Hz]",
+      "Front Hop Freq [Hz]",
+      "Rear Hop Freq [Hz]"
+    ]
+  },
+  "kpis": {
+    "f_ride_27_vs_26_hz": "3.32/3.40 vs 3.02/3.11",
+    "f_hop_27_vs_26_hz": "16.3/16.9 vs 18.1/20.9"
+  },
+  "limits_and_thresholds": [],
+  "notes": "In-hub motors lower wheel hop frequency from 18.1/20.9 Hz (TeR26) to 16.3/16.9 Hz (TeR27), while lighter sprung mass raises ride frequency to 3.32/3.40 Hz.",
+  "series": [
+    {
+      "name": "TeR26 (7.75 kg/corner)",
+      "y": [
+        33.33,
+        39.51,
+        3.02,
+        3.11,
+        18.12,
+        20.85
+      ],
+      "color": "#3D3D3D",
+      "marker": "o"
+    },
+    {
+      "name": "TeR27 (13.5 kg/corner)",
+      "y": [
+        27.41,
+        37.59,
+        3.32,
+        3.4,
+        16.35,
+        16.92
+      ],
+      "color": "#B8860B",
+      "marker": "D"
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.2
+  ]
+}

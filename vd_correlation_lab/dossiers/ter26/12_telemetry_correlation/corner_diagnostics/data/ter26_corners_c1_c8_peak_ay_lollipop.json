@@ -1,0 +1,80 @@
+{
+  "chart_id": "ter26_corners_c1_c8_peak_ay_lollipop",
+  "vehicle_id": "ter26",
+  "domain": "12_telemetry_correlation",
+  "plot_type": "lollipop_range",
+  "title": "TeR26 (RWD): C1-C8 High-G (>1.7 g) Corner-by-Corner Blind wz RMSE Audit",
+  "subtitle": "7-DOF Planar vs 44-DOF CasADi yaw-rate RMSE across peak lateral acceleration corners",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "measured_telemetry",
+  "source_model": "44dof_blind_corners",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/DEEP_VALIDATION_VMODEL_AUDIT_TER27.json",
+  "config_ref": "vd_correlation_lab/results/05_all_telemetry_signals_vs_model/DEEP_VALIDATION_VMODEL_AUDIT_TER27.json",
+  "axes": {
+    "x_label": "Blind Yaw-Rate wz RMSE",
+    "x_unit": "rad/s",
+    "y_label": "High-G Corner (C1-C8)",
+    "y_unit": "-",
+    "categories": [
+      "C1 (R, 2.19g)",
+      "C2 (R, 2.22g)",
+      "C3 (R, 2.01g)",
+      "C4 (R, 2.03g)",
+      "C5 (R, 2.46g)",
+      "C6 (R, 2.00g)",
+      "C7 (R, 2.18g)",
+      "C8 (L, 2.22g)"
+    ]
+  },
+  "kpis": {
+    "c1_44dof": 0.1163,
+    "c2_44dof": 0.1176,
+    "mean_44dof": 0.1823
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "0.15 rad/s Corner Gate",
+      "axis": "x",
+      "value": 0.15,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "notes": "44-DOF CasADi outperforms 7-DOF Planar on every high-g (>1.7 g) corner by capturing 3D camber, compliance, and load transfer.",
+  "series": [
+    {
+      "name": "7-DOF Planar",
+      "y": [
+        0.1349,
+        0.1763,
+        0.1927,
+        0.1677,
+        0.5827,
+        0.1782,
+        0.1809,
+        0.1701
+      ],
+      "color": "#7A7A7A",
+      "marker": "o"
+    },
+    {
+      "name": "44-DOF CasADi",
+      "y": [
+        0.1163,
+        0.1176,
+        0.1667,
+        0.1294,
+        0.5539,
+        0.1299,
+        0.1301,
+        0.1145
+      ],
+      "color": "#111111",
+      "marker": "D"
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ]
+}

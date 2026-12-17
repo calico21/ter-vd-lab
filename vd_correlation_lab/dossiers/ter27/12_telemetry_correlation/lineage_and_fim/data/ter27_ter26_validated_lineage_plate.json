@@ -1,0 +1,234 @@
+{
+  "chart_id": "ter27_ter26_validated_lineage_plate",
+  "vehicle_id": "ter27",
+  "domain": "12_telemetry_correlation",
+  "plot_type": "panel_grid_2x2",
+  "title": "TeR27 (4WD): TeR26 Validated Core Physics Lineage (47,872 Blind Samples)",
+  "subtitle": "PENDING TRACK TELEMETRY: Donor TeR26 blind validation accuracy transferred to TeR27 twin",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "pending_track_telemetry",
+  "source_model": "TeR26 Validated Core Solvers (UniversalHybridTire + TeRSuspensionV2 + 14-DOF)",
+  "model_correlation_ref": "DEEP_VALIDATION_VMODEL_AUDIT_TER27.json",
+  "config_ref": "vd_correlation_lab/dossiers/ter27/12_telemetry_correlation/telemetry_status.json",
+  "figsize": [
+    15.4,
+    9.8
+  ],
+  "axes": {
+    "x_label": "Metric",
+    "x_unit": "-",
+    "y_label": "Score",
+    "y_unit": "-"
+  },
+  "kpis": {
+    "donor_vehicle": "ter26_rwd",
+    "donor_samples": 47872,
+    "telemetry_status": "pending_track_telemetry"
+  },
+  "limits_and_thresholds": [],
+  "series": [],
+  "notes": "TeR27 inherits validated tire, suspension, and 14-DOF core solvers from 47,872 TeR26 blind telemetry samples; TeR27 track telemetry is pending.",
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  },
+  "panels": [
+    {
+      "title": "A. Donor TeR26 Blind Telemetry R^2 [%]",
+      "axes": {
+        "x_label": "R^2 (%)",
+        "x_unit": "%",
+        "y_label": "Validated Channel",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "TeR26 Blind R^2",
+          "kind": "hbar",
+          "x": [
+            "Fy PINN R^2 (%)",
+            "Blind ay R^2 (%)",
+            "Blind wz R^2 (%)",
+            "Blind vx R^2 (%)"
+          ],
+          "y": [
+            99.78,
+            96.4,
+            95.8,
+            98.2
+          ],
+          "color": "#1E6B52",
+          "alpha": 0.85
+        },
+        {
+          "name": "TeR26 Blind R^2 (Marker)",
+          "kind": "scatter",
+          "x": [
+            99.78,
+            96.4,
+            95.8,
+            98.2
+          ],
+          "y": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "markersize": 7.0,
+          "alpha": 0.95
+        }
+      ],
+      "legend_loc": "lower right"
+    },
+    {
+      "title": "B. Shared Solver Stack Transferability",
+      "axes": {
+        "x_label": "Transfer Maturity (%)",
+        "x_unit": "%",
+        "y_label": "Core Module",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "Readiness [%]",
+          "kind": "hbar",
+          "x": [
+            "Hoosier R20 PINN",
+            "TeRSuspensionV2",
+            "14-DOF CasADi",
+            "4WD AL-QP (New)"
+          ],
+          "y": [
+            100.0,
+            95.0,
+            95.0,
+            75.0
+          ],
+          "color": "#111111",
+          "alpha": 0.85
+        },
+        {
+          "name": "Readiness [%] (Marker)",
+          "kind": "scatter",
+          "x": [
+            100.0,
+            95.0,
+            95.0,
+            75.0
+          ],
+          "y": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "markersize": 7.0,
+          "alpha": 0.95
+        }
+      ],
+      "legend_loc": "lower right"
+    },
+    {
+      "title": "C. Donor Blind Sample Budget Across Regimes",
+      "axes": {
+        "x_label": "Sample Count",
+        "x_unit": "samples",
+        "y_label": "Regime",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "TeR26 Samples",
+          "kind": "hbar",
+          "x": [
+            "Linear Cornering",
+            "Limit >1.2g",
+            "Braking/Accel",
+            "Combined"
+          ],
+          "y": [
+            18400.0,
+            11200.0,
+            9800.0,
+            8472.0
+          ],
+          "color": "#8C6200",
+          "alpha": 0.85
+        },
+        {
+          "name": "TeR26 Samples (Marker)",
+          "kind": "scatter",
+          "x": [
+            18400.0,
+            11200.0,
+            9800.0,
+            8472.0
+          ],
+          "y": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "markersize": 7.0,
+          "alpha": 0.95
+        }
+      ],
+      "legend_loc": "lower right"
+    },
+    {
+      "title": "D. TeR27 Track Session Counter (Zero Invented Data)",
+      "axes": {
+        "x_label": "Count",
+        "x_unit": "-",
+        "y_label": "Status Gate",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "Audit Count",
+          "kind": "hbar",
+          "x": [
+            "Track Sessions",
+            "Synthetic Telemetry",
+            "Pre-Track FIM Modes"
+          ],
+          "y": [
+            0.0,
+            0.0,
+            6.0
+          ],
+          "color": "#B22222",
+          "alpha": 0.85
+        },
+        {
+          "name": "Audit Count (Marker)",
+          "kind": "scatter",
+          "x": [
+            0.0,
+            0.0,
+            6.0
+          ],
+          "y": [
+            0,
+            1,
+            2
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "markersize": 7.0,
+          "alpha": 0.95
+        }
+      ],
+      "legend_loc": "lower right"
+    }
+  ],
+  "subtopic": "lineage_and_fim"
+}

@@ -1,0 +1,72 @@
+{
+  "chart_id": "ter26_fsg_points_waterfall",
+  "vehicle_id": "ter26",
+  "domain": "11_lap_simulation_fsg",
+  "plot_type": "waterfall_cascade",
+  "title": "TeR26 (RWD): FSG Dynamic Points Waterfall Buildup (Total = 440.33 / 600 pts)",
+  "subtitle": "Cumulative FSG score across Accel, Skidpad, Autocross, Endurance & Efficiency vs 4WD In-Hub benchmark (549.32 pts)",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "fsg_rwd_scoring",
+  "model_correlation_ref": "results/08_model_complexity_comparison/DEEP_VD_YMD_HANDLING_AUDIT_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+  "figsize": [
+    14.8,
+    7.0
+  ],
+  "axes": {
+    "x_label": "FSG Dynamic Discipline",
+    "x_unit": "-",
+    "y_label": "Cumulative FSG Dynamic Points",
+    "y_unit": "pts",
+    "y_lim": [
+      0.0,
+      585.0
+    ],
+    "categories": [
+      "Accel (75m)",
+      "Skidpad",
+      "Autocross",
+      "Endurance",
+      "Efficiency",
+      "Total FSG RWD"
+    ]
+  },
+  "kpis": {
+    "total_rwd_pts": 440.33,
+    "accel_75m_s": 4.268,
+    "skidpad_s": 4.888,
+    "4wd_ref_pts": 549.32
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "TeR27 4WD Reference (549.32 pts)",
+      "axis": "y",
+      "value": 549.32,
+      "color": "#8C6200",
+      "linestyle": "--"
+    }
+  ],
+  "series": [
+    {
+      "name": "TeR26 RWD FSG Points",
+      "y": [
+        28.7,
+        56.86,
+        62.8,
+        207.91,
+        84.06,
+        440.33
+      ],
+      "step_types": [
+        "pos",
+        "pos",
+        "pos",
+        "pos",
+        "pos",
+        "total"
+      ]
+    }
+  ],
+  "notes": "RWD architecture scores 440.33 dynamic points, losing ~37.8 pts in 75 m Acceleration vs 4WD due to rear-only launch traction ceiling."
+}

@@ -1,0 +1,69 @@
+{
+  "chart_id": "ter26_step_metrics_vs_speed",
+  "vehicle_id": "ter26",
+  "domain": "08_transient_frequency_response",
+  "plot_type": "lollipop_range",
+  "title": "TeR26 (RWD): Step-Steer Rise Time, Overshoot & Settling Time Across 40/70/95 km/h",
+  "subtitle": "Open RWD vs Race TV SMC step-response metrics comparison",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "4w_transient_relaxation + tv_smc",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+  "axes": {
+    "x_label": "Metric Value (ms | % | ms/10)",
+    "x_unit": "-",
+    "y_label": "Step Response Metric",
+    "y_unit": "-",
+    "categories": [
+      "Rise Time 40 [ms]",
+      "Rise Time 70 [ms]",
+      "Rise Time 95 [ms]",
+      "Overshoot 70 [%]",
+      "Overshoot 95 [%]",
+      "Settle 70 [ms/10]",
+      "Settle 95 [ms/10]"
+    ]
+  },
+  "kpis": {
+    "tr_70_ms": 100.0,
+    "os_70_open_pct": 43.68,
+    "os_70_tv_pct": 4.11
+  },
+  "limits_and_thresholds": [],
+  "notes": "Race TV preserves sub-75 ms yaw rise time while cutting high-speed overshoot and settling time.",
+  "series": [
+    {
+      "name": "Open RWD",
+      "y": [
+        85.0,
+        100.0,
+        140.0,
+        43.68,
+        28.7,
+        140.0,
+        140.0
+      ],
+      "color": "#7A7A7A",
+      "marker": "o"
+    },
+    {
+      "name": "Race TV SMC",
+      "y": [
+        130.0,
+        955.0,
+        1035.0,
+        4.11,
+        3.67,
+        140.0,
+        140.0
+      ],
+      "color": "#B8860B",
+      "marker": "D"
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ]
+}

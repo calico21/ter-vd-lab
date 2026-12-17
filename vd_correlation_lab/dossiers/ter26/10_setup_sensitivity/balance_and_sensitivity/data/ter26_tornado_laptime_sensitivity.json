@@ -1,0 +1,65 @@
+{
+  "chart_id": "ter26_tornado_laptime_sensitivity",
+  "vehicle_id": "ter26",
+  "domain": "10_setup_sensitivity",
+  "plot_type": "tornado_sensitivity",
+  "title": "TeR26 (RWD): FSG Autocross Lap-Time Tornado Sensitivity Ranking",
+  "subtitle": "Single-parameter perturbation impact dt [s] around 52.71 s baseline",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "qss_lapsim + ter_suspension_v2",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+  "axes": {
+    "x_label": "Autocross Laptime Delta dt",
+    "x_unit": "s",
+    "y_label": "Setup / Physics Parameter",
+    "y_unit": "-",
+    "categories": [
+      "Rear ARB +25%",
+      "Front Spring +20%",
+      "Ride Height -4 mm",
+      "Front Camber -1.5 deg",
+      "Front Weight +2%",
+      "Mass -10 kg",
+      "Aero ClA +10%",
+      "Track Grip +5%"
+    ]
+  },
+  "kpis": {
+    "top_driver": "Track Grip +5%",
+    "top_dt_s": -1.0745,
+    "baseline_s": 52.71
+  },
+  "limits_and_thresholds": [],
+  "notes": "Track grip mu, vehicle mass (-10 kg), and aero ClA (+10%) dominate Autocross lap time, followed by ride height and front camber.",
+  "series": [
+    {
+      "name": "Laptime Delta dt [s]",
+      "x": [
+        "Rear ARB +25%",
+        "Front Spring +20%",
+        "Ride Height -4 mm",
+        "Front Camber -1.5 deg",
+        "Front Weight +2%",
+        "Mass -10 kg",
+        "Aero ClA +10%",
+        "Track Grip +5%"
+      ],
+      "y": [
+        0.0013,
+        0.002,
+        -0.1178,
+        0.1297,
+        0.1578,
+        -0.3226,
+        -0.3626,
+        -1.0745
+      ]
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ]
+}

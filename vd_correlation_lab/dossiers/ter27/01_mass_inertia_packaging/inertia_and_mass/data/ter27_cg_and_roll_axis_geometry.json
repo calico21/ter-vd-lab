@@ -1,0 +1,283 @@
+{
+  "chart_id": "ter27_cg_and_roll_axis_geometry",
+  "vehicle_id": "ter27",
+  "domain": "01_mass_inertia_packaging",
+  "plot_type": "multi_line",
+  "title": "TeR27: Side-View CoG, Sprung CoG & Inclined Kinematic Roll Axis Geometry",
+  "subtitle": "45/55% F/R (a=0.847 m) | z_CG=290.0 mm, z_sCG=310.74 mm | RC_F=19.59 -> RC_R=40.03 mm (h_arm=279.91 mm)",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "TeRSuspensionV2_3d_closure",
+  "model_correlation_ref": "results/06_master_vehicle_closure/PARAMETRIC_AUDIT_AND_CLOSURE_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/chassis/vehicle.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Longitudinal Distance Aft of Front Axle",
+    "x_unit": "m",
+    "y_label": "Height Above Ground Plane",
+    "y_unit": "mm",
+    "x_lim": [
+      -0.08,
+      1.62
+    ],
+    "y_lim": [
+      0.0,
+      355.0
+    ]
+  },
+  "kpis": {
+    "a_front_to_cg_m": 0.847,
+    "b_rear_to_cg_m": 0.693,
+    "z_cg_total_mm": 290.0,
+    "z_scg_sprung_mm": 310.74,
+    "rc_f_mm": 19.59,
+    "rc_r_mm": 40.03,
+    "roll_axis_tilt_deg": 0.76,
+    "sprung_lever_arm_mm": 279.91
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Front Axle (x=0.0 m)",
+      "axis": "x",
+      "value": 0.0,
+      "color": "#7A7A7A",
+      "linestyle": ":"
+    },
+    {
+      "label": "Rear Axle (x=1.54 m)",
+      "axis": "x",
+      "value": 1.54,
+      "color": "#7A7A7A",
+      "linestyle": ":"
+    }
+  ],
+  "series": [
+    {
+      "name": "Inclined Roll Axis (RC_F=19.59 -> RC_R=40.03 mm)",
+      "kind": "line",
+      "x": [
+        0.0,
+        0.0385,
+        0.077,
+        0.1155,
+        0.154,
+        0.1925,
+        0.231,
+        0.2695,
+        0.308,
+        0.3465,
+        0.385,
+        0.4235,
+        0.462,
+        0.5005,
+        0.539,
+        0.5775,
+        0.616,
+        0.6545,
+        0.693,
+        0.7315,
+        0.77,
+        0.8085,
+        0.847,
+        0.8855,
+        0.924,
+        0.9625,
+        1.001,
+        1.0395,
+        1.078,
+        1.1165,
+        1.155,
+        1.1935,
+        1.232,
+        1.2705,
+        1.309,
+        1.3475,
+        1.386,
+        1.4245,
+        1.463,
+        1.5015,
+        1.54
+      ],
+      "y": [
+        19.59,
+        20.101,
+        20.612,
+        21.123,
+        21.634,
+        22.145,
+        22.656,
+        23.167,
+        23.678,
+        24.189,
+        24.7,
+        25.211,
+        25.722,
+        26.233,
+        26.744,
+        27.255,
+        27.766,
+        28.277,
+        28.788,
+        29.299,
+        29.81,
+        30.321,
+        30.832,
+        31.343,
+        31.854,
+        32.365,
+        32.876,
+        33.387,
+        33.898,
+        34.409,
+        34.92,
+        35.431,
+        35.942,
+        36.453,
+        36.964,
+        37.475,
+        37.986,
+        38.497,
+        39.008,
+        39.519,
+        40.03
+      ],
+      "color": "#111111",
+      "linewidth": 2.6
+    },
+    {
+      "name": "Roll Lever Arm at CoG (h_arm=279.9 mm)",
+      "kind": "line",
+      "x": [
+        0.847,
+        0.847
+      ],
+      "y": [
+        30.831999999999997,
+        310.74
+      ],
+      "color": "#B8860B",
+      "linestyle": "--",
+      "linewidth": 2.4
+    },
+    {
+      "name": "Mass Centers (sCG, Total CG, uCG)",
+      "kind": "scatter",
+      "x": [
+        0.847,
+        0.847,
+        0.847
+      ],
+      "y": [
+        310.74,
+        290.0,
+        203.2
+      ],
+      "color": "#B22222",
+      "markersize": 9.0,
+      "annotations": [
+        {
+          "x": 0.847,
+          "y": 310.74,
+          "text": "Sprung CoG (310.7 mm)"
+        },
+        {
+          "x": 0.847,
+          "y": 290.0,
+          "text": "Total CoG (290.0 mm)"
+        },
+        {
+          "x": 0.847,
+          "y": 203.2,
+          "text": "Unsprung CoG (203.2 mm)"
+        }
+      ]
+    },
+    {
+      "name": "Axle Roll Centers",
+      "kind": "scatter",
+      "x": [
+        0.0,
+        1.54,
+        0.847
+      ],
+      "y": [
+        19.59,
+        40.03,
+        30.831999999999997
+      ],
+      "color": "#1E6B52",
+      "markersize": 8.0,
+      "annotations": [
+        {
+          "x": 0.0,
+          "y": 19.59,
+          "text": "RC_F=19.59 mm"
+        },
+        {
+          "x": 1.54,
+          "y": 40.03,
+          "text": "RC_R=40.03 mm"
+        }
+      ]
+    }
+  ],
+  "notes": "Positive 0.760 deg forward-rake roll axis improves rear roll support and keeps sprung lever arm at 279.91 mm.",
+  "regime_zones": [
+    {
+      "axis": "y",
+      "low": 0.0,
+      "high": 50.0,
+      "banner": "Kinematic Roll-Center Band (19.6-40.0 mm)",
+      "color": "#1E6B52",
+      "alpha": 0.11,
+      "banner_x": 0.02
+    },
+    {
+      "axis": "y",
+      "low": 200.0,
+      "high": 355.0,
+      "banner": "Sprung Mass Packaging Zone (>200 mm)",
+      "color": "#C59B27",
+      "alpha": 0.1,
+      "banner_x": 0.02
+    }
+  ],
+  "design_points": [
+    {
+      "x": 0.847,
+      "y": 310.74,
+      "label": "Sprung CoG (310.7 mm, h_arm=279.9 mm)",
+      "marker": "*",
+      "color": "#B22222",
+      "xytext": [
+        14,
+        -4
+      ]
+    },
+    {
+      "x": 0.847,
+      "y": 30.83,
+      "label": "Roll Axis at CoG (30.8 mm)",
+      "marker": "o",
+      "color": "#1E6B52",
+      "xytext": [
+        14,
+        10
+      ]
+    },
+    {
+      "x": 1.54,
+      "y": 40.03,
+      "label": "Rear RC (40.0 mm, +0.76 deg rake)",
+      "marker": "D",
+      "color": "#111111",
+      "xytext": [
+        -145,
+        16
+      ]
+    }
+  ]
+}

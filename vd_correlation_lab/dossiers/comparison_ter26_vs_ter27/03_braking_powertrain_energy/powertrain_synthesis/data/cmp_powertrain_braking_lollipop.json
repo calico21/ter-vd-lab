@@ -1,0 +1,70 @@
+{
+  "chart_id": "cmp_powertrain_braking_lollipop",
+  "vehicle_id": "comparison_ter26_vs_ter27",
+  "domain": "03_braking_powertrain_energy",
+  "subtopic": "powertrain_synthesis",
+  "plot_type": "lollipop_range",
+  "title": "Powertrain, Braking & Endurance Energy KPIs: TeR26 vs TeR27",
+  "subtitle": "Dumbbell summary of tractive force, 0-75 m launch, top speed, braking distance, regen & 22 km energy",
+  "badge": "TeR26 (RWD 300kg) vs TeR27 (4WD 280kg)",
+  "evidence_level": "predicted_sim",
+  "source_model": "Powertrain + Braking + 22 km Endurance Synthesis",
+  "model_correlation_ref": "TeR26 vs TeR27 Powertrain/Braking SSOT",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/manifest.json"
+  ],
+  "axes": {
+    "x_label": "KPI Value",
+    "x_unit": "kN | s | km/h | m | kW | kWh",
+    "y_label": "Powertrain / Braking Metric",
+    "y_unit": "-",
+    "categories": [
+      "Peak Wheel Fx [kN]",
+      "0-75 m Time [s]",
+      "V_max [km/h]",
+      "105/100->0 Stop [m]",
+      "Regen Cap [kW]",
+      "22 km Net [kWh]"
+    ]
+  },
+  "kpis": {
+    "fx_gain": "+145%",
+    "t_75m_delta_s": -1.167,
+    "e_22km_delta_kwh": -2.4
+  },
+  "limits_and_thresholds": [],
+  "notes": "TeR27 trades top speed (-19.2 km/h) for +145% peak wheel force, -0.87 s faster 0-75 m launch, and -41.5% lower 22 km endurance energy.",
+  "series": [
+    {
+      "name": "TeR26 (RWD)",
+      "y": [
+        2.26,
+        4.76,
+        133.23,
+        18.65,
+        22.0,
+        5.785
+      ],
+      "color": "#3D3D3D",
+      "marker": "o"
+    },
+    {
+      "name": "TeR27 (4WD In-Hub)",
+      "y": [
+        5.54,
+        3.593,
+        113.99,
+        21.32,
+        25.0,
+        3.3855
+      ],
+      "color": "#B8860B",
+      "marker": "D"
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.2
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "chart_id": "ter27_10inch_vs_13inch_wheel_tradeoff_plate",
+  "vehicle_id": "ter27",
+  "domain": "11_lap_simulation_fsg",
+  "plot_type": "panel_grid_2x2",
+  "title": "TeR27 (4WD): 10-Inch vs 13-Inch Wheel Package Architectural Trade-Off",
+  "subtitle": "Rotational inertia I_eff, equivalent mass m_rot_eq, wheel-hop frequency, 0-75 m launch & ISO-B Fz CoV",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "14-DOF Unsprung & Rotational Inertia Audit",
+  "model_correlation_ref": "DEEP_VD_YMD_HANDLING_AUDIT_TER27.json (tradeoff_10inch_vs_13inch_wheels)",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/tires.yaml",
+  "figsize": [
+    15.4,
+    9.8
+  ],
+  "axes": {
+    "x_label": "Wheel Package",
+    "x_unit": "-",
+    "y_label": "Metric",
+    "y_unit": "-"
+  },
+  "kpis": {
+    "t75m_10in_s": 3.84,
+    "f_hop_10_f_hz": 16.33,
+    "f_hop_10_r_hz": 16.9
+  },
+  "limits_and_thresholds": [],
+  "series": [],
+  "notes": "10-inch Hoosier R20 package cuts rotational equivalent mass and improves ISO-B contact-patch load uniformity vs 13-inch.",
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  },
+  "panels": [
+    {
+      "title": "A. Rotational Inertia & Eq. Mass (10 in vs 13 in)",
+      "axes": {
+        "x_label": "Value",
+        "x_unit": "-",
+        "y_label": "Inertia Metric",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "13-inch G15",
+          "kind": "hbar",
+          "x": [
+            "I_eff (kg*m^2)",
+            "m_rot_eq (kg)"
+          ],
+          "y": [
+            0.773,
+            47.9242
+          ],
+          "color": "#8C6200",
+          "alpha": 0.55
+        },
+        {
+          "name": "10-inch R20",
+          "kind": "hbar",
+          "x": [
+            "I_eff (kg*m^2)",
+            "m_rot_eq (kg)"
+          ],
+          "y": [
+            0.5075,
+            49.1642
+          ],
+          "color": "#111111",
+          "alpha": 0.85
+        },
+        {
+          "name": "10-inch R20 (Marker)",
+          "kind": "scatter",
+          "x": [
+            0.5075,
+            49.1642
+          ],
+          "y": [
+            0,
+            1
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "markersize": 7.0,
+          "alpha": 0.95
+        }
+      ],
+      "legend_loc": "lower right"
+    },
+    {
+      "title": "B. 0-75 m Acceleration Time [s]",
+      "axes": {
+        "x_label": "0-75 m Time",
+        "x_unit": "s",
+        "y_label": "Wheel Spec",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "0-75 m Time",
+          "kind": "hbar",
+          "x": [
+            "10-in (3.840 s)",
+            "13-in G12",
+            "13-in G15"
+          ],
+          "y": [
+            3.84,
+            3.87,
+            3.865
+          ],
+          "color": "#1E6B52",
+          "alpha": 0.85
+        },
+        {
+          "name": "0-75 m Time (Marker)",
+          "kind": "scatter",
+          "x": [
+            3.84,
+            3.87,
+            3.865
+          ],
+          "y": [
+            0,
+            1,
+            2
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "markersize": 7.0,
+          "alpha": 0.95
+        }
+      ],
+      "legend_loc": "lower right"
+    },
+    {
+      "title": "C. Wheel-Hop Natural Frequency F/R [Hz]",
+      "axes": {
+        "x_label": "Wheel-Hop Freq",
+        "x_unit": "Hz",
+        "y_label": "Axle",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "13-inch [Hz]",
+          "kind": "hbar",
+          "x": [
+            "Front f_hop",
+            "Rear f_hop"
+          ],
+          "y": [
+            15.8396,
+            16.3197
+          ],
+          "color": "#7A7A7A",
+          "alpha": 0.55
+        },
+        {
+          "name": "10-inch [Hz]",
+          "kind": "hbar",
+          "x": [
+            "Front f_hop",
+            "Rear f_hop"
+          ],
+          "y": [
+            16.3271,
+            16.902
+          ],
+          "color": "#111111",
+          "alpha": 0.85
+        },
+        {
+          "name": "10-inch [Hz] (Marker)",
+          "kind": "scatter",
+          "x": [
+            16.3271,
+            16.902
+          ],
+          "y": [
+            0,
+            1
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "markersize": 7.0,
+          "alpha": 0.95
+        }
+      ],
+      "legend_loc": "lower right"
+    },
+    {
+      "title": "D. ISO-B Vertical Load CoV [%]",
+      "axes": {
+        "x_label": "Fz CoV",
+        "x_unit": "%",
+        "y_label": "Package",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "ISO-B Fz CoV [%]",
+          "kind": "hbar",
+          "x": [
+            "10-inch",
+            "13-inch"
+          ],
+          "y": [
+            63.311,
+            68.1488
+          ],
+          "color": "#8C6200",
+          "alpha": 0.85
+        },
+        {
+          "name": "ISO-B Fz CoV [%] (Marker)",
+          "kind": "scatter",
+          "x": [
+            63.311,
+            68.1488
+          ],
+          "y": [
+            0,
+            1
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "markersize": 7.0,
+          "alpha": 0.95
+        }
+      ],
+      "legend_loc": "lower right"
+    }
+  ],
+  "subtopic": "architecture_tradeoff"
+}

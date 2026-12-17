@@ -1,0 +1,52 @@
+{
+  "chart_id": "ter27_brake_bias_tornado_sensitivity",
+  "vehicle_id": "ter27",
+  "domain": "05_braking_hydraulics_regen",
+  "plot_type": "tornado_sensitivity",
+  "title": "TeR27: Ideal Front Hydraulic Brake Bias Sensitivity Tornado (70 km/h, 1.45 g)",
+  "subtitle": "Baseline Ideal Front Bias = 74.86% (Hardware Twin-19mm +10% Trim = 75.0%)",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "brake_parabolic_bias_sensitivity",
+  "model_correlation_ref": "results/06_master_vehicle_closure/BRAKE_SYSTEM_BLENDING_AUDIT_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/brakes/brakes.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Ideal Front Hydraulic Bias Shift",
+    "x_unit": "%",
+    "y_label": "Vehicle / Tire Perturbation",
+    "y_unit": "-",
+    "categories": [
+      "Tire Peak mu_x (+0.10)",
+      "CG Height h_CG (+20 mm)",
+      "Aero ClA (+10% @ 105 km/h)",
+      "Aero Balance (+3% Front)",
+      "Static Weight (+2% Front)",
+      "4WD Regen Share (-25 kW)"
+    ]
+  },
+  "kpis": {
+    "ideal_bias_70kmh_pct": 74.86,
+    "hardware_trim_bias_pct": 75.0,
+    "regen_bias_shift_pct": -2.6
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "Delta Front Bias [%]",
+      "kind": "hbar",
+      "y": [
+        2.15,
+        1.85,
+        -1.1,
+        1.45,
+        1.9,
+        -2.6
+      ]
+    }
+  ],
+  "notes": "Enabling -25 kW 4WD regen shifts ideal hydraulic bias rearward by -2.6%, whereas higher tire mu_x (+0.10) demands +2.15% more front bias."
+}

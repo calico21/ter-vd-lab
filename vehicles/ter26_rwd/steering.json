@@ -1,0 +1,6 @@
+{
+  "max_steer_angle_rad": 0.38,
+  "steering_ratio": 1.2963,
+  "ackermann_factor": 0.16,
+  "steering_compliance_stiffness_nm_rad": 2500.0
+}

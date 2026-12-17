@@ -1,0 +1,80 @@
+{
+  "chart_id": "ter27_bearing_l10h_fatigue_life",
+  "vehicle_id": "ter27",
+  "domain": "02_suspension_kinematics_compliance",
+  "plot_type": "lollipop_range",
+  "title": "TeR27: ISO 281 Bearing Fatigue Life L10h & Endurance Event Capacity",
+  "subtitle": "Front DGBB L10h=110568 h (221136 events) | Rear L10h=18597 h (37193 events)",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "iso281_rolling_bearing_l10h",
+  "model_correlation_ref": "results/02_suspension_elastokinematics_v2/DEEP_KINEMATICS_MONTECARLO_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/suspension/kinematics.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Fatigue Life [h] / Capacity [Events] (Log Scale)",
+    "x_unit": "h | events",
+    "x_scale": "log",
+    "x_lim": [
+      30.0,
+      6000.0
+    ],
+    "y_label": "Bearing Life Metric",
+    "y_unit": "-",
+    "categories": [
+      "Duty-Cycle L10h [hours]",
+      "Endurance 22km Events [-]",
+      "DGBB L10 [M rev x 100]"
+    ]
+  },
+  "kpis": {
+    "front_p_eq_n": 1380.5,
+    "rear_p_eq_n": 2500.9,
+    "front_l10_hours": 110568.0,
+    "rear_l10_hours": 18597.0
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "FS Season Lifecycle Gate (50 h)",
+      "axis": "x",
+      "value": 50.0,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "series": [
+    {
+      "name": "Front Rocker (6202-2RS, P_eq=1380 N)",
+      "kind": "scatter",
+      "y": [
+        110568.1,
+        221136.2,
+        19902.3
+      ],
+      "color": "#111111",
+      "marker": "o"
+    },
+    {
+      "name": "Rear Rocker (6202-2RS, P_eq=2501 N)",
+      "kind": "scatter",
+      "y": [
+        18596.5,
+        37193.0,
+        3347.4
+      ],
+      "color": "#B8860B",
+      "marker": "D"
+    }
+  ],
+  "notes": "Both front (110,568 h) and rear (18,597 h) rocker pivot bearings exceed the 50 h FS season durability gate by >370x.",
+  "extra": {
+    "delta_labels": [
+      "Rear=18596 -> Front=110568 h (5.9x)",
+      "Rear=37193 -> Front=221136 ev",
+      "Rear=3347 -> Front=19902 x100M"
+    ]
+  }
+}

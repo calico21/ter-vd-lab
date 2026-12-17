@@ -1,0 +1,79 @@
+{
+  "chart_id": "ter26_static_mass_and_corner_weights",
+  "vehicle_id": "ter26",
+  "domain": "01_mass_inertia_packaging",
+  "plot_type": "waterfall_cascade",
+  "title": "TeR26 (RWD): Static 4-Corner Sprung & Unsprung Weight Waterfall",
+  "subtitle": "Total m=300.0 kg (46/54 F/R) | Sprung=269.0 kg, Unsprung=31.0 kg (10.33%) | Corners: 676.9 N (F) / 794.6 N (R)",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "ter26_chassis_vehicle_json",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/chassis/vehicle.json",
+  "axes": {
+    "x_label": "Corner Mass Component (Sprung vs Unsprung)",
+    "x_unit": "-",
+    "y_label": "Cumulative Static Vertical Force Fz",
+    "y_unit": "N",
+    "categories": [
+      "FL Sprung",
+      "FL Unsprung",
+      "FR Sprung",
+      "FR Unsprung",
+      "RL Sprung",
+      "RL Unsprung",
+      "RR Sprung",
+      "RR Unsprung",
+      "Total Weight"
+    ]
+  },
+  "kpis": {
+    "total_mass_kg": 300.0,
+    "sprung_mass_kg": 269.0,
+    "unsprung_mass_kg": 31.0,
+    "front_corner_Fz_N": 676.89,
+    "rear_corner_Fz_N": 794.61
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Total Sprung Weight (2638.9 N)",
+      "axis": "y",
+      "value": 2638.89,
+      "color": "#8C6200",
+      "linestyle": "--"
+    }
+  ],
+  "series": [
+    {
+      "name": "Static Vertical Load Breakdown [N]",
+      "y": [
+        600.96,
+        75.93,
+        600.96,
+        75.93,
+        718.48,
+        76.13,
+        718.48,
+        76.13,
+        2943.0
+      ],
+      "step_types": [
+        "pos",
+        "valid",
+        "pos",
+        "valid",
+        "pos",
+        "valid",
+        "pos",
+        "valid",
+        "total"
+      ]
+    }
+  ],
+  "notes": "Symmetric L/R static corner weights (676.9 N front, 794.6 N rear) sum cleanly to 2943.0 N total with only 10.33% unsprung mass ratio.",
+  "figsize": [
+    14.6,
+    7.2
+  ],
+  "subtopic": "inertia_and_statics"
+}

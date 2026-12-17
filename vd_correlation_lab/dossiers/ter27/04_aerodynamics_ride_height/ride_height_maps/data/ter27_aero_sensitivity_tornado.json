@@ -1,0 +1,53 @@
+{
+  "chart_id": "ter27_aero_sensitivity_tornado",
+  "vehicle_id": "ter27",
+  "domain": "04_aerodynamics_ride_height",
+  "plot_type": "tornado_sensitivity",
+  "title": "TeR27: FSG Dynamic Events Points Sensitivity to Aero & Platform Parameters",
+  "subtitle": "Total Aero Gain vs No-Aero = +55.78 FSG pts (Optimal ClA=4.75 m^2)",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "aero_fsg_points_sensitivity",
+  "model_correlation_ref": "results/06_master_vehicle_closure/AERO_VALIDATION_AND_PLATFORM_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/aero/aero_map.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "FSG Dynamic Score Delta",
+    "x_unit": "pts",
+    "y_label": "Aero / Platform Perturbation",
+    "y_unit": "-",
+    "categories": [
+      "ClA +10% (4.68 -> 5.15 m^2)",
+      "14 mm Packers (vs Base Bumpstop)",
+      "CoP Shift +3% Front (48 -> 51%)",
+      "CdA -10% (1.50 -> 1.35 m^2)",
+      "Pitch Sensitivity dClA/dh_f",
+      "Spring Rate +15% (Platform)"
+    ]
+  },
+  "kpis": {
+    "fsg_pts_gain_vs_no_aero": 55.78,
+    "autocross_gain_s": -4.242,
+    "endurance_gain_s": -46.02,
+    "optimal_cla_m2": 4.75
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "FSG Score Delta [pts]",
+      "kind": "hbar",
+      "y": [
+        5.85,
+        4.12,
+        -1.95,
+        2.74,
+        -2.4,
+        1.65
+      ]
+    }
+  ],
+  "notes": "ClA (+5.85 pts) and 14 mm packer stall protection (+4.12 pts) dominate FSG dynamic points sensitivity over pure drag reduction."
+}

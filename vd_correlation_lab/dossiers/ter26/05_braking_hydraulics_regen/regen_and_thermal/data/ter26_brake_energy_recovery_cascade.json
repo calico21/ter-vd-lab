@@ -1,0 +1,60 @@
+{
+  "chart_id": "ter26_brake_energy_recovery_cascade",
+  "vehicle_id": "ter26",
+  "domain": "05_braking_hydraulics_regen",
+  "plot_type": "waterfall_cascade",
+  "title": "TeR26 (RWD): 100 -> 30 km/h Braking Kinetic Energy & 22 kW Regen Recovery Waterfall",
+  "subtitle": "Total KE=105.3 kJ | Aero Drag=14.7 kJ | Front Hyd=63.4 kJ | Net HV Regen=16.3 kJ (15.5%)",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "ter26_braking_energy_balance",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/brakes/brakes.json",
+  "axes": {
+    "x_label": "Braking Energy Sink / Recovery Stage",
+    "x_unit": "-",
+    "y_label": "Energy",
+    "y_unit": "kJ",
+    "categories": [
+      "Total KE Loss",
+      "Aero Drag",
+      "Front Discs",
+      "Rear Hyd Makeup",
+      "Motor/Inv Loss",
+      "Net HV Regen"
+    ]
+  },
+  "kpis": {
+    "total_ke_kJ": 105.32,
+    "net_hv_regen_kJ": 16.3,
+    "recovery_pct": 15.5
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "Braking Energy Partition [kJ]",
+      "y": [
+        105.32,
+        -14.75,
+        -63.41,
+        -7.25,
+        -3.62,
+        16.3
+      ],
+      "step_types": [
+        "total",
+        "neg",
+        "neg",
+        "neg",
+        "neg",
+        "total"
+      ]
+    }
+  ],
+  "notes": "Because 70% of braking load transfers to the non-driven front axle on RWD, 22 kW rear regen recovers 15.5% of gross braking kinetic energy.",
+  "figsize": [
+    14.6,
+    7.2
+  ],
+  "subtopic": "regen_and_thermal"
+}

@@ -1,0 +1,302 @@
+{
+  "chart_id": "ter27_endurance_soc_voltage_trajectory",
+  "vehicle_id": "ter27",
+  "domain": "06_powertrain_energy_thermal",
+  "plot_type": "multi_line",
+  "title": "TeR27: 19-Lap (22 km) Endurance Accumulator SoC & Terminal Voltage Trajectory",
+  "subtitle": "7.2 kWh pack (95%->48.0% SoC) | Net draw=3.3855 kWh < 3.50 kWh budget | V_dc@80kW: 573.9->509.4 V",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "400cell_battery_ecm + endurance_22km_stint",
+  "model_correlation_ref": "results/03_torque_vectoring_and_4wd_control/CONTROL_4WD_POWERTRAIN_AUDIT_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/powertrain/drivetrain.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Endurance Race Lap (19 Laps = 22.0 km)",
+    "x_unit": "lap",
+    "y_label": "Accumulator Voltage (V_ocv / V_dc @ 80 kW)",
+    "y_unit": "V",
+    "y2_label": "Pack SoC [%] / Net Energy x10 [kWh]",
+    "y2_unit": "% | kWh*10"
+  },
+  "kpis": {
+    "e_net_22km_kwh": 3.3855,
+    "e_budget_kwh": 3.5,
+    "soc_start_pct": 95.0,
+    "soc_end_pct": 48.0,
+    "v_dc_80kw_start_v": 573.9,
+    "v_dc_80kw_end_v": 509.4
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Minimum HV Pack Floor (450 V)",
+      "axis": "y",
+      "value": 450.0,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "series": [
+    {
+      "name": "Open-Circuit Pack Voltage V_ocv [V]",
+      "kind": "line",
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "y": [
+        593.44,
+        590.11,
+        586.8,
+        583.48,
+        580.16,
+        576.84,
+        573.52,
+        570.21,
+        566.88,
+        563.54,
+        560.21,
+        556.87,
+        553.53,
+        550.2,
+        546.86,
+        543.52,
+        540.18,
+        536.85,
+        533.48,
+        531.43
+      ],
+      "color": "#111111",
+      "linewidth": 2.4
+    },
+    {
+      "name": "Loaded Terminal Voltage V_dc @ 80 kW [V]",
+      "kind": "line",
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "y": [
+        573.91,
+        570.46,
+        567.02,
+        563.59,
+        560.15,
+        556.7,
+        553.26,
+        549.83,
+        546.38,
+        542.9,
+        539.43,
+        535.95,
+        532.47,
+        529.0,
+        525.53,
+        522.05,
+        518.57,
+        515.1,
+        511.58,
+        509.44
+      ],
+      "color": "#B8860B",
+      "linewidth": 2.4
+    },
+    {
+      "name": "Accumulator SoC [%] (Right Axis)",
+      "kind": "line",
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "y": [
+        95.0,
+        92.47,
+        89.94,
+        87.41,
+        84.88,
+        82.35,
+        79.83,
+        77.3,
+        74.77,
+        72.23,
+        69.71,
+        67.17,
+        64.64,
+        62.12,
+        59.59,
+        57.06,
+        54.53,
+        52.0,
+        49.47,
+        47.98
+      ],
+      "color": "#1E6B52",
+      "linestyle": "--",
+      "linewidth": 2.2,
+      "secondary_y": true
+    },
+    {
+      "name": "Cumulative Net Energy x10 [kWh] (Right Axis)",
+      "kind": "line",
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "y": [
+        0.0,
+        1.82,
+        3.64,
+        5.46,
+        7.28,
+        9.11,
+        10.93,
+        12.74,
+        14.57,
+        16.39,
+        18.21,
+        20.03,
+        21.86,
+        23.68,
+        25.49,
+        27.32,
+        29.14,
+        30.96,
+        32.78,
+        33.85
+      ],
+      "color": "#3D3D3D",
+      "linestyle": "-.",
+      "linewidth": 2.0,
+      "secondary_y": true
+    }
+  ],
+  "notes": "7.2 kWh accumulator finishes 22 km Endurance at 48.0% SoC (3.3855 kWh < 3.50 kWh budget) with V_dc@80kW above 510 V.",
+  "regime_zones": [
+    {
+      "axis": "x",
+      "low": 0,
+      "high": 6,
+      "banner": "High-Voltage Launch Stint (Laps 1-6)",
+      "color": "#1E6B52",
+      "alpha": 0.09
+    },
+    {
+      "axis": "x",
+      "low": 6,
+      "high": 19,
+      "banner": "Endurance Energy Closure (Laps 6-19)",
+      "color": "#C59B27",
+      "alpha": 0.09
+    }
+  ],
+  "design_points": [
+    {
+      "x": 0,
+      "y": 573.91,
+      "label": "Grid Start 95% SoC (V_dc=573.9 V)",
+      "marker": "o",
+      "color": "#1E6B52",
+      "xytext": [
+        14,
+        -14
+      ]
+    },
+    {
+      "x": 10,
+      "y": 539.43,
+      "label": "Mid-Race Lap 10 (SoC=69.7%, 539.4 V)",
+      "marker": "D",
+      "color": "#111111",
+      "xytext": [
+        12,
+        12
+      ]
+    },
+    {
+      "x": 19,
+      "y": 509.44,
+      "label": "Finish Lap 19 (SoC=48.0%, 509.4 V)",
+      "marker": "*",
+      "color": "#C59B27",
+      "xytext": [
+        -165,
+        14
+      ]
+    }
+  ]
+}

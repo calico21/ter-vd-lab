@@ -1,0 +1,455 @@
+{
+  "chart_id": "cmp_kus_and_beta_margin_plate",
+  "vehicle_id": "comparison_ter26_vs_ter27",
+  "domain": "02_handling_ggv_ymd",
+  "subtopic": "yaw_moment_diagrams",
+  "plot_type": "panel_grid_2x2",
+  "title": "Understeer Gradient K_us(ay), Sideslip Beta Margin & Limit Stability: TeR26 vs TeR27",
+  "subtitle": "Programmed linear-to-limit understeer shaping, steer angle trim & sideslip containment",
+  "badge": "TeR26 (RWD 300kg) vs TeR27 (4WD 280kg)",
+  "evidence_level": "predicted_sim",
+  "source_model": "14-DOF Steady-State Cornering + AL-QP Trim",
+  "model_correlation_ref": "TeR26 K_us vs TeR27 Programmed K_us",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/manifest.json"
+  ],
+  "axes": {
+    "x_label": "|ay|",
+    "x_unit": "g",
+    "y_label": "K_us / beta",
+    "y_unit": "deg/g | deg"
+  },
+  "kpis": {
+    "kus_70_27_alqp": 0.38,
+    "ay_max_26_70": 1.35,
+    "ay_max_27_105": 2.41
+  },
+  "limits_and_thresholds": [],
+  "notes": "AL-QP programs mild, predictable understeer (K_us ~ 1.2 deg/g) up to 2.4 g while holding limit sideslip |beta| below passive levels.",
+  "panels": [
+    {
+      "panel_type": "line",
+      "title": "A: Understeer Gradient K_us vs |ay|",
+      "axes": {
+        "x_label": "Lateral Acceleration |ay|",
+        "x_unit": "g",
+        "y_label": "Understeer Gradient K_us",
+        "y_unit": "deg/g"
+      },
+      "series": [
+        {
+          "name": "TeR27 AL-QP 70 km/h",
+          "x": [
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0,
+            1.1,
+            1.2,
+            1.3,
+            1.4,
+            1.5,
+            1.6,
+            1.7,
+            1.8,
+            1.9,
+            2.0,
+            2.1
+          ],
+          "y": [
+            0.346,
+            0.346,
+            0.346,
+            0.346,
+            0.346,
+            0.346,
+            0.346,
+            0.346,
+            0.346,
+            0.35,
+            0.357,
+            0.366,
+            0.376,
+            0.387,
+            0.4,
+            0.412,
+            0.426,
+            0.441,
+            0.456,
+            0.471,
+            0.488
+          ],
+          "color": "#B8860B",
+          "linewidth": 2.4
+        },
+        {
+          "name": "TeR27 Passive 70 km/h",
+          "x": [
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0,
+            1.1,
+            1.2,
+            1.3,
+            1.4,
+            1.5,
+            1.6,
+            1.7,
+            1.8,
+            1.9,
+            2.0,
+            2.1
+          ],
+          "y": [
+            0.054,
+            0.054,
+            0.054,
+            0.054,
+            0.054,
+            0.054,
+            0.054,
+            0.054,
+            0.054,
+            0.054,
+            0.054,
+            0.052,
+            0.046,
+            0.037,
+            0.023,
+            0.006,
+            -0.015,
+            -0.039,
+            -0.068,
+            -0.1,
+            -0.136
+          ],
+          "color": "#111111",
+          "linestyle": "-.",
+          "linewidth": 1.9
+        },
+        {
+          "name": "TeR26 70 km/h",
+          "x": [
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            0.95,
+            1.0,
+            1.05,
+            1.1,
+            1.15,
+            1.2,
+            1.25,
+            1.3,
+            1.35
+          ],
+          "y": [
+            -0.424,
+            -0.377,
+            -0.309,
+            -0.275,
+            -0.264,
+            -0.271,
+            -0.295,
+            -0.335,
+            -0.38,
+            -0.429,
+            -0.483,
+            -0.531,
+            -0.583,
+            -0.644,
+            -0.714,
+            -0.798,
+            -0.891,
+            -0.989,
+            -1.092,
+            -1.203,
+            -1.316,
+            -1.427,
+            -1.5,
+            -1.5,
+            -1.5,
+            -1.5,
+            -1.5
+          ],
+          "color": "#3D3D3D",
+          "linestyle": "--",
+          "linewidth": 2.0
+        },
+        {
+          "name": "TeR26 105 km/h",
+          "x": [
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            0.95,
+            1.0,
+            1.05,
+            1.1,
+            1.15,
+            1.2,
+            1.25,
+            1.3,
+            1.35,
+            1.4,
+            1.45,
+            1.5,
+            1.55,
+            1.6,
+            1.65
+          ],
+          "y": [
+            -0.549,
+            -0.521,
+            -0.464,
+            -0.419,
+            -0.386,
+            -0.362,
+            -0.353,
+            -0.355,
+            -0.367,
+            -0.386,
+            -0.41,
+            -0.435,
+            -0.479,
+            -0.533,
+            -0.571,
+            -0.604,
+            -0.643,
+            -0.691,
+            -0.748,
+            -0.81,
+            -0.88,
+            -0.954,
+            -1.031,
+            -1.116,
+            -1.207,
+            -1.308,
+            -1.421,
+            -1.5,
+            -1.5,
+            -1.5,
+            -1.5,
+            -1.5,
+            -1.5
+          ],
+          "color": "#7A7A7A",
+          "linestyle": ":",
+          "linewidth": 1.7
+        }
+      ],
+      "limits_and_thresholds": [
+        {
+          "axis": "y",
+          "value": 0.0,
+          "label": "Neutral Steer (K_us=0)",
+          "color": "#B22222",
+          "linestyle": ":"
+        }
+      ],
+      "legend_loc": "lower left"
+    },
+    {
+      "panel_type": "line",
+      "title": "B: TeR27 Trim Steer Angle @ 1.2 g Across Speed",
+      "axes": {
+        "x_label": "Vehicle Speed",
+        "x_unit": "km/h",
+        "y_label": "Steer Angle delta_trim",
+        "y_unit": "deg"
+      },
+      "series": [
+        {
+          "name": "Passive 35/65",
+          "kind": "line",
+          "x": [
+            40.0,
+            70.0,
+            105.0
+          ],
+          "y": [
+            9.44,
+            3.03,
+            1.35
+          ],
+          "color": "#7A7A7A",
+          "linestyle": "--",
+          "marker": "s"
+        },
+        {
+          "name": "AL-QP Active TV",
+          "kind": "line",
+          "x": [
+            40.0,
+            70.0,
+            105.0
+          ],
+          "y": [
+            9.58,
+            3.26,
+            1.64
+          ],
+          "color": "#111111",
+          "linewidth": 2.2,
+          "marker": "o"
+        }
+      ],
+      "legend_loc": "upper left"
+    },
+    {
+      "panel_type": "line",
+      "title": "C: Limit Yaw Stability Index dCn/dbeta @ Peak ay",
+      "axes": {
+        "x_label": "Vehicle Speed",
+        "x_unit": "km/h",
+        "y_label": "Stability Index dCn/dbeta",
+        "y_unit": "1/deg"
+      },
+      "series": [
+        {
+          "name": "Passive Limit Stability",
+          "kind": "line",
+          "x": [
+            40.0,
+            70.0,
+            105.0
+          ],
+          "y": [
+            0.088,
+            0.1114,
+            0.1041
+          ],
+          "color": "#B22222",
+          "linestyle": "--",
+          "marker": "s"
+        },
+        {
+          "name": "AL-QP Limit Stability",
+          "kind": "line",
+          "x": [
+            40.0,
+            70.0,
+            105.0
+          ],
+          "y": [
+            0.1244,
+            0.1568,
+            0.1868
+          ],
+          "color": "#1E6B52",
+          "linewidth": 2.2,
+          "marker": "o"
+        }
+      ],
+      "limits_and_thresholds": [
+        {
+          "axis": "y",
+          "value": 0.0,
+          "label": "Stability Boundary",
+          "color": "#B22222",
+          "linestyle": "--"
+        }
+      ],
+      "legend_loc": "lower left"
+    },
+    {
+      "panel_type": "line",
+      "title": "D: Limit Trim Sideslip |beta_trim| vs Speed",
+      "axes": {
+        "x_label": "Vehicle Speed",
+        "x_unit": "km/h",
+        "y_label": "Limit |beta_trim|",
+        "y_unit": "deg"
+      },
+      "series": [
+        {
+          "name": "Passive Limit |beta|",
+          "kind": "line",
+          "x": [
+            40.0,
+            70.0,
+            105.0
+          ],
+          "y": [
+            1.0,
+            4.0,
+            8.0
+          ],
+          "color": "#7A7A7A",
+          "linestyle": "--",
+          "marker": "s"
+        },
+        {
+          "name": "AL-QP Limit |beta|",
+          "kind": "line",
+          "x": [
+            40.0,
+            70.0,
+            105.0
+          ],
+          "y": [
+            1.0,
+            3.0,
+            4.0
+          ],
+          "color": "#8C6200",
+          "linewidth": 2.2,
+          "marker": "o"
+        }
+      ],
+      "legend_loc": "upper right"
+    }
+  ],
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  },
+  "figsize": [
+    15.4,
+    9.8
+  ]
+}

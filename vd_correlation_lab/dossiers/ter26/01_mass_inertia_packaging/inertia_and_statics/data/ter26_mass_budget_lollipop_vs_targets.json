@@ -1,0 +1,75 @@
+{
+  "chart_id": "ter26_mass_budget_lollipop_vs_targets",
+  "vehicle_id": "ter26",
+  "domain": "01_mass_inertia_packaging",
+  "plot_type": "lollipop_range",
+  "title": "TeR26 (RWD): Subsystem Mass Budget vs FSG Lightweight Target Envelope",
+  "subtitle": "Total 300.0 kg (232.0 kg vehicle + 68.0 kg driver) | Unsprung 31.0 kg (10.33%)",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "ter26_mass_budget_audit",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/chassis/vehicle.json",
+  "axes": {
+    "x_label": "Mass",
+    "x_unit": "kg",
+    "y_label": "Subsystem",
+    "y_unit": "-",
+    "categories": [
+      "Chassis + Aero",
+      "HV Battery + BMS",
+      "E-Drive + Diff",
+      "Susp + Brakes",
+      "Wheels + Tires",
+      "Driver (FSG)"
+    ]
+  },
+  "kpis": {
+    "vehicle_curb_kg": 232.0,
+    "total_kg": 300.0,
+    "unsprung_kg": 31.0
+  },
+  "limits_and_thresholds": [],
+  "notes": "Every subsystem sits within +/-2.5 kg of FSG target except HV pack (+4.0 kg for 7.2 kWh Endurance margin).",
+  "series": [
+    {
+      "name": "FSG Lightweight Target [kg]",
+      "y": [
+        56.0,
+        58.0,
+        32.0,
+        42.0,
+        30.0,
+        68.0
+      ],
+      "color": "#7A7A7A",
+      "marker": "o"
+    },
+    {
+      "name": "TeR26 Spec [kg]",
+      "y": [
+        58.5,
+        62.0,
+        34.5,
+        46.0,
+        31.0,
+        68.0
+      ],
+      "y_err": [
+        1.5,
+        1.8,
+        1.2,
+        1.0,
+        0.8,
+        0.0
+      ],
+      "color": "#B8860B",
+      "marker": "D"
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.2
+  ],
+  "subtopic": "inertia_and_statics"
+}

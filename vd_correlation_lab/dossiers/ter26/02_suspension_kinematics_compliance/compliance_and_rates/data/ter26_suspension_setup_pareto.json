@@ -1,0 +1,160 @@
+{
+  "chart_id": "ter26_suspension_setup_pareto",
+  "vehicle_id": "ter26",
+  "domain": "02_suspension_kinematics_compliance",
+  "plot_type": "parallel_coordinates",
+  "cmap": "cividis",
+  "title": "TeR26 (RWD): Suspension Spring & ARB Multi-Objective Setup Trade Study",
+  "subtitle": "Baseline TeR26 (kF=44, kR=53 N/mm) balances 43.1% LLTD and 0.57 deg/g roll",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "TeRSuspensionV2.SetupTradeStudy",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/suspension/springs_dampers.json",
+  "axes": {
+    "x_label": "Suspension Setup Parameter",
+    "x_unit": "-",
+    "y_label": "Normalized Range",
+    "y_unit": "-",
+    "z_label": "Roll Gradient",
+    "z_unit": "deg/g",
+    "categories": [
+      "k_spring_F [N/mm]",
+      "k_spring_R [N/mm]",
+      "ARB_F [N/mm]",
+      "LLTD_F [%]",
+      "Roll Grad [deg/g]",
+      "f_ride_F [Hz]",
+      "f_ride_R [Hz]"
+    ],
+    "bounds": [
+      [
+        40.0,
+        85.0
+      ],
+      [
+        45.0,
+        85.0
+      ],
+      [
+        5.0,
+        26.0
+      ],
+      [
+        42.0,
+        52.0
+      ],
+      [
+        0.6,
+        1.8
+      ],
+      [
+        2.4,
+        3.8
+      ],
+      [
+        2.4,
+        3.8
+      ]
+    ]
+  },
+  "kpis": {
+    "baseline_kF_Nmm": 44.0,
+    "baseline_kR_Nmm": 53.0,
+    "lltd_front_pct": 43.1,
+    "roll_grad_deg_g": 0.57
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "kF=45/kR=48",
+      "y": [
+        45.0,
+        48.0,
+        8.0,
+        45.79,
+        0.6,
+        3.06,
+        2.99
+      ],
+      "objective": 0.6,
+      "highlight": false
+    },
+    {
+      "name": "kF=52/kR=56",
+      "y": [
+        52.0,
+        56.0,
+        10.0,
+        45.69,
+        0.54,
+        3.2,
+        3.16
+      ],
+      "objective": 0.54,
+      "highlight": false
+    },
+    {
+      "name": "TeR26 Spec (kF=44/kR=53)",
+      "y": [
+        44.0,
+        53.0,
+        8.1,
+        43.1,
+        0.57,
+        3.03,
+        3.1
+      ],
+      "objective": 0.57,
+      "highlight": true
+    },
+    {
+      "name": "kF=65/kR=68",
+      "y": [
+        65.0,
+        68.0,
+        16.0,
+        46.31,
+        0.47,
+        3.43,
+        3.37
+      ],
+      "objective": 0.47,
+      "highlight": false
+    },
+    {
+      "name": "kF=72/kR=75",
+      "y": [
+        72.0,
+        75.0,
+        20.0,
+        46.53,
+        0.44,
+        3.53,
+        3.48
+      ],
+      "objective": 0.44,
+      "highlight": false
+    },
+    {
+      "name": "kF=80/kR=82",
+      "y": [
+        80.0,
+        82.0,
+        24.0,
+        46.75,
+        0.42,
+        3.63,
+        3.58
+      ],
+      "objective": 0.42,
+      "highlight": false
+    }
+  ],
+  "notes": "TeR26 baseline sits at the knee of the roll-gradient vs ride-frequency trade-off, avoiding excessive wheel-load variation over ISO-8608 Class B bumps.",
+  "figsize": [
+    14.6,
+    7.2
+  ],
+  "subtopic": "compliance_and_rates"
+}

@@ -1,0 +1,70 @@
+{
+  "compound": "Hoosier 16.0x7.5-10 R20",
+  "tire_id": "hoosier_16x75_10_r20",
+  "ttc_round": 9,
+  "total_chart_pairs": 25,
+  "subtopic_counts": {
+    "01_pure_slip_and_stiffness": 5,
+    "02_combined_slip_and_camber": 5,
+    "03_aligning_and_overturning": 5,
+    "04_transient_relaxation_bode": 5,
+    "05_thermal_pressure_passivity": 5
+  },
+  "ttc_validation": {
+    "n_samples": 52154,
+    "legacy_v1": {
+      "fy_rmse_n": 97.107,
+      "fy_r2": 0.9959,
+      "mz_rmse_nm": 8.068,
+      "mz_r2": 0.92206,
+      "mx_rmse_nm": 22.794
+    },
+    "universal_v2": {
+      "fy_rmse_n": 70.892,
+      "fy_r2": 0.99781,
+      "mz_rmse_nm": 7.444,
+      "mz_r2": 0.93366,
+      "mx_rmse_nm": 22.75
+    }
+  },
+  "passivity_audit": {
+    "grid_points": 8405,
+    "satisfied_points": 8405,
+    "satisfaction_pct": 100.0,
+    "max_violation_w": 0.0
+  },
+  "peak_fy_800n": 1995.862,
+  "peak_fx_800n": 1663.717,
+  "peak_mz_800n": 34.975,
+  "c_alpha_800n_deg": 488.658,
+  "sigma_alpha_800n_m": 0.2799,
+  "t_opt_c": 55.0,
+  "p0_kpa": 83.0,
+  "charts": [
+    "r20_pure_01_calspan_pinn_vs_mf62_plate",
+    "r20_pure_02_load_sweep_fy_fx_plate",
+    "r20_pure_03_pressure_sweep_plate",
+    "r20_pure_04_ttc_density_kde",
+    "r20_pure_05_stiffness_curvature_trade",
+    "r20_comb_01_pinn_residual_plate",
+    "r20_comb_02_friction_ellipse_camber_plate",
+    "r20_comb_03_utilization_contours_plate",
+    "r20_comb_04_polar_anisotropy_rose",
+    "r20_comb_05_camber_load_sensitivity",
+    "r20_align_01_pneumatic_trail_mz_plate",
+    "r20_align_02_overturning_camber_plate",
+    "r20_align_03_mz_warning_lead_contour",
+    "r20_align_04_footprint_geometry_plate",
+    "r20_align_05_mz_ttc_uncertainty_violin",
+    "r20_trans_01_relaxation_length_plate",
+    "r20_trans_02_step_steer_response_plate",
+    "r20_trans_03_bode_lag_bandwidth",
+    "r20_trans_04_phase_lag_speed_load",
+    "r20_trans_05_slalom_frequency_sweep_plate",
+    "r20_therm_01_autocross_warmup_plate",
+    "r20_therm_02_thermal_pressure_bell_plate",
+    "r20_therm_03_passivity_audit_plate",
+    "r20_therm_04_cold_vs_warm_stint",
+    "r20_therm_05_pressure_build_sensitivity"
+  ]
+}

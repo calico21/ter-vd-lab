@@ -1,0 +1,70 @@
+{
+  "chart_id": "ter27_autocross_endurance_energy_bars",
+  "vehicle_id": "ter27",
+  "domain": "06_powertrain_energy_thermal",
+  "plot_type": "waterfall_cascade",
+  "title": "TeR27: 22 km Endurance Energy Accounting Cascade (Gross Mech -> Losses -> Regen -> Net Draw)",
+  "subtitle": "Gross Mech (3.980 kWh) + Electrothermal Losses (0.923 kWh) - Regen (1.517 kWh) = 3.3855 kWh",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "electrothermal_loss_accounting",
+  "model_correlation_ref": "results/03_torque_vectoring_and_4wd_control/FMEA_FAULT_INJECTION_AUDIT_TER27.json",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/powertrain/drivetrain.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/powertrain/ecu_control.json"
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "22 km Endurance Energy Closure Step",
+    "x_unit": "-",
+    "y_label": "Cumulative Stint Energy",
+    "y_unit": "kWh",
+    "categories": [
+      "Gross Wheel\nMech Energy",
+      "+Motor Cu &\nIron Losses",
+      "+Inv, Gear &\nBatt Losses",
+      "-Regen HV\nRecovered",
+      "Net Battery\nHV Draw"
+    ]
+  },
+  "kpis": {
+    "autocross_net_kwh": 0.2244,
+    "endurance_net_kwh": 3.3855,
+    "endurance_budget_kwh": 3.5,
+    "endurance_regen_kwh": 1.5168,
+    "endurance_losses_kwh": 0.923
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Endurance Net Energy Gate (3.50 kWh)",
+      "axis": "y",
+      "value": 3.5,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "series": [
+    {
+      "name": "22 km Endurance Energy Bridge [kWh]",
+      "kind": "bar",
+      "y": [
+        3.98,
+        0.512,
+        0.41,
+        -1.517,
+        3.3855
+      ],
+      "step_types": [
+        "total",
+        "pos",
+        "pos",
+        "neg",
+        "total"
+      ]
+    }
+  ],
+  "notes": "22 km Endurance net consumption (3.3855 kWh) passes the 3.50 kWh operational gate thanks to 1.517 kWh regen recovery."
+}

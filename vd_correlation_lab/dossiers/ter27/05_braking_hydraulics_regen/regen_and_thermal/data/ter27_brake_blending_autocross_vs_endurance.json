@@ -1,0 +1,55 @@
+{
+  "chart_id": "ter27_brake_blending_autocross_vs_endurance",
+  "vehicle_id": "ter27",
+  "domain": "05_braking_hydraulics_regen",
+  "plot_type": "waterfall_cascade",
+  "title": "TeR27: Autocross 1-Lap Braking Energy & Hydraulic Heat Rejection Waterfall (73.3% Regen)",
+  "subtitle": "Total Braking = 856.8 kJ -> -25 kW Regen = -628.4 kJ -> Net Hydraulic Heat = 228.4 kJ",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "brake_autocross_energy_blending",
+  "model_correlation_ref": "results/06_master_vehicle_closure/BRAKE_SYSTEM_BLENDING_AUDIT_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/brakes/brakes.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Braking Energy Stage (Autocross 1-Lap)",
+    "x_unit": "-",
+    "y_label": "Cumulative Energy",
+    "y_unit": "kJ",
+    "categories": [
+      "Total Kinetic\nBraking Demand",
+      "Front Axle\nRegen (-12.5 kW)",
+      "Rear Axle\nRegen (-12.5 kW)",
+      "Net Hydraulic\nDisc Heat Load"
+    ]
+  },
+  "kpis": {
+    "autocross_total_kj": 856.77,
+    "autocross_regen_kj": 628.37,
+    "autocross_regen_share_pct": 73.34,
+    "autocross_hyd_heat_kj": 228.4
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "Autocross Braking Energy [kJ]",
+      "kind": "bar",
+      "y": [
+        856.8,
+        -326.8,
+        -301.6,
+        228.4
+      ],
+      "step_types": [
+        "total",
+        "neg",
+        "neg",
+        "total"
+      ]
+    }
+  ],
+  "notes": "Even on max-attack Autocross laps, -25 kW 4WD regen absorbs 73.34% of braking energy, cutting peak front rotor temp from 132.7 C to 64.5 C."
+}

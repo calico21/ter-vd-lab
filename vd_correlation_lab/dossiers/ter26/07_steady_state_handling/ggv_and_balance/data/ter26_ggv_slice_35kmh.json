@@ -1,0 +1,472 @@
+{
+  "chart_id": "ter26_ggv_slice_35kmh",
+  "vehicle_id": "ter26",
+  "domain": "07_steady_state_handling",
+  "plot_type": "panel_grid_2x2",
+  "title": "TeR26 (RWD): GGV Speed-Slice Envelope & Axle Utilization at 35 km/h",
+  "subtitle": "Peak ay=1.49 g | Peak accel=0.74 g | Peak brake=2.00 g",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "ggv_extractor + 4w_mf62_pinn",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+  "axes": {
+    "x_label": "Lateral Accel ay",
+    "x_unit": "g",
+    "y_label": "Longitudinal Accel ax",
+    "y_unit": "g"
+  },
+  "kpis": {
+    "v_kmh": 35,
+    "ay_max_g": 1.49,
+    "ax_drive_g": 0.737,
+    "ax_brake_g": -2.001
+  },
+  "limits_and_thresholds": [],
+  "notes": "At 35 km/h, RWD traction limits drive ax at low speed while 80 kW FSG power cap governs high-speed acceleration.",
+  "panels": [
+    {
+      "title": "A: Friction Ellipse g-g Envelope at 35 km/h",
+      "axes": {
+        "x_label": "Lateral Accel ay",
+        "x_unit": "g",
+        "y_label": "Longitudinal Accel ax",
+        "y_unit": "g",
+        "equal_aspect": true
+      },
+      "series": [
+        {
+          "name": "FSG g-g Boundary (35 km/h)",
+          "kind": "polygon",
+          "x": [
+            0.0,
+            0.522,
+            0.969,
+            1.267,
+            1.43,
+            1.49,
+            1.49,
+            1.43,
+            1.267,
+            0.969,
+            0.522,
+            0.0,
+            -0.0,
+            -0.522,
+            -0.969,
+            -1.267,
+            -1.43,
+            -1.49,
+            -1.49,
+            -1.43,
+            -1.267,
+            -0.969,
+            -0.522,
+            -0.0,
+            0.0
+          ],
+          "y": [
+            0.737,
+            0.737,
+            0.737,
+            0.601,
+            0.305,
+            0.015,
+            -0.464,
+            -0.582,
+            -1.069,
+            -1.528,
+            -1.877,
+            -2.001,
+            -2.001,
+            -1.877,
+            -1.528,
+            -1.069,
+            -0.582,
+            -0.464,
+            0.015,
+            0.305,
+            0.601,
+            0.737,
+            0.737,
+            0.737,
+            0.737
+          ],
+          "color": "#111111",
+          "linewidth": 2.3
+        },
+        {
+          "name": "Cold-Tire g-g Reference",
+          "kind": "polygon",
+          "x": [
+            0.0,
+            0.584,
+            1.085,
+            1.419,
+            1.602,
+            1.669,
+            1.669,
+            1.602,
+            1.419,
+            1.085,
+            0.584,
+            0.0,
+            -0.0,
+            -0.584,
+            -1.085,
+            -1.419,
+            -1.602,
+            -1.669,
+            -1.669,
+            -1.602,
+            -1.419,
+            -1.085,
+            -0.584,
+            -0.0,
+            0.0
+          ],
+          "y": [
+            0.773,
+            0.773,
+            0.773,
+            0.631,
+            0.32,
+            0.016,
+            -0.487,
+            -0.612,
+            -1.122,
+            -1.605,
+            -1.971,
+            -2.101,
+            -2.101,
+            -1.971,
+            -1.605,
+            -1.122,
+            -0.612,
+            -0.487,
+            0.016,
+            0.32,
+            0.631,
+            0.773,
+            0.773,
+            0.773,
+            0.773
+          ],
+          "color": "#B8860B",
+          "linestyle": "--",
+          "linewidth": 1.6
+        }
+      ],
+      "limits_and_thresholds": [
+        {
+          "label": "1.7 g High-G Circle",
+          "axis": "circle",
+          "value": 1.7,
+          "color": "#B22222",
+          "linestyle": ":"
+        }
+      ],
+      "legend_loc": "lower right"
+    },
+    {
+      "title": "B: Drive & Braking Capability vs Lateral G",
+      "axes": {
+        "x_label": "Lateral Accel |ay|",
+        "x_unit": "g",
+        "y_label": "Longitudinal Accel ax",
+        "y_unit": "g"
+      },
+      "series": [
+        {
+          "name": "RWD Drive Limit ax_max [g]",
+          "kind": "line",
+          "x": [
+            0.0,
+            0.522,
+            0.969,
+            1.267,
+            1.43,
+            1.49
+          ],
+          "y": [
+            0.737,
+            0.737,
+            0.737,
+            0.601,
+            0.305,
+            0.015
+          ],
+          "color": "#B8860B",
+          "marker": "o",
+          "linewidth": 2.2
+        },
+        {
+          "name": "4-Wheel Brake Limit ax_min [g]",
+          "kind": "line",
+          "x": [
+            0.0,
+            0.522,
+            0.969,
+            1.267,
+            1.43,
+            1.49
+          ],
+          "y": [
+            -2.001,
+            -1.877,
+            -1.528,
+            -1.069,
+            -0.582,
+            -0.464
+          ],
+          "color": "#111111",
+          "marker": "s",
+          "linewidth": 2.2
+        }
+      ],
+      "limits_and_thresholds": [
+        {
+          "label": "ax=0",
+          "axis": "y",
+          "value": 0.0,
+          "color": "#B22222",
+          "linestyle": ":"
+        }
+      ],
+      "legend_loc": "lower left"
+    },
+    {
+      "title": "C: Axle Lateral Saturation Ratio (Fy / Fy_peak)",
+      "axes": {
+        "x_label": "Lateral Accel |ay|",
+        "x_unit": "g",
+        "y_label": "Saturation Ratio",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "Front Axle Sat",
+          "kind": "line",
+          "x": [
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            0.95,
+            1.0,
+            1.05,
+            1.1,
+            1.15,
+            1.2,
+            1.25,
+            1.3,
+            1.35,
+            1.4,
+            1.45
+          ],
+          "y": [
+            0.033,
+            0.067,
+            0.1,
+            0.133,
+            0.166,
+            0.2,
+            0.233,
+            0.266,
+            0.299,
+            0.333,
+            0.366,
+            0.4,
+            0.433,
+            0.466,
+            0.5,
+            0.533,
+            0.567,
+            0.601,
+            0.634,
+            0.668,
+            0.702,
+            0.736,
+            0.77,
+            0.804,
+            0.838,
+            0.872,
+            0.906,
+            0.941,
+            0.975
+          ],
+          "color": "#111111",
+          "linewidth": 2.2
+        },
+        {
+          "name": "Rear Axle Sat",
+          "kind": "line",
+          "x": [
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            0.95,
+            1.0,
+            1.05,
+            1.1,
+            1.15,
+            1.2,
+            1.25,
+            1.3,
+            1.35,
+            1.4,
+            1.45
+          ],
+          "y": [
+            0.034,
+            0.067,
+            0.101,
+            0.135,
+            0.168,
+            0.202,
+            0.235,
+            0.269,
+            0.302,
+            0.336,
+            0.37,
+            0.403,
+            0.437,
+            0.47,
+            0.504,
+            0.538,
+            0.572,
+            0.605,
+            0.639,
+            0.673,
+            0.707,
+            0.741,
+            0.775,
+            0.808,
+            0.842,
+            0.876,
+            0.909,
+            0.943,
+            0.977
+          ],
+          "color": "#B8860B",
+          "linestyle": "--",
+          "linewidth": 2.2
+        }
+      ],
+      "limits_and_thresholds": [
+        {
+          "label": "95% Limit",
+          "axis": "y",
+          "value": 0.95,
+          "color": "#B22222",
+          "linestyle": "--"
+        }
+      ],
+      "legend_loc": "upper left"
+    },
+    {
+      "title": "D: Powertrain & Regen Envelope vs Lateral G",
+      "axes": {
+        "x_label": "Lateral Accel |ay|",
+        "x_unit": "g",
+        "y_label": "DC Power",
+        "y_unit": "kW"
+      },
+      "series": [
+        {
+          "name": "Traction Power P_acc [kW]",
+          "kind": "line",
+          "x": [
+            0.0,
+            0.522,
+            0.969,
+            1.267,
+            1.43,
+            1.49
+          ],
+          "y": [
+            23.77,
+            23.77,
+            23.77,
+            19.57,
+            10.4,
+            0.0
+          ],
+          "color": "#1E6B52",
+          "marker": "o",
+          "linewidth": 2.2
+        },
+        {
+          "name": "Regen Power P_brk [kW]",
+          "kind": "line",
+          "x": [
+            0.0,
+            0.522,
+            0.969,
+            1.267,
+            1.43,
+            1.49
+          ],
+          "y": [
+            -22.0,
+            -22.0,
+            -19.83,
+            -13.75,
+            -7.31,
+            -5.74
+          ],
+          "color": "#3D3D3D",
+          "marker": "s",
+          "linewidth": 2.0
+        }
+      ],
+      "limits_and_thresholds": [
+        {
+          "label": "80 kW FSG Limit",
+          "axis": "y",
+          "value": 80.0,
+          "color": "#B22222",
+          "linestyle": "--"
+        }
+      ],
+      "legend_loc": "upper right"
+    }
+  ],
+  "figsize": [
+    15.4,
+    9.8
+  ],
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  }
+}

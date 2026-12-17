@@ -1,0 +1,18 @@
+{
+  "vehicle_id": "ter_template_draft",
+  "display_name": "TeR Template (Draft)",
+  "mass": 280.0,
+  "sprung_mass": 230.0,
+  "unsprung_mass": 12.5,
+  "wheelbase": 1.55,
+  "track_front": 1.2,
+  "track_rear": 1.2,
+  "cg_height": 0.28,
+  "front_weight_distribution": 0.45,
+  "inertia": {
+    "ixx": 14.0,
+    "iyy": 78.0,
+    "izz": 75.0,
+    "ixz": -5.0
+  }
+}

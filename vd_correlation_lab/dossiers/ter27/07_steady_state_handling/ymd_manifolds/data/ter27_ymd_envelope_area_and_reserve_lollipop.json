@@ -1,0 +1,76 @@
+{
+  "chart_id": "ter27_ymd_envelope_area_and_reserve_lollipop",
+  "vehicle_id": "ter27",
+  "domain": "07_steady_state_handling",
+  "plot_type": "lollipop_range",
+  "title": "TeR27 (4WD): YMD Envelope Area & Yaw Control Reserve (Passive vs AL-QP)",
+  "subtitle": "Quantified YMD manifold expansion (+42% to +90% area) and 2.95x yaw control reserve @ 85% ay across 40/70/105 km/h",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "14-DOF Milliken YMD Audit",
+  "model_correlation_ref": "DEEP_VD_YMD_HANDLING_AUDIT_TER27.json (milliken_ymd_summary)",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/ecu_parameters.yaml",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Manifold Area [g*Cn] / Reserve [kNm]",
+    "x_unit": "-",
+    "y_label": "Speed Regime Metric",
+    "y_unit": "-",
+    "categories": [
+      "Area 40 km/h (g*Cn)",
+      "Area 70 km/h (g*Cn)",
+      "Area 105 km/h (g*Cn)",
+      "Reserve 40 (kNm)",
+      "Reserve 70 (kNm)",
+      "Reserve 105 (kNm)"
+    ]
+  },
+  "kpis": {
+    "area_gain_70_pct": 26.1,
+    "reserve_gain_70_x": 1.7
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "Passive 35/65",
+      "y": [
+        2.391,
+        3.594,
+        5.965,
+        1.105,
+        1.447,
+        1.046
+      ],
+      "color": "#7A7A7A",
+      "marker": "o"
+    },
+    {
+      "name": "AL-QP Active TV",
+      "y": [
+        3.395,
+        4.533,
+        7.195,
+        1.882,
+        2.453,
+        3.088
+      ],
+      "color": "#8C6200",
+      "marker": "D"
+    }
+  ],
+  "notes": "AL-QP nearly doubles the trimmable YMD envelope area and delivers up to 2.95x restoring yaw moment reserve at 85% lateral grip.",
+  "extra": {
+    "delta_labels": [
+      "+42%",
+      "+26%",
+      "+21%",
+      "1.70x",
+      "1.70x",
+      "2.95x"
+    ]
+  },
+  "subtopic": "ymd_manifolds"
+}

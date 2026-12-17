@@ -1,0 +1,104 @@
+{
+  "chart_id": "cmp_overall_capability_radar",
+  "vehicle_id": "comparison_ter26_vs_ter27",
+  "domain": "01_architecture_mass_aero",
+  "subtopic": "global_synthesis",
+  "plot_type": "radar_bar",
+  "title": "10-Axis Vehicle Capability Spider & Raw Breakdown: TeR26 vs TeR27",
+  "subtitle": "Normalized capability polygon (0-1 scale) paired with per-axis engineering values",
+  "badge": "TeR26 (RWD 300kg) vs TeR27 (4WD 280kg)",
+  "evidence_level": "predicted_sim",
+  "source_model": "Multi-Domain Dossier KPI Synthesis",
+  "model_correlation_ref": "TeR26 RWD vs TeR27 4WD In-Hub",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/manifest.json"
+  ],
+  "axes": {
+    "x_label": "Normalized Capability Index",
+    "x_unit": "-",
+    "y_label": "Capability Axis",
+    "y_unit": "-",
+    "categories": [
+      "Mass\nEfficiency",
+      "Aero\nDownforce",
+      "Aero\nL/D",
+      "Peak\nLateral g",
+      "Launch\nTraction",
+      "Braking\nDecel",
+      "Regen\nRecovery",
+      "Yaw\nAuthority",
+      "Endurance\nEfficiency",
+      "FSG\nScore"
+    ]
+  },
+  "kpis": {
+    "ter26_mean_idx": 0.711,
+    "ter27_mean_idx": 0.923,
+    "yaw_auth_ratio": "4.67x"
+  },
+  "limits_and_thresholds": [],
+  "notes": "TeR27 expands the capability polygon on 9 of 10 axes (especially yaw authority 4.7x and launch traction +86%), sacrificing only high-speed L/D efficiency.",
+  "series": [
+    {
+      "name": "TeR26 (RWD 300 kg)",
+      "y": [
+        0.78,
+        0.76,
+        0.95,
+        0.68,
+        0.51,
+        0.85,
+        0.8,
+        0.21,
+        0.84,
+        0.73
+      ],
+      "raw_values": [
+        300.0,
+        4.09,
+        3.96,
+        1.74,
+        0.76,
+        2.28,
+        22.0,
+        120.0,
+        84.06,
+        440.33
+      ],
+      "color": "#3D3D3D"
+    },
+    {
+      "name": "TeR27 (4WD 280 kg)",
+      "y": [
+        0.92,
+        0.94,
+        0.75,
+        0.96,
+        0.95,
+        0.95,
+        0.94,
+        0.96,
+        0.94,
+        0.92
+      ],
+      "raw_values": [
+        280.0,
+        4.68,
+        3.12,
+        2.49,
+        1.41,
+        2.52,
+        25.0,
+        560.0,
+        93.56,
+        549.32
+      ],
+      "color": "#B8860B"
+    }
+  ],
+  "figsize": [
+    15.4,
+    7.6
+  ]
+}

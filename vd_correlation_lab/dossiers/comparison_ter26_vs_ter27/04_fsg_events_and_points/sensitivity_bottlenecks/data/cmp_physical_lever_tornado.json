@@ -1,0 +1,62 @@
+{
+  "chart_id": "cmp_physical_lever_tornado",
+  "vehicle_id": "comparison_ter26_vs_ter27",
+  "domain": "04_fsg_events_and_points",
+  "subtopic": "sensitivity_bottlenecks",
+  "plot_type": "tornado_sensitivity",
+  "title": "Physical Architecture Lever Tornado: Unsprung (-36.57) vs 4WD/Aero (+145.56 gross pts)",
+  "subtitle": "Causal FSG dynamic points attribution from TeR26 RWD (440.33) to TeR27 4WD In-Hub (549.32 pts)",
+  "badge": "TeR26 (RWD 300kg) vs TeR27 (4WD 280kg)",
+  "evidence_level": "predicted_sim",
+  "source_model": "Counterfactual 4WD vs RWD & Unsprung Mass Attribution",
+  "model_correlation_ref": "TeR27 4WD vs RWD Tradeoff Analysis",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/manifest.json"
+  ],
+  "axes": {
+    "x_label": "FSG Dynamic Points Contribution",
+    "x_unit": "pts",
+    "y_label": "Physical Architecture Lever",
+    "y_unit": "-",
+    "categories": [
+      "4WD Traction & AL-QP",
+      "4WD -25 kW Regen & Efficiency",
+      "-20 kg Total Mass Reduction",
+      "+14.5% Aero Downforce ClA",
+      "+23 kg In-Hub Unsprung Mass"
+    ]
+  },
+  "kpis": {
+    "gross_gain_pts": "+145.56",
+    "unsprung_penalty_pts": -36.57,
+    "net_gain_pts": "+108.99"
+  },
+  "limits_and_thresholds": [
+    {
+      "axis": "x",
+      "value": 0.0,
+      "label": "Zero Net Points",
+      "color": "#B22222",
+      "linestyle": "-"
+    }
+  ],
+  "notes": "Gross +145.56 pts from 4WD traction, regen, mass & aero outweigh the -36.57 pt in-hub unsprung penalty for +108.99 net pts.",
+  "series": [
+    {
+      "name": "FSG Points Delta [pts]",
+      "y": [
+        92.4,
+        17.8,
+        18.2,
+        17.16,
+        -36.57
+      ],
+      "color": "#B8860B"
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.2
+  ]
+}

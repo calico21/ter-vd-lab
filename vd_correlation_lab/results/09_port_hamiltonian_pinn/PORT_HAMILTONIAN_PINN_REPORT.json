@@ -1,0 +1,223 @@
+{
+  "schema_version": "ter_port_hamiltonian_pinn_report_v1",
+  "vehicle_targets": [
+    "ter26_rwd",
+    "ter27_4wd_280kg"
+  ],
+  "hamiltonian_grad_ad_vs_fd": {
+    "ter27_4wd_rel_err": 7.810717889907979e-11,
+    "ter26_rwd_rel_err": 1.9833787031851733e-11,
+    "threshold_lt_1e10": true
+  },
+  "experiment1_ter26_calib_and_blind": {
+    "blind_window_steps": 3500,
+    "train_stats": {
+      "ph_mse_before": 12632.830995302773,
+      "ph_mse_after": 6675.335071020547,
+      "ph_nit": 140,
+      "bb_mse_before": 12632.830995302773,
+      "bb_mse_after": 2014.5419302497846
+    },
+    "tier5_base": {
+      "wz_rads": {
+        "n": 2677,
+        "pearson_r": 0.96264,
+        "r2": 0.92481,
+        "rmse": 0.23871
+      },
+      "ay_cg_ms2": {
+        "n": 2677,
+        "pearson_r": 0.89819,
+        "r2": 0.79188,
+        "rmse": 3.2159
+      },
+      "ax_cg_ms2": {
+        "n": 2677,
+        "pearson_r": 0.9393,
+        "r2": 0.80988,
+        "rmse": 1.29068
+      }
+    },
+    "ph_physics_only": {
+      "wz_rads": {
+        "n": 2677,
+        "pearson_r": 0.96348,
+        "r2": 0.91659,
+        "rmse": 0.25143
+      },
+      "ay_cg_ms2": {
+        "n": 2677,
+        "pearson_r": 0.9063,
+        "r2": 0.82112,
+        "rmse": 2.98145
+      },
+      "ax_cg_ms2": {
+        "n": 2677,
+        "pearson_r": 0.95497,
+        "r2": 0.62494,
+        "rmse": 1.81282
+      },
+      "passivity_audit": {
+        "n_steps": 3500,
+        "all_passed": true,
+        "max_skew_frob_err": 0.0,
+        "min_lambda_min_R": -1.3733001956428686e-13,
+        "min_lambda_min_R_dynamic": 8.33331428583619e-05,
+        "max_lambda_max_R": 289.3901787577647,
+        "max_power_balance_residual": 9.276845958083868e-11,
+        "max_passivity_excess_w": -2022.1996730290523,
+        "spurious_energy_ode_j": 0.0,
+        "spurious_energy_num_j": 0.0
+      }
+    },
+    "ter_ph_pinn": {
+      "wz_rads": {
+        "n": 2677,
+        "pearson_r": 0.96205,
+        "r2": 0.91581,
+        "rmse": 0.2526
+      },
+      "ay_cg_ms2": {
+        "n": 2677,
+        "pearson_r": 0.90445,
+        "r2": 0.81692,
+        "rmse": 3.01622
+      },
+      "ax_cg_ms2": {
+        "n": 2677,
+        "pearson_r": 0.92741,
+        "r2": 0.48705,
+        "rmse": 2.12003
+      },
+      "passivity_audit": {
+        "n_steps": 3500,
+        "all_passed": true,
+        "max_skew_frob_err": 0.0,
+        "min_lambda_min_R": -1.289733975857293e-13,
+        "min_lambda_min_R_dynamic": 8.333317360816259e-05,
+        "max_lambda_max_R": 291.65418612095533,
+        "max_power_balance_residual": 1.509761204943061e-10,
+        "max_passivity_excess_w": -2076.6528388441366,
+        "spurious_energy_ode_j": 0.0,
+        "spurious_energy_num_j": 0.0
+      }
+    },
+    "unconstrained_blackbox_mlp": {
+      "wz_rads": {
+        "n": 2677,
+        "pearson_r": 0.93963,
+        "r2": 0.82417,
+        "rmse": 0.36503
+      },
+      "ay_cg_ms2": {
+        "n": 2677,
+        "pearson_r": 0.78851,
+        "r2": 0.62078,
+        "rmse": 4.34103
+      },
+      "ax_cg_ms2": {
+        "n": 2677,
+        "pearson_r": 0.9539,
+        "r2": 0.6392,
+        "rmse": 1.77802
+      }
+    }
+  },
+  "experiment2_lyapunov_lasalle_u0": {
+    "v0_kmh": 105.0,
+    "beta0_deg": 14.0,
+    "wz0_rads": 1.8,
+    "horizon_s": 15.0,
+    "ph_pinn": {
+      "H_init_j": 154282.5,
+      "H_final_j": 14782.713,
+      "decay_pct": 90.418,
+      "max_dH_dt_w": -209.53859522778657,
+      "strictly_monotonic_nonincreasing": true,
+      "grad_norm_init": 13347.556,
+      "grad_norm_final": 410.1,
+      "final_vx_ms": -0.191,
+      "final_wz_rads": -0.0003,
+      "passivity_audit": {
+        "n_steps": 1500,
+        "all_passed": true,
+        "max_skew_frob_err": 0.0,
+        "min_lambda_min_R": -3.0278192883039543e-13,
+        "min_lambda_min_R_dynamic": 8.333314290445328e-05,
+        "max_lambda_max_R": 551.3380840798576,
+        "max_power_balance_residual": 2.7284841053187847e-10,
+        "max_passivity_excess_w": -209.48185865830254,
+        "spurious_energy_ode_j": 0.0,
+        "spurious_energy_num_j": 0.0
+      }
+    },
+    "unconstrained_blackbox": {
+      "H_init_j": 154282.5,
+      "H_final_j": 69750.509,
+      "max_dH_dt_w": 8729.119,
+      "positive_energy_steps": 342,
+      "spurious_energy_j": 12451.784,
+      "final_vx_ms": 18.6537,
+      "final_wz_rads": -0.0118
+    }
+  },
+  "experiment3_ood_fishhook_passivity": {
+    "mu_ood": 0.45,
+    "max_steer_rad": 0.28,
+    "ph_pinn": {
+      "passivity_audit": {
+        "n_steps": 1200,
+        "all_passed": true,
+        "max_skew_frob_err": 0.0,
+        "min_lambda_min_R": -7.509309274210917e-14,
+        "min_lambda_min_R_dynamic": 8.333316674239178e-05,
+        "max_lambda_max_R": 207.11480390321333,
+        "max_power_balance_residual": 9.167706593871117e-10,
+        "max_passivity_excess_w": -7925.512055130351,
+        "spurious_energy_ode_j": 0.0,
+        "spurious_energy_num_j": 0.0
+      },
+      "spurious_energy_j": 0.0,
+      "max_beta_deg": 88.632,
+      "max_H_j": 107726.94
+    },
+    "unconstrained_blackbox": {
+      "spurious_energy_j": 1167.0754,
+      "max_passivity_excess_w": 10463.016,
+      "violation_steps": 25,
+      "max_beta_deg": 89.149,
+      "max_H_j": 220616.54
+    }
+  },
+  "experiment4_iso8608_class_b_iss": {
+    "vehicle_mass_kg": 280.0,
+    "duration_s": 30.0,
+    "road_class": "ISO_8608_B",
+    "H_init_j": 55032.83,
+    "H_max_j": 55023.02,
+    "H_final_j": 35330.85,
+    "max_energy_excursion_j": -9.81,
+    "min_lambda_dyn_R": 8.33333970512873e-05,
+    "strictly_positive_dyn_dissipation": true,
+    "energy_balance_max_gap_j": 47.913,
+    "passivity_audit": {
+      "n_steps": 3000,
+      "all_passed": true,
+      "max_skew_frob_err": 0.0,
+      "min_lambda_min_R": -1.0719686896824032e-13,
+      "min_lambda_min_R_dynamic": 8.33333970512873e-05,
+      "max_lambda_max_R": 184.39508257049482,
+      "max_power_balance_residual": 2.000888343900442e-10,
+      "max_passivity_excess_w": -7561.352522531193,
+      "spurious_energy_ode_j": 0.0,
+      "spurious_energy_num_j": 0.0
+    }
+  },
+  "figures": [
+    "vd_correlation_lab/results/09_port_hamiltonian_pinn/figures/fig01_hamiltonian_energy_decomposition_and_power_balance.png",
+    "vd_correlation_lab/results/09_port_hamiltonian_pinn/figures/fig02_lyapunov_lasalle_autonomous_decay_ph_pinn_vs_blackbox.png",
+    "vd_correlation_lab/results/09_port_hamiltonian_pinn/figures/fig03_out_of_distribution_fishhook_passivity_violation_audit.png",
+    "vd_correlation_lab/results/09_port_hamiltonian_pinn/figures/fig04_spectral_eigenvalues_R_dissipation_and_ter26_blind_parity.png"
+  ],
+  "wall_time_s": 132.57
+}

@@ -1,0 +1,318 @@
+{
+  "chart_id": "ter27_setup_parallel_coordinates",
+  "vehicle_id": "ter27",
+  "domain": "10_setup_sensitivity",
+  "plot_type": "parallel_coordinates",
+  "title": "TeR27 (4WD): Multi-Objective Setup Trade Study (Parallel Coordinates)",
+  "subtitle": "Normalized 6-axis setup exploration across LLTD, camber, regen, ride height, Autocross time & FSG score",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "Joint Setup-Trajectory Optimizer",
+  "model_correlation_ref": "event_optimization_results.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/suspension.yaml",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Setup Axis",
+    "x_unit": "-",
+    "y_label": "Normalized",
+    "y_unit": "-",
+    "z_label": "FSG Score",
+    "z_unit": "pts",
+    "categories": [
+      "LLTD_F (%)",
+      "Camber_F (deg)",
+      "Regen (kW)",
+      "RH_F (mm)",
+      "Autocross (s)",
+      "FSG Pts"
+    ],
+    "bounds": [
+      [
+        38.0,
+        52.0
+      ],
+      [
+        -3.0,
+        -1.0
+      ],
+      [
+        10.0,
+        25.0
+      ],
+      [
+        18.0,
+        26.0
+      ],
+      [
+        77.5,
+        79.2
+      ],
+      [
+        535.0,
+        569.5
+      ]
+    ]
+  },
+  "kpis": {
+    "opt_lltd_pct": 44.74,
+    "opt_camber_deg": -2.0,
+    "opt_fsg_pts": 569.25
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "Cand_1",
+      "y": [
+        47.37,
+        -2.3,
+        13.58,
+        20.94,
+        77.917,
+        562.08
+      ],
+      "objective": 562.08,
+      "highlight": false
+    },
+    {
+      "name": "Cand_2",
+      "y": [
+        50.17,
+        -1.54,
+        12.13,
+        20.19,
+        78.314,
+        558.7
+      ],
+      "objective": 558.7,
+      "highlight": false
+    },
+    {
+      "name": "Cand_3",
+      "y": [
+        42.52,
+        -1.29,
+        17.24,
+        20.09,
+        77.987,
+        563.64
+      ],
+      "objective": 563.64,
+      "highlight": false
+    },
+    {
+      "name": "Cand_4",
+      "y": [
+        49.32,
+        -1.35,
+        15.92,
+        21.13,
+        78.161,
+        561.78
+      ],
+      "objective": 561.78,
+      "highlight": false
+    },
+    {
+      "name": "Cand_5",
+      "y": [
+        48.04,
+        -2.37,
+        22.26,
+        21.71,
+        77.962,
+        566.56
+      ],
+      "objective": 566.56,
+      "highlight": false
+    },
+    {
+      "name": "Cand_6",
+      "y": [
+        46.76,
+        -1.37,
+        12.38,
+        21.07,
+        77.907,
+        561.49
+      ],
+      "objective": 561.49,
+      "highlight": false
+    },
+    {
+      "name": "Cand_7",
+      "y": [
+        48.24,
+        -1.84,
+        13.45,
+        24.34,
+        78.077,
+        560.97
+      ],
+      "objective": 560.97,
+      "highlight": false
+    },
+    {
+      "name": "Cand_8",
+      "y": [
+        50.64,
+        -2.78,
+        17.66,
+        21.09,
+        78.391,
+        561.24
+      ],
+      "objective": 561.24,
+      "highlight": false
+    },
+    {
+      "name": "Cand_9",
+      "y": [
+        49.8,
+        -2.73,
+        23.12,
+        20.34,
+        78.284,
+        564.94
+      ],
+      "objective": 564.94,
+      "highlight": false
+    },
+    {
+      "name": "Cand_10",
+      "y": [
+        40.07,
+        -2.06,
+        15.82,
+        22.36,
+        78.11,
+        562.06
+      ],
+      "objective": 562.06,
+      "highlight": false
+    },
+    {
+      "name": "Cand_11",
+      "y": [
+        39.07,
+        -1.21,
+        17.24,
+        22.88,
+        78.354,
+        561.25
+      ],
+      "objective": 561.25,
+      "highlight": false
+    },
+    {
+      "name": "Cand_12",
+      "y": [
+        42.74,
+        -1.53,
+        22.91,
+        24.7,
+        78.013,
+        566.59
+      ],
+      "objective": 566.59,
+      "highlight": false
+    },
+    {
+      "name": "Cand_13",
+      "y": [
+        46.47,
+        -2.52,
+        13.82,
+        19.34,
+        77.999,
+        561.68
+      ],
+      "objective": 561.68,
+      "highlight": false
+    },
+    {
+      "name": "Cand_14",
+      "y": [
+        46.75,
+        -1.33,
+        12.26,
+        21.67,
+        77.897,
+        561.48
+      ],
+      "objective": 561.48,
+      "highlight": false
+    },
+    {
+      "name": "Cand_15",
+      "y": [
+        49.87,
+        -1.54,
+        13.24,
+        22.26,
+        78.201,
+        560.05
+      ],
+      "objective": 560.05,
+      "highlight": false
+    },
+    {
+      "name": "Cand_16",
+      "y": [
+        50.89,
+        -2.17,
+        20.89,
+        20.75,
+        78.383,
+        563.07
+      ],
+      "objective": 563.07,
+      "highlight": false
+    },
+    {
+      "name": "Cand_17",
+      "y": [
+        44.46,
+        -2.72,
+        19.94,
+        23.43,
+        77.883,
+        565.8
+      ],
+      "objective": 565.8,
+      "highlight": false
+    },
+    {
+      "name": "Cand_18",
+      "y": [
+        43.95,
+        -2.58,
+        20.09,
+        23.56,
+        77.879,
+        565.91
+      ],
+      "objective": 565.91,
+      "highlight": false
+    },
+    {
+      "name": "TeR27 Optimal Setup",
+      "y": [
+        44.74,
+        -2.0,
+        25.0,
+        22.0,
+        77.78,
+        569.25
+      ],
+      "objective": 569.25,
+      "highlight": true,
+      "color": "#111111"
+    }
+  ],
+  "notes": "Optimal setup balances 44.74% elastic LLTD, -2.0 deg static camber, 22 mm front ride height, and -25 kW regen for peak FSG points.",
+  "cmap": "cividis",
+  "subtopic": "setup_pareto"
+}

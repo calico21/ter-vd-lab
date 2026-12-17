@@ -1,0 +1,302 @@
+{
+  "chart_id": "ter26_corners_c1_c8_speed_and_drift_plate",
+  "vehicle_id": "ter26",
+  "domain": "12_telemetry_correlation",
+  "plot_type": "panel_grid_2x2",
+  "title": "TeR26 (RWD): Speed-Bin Blind Error, High-G Regime Upgrades & Corner Diagnostics",
+  "subtitle": "Overall 44-DOF blind wz RMSE=0.180 rad/s across 16-61 km/h",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "measured_telemetry",
+  "source_model": "44dof_blind_corners + regime_diagnostics",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/DEEP_VALIDATION_VMODEL_AUDIT_TER27.json",
+  "config_ref": "vd_correlation_lab/results/05_all_telemetry_signals_vs_model/ALL_TELEMETRY_SIGNALS_REPORT.json",
+  "axes": {
+    "x_label": "Speed / Regime / Corner",
+    "x_unit": "-",
+    "y_label": "RMSE",
+    "y_unit": "-"
+  },
+  "kpis": {
+    "overall_44dof_wz_rmse": 0.1796,
+    "n_corners": 8
+  },
+  "limits_and_thresholds": [],
+  "notes": "44-DOF continuous replay eliminates roll-rate reset spikes and false lockups while maintaining top accuracy across all speed bins.",
+  "panels": [
+    {
+      "title": "A: Speed-Bin Blind wz RMSE (7 vs 14 vs 44-DOF)",
+      "axes": {
+        "x_label": "Speed Bin Midpoint",
+        "x_unit": "km/h",
+        "y_label": "wz RMSE",
+        "y_unit": "rad/s"
+      },
+      "series": [
+        {
+          "name": "7-DOF Planar",
+          "kind": "line",
+          "x": [
+            16.2,
+            27.0,
+            37.8,
+            48.6,
+            61.2
+          ],
+          "y": [
+            0.2052,
+            0.309,
+            0.1028,
+            0.0669,
+            0.0964
+          ],
+          "color": "#7A7A7A",
+          "marker": "o"
+        },
+        {
+          "name": "14-DOF Native",
+          "kind": "line",
+          "x": [
+            16.2,
+            27.0,
+            37.8,
+            48.6,
+            61.2
+          ],
+          "y": [
+            0.194,
+            0.2948,
+            0.1019,
+            0.077,
+            0.1076
+          ],
+          "color": "#B8860B",
+          "marker": "s"
+        },
+        {
+          "name": "44-DOF CasADi",
+          "kind": "line",
+          "x": [
+            16.2,
+            27.0,
+            37.8,
+            48.6,
+            61.2
+          ],
+          "y": [
+            0.1884,
+            0.2834,
+            0.0943,
+            0.0824,
+            0.1178
+          ],
+          "color": "#111111",
+          "marker": "D",
+          "linewidth": 2.4
+        }
+      ]
+    },
+    {
+      "title": "B: C1-C8 High-G Corner wz RMSE (7 vs 44-DOF)",
+      "axes": {
+        "x_label": "wz RMSE",
+        "x_unit": "rad/s",
+        "y_label": "Corner",
+        "y_unit": "-",
+        "categories": [
+          "C1 (R, 2.19g)",
+          "C2 (R, 2.22g)",
+          "C3 (R, 2.01g)",
+          "C4 (R, 2.03g)",
+          "C5 (R, 2.46g)",
+          "C6 (R, 2.00g)",
+          "C7 (R, 2.18g)",
+          "C8 (L, 2.22g)"
+        ]
+      },
+      "series": [
+        {
+          "name": "7-DOF",
+          "kind": "hbar",
+          "x": [
+            "C1 (R, 2.19g)",
+            "C2 (R, 2.22g)",
+            "C3 (R, 2.01g)",
+            "C4 (R, 2.03g)",
+            "C5 (R, 2.46g)",
+            "C6 (R, 2.00g)",
+            "C7 (R, 2.18g)",
+            "C8 (L, 2.22g)"
+          ],
+          "y": [
+            0.1349,
+            0.1763,
+            0.1927,
+            0.1677,
+            0.5827,
+            0.1782,
+            0.1809,
+            0.1701
+          ],
+          "color": "#7A7A7A"
+        },
+        {
+          "name": "44-DOF",
+          "kind": "hbar",
+          "x": [
+            "C1 (R, 2.19g)",
+            "C2 (R, 2.22g)",
+            "C3 (R, 2.01g)",
+            "C4 (R, 2.03g)",
+            "C5 (R, 2.46g)",
+            "C6 (R, 2.00g)",
+            "C7 (R, 2.18g)",
+            "C8 (L, 2.22g)"
+          ],
+          "y": [
+            0.1163,
+            0.1176,
+            0.1667,
+            0.1294,
+            0.5539,
+            0.1299,
+            0.1301,
+            0.1145
+          ],
+          "color": "#111111"
+        }
+      ]
+    },
+    {
+      "title": "C: High-G & Braking Regime Error Reduction",
+      "axes": {
+        "x_label": "Regime Error",
+        "x_unit": "m/s^2 | rad/s",
+        "y_label": "Regime",
+        "y_unit": "-",
+        "categories": [
+          "Mid-Throttle ax",
+          "Cornering ax",
+          "Braking w_FL",
+          "High-G ay",
+          "Roll |wx| Max"
+        ]
+      },
+      "series": [
+        {
+          "name": "Before Upgrade",
+          "kind": "hbar",
+          "x": [
+            "Mid-Throttle ax",
+            "Cornering ax",
+            "Braking w_FL",
+            "High-G ay",
+            "Roll |wx| Max"
+          ],
+          "y": [
+            0.7303,
+            1.8657,
+            5.7175,
+            3.6932,
+            0.4545
+          ],
+          "color": "#7A7A7A"
+        },
+        {
+          "name": "After 44-DOF",
+          "kind": "hbar",
+          "x": [
+            "Mid-Throttle ax",
+            "Cornering ax",
+            "Braking w_FL",
+            "High-G ay",
+            "Roll |wx| Max"
+          ],
+          "y": [
+            0.3479,
+            1.5159,
+            1.9728,
+            3.5175,
+            0.4133
+          ],
+          "color": "#B8860B"
+        }
+      ]
+    },
+    {
+      "title": "D: Blind Channel R^2 Across Model Tiers",
+      "axes": {
+        "x_label": "Model Tier (1=7DOF, 2=RigidBody, 3=14DOF, 4=44DOF)",
+        "x_unit": "-",
+        "y_label": "Blind R^2",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "wz R^2",
+          "kind": "line",
+          "x": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "y": [
+            0.9575,
+            0.95788,
+            0.95639,
+            0.94921
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "linewidth": 2.3
+        },
+        {
+          "name": "ay R^2",
+          "kind": "line",
+          "x": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "y": [
+            0.95139,
+            0.95305,
+            0.9512,
+            0.92069
+          ],
+          "color": "#B8860B",
+          "marker": "s",
+          "linewidth": 2.2
+        },
+        {
+          "name": "ax R^2",
+          "kind": "line",
+          "x": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "y": [
+            0.88994,
+            0.89011,
+            0.88877,
+            0.8716
+          ],
+          "color": "#1E6B52",
+          "marker": "D",
+          "linestyle": "--"
+        }
+      ]
+    }
+  ],
+  "figsize": [
+    15.4,
+    9.8
+  ],
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  }
+}

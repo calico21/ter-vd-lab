@@ -1,0 +1,77 @@
+{
+  "chart_id": "cmp_mass_budget_waterfall",
+  "vehicle_id": "comparison_ter26_vs_ter27",
+  "domain": "01_architecture_mass_aero",
+  "subtopic": "mass_inertia_packaging",
+  "plot_type": "waterfall_cascade",
+  "title": "Vehicle Mass Bridge: TeR26 (300.0 kg) -> TeR27 (280.0 kg)",
+  "subtitle": "Sprung mass reduction (-43.0 kg) vs 4WD in-hub unsprung mass addition (+23.0 kg)",
+  "badge": "TeR26 (RWD 300kg) vs TeR27 (4WD 280kg)",
+  "evidence_level": "calibrated_model",
+  "source_model": "SSOT CAD/Weighing Mass Budget",
+  "model_correlation_ref": "TeR26 & TeR27 Mass Manifests",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/manifest.json"
+  ],
+  "axes": {
+    "x_label": "Architecture Transition Step",
+    "x_unit": "-",
+    "y_label": "Total Vehicle Mass",
+    "y_unit": "kg",
+    "categories": [
+      "TeR26 RWD\nBaseline",
+      "Sprung Chassis\n& Aero Diet",
+      "4x In-Hub\nUnsprung Add",
+      "TeR27 4WD\nClosure"
+    ]
+  },
+  "kpis": {
+    "ter26_total_kg": 300.0,
+    "sprung_delta_kg": -43.0,
+    "unsprung_delta_kg": 23.0,
+    "ter27_total_kg": 280.0,
+    "ter27_sprung_kg": 226.0,
+    "ter27_unsprung_kg": 54.0,
+    "unsprung_share_pct": 19.29
+  },
+  "limits_and_thresholds": [
+    {
+      "axis": "y",
+      "value": 280.0,
+      "label": "TeR27 Target (280.0 kg)",
+      "color": "#1E6B52",
+      "linestyle": "--"
+    },
+    {
+      "axis": "y",
+      "value": 300.0,
+      "label": "TeR26 Baseline (300.0 kg)",
+      "color": "#3D3D3D",
+      "linestyle": ":"
+    }
+  ],
+  "notes": "Net -20.0 kg total mass reduction achieved by -43.0 kg sprung chassis/powertrain savings offsetting +23.0 kg in-hub motor unsprung mass.",
+  "series": [
+    {
+      "name": "Mass Bridge [kg]",
+      "kind": "bar",
+      "y": [
+        300.0,
+        -43.0,
+        23.0,
+        280.0
+      ],
+      "step_types": [
+        "total",
+        "neg",
+        "pos",
+        "total"
+      ]
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.2
+  ]
+}

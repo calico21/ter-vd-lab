@@ -1,0 +1,262 @@
+{
+  "chart_id": "ter27_inflation_pressure_tradeoff",
+  "vehicle_id": "ter27",
+  "domain": "03_tire_operating_envelope",
+  "plot_type": "multi_line",
+  "title": "TeR27: Inflation Pressure Tradeoff (65..105 kPa) on Peak Fy, C_alpha & sigma_alpha",
+  "subtitle": "Lower pressure (75-82 kPa hot) maximizes peak Fy footprint grip; higher pressure sharpens cornering stiffness & cuts lag",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "experimental_ttc",
+  "source_model": "UniversalHybridTire_r20_calspan_ttc",
+  "model_correlation_ref": "results/01_tire_universal_v2/DEEP_TIRE_PHYSICS_AUDIT_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/chassis/vehicle.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Hot Tire Inflation Pressure P",
+    "x_unit": "kPa",
+    "y_label": "Peak Lateral Force Fy / Cornering Stiffness",
+    "y_unit": "N | N/deg",
+    "y2_label": "Lateral Relaxation Length sigma_alpha",
+    "y2_unit": "m"
+  },
+  "kpis": {
+    "fy_peak_75kpa_800n_n": 1135.0,
+    "fy_peak_95kpa_800n_n": 1087.7,
+    "sigma_alpha_83kpa_m": 0.2799,
+    "sigma_kappa_83kpa_m": 0.1799
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Nominal Hot Target (82 kPa)",
+      "axis": "x",
+      "value": 82.0,
+      "color": "#1E6B52",
+      "linestyle": "--"
+    }
+  ],
+  "series": [
+    {
+      "name": "Peak Fy @ 800 N (lam=0.57) [N]",
+      "kind": "line",
+      "x": [
+        65.0,
+        67.0,
+        69.0,
+        71.0,
+        73.0,
+        75.0,
+        77.0,
+        79.0,
+        81.0,
+        83.0,
+        85.0,
+        87.0,
+        89.0,
+        91.0,
+        93.0,
+        95.0,
+        97.0,
+        99.0,
+        101.0,
+        103.0,
+        105.0
+      ],
+      "y": [
+        1152.1,
+        1149.0,
+        1145.6,
+        1141.8,
+        1138.4,
+        1135.0,
+        1130.9,
+        1126.1,
+        1121.5,
+        1117.0,
+        1112.0,
+        1106.7,
+        1101.8,
+        1097.2,
+        1092.5,
+        1087.7,
+        1083.2,
+        1079.2,
+        1075.2,
+        1071.2,
+        1067.2
+      ],
+      "color": "#111111",
+      "linewidth": 2.4
+    },
+    {
+      "name": "Cornering Stiffness C_alpha (x3) [N/deg]",
+      "kind": "line",
+      "x": [
+        65.0,
+        67.0,
+        69.0,
+        71.0,
+        73.0,
+        75.0,
+        77.0,
+        79.0,
+        81.0,
+        83.0,
+        85.0,
+        87.0,
+        89.0,
+        91.0,
+        93.0,
+        95.0,
+        97.0,
+        99.0,
+        101.0,
+        103.0,
+        105.0
+      ],
+      "y": [
+        1029.2,
+        1030.0,
+        1030.5,
+        1030.4,
+        1029.6,
+        1027.8,
+        1025.0,
+        1021.1,
+        1016.0,
+        1009.9,
+        1002.7,
+        994.9,
+        986.4,
+        977.6,
+        968.7,
+        959.9,
+        951.2,
+        942.7,
+        934.5,
+        926.5,
+        918.9
+      ],
+      "color": "#B8860B",
+      "linewidth": 2.2
+    },
+    {
+      "name": "Relaxation Length sigma_alpha [m] (Right Axis)",
+      "kind": "line",
+      "x": [
+        65.0,
+        67.0,
+        69.0,
+        71.0,
+        73.0,
+        75.0,
+        77.0,
+        79.0,
+        81.0,
+        83.0,
+        85.0,
+        87.0,
+        89.0,
+        91.0,
+        93.0,
+        95.0,
+        97.0,
+        99.0,
+        101.0,
+        103.0,
+        105.0
+      ],
+      "y": [
+        0.2987,
+        0.2974,
+        0.296,
+        0.2944,
+        0.2927,
+        0.2907,
+        0.2884,
+        0.2859,
+        0.283,
+        0.2799,
+        0.2765,
+        0.273,
+        0.2694,
+        0.2657,
+        0.262,
+        0.2583,
+        0.2547,
+        0.2512,
+        0.2479,
+        0.2446,
+        0.2414
+      ],
+      "color": "#B22222",
+      "linestyle": "--",
+      "linewidth": 2.1,
+      "secondary_y": true
+    }
+  ],
+  "notes": "Target 76 kPa cold (~82 kPa hot) balances peak footprint adhesion with crisp yaw bandwidth (7.9 Hz @ 50 km/h).",
+  "regime_zones": [
+    {
+      "axis": "x",
+      "low": 65.0,
+      "high": 74.0,
+      "banner": "Under-Inflated Rollover (<74 kPa)",
+      "color": "#C59B27",
+      "alpha": 0.11
+    },
+    {
+      "axis": "x",
+      "low": 74.0,
+      "high": 85.0,
+      "banner": "Optimal FSG Hot Window (74-85 kPa)",
+      "color": "#1E6B52",
+      "alpha": 0.11
+    },
+    {
+      "axis": "x",
+      "low": 85.0,
+      "high": 105.0,
+      "banner": "Over-Inflated Contact Loss (>85 kPa)",
+      "color": "#B22222",
+      "alpha": 0.1
+    }
+  ],
+  "design_points": [
+    {
+      "x": 75.0,
+      "y": 1135.0,
+      "label": "75 kPa Peak Fy (1135 N)",
+      "marker": "o",
+      "color": "#1E6B52",
+      "xytext": [
+        12,
+        12
+      ]
+    },
+    {
+      "x": 82.0,
+      "y": 1121.5,
+      "label": "82 kPa Nominal Hot (1122 N)",
+      "marker": "*",
+      "color": "#C59B27",
+      "xytext": [
+        12,
+        -16
+      ]
+    },
+    {
+      "x": 95.0,
+      "y": 1087.7,
+      "label": "95 kPa Stiffened (1088 N)",
+      "marker": "X",
+      "color": "#B22222",
+      "xytext": [
+        -140,
+        -18
+      ]
+    }
+  ]
+}

@@ -1,0 +1,806 @@
+{
+  "schema_version": 3,
+  "architecture": {
+    "layers": [
+      "Layer 1: Buckingham-Pi dimensionless normalization + full Pacejka MF 6.2",
+      "Layer 2: Identifiable 2-state thermodynamics (T_s flash, T_b bulk, ideal-gas P_hot)",
+      "Layer 3: Load/pressure relaxation lengths + exponential integration + smooth arctan Re",
+      "Layer 4: 6->64->64->3 Tanh PINN (4 physics constraints) + 6-scalar lambda_track head"
+    ],
+    "reorganization": {
+      "legacy_dir": "vd_correlation_lab/models/tire_mf62_pinn/legacy/",
+      "universal_dir": "vd_correlation_lab/models/tire_mf62_pinn/universal/",
+      "configs": [
+        "hoosier_16x75_10_r20.json",
+        "hoosier_16x75_10_r25b.json",
+        "generic_13in_fsae.json"
+      ]
+    }
+  },
+  "ter26_telemetry_hygiene": {
+    "corrected_dir": "data/telemetry_ter26_corrected/",
+    "files_processed": 5,
+    "total_samples_200hz": 356891,
+    "all_sanity_gates_passed": true,
+    "ir_swap_verified": true,
+    "ir_frames_found": 0
+  },
+  "ttc_validation_comparison": {
+    "R20_16x75_10_val": {
+      "n_samples": 52154,
+      "legacy_v1": {
+        "fy_rmse_n": 97.107,
+        "fy_r2": 0.9959,
+        "mz_rmse_nm": 8.068,
+        "mz_r2": 0.92206,
+        "mx_rmse_nm": 22.794
+      },
+      "universal_v2": {
+        "fy_rmse_n": 70.892,
+        "fy_r2": 0.99781,
+        "mz_rmse_nm": 7.444,
+        "mz_r2": 0.93366,
+        "mx_rmse_nm": 22.75
+      }
+    },
+    "R25B_16x75_10_val": {
+      "n_samples": 52294,
+      "legacy_v1": {
+        "fy_rmse_n": 109.479,
+        "fy_r2": 0.99472,
+        "mz_rmse_nm": 4.661,
+        "mz_r2": 0.97213,
+        "mx_rmse_nm": 25.542
+      },
+      "universal_v2": {
+        "fy_rmse_n": 100.666,
+        "fy_r2": 0.99553,
+        "mz_rmse_nm": 4.397,
+        "mz_r2": 0.97519,
+        "mx_rmse_nm": 25.516
+      }
+    },
+    "R20_18x6_combined_val": {
+      "n_samples": 53365,
+      "legacy_v1": {
+        "fx_rmse_n": 146.211,
+        "fx_r2": 0.98662
+      },
+      "universal_v2": {
+        "fx_rmse_n": 98.678,
+        "fx_r2": 0.99391
+      }
+    },
+    "R20_18x6_pure_long_val": {
+      "n_samples": 26491,
+      "legacy_v1": {
+        "fx_rmse_n": 129.532,
+        "fx_r2": 0.99296
+      },
+      "universal_v2": {
+        "fx_rmse_n": 109.47,
+        "fx_r2": 0.99497
+      }
+    }
+  },
+  "ter26_sysid_observability_aware": {
+    "data_source": "data/telemetry_ter26_corrected/ter26_corrected_all.parquet",
+    "method": "Unclamped observability-aware closed-loop 4-wheel planar + spin + compliance rollout",
+    "observability": {
+      "ir_frames_found": 0,
+      "mz_sensor_present": false,
+      "front_wheel_speed_present": false,
+      "freeze_lambda_therm": true,
+      "freeze_lambda_mz": true,
+      "freeze_lambda_kx": true,
+      "t_init_c": 20.0
+    },
+    "frozen_parameters": {
+      "lambda_mz": 1.0,
+      "lambda_therm": 1.0,
+      "reason_mz": "No self-aligning torque Mz or steering-torque sensor in October CAN logs",
+      "reason_therm": "ir_frames_found == 0 in October CAN logs (T_init fixed to 20.0 C ambient)",
+      "lambda_kx": 1.0,
+      "reason_kx": "front_wheel_speed_present == False (0 Front_RPM CAN frames in October logs; longitudinal slip stiffness unobservable)"
+    },
+    "identified_lambda_track": {
+      "lambda_mux": 0.5327992000077068,
+      "lambda_muy": 0.8506322694621425,
+      "lambda_kx": 1.0,
+      "lambda_ky": 0.674759109428915,
+      "lambda_mz": 1.0,
+      "lambda_therm": 1.0
+    },
+    "chassis_and_actuator_identified": {
+      "c_steer_ay_rad_per_ms2": 0.002814,
+      "k_brake_gain": 0.68372,
+      "eta_drive": 0.89071
+    },
+    "parameter_bound_audit": {
+      "lambda_mux": {
+        "value": 0.5328,
+        "bounds": [
+          0.35,
+          1.15
+        ],
+        "at_bound": false
+      },
+      "lambda_muy": {
+        "value": 0.85063,
+        "bounds": [
+          0.35,
+          1.15
+        ],
+        "at_bound": false
+      },
+      "lambda_ky": {
+        "value": 0.67476,
+        "bounds": [
+          0.35,
+          1.15
+        ],
+        "at_bound": false
+      },
+      "c_steer_ay": {
+        "value": 0.00281,
+        "bounds": [
+          0.0,
+          0.008
+        ],
+        "at_bound": false
+      },
+      "k_brake_gain": {
+        "value": 0.68372,
+        "bounds": [
+          0.4,
+          2.5
+        ],
+        "at_bound": false
+      },
+      "eta_drive": {
+        "value": 0.89071,
+        "bounds": [
+          0.55,
+          1.25
+        ],
+        "at_bound": false
+      }
+    },
+    "any_free_lambda_at_bound": false,
+    "sysid_wall_time_s": 108.891,
+    "calib_run_ids": [
+      "20261003T172622.377Z",
+      "20261004T093600.310Z"
+    ],
+    "blind_val_run_id": "20261004T095356.855Z",
+    "blind_validation_metrics": {
+      "legacy_v1_nominal": {
+        "ay_ms2": {
+          "rmse": 5.5749,
+          "mae": 4.4937,
+          "pearson_r": 0.8388,
+          "n": 1693
+        },
+        "wz_rads": {
+          "rmse": 0.8394,
+          "mae": 0.6935,
+          "pearson_r": 0.7716,
+          "n": 1693
+        },
+        "ax_propulsion_ms2": {
+          "rmse": 7.5152,
+          "mae": 6.0368,
+          "pearson_r": 0.1391,
+          "n": 1361
+        },
+        "ax_braking_ms2": {
+          "rmse": 10.5894,
+          "mae": 9.0194,
+          "pearson_r": 0.563,
+          "n": 332
+        },
+        "ax_total_ms2": {
+          "rmse": 8.2093,
+          "mae": 6.6217,
+          "pearson_r": 0.4936,
+          "n": 1693
+        }
+      },
+      "legacy_v1_oct_scaled": {
+        "ay_ms2": {
+          "rmse": 10.2881,
+          "mae": 7.2938,
+          "pearson_r": 0.3074,
+          "n": 1693
+        },
+        "wz_rads": {
+          "rmse": 2.5146,
+          "mae": 2.1515,
+          "pearson_r": 0.3548,
+          "n": 1693
+        },
+        "ax_propulsion_ms2": {
+          "rmse": 2.4444,
+          "mae": 1.9053,
+          "pearson_r": 0.4214,
+          "n": 1361
+        },
+        "ax_braking_ms2": {
+          "rmse": 6.7996,
+          "mae": 5.8474,
+          "pearson_r": 0.7345,
+          "n": 332
+        },
+        "ax_total_ms2": {
+          "rmse": 3.7243,
+          "mae": 2.6784,
+          "pearson_r": 0.8197,
+          "n": 1693
+        }
+      },
+      "universal_v2_adapted": {
+        "ay_ms2": {
+          "rmse": 3.1042,
+          "mae": 2.3394,
+          "pearson_r": 0.9187,
+          "n": 1693
+        },
+        "wz_rads": {
+          "rmse": 0.1827,
+          "mae": 0.1439,
+          "pearson_r": 0.9796,
+          "n": 1693
+        },
+        "ax_propulsion_ms2": {
+          "rmse": 1.9363,
+          "mae": 1.7138,
+          "pearson_r": 0.7779,
+          "n": 1361
+        },
+        "ax_braking_ms2": {
+          "rmse": 3.9723,
+          "mae": 3.6373,
+          "pearson_r": 0.7161,
+          "n": 332
+        },
+        "ax_total_ms2": {
+          "rmse": 2.4715,
+          "mae": 2.091,
+          "pearson_r": 0.9246,
+          "n": 1693
+        }
+      }
+    }
+  },
+  "ter26_14dof_co_identification": {
+    "calib_run_ids": [
+      "20261003T172622.377Z",
+      "20261004T093600.310Z"
+    ],
+    "held_out_val_run_id": "20261004T095356.855Z",
+    "initial_data_loss": 0.811206,
+    "final_data_loss": 0.572785,
+    "loss_reduction_pct": 29.391,
+    "identified_lambda_track_14dof": {
+      "lambda_mux": 0.5898567885082653,
+      "lambda_muy": 0.5481743326331985,
+      "lambda_kx": 1.0,
+      "lambda_ky": 0.5076598272429084,
+      "lambda_mz": 1.0,
+      "lambda_therm": 1.0
+    },
+    "any_tire_lambda_at_bound": false,
+    "phi_calibrated_universal": [
+      2.2,
+      1.4581371430966064,
+      45.0,
+      42695.37115624409,
+      55079.07154125089,
+      7792.094957580284,
+      17388.471802490305,
+      11930.813526121465,
+      0.039999999999999994,
+      0.04000000000000001,
+      0.9265637463879898,
+      3159.5539965525377,
+      0.7074598368329594,
+      107.15935507646691,
+      0.029189660726404002,
+      0.021715328772575117,
+      -0.005738674137549503,
+      0.22113106756079082,
+      0.06552525447515581
+    ]
+  },
+  "global_14dof_correlation": {
+    "protocol": "DifferentiableVehicle14Dof (ter26_rwd, 3D double wishbone, dt=0.01s, horizon_reset_s=10s, vx_tau=2.5s)",
+    "baseline_reference_r_wz": 0.98832,
+    "legacy_v1_calibration": "ter26_adjoint_calibration_report.json (phi_calibrated untouched)",
+    "universal_v2_calibration": "phi_calibrated_universal.json (14-DOF joint adjoint co-SysID on calib split)",
+    "legacy_v1_14dof": {
+      "wall_time_s": 36.39,
+      "all_track_runs": {
+        "wz_rads": {
+          "r": 0.98176,
+          "r2": 0.96193,
+          "rmse": 0.15082,
+          "mae": 0.08889,
+          "n": 98696
+        },
+        "ay_ms2": {
+          "r": 0.93937,
+          "r2": 0.88108,
+          "rmse": 2.18542,
+          "mae": 1.50374,
+          "n": 98696
+        },
+        "ax_propulsion_ms2": {
+          "r": 0.7928,
+          "r2": 0.2614,
+          "rmse": 1.43305,
+          "mae": 1.06485,
+          "n": 76832
+        },
+        "ax_total_ms2": {
+          "r": 0.88766,
+          "r2": 0.75862,
+          "rmse": 1.37846,
+          "mae": 1.04823,
+          "n": 98696
+        },
+        "vx_ms": {
+          "r": 0.97313,
+          "r2": 0.93892,
+          "rmse": 0.79694,
+          "mae": 0.65285,
+          "n": 98696
+        },
+        "beta_rad": {
+          "r": -0.61686,
+          "r2": -0.71963,
+          "rmse": 0.11603,
+          "mae": 0.08651,
+          "n": 98696
+        }
+      },
+      "blind_val_run": {
+        "wz_rads": {
+          "r": 0.97978,
+          "r2": 0.95743,
+          "rmse": 0.17039,
+          "mae": 0.09462,
+          "n": 47872
+        },
+        "ay_ms2": {
+          "r": 0.94063,
+          "r2": 0.88312,
+          "rmse": 2.32643,
+          "mae": 1.55961,
+          "n": 47872
+        },
+        "ax_propulsion_ms2": {
+          "r": 0.81109,
+          "r2": 0.19374,
+          "rmse": 1.46107,
+          "mae": 1.12201,
+          "n": 39381
+        },
+        "ax_total_ms2": {
+          "r": 0.88078,
+          "r2": 0.70538,
+          "rmse": 1.42857,
+          "mae": 1.11913,
+          "n": 47872
+        },
+        "vx_ms": {
+          "r": 0.97586,
+          "r2": 0.93262,
+          "rmse": 0.80391,
+          "mae": 0.68097,
+          "n": 47872
+        },
+        "beta_rad": {
+          "r": -0.63714,
+          "r2": -0.68902,
+          "rmse": 0.12046,
+          "mae": 0.09066,
+          "n": 47872
+        }
+      },
+      "by_maneuver": {
+        "steady_cornering": {
+          "ay_ms2": {
+            "r": 0.98022,
+            "r2": 0.9592,
+            "rmse": 1.63505,
+            "mae": 1.21024,
+            "n": 37377
+          },
+          "wz_rads": {
+            "r": 0.98679,
+            "r2": 0.9704,
+            "rmse": 0.17765,
+            "mae": 0.11163,
+            "n": 37377
+          }
+        },
+        "transient_slalom": {
+          "ay_ms2": {
+            "r": 0.86776,
+            "r2": 0.75118,
+            "rmse": 3.27284,
+            "mae": 2.57993,
+            "n": 32693
+          },
+          "wz_rads": {
+            "r": 0.97234,
+            "r2": 0.94443,
+            "rmse": 0.17342,
+            "mae": 0.1068,
+            "n": 32693
+          }
+        },
+        "propulsion_accel": {
+          "ax_ms2": {
+            "r": 0.65402,
+            "r2": -1.45949,
+            "rmse": 1.4996,
+            "mae": 1.08728,
+            "n": 50836
+          },
+          "vx_ms": {
+            "r": 0.9753,
+            "r2": 0.92864,
+            "rmse": 0.84362,
+            "mae": 0.69925,
+            "n": 50836
+          }
+        },
+        "braking": {
+          "ax_ms2": {
+            "r": 0.81992,
+            "r2": 0.4623,
+            "rmse": 1.18458,
+            "mae": 0.99469,
+            "n": 23824
+          },
+          "vx_ms": {
+            "r": 0.97121,
+            "r2": 0.94267,
+            "rmse": 0.7058,
+            "mae": 0.56279,
+            "n": 23824
+          }
+        }
+      }
+    },
+    "universal_v2_14dof": {
+      "wall_time_s": 184.17,
+      "all_track_runs": {
+        "wz_rads": {
+          "r": 0.97972,
+          "r2": 0.94869,
+          "rmse": 0.17512,
+          "mae": 0.11294,
+          "n": 98653
+        },
+        "ay_ms2": {
+          "r": 0.93409,
+          "r2": 0.85833,
+          "rmse": 2.3853,
+          "mae": 1.72935,
+          "n": 98653
+        },
+        "ax_propulsion_ms2": {
+          "r": 0.79514,
+          "r2": 0.31438,
+          "rmse": 1.38091,
+          "mae": 1.10651,
+          "n": 76789
+        },
+        "ax_total_ms2": {
+          "r": 0.91125,
+          "r2": 0.77834,
+          "rmse": 1.32105,
+          "mae": 1.05979,
+          "n": 98653
+        },
+        "vx_ms": {
+          "r": 0.97161,
+          "r2": 0.87215,
+          "rmse": 1.15273,
+          "mae": 0.97165,
+          "n": 98653
+        },
+        "beta_rad": {
+          "r": -0.46651,
+          "r2": -0.48525,
+          "rmse": 0.10785,
+          "mae": 0.08004,
+          "n": 98653
+        }
+      },
+      "blind_val_run": {
+        "wz_rads": {
+          "r": 0.97772,
+          "r2": 0.94437,
+          "rmse": 0.19478,
+          "mae": 0.12251,
+          "n": 47872
+        },
+        "ay_ms2": {
+          "r": 0.93698,
+          "r2": 0.86343,
+          "rmse": 2.51481,
+          "mae": 1.80579,
+          "n": 47872
+        },
+        "ax_propulsion_ms2": {
+          "r": 0.81068,
+          "r2": 0.23451,
+          "rmse": 1.42365,
+          "mae": 1.18436,
+          "n": 39381
+        },
+        "ax_total_ms2": {
+          "r": 0.90775,
+          "r2": 0.72537,
+          "rmse": 1.37927,
+          "mae": 1.14677,
+          "n": 47872
+        },
+        "vx_ms": {
+          "r": 0.97207,
+          "r2": 0.85743,
+          "rmse": 1.16941,
+          "mae": 0.98709,
+          "n": 47872
+        },
+        "beta_rad": {
+          "r": -0.44434,
+          "r2": -0.43028,
+          "rmse": 0.11085,
+          "mae": 0.08299,
+          "n": 47872
+        }
+      },
+      "by_maneuver": {
+        "steady_cornering": {
+          "ay_ms2": {
+            "r": 0.97513,
+            "r2": 0.93252,
+            "rmse": 2.10279,
+            "mae": 1.69469,
+            "n": 37373
+          },
+          "wz_rads": {
+            "r": 0.98447,
+            "r2": 0.95638,
+            "rmse": 0.21567,
+            "mae": 0.15303,
+            "n": 37373
+          }
+        },
+        "transient_slalom": {
+          "ay_ms2": {
+            "r": 0.86403,
+            "r2": 0.73955,
+            "rmse": 3.34822,
+            "mae": 2.57991,
+            "n": 32660
+          },
+          "wz_rads": {
+            "r": 0.97135,
+            "r2": 0.93436,
+            "rmse": 0.18855,
+            "mae": 0.12231,
+            "n": 32660
+          }
+        },
+        "propulsion_accel": {
+          "ax_ms2": {
+            "r": 0.66676,
+            "r2": -1.45313,
+            "rmse": 1.49823,
+            "mae": 1.22291,
+            "n": 50793
+          },
+          "vx_ms": {
+            "r": 0.97489,
+            "r2": 0.83888,
+            "rmse": 1.2669,
+            "mae": 1.1114,
+            "n": 50793
+          }
+        },
+        "braking": {
+          "ax_ms2": {
+            "r": 0.8337,
+            "r2": 0.51111,
+            "rmse": 1.12954,
+            "mae": 0.92617,
+            "n": 23824
+          },
+          "vx_ms": {
+            "r": 0.96498,
+            "r2": 0.87098,
+            "rmse": 1.05879,
+            "mae": 0.88007,
+            "n": 23824
+          }
+        }
+      }
+    }
+  },
+  "c99_zero_heap_benchmark": {
+    "compound": "R20",
+    "precision_modes": {
+      "float64": {
+        "us_per_wheel": 1.519384,
+        "evals_per_sec": 658161.3,
+        "n_iters": 1000000,
+        "max_parity_err_fx_n": 0.0,
+        "max_parity_err_fy_n": 0.0,
+        "max_parity_err_mz_nm": 0.0,
+        "zero_load_fx": 0.0,
+        "zero_load_fy": 4.088e-05
+      },
+      "float32": {
+        "us_per_wheel": 1.452427,
+        "evals_per_sec": 688502.6,
+        "n_iters": 1000000,
+        "max_parity_err_fx_n": 0.000316,
+        "max_parity_err_fy_n": 0.000175,
+        "max_parity_err_mz_nm": 9e-06,
+        "zero_load_fx": 0.0,
+        "zero_load_fy": 4.088e-05
+      }
+    }
+  },
+  "cpp_14dof_benchmark": {
+    "library_path": "outputs/casadi_cache/libter_diff_14dof_universal.so",
+    "c_size_mb": 73.5,
+    "library_size_kb": 13352.01,
+    "nx": 40,
+    "include_thermal_states": true,
+    "step_dynamics_us": 120.734,
+    "step_jacobians_us": 3919.131,
+    "jacobians_finite": true,
+    "max_abs_Ax": 37.22602,
+    "parity_max_step_diff": 3.9898639947466563e-17,
+    "parity_max_jac_diff": 1.5631940186722204e-13,
+    "n_iters": 1000
+  },
+  "cross_vehicle_transferability": {
+    "calspan_lab_envelopes": {
+      "TeR26_RWD_Calspan_Lab_R20": {
+        "tire_id": "hoosier_16x75_10_r20",
+        "mass_kg": 300.0,
+        "cl_a_m2": 3.55,
+        "peak_ay_g_range": [
+          2.3215,
+          3.2379
+        ],
+        "peak_ax_accel_g_range": [
+          1.1996,
+          1.8123
+        ]
+      },
+      "TeR27_4WD_Calspan_Lab_R20": {
+        "tire_id": "hoosier_16x75_10_r20",
+        "mass_kg": 280.0,
+        "cl_a_m2": 4.68,
+        "peak_ay_g_range": [
+          2.3791,
+          3.6383
+        ],
+        "peak_ax_accel_g_range": [
+          2.2751,
+          3.8782
+        ]
+      }
+    },
+    "realistic_track_envelopes": {
+      "TeR26_RWD_COLD_TEST_OCT_R20": {
+        "tire_id": "hoosier_16x75_10_r20",
+        "mass_kg": 300.0,
+        "cl_a_m2": 2.2,
+        "max_speed_kmh": 105.0,
+        "peak_ay_g_range": [
+          1.0877,
+          1.4151
+        ],
+        "peak_ax_accel_g_range": [
+          0.6777,
+          0.899
+        ],
+        "physics_invariants": {
+          "zero_load_fx_n": 0.001019,
+          "zero_load_fy_n": 0.00124,
+          "max_passivity_violation_w": -0.0,
+          "passivity_satisfied": true
+        }
+      },
+      "TeR27_4WD_FSG_RUBBERED_R20": {
+        "tire_id": "hoosier_16x75_10_r20",
+        "mass_kg": 280.0,
+        "cl_a_m2": 3.65,
+        "max_speed_kmh": 105.0,
+        "peak_ay_g_range": [
+          1.3596,
+          2.0553
+        ],
+        "peak_ax_accel_g_range": [
+          1.5152,
+          2.3676
+        ],
+        "physics_invariants": {
+          "zero_load_fx_n": 0.001195,
+          "zero_load_fy_n": 0.001587,
+          "max_passivity_violation_w": -0.0,
+          "passivity_satisfied": true
+        }
+      },
+      "TeR27_4WD_FSG_RUBBERED_R25B": {
+        "tire_id": "hoosier_16x75_10_r25b",
+        "mass_kg": 280.0,
+        "cl_a_m2": 3.65,
+        "max_speed_kmh": 105.0,
+        "peak_ay_g_range": [
+          1.381,
+          2.0069
+        ],
+        "peak_ax_accel_g_range": [
+          1.5951,
+          2.4166
+        ],
+        "physics_invariants": {
+          "zero_load_fx_n": 0.001228,
+          "zero_load_fy_n": 0.001683,
+          "max_passivity_violation_w": -0.0,
+          "passivity_satisfied": true
+        }
+      },
+      "Generic_13in_FSAE_Track": {
+        "tire_id": "generic_13in_fsae",
+        "mass_kg": 230.0,
+        "cl_a_m2": 2.5,
+        "max_speed_kmh": 105.0,
+        "peak_ay_g_range": [
+          1.272,
+          1.8108
+        ],
+        "peak_ax_accel_g_range": [
+          0.7321,
+          1.0776
+        ],
+        "physics_invariants": {
+          "zero_load_fx_n": 0.000989,
+          "zero_load_fy_n": 0.001298,
+          "max_passivity_violation_w": -0.0,
+          "passivity_satisfied": true
+        }
+      }
+    },
+    "endurance_22km_thermo": {
+      "TeR27_R20": {
+        "distance_km": 22.02,
+        "steady_state_T_s_c": 30.08,
+        "steady_state_T_b_c": 33.27,
+        "steady_state_P_hot_kpa": 79.44
+      },
+      "TeR27_R25B": {
+        "distance_km": 22.02,
+        "steady_state_T_s_c": 29.97,
+        "steady_state_T_b_c": 33.12,
+        "steady_state_P_hot_kpa": 79.4
+      }
+    }
+  },
+  "figures": [
+    "vd_correlation_lab/results/01_tire_universal_v2/figures/fig01_ttc_combined_slip_and_physics_constraints.png",
+    "vd_correlation_lab/results/01_tire_universal_v2/figures/fig02_ter26_corrected_logs_and_blind_telemetry_parity.png",
+    "vd_correlation_lab/results/01_tire_universal_v2/figures/fig03_two_state_thermodynamics_flash_bulk_and_pressure.png",
+    "vd_correlation_lab/results/01_tire_universal_v2/figures/fig04_cross_vehicle_transferability_ter26_to_ter27.png"
+  ]
+}

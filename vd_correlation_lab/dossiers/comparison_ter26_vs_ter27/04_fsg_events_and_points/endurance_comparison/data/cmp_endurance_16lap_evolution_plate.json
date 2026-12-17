@@ -1,0 +1,265 @@
+{
+  "chart_id": "cmp_endurance_16lap_evolution_plate",
+  "vehicle_id": "comparison_ter26_vs_ter27",
+  "domain": "04_fsg_events_and_points",
+  "subtopic": "endurance_comparison",
+  "plot_type": "panel_grid_2x2",
+  "title": "16-Lap Endurance Stint Evolution (Lap Time, SoC, Tire Temp, Energy): TeR26 vs TeR27",
+  "subtitle": "Lap-by-lap pace, battery SoC, tire tread warmup & energy budget distribution",
+  "badge": "TeR26 (RWD 300kg) vs TeR27 (4WD 280kg)",
+  "evidence_level": "predicted_sim",
+  "source_model": "16-Lap Coupled Electrothermal + Tire Thermal Endurance Sim",
+  "model_correlation_ref": "TeR26 22 km Evolution vs TeR27 16-Lap Evolution",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/manifest.json"
+  ],
+  "axes": {
+    "x_label": "Lap",
+    "x_unit": "-",
+    "y_label": "Value",
+    "y_unit": "s | % | C"
+  },
+  "kpis": {
+    "end_pts_26": 207.911632,
+    "end_pts_27": 242.52,
+    "eff_pts_26": 84.06,
+    "eff_pts_27": 93.56
+  },
+  "limits_and_thresholds": [],
+  "notes": "TeR27 maintains consistent 55.5-56.0 s endurance laps with ample HV pack SoC margin thanks to -25 kW 4WD regen.",
+  "panels": [
+    {
+      "panel_type": "line",
+      "title": "A: TeR27 Lap Time Evolution Across 16 Laps [s]",
+      "axes": {
+        "x_label": "Lap Number",
+        "x_unit": "-",
+        "y_label": "Lap Time",
+        "y_unit": "s"
+      },
+      "series": [
+        {
+          "name": "Endurance Lap Time",
+          "kind": "line",
+          "x": [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0,
+            10.0,
+            11.0,
+            12.0,
+            13.0,
+            14.0,
+            15.0,
+            16.0
+          ],
+          "y": [
+            55.5,
+            55.401,
+            55.33,
+            55.279,
+            55.242,
+            55.216,
+            55.197,
+            55.184,
+            55.174,
+            55.167,
+            55.162,
+            55.159,
+            55.236,
+            55.315,
+            55.393,
+            55.472
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "linewidth": 2.2
+        }
+      ],
+      "legend_loc": "upper right"
+    },
+    {
+      "panel_type": "line",
+      "title": "B: TeR27 HV Pack SoC Across 16 Laps [%]",
+      "axes": {
+        "x_label": "Lap Number",
+        "x_unit": "-",
+        "y_label": "Battery SoC",
+        "y_unit": "%"
+      },
+      "series": [
+        {
+          "name": "HV Pack SoC",
+          "kind": "line",
+          "x": [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0,
+            10.0,
+            11.0,
+            12.0,
+            13.0,
+            14.0,
+            15.0,
+            16.0
+          ],
+          "y": [
+            92.59,
+            87.19,
+            81.78,
+            76.38,
+            70.97,
+            65.56,
+            60.16,
+            54.75,
+            49.34,
+            43.94,
+            38.53,
+            33.12,
+            27.72,
+            22.31,
+            16.91,
+            11.5
+          ],
+          "color": "#1E6B52",
+          "marker": "s",
+          "linewidth": 2.2
+        }
+      ],
+      "legend_loc": "upper right"
+    },
+    {
+      "panel_type": "line",
+      "title": "C: TeR27 Tire Tread Warmup Across 16 Laps [deg C]",
+      "axes": {
+        "x_label": "Lap Number",
+        "x_unit": "-",
+        "y_label": "Tread Temp",
+        "y_unit": "degC"
+      },
+      "series": [
+        {
+          "name": "Front Tread Temp",
+          "kind": "line",
+          "x": [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0,
+            10.0,
+            11.0,
+            12.0,
+            13.0,
+            14.0,
+            15.0,
+            16.0
+          ],
+          "y": [
+            47.83,
+            52.42,
+            56.04,
+            58.89,
+            61.14,
+            62.91,
+            64.31,
+            65.41,
+            66.27,
+            66.96,
+            67.5,
+            67.92,
+            68.26,
+            68.52,
+            68.73,
+            68.89
+          ],
+          "color": "#8C6200",
+          "marker": "^",
+          "linewidth": 2.1
+        }
+      ],
+      "legend_loc": "lower right"
+    },
+    {
+      "panel_type": "line",
+      "title": "D: TeR27 Hot Tire Pressure Evolution Across 16 Laps [kPa]",
+      "axes": {
+        "x_label": "Lap Number",
+        "x_unit": "-",
+        "y_label": "Hot Pressure",
+        "y_unit": "kPa"
+      },
+      "series": [
+        {
+          "name": "Front Hot Pressure",
+          "kind": "line",
+          "x": [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0,
+            10.0,
+            11.0,
+            12.0,
+            13.0,
+            14.0,
+            15.0,
+            16.0
+          ],
+          "y": [
+            76.49,
+            77.69,
+            78.65,
+            79.42,
+            80.03,
+            80.52,
+            80.92,
+            81.23,
+            81.48,
+            81.69,
+            81.85,
+            81.98,
+            82.08,
+            82.17,
+            82.23,
+            82.29
+          ],
+          "color": "#111111",
+          "marker": "D",
+          "linewidth": 2.1
+        }
+      ],
+      "legend_loc": "lower right"
+    }
+  ],
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  },
+  "figsize": [
+    15.4,
+    9.8
+  ]
+}

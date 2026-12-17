@@ -1,0 +1,222 @@
+{
+  "method": "CasADi + IPOPT Envelope-Theorem Lagrange Multipliers verified against central Finite Differences",
+  "reference_regime": "FSG_RUBBERED",
+  "reference_times": {
+    "skidpad_s": 5.0051,
+    "autocross_s": 44.1111,
+    "endurance_lap_s": 55.499,
+    "endurance_22km_s": 1242.2,
+    "n_laps_22km": 21.627,
+    "endurance_22km_kwh": 3.5
+  },
+  "fsg_scoring_slopes": {
+    "skidpad_pts_per_s": -79.3638,
+    "autocross_pts_per_s": -6.9761,
+    "endurance_pts_per_s": -0.7251
+  },
+  "fd_verification": [
+    {
+      "event": "skidpad",
+      "param": "m_sprung_kg",
+      "eps": 2.0,
+      "dt_dq_dual": 0.0013946,
+      "dt_dq_fd": 0.0013947,
+      "rel_err": 6.095e-05,
+      "passed_lt_1e3": true
+    },
+    {
+      "event": "skidpad",
+      "param": "m_unsprung_kg",
+      "eps": 2.0,
+      "dt_dq_dual": 0.0025877,
+      "dt_dq_fd": 0.0025877,
+      "rel_err": 2.839e-05,
+      "passed_lt_1e3": true
+    },
+    {
+      "event": "skidpad",
+      "param": "cl_a_m2",
+      "eps": 0.1,
+      "dt_dq_dual": -0.04519,
+      "dt_dq_fd": -0.0451899,
+      "rel_err": 1.016e-06,
+      "passed_lt_1e3": true
+    },
+    {
+      "event": "skidpad",
+      "param": "h_cog_m",
+      "eps": 0.005,
+      "dt_dq_dual": 0.2907025,
+      "dt_dq_fd": 0.2907398,
+      "rel_err": 0.0001284,
+      "passed_lt_1e3": true
+    },
+    {
+      "event": "skidpad",
+      "param": "lambda_mu",
+      "eps": 0.005,
+      "dt_dq_dual": -4.8429441,
+      "dt_dq_fd": -4.8431809,
+      "rel_err": 4.891e-05,
+      "passed_lt_1e3": true
+    },
+    {
+      "event": "autocross",
+      "param": "m_sprung_kg",
+      "eps": 1.0,
+      "dt_dq_dual": 0.0293207,
+      "dt_dq_fd": 0.0293398,
+      "rel_err": 0.000653,
+      "passed_lt_1e3": true
+    },
+    {
+      "event": "autocross",
+      "param": "cl_a_m2",
+      "eps": 0.005,
+      "dt_dq_dual": -0.7508079,
+      "dt_dq_fd": -0.7505673,
+      "rel_err": 0.0003204,
+      "passed_lt_1e3": true
+    },
+    {
+      "event": "autocross",
+      "param": "lambda_mu",
+      "eps": 0.0002,
+      "dt_dq_dual": -34.5073547,
+      "dt_dq_fd": -34.5002778,
+      "rel_err": 0.0002051,
+      "passed_lt_1e3": true
+    }
+  ],
+  "all_fd_checks_lt_1e3": true,
+  "tornado_table": [
+    {
+      "param": "lambda_mu",
+      "label": "+5% Track Grip (lambda_mu)",
+      "perturbation": "+5%",
+      "delta_q": 0.027531,
+      "dt_dq_autocross_s_per_unit": -31.307597,
+      "dt_skidpad_s": -0.13333,
+      "dt_autocross_s": -0.86193,
+      "dt_endurance_lap_s": -0.55884,
+      "dt_endurance_22km_s": -12.086,
+      "dpts_skidpad": 10.582,
+      "dpts_autocross": 6.013,
+      "dpts_endurance": 8.763,
+      "dpts_efficiency": 2.196,
+      "dpts_total_fsg": 27.554
+    },
+    {
+      "param": "cd_a_m2",
+      "label": "-5% Aero Drag (CdA)",
+      "perturbation": "-0.075 m^2",
+      "delta_q": -0.075,
+      "dt_dq_autocross_s_per_unit": 0.164832,
+      "dt_skidpad_s": -0.00103,
+      "dt_autocross_s": -0.01236,
+      "dt_endurance_lap_s": -0.51033,
+      "dt_endurance_22km_s": -11.037,
+      "dpts_skidpad": 0.082,
+      "dpts_autocross": 0.086,
+      "dpts_endurance": 8.003,
+      "dpts_efficiency": 3.527,
+      "dpts_total_fsg": 11.698
+    },
+    {
+      "param": "cl_a_m2",
+      "label": "+5% Aero Downforce (ClA)",
+      "perturbation": "+0.234 m^2",
+      "delta_q": 0.234,
+      "dt_dq_autocross_s_per_unit": -0.681188,
+      "dt_skidpad_s": -0.01057,
+      "dt_autocross_s": -0.1594,
+      "dt_endurance_lap_s": -0.04954,
+      "dt_endurance_22km_s": -1.072,
+      "dpts_skidpad": 0.839,
+      "dpts_autocross": 1.112,
+      "dpts_endurance": 0.777,
+      "dpts_efficiency": -0.077,
+      "dpts_total_fsg": 2.651
+    },
+    {
+      "param": "m_unsprung_kg",
+      "label": "-1.0 kg Unsprung Mass",
+      "perturbation": "-1.0 kg",
+      "delta_q": -1.0,
+      "dt_dq_autocross_s_per_unit": 0.036406,
+      "dt_skidpad_s": -0.00259,
+      "dt_autocross_s": -0.03641,
+      "dt_endurance_lap_s": -0.04857,
+      "dt_endurance_22km_s": -1.051,
+      "dpts_skidpad": 0.205,
+      "dpts_autocross": 0.254,
+      "dpts_endurance": 0.762,
+      "dpts_efficiency": 0.366,
+      "dpts_total_fsg": 1.587
+    },
+    {
+      "param": "m_sprung_kg",
+      "label": "-1.0 kg Sprung Mass",
+      "perturbation": "-1.0 kg",
+      "delta_q": -1.0,
+      "dt_dq_autocross_s_per_unit": 0.026602,
+      "dt_skidpad_s": -0.00139,
+      "dt_autocross_s": -0.0266,
+      "dt_endurance_lap_s": -0.04324,
+      "dt_endurance_22km_s": -0.935,
+      "dpts_skidpad": 0.111,
+      "dpts_autocross": 0.186,
+      "dpts_endurance": 0.678,
+      "dpts_efficiency": 0.311,
+      "dpts_total_fsg": 1.286
+    },
+    {
+      "param": "gear_ratio",
+      "label": "+5% Gear Ratio (G=12.5)",
+      "perturbation": "+0.625",
+      "delta_q": 0.625,
+      "dt_dq_autocross_s_per_unit": -0.026519,
+      "dt_skidpad_s": -0.0,
+      "dt_autocross_s": -0.01657,
+      "dt_endurance_lap_s": -0.05379,
+      "dt_endurance_22km_s": -1.163,
+      "dpts_skidpad": 0.0,
+      "dpts_autocross": 0.116,
+      "dpts_endurance": 0.843,
+      "dpts_efficiency": 0.087,
+      "dpts_total_fsg": 1.046
+    },
+    {
+      "param": "h_cog_m",
+      "label": "-5.0 mm CoG Height",
+      "perturbation": "-5.0 mm",
+      "delta_q": -0.005,
+      "dt_dq_autocross_s_per_unit": 5.624095,
+      "dt_skidpad_s": -0.00145,
+      "dt_autocross_s": -0.02812,
+      "dt_endurance_lap_s": -0.02221,
+      "dt_endurance_22km_s": -0.48,
+      "dpts_skidpad": 0.115,
+      "dpts_autocross": 0.196,
+      "dpts_endurance": 0.348,
+      "dpts_efficiency": 0.077,
+      "dpts_total_fsg": 0.737
+    },
+    {
+      "param": "k_heave_scale",
+      "label": "+10% Heave Stiffness",
+      "perturbation": "+10%",
+      "delta_q": 0.1,
+      "dt_dq_autocross_s_per_unit": -0.060815,
+      "dt_skidpad_s": -0.0001,
+      "dt_autocross_s": -0.00608,
+      "dt_endurance_lap_s": 0.00049,
+      "dt_endurance_22km_s": 0.011,
+      "dpts_skidpad": 0.008,
+      "dpts_autocross": 0.042,
+      "dpts_endurance": -0.008,
+      "dpts_efficiency": -0.002,
+      "dpts_total_fsg": 0.041
+    }
+  ]
+}

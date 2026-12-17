@@ -1,0 +1,25 @@
+{
+  "compound": "R20",
+  "precision_modes": {
+    "float64": {
+      "us_per_wheel": 1.519384,
+      "evals_per_sec": 658161.3,
+      "n_iters": 1000000,
+      "max_parity_err_fx_n": 0.0,
+      "max_parity_err_fy_n": 0.0,
+      "max_parity_err_mz_nm": 0.0,
+      "zero_load_fx": 0.0,
+      "zero_load_fy": 4.088e-05
+    },
+    "float32": {
+      "us_per_wheel": 1.452427,
+      "evals_per_sec": 688502.6,
+      "n_iters": 1000000,
+      "max_parity_err_fx_n": 0.000316,
+      "max_parity_err_fy_n": 0.000175,
+      "max_parity_err_mz_nm": 9e-06,
+      "zero_load_fx": 0.0,
+      "zero_load_fy": 4.088e-05
+    }
+  }
+}

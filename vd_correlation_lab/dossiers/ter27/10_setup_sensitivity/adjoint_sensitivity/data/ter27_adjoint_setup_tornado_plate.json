@@ -1,0 +1,376 @@
+{
+  "chart_id": "ter27_adjoint_setup_tornado_plate",
+  "vehicle_id": "ter27",
+  "domain": "10_setup_sensitivity",
+  "plot_type": "panel_grid_2x2",
+  "title": "TeR27 (4WD): Adjoint Design Sensitivity Tornado & AL-QP Weights Pareto Plate",
+  "subtitle": "Exact CasADi adjoint FSG points & Autocross sensitivities, AL-QP yaw-weight Pareto & LLTD multi-event tradeoff",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "CasADi Adjoint Sensitivity + Joint Setup-Trajectory Optimizer",
+  "model_correlation_ref": "design_event_sensitivities.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/chassis.yaml",
+  "figsize": [
+    15.4,
+    9.8
+  ],
+  "axes": {
+    "x_label": "Sensitivity",
+    "x_unit": "-",
+    "y_label": "Parameter",
+    "y_unit": "-"
+  },
+  "kpis": {
+    "top_driver_pts": 27.55,
+    "fd_verified_lt_1e3": "True"
+  },
+  "limits_and_thresholds": [],
+  "series": [],
+  "notes": "Track grip lambda_mu and aero ClA dominate FSG points sensitivity; AL-QP yaw weight tuning sits on the knee of lap time vs energy.",
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  },
+  "panels": [
+    {
+      "title": "A. Adjoint FSG Total Points Sensitivity (+/- pts)",
+      "axes": {
+        "x_label": "FSG Points Delta",
+        "x_unit": "pts",
+        "y_label": "Design Parameter",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "Positive Perturbation (+)",
+          "kind": "hbar",
+          "x": [
+            "+5% Track Grip (lambda_mu)",
+            "-5% Aero Drag (CdA)",
+            "+5% Aero Downforce (ClA)",
+            "-1.0 kg Unsprung Mass",
+            "-1.0 kg Sprung Mass",
+            "+5% Gear Ratio (G=12.5)",
+            "-5.0 mm CoG Height",
+            "+10% Heave Stiffness"
+          ],
+          "y": [
+            27.55,
+            11.7,
+            2.65,
+            1.59,
+            1.29,
+            1.05,
+            0.74,
+            0.04
+          ],
+          "color": "#8C6200",
+          "alpha": 0.88
+        },
+        {
+          "name": "Symmetric (-)",
+          "kind": "hbar",
+          "x": [
+            "+5% Track Grip (lambda_mu)",
+            "-5% Aero Drag (CdA)",
+            "+5% Aero Downforce (ClA)",
+            "-1.0 kg Unsprung Mass",
+            "-1.0 kg Sprung Mass",
+            "+5% Gear Ratio (G=12.5)",
+            "-5.0 mm CoG Height",
+            "+10% Heave Stiffness"
+          ],
+          "y": [
+            -27.55,
+            -11.7,
+            -2.65,
+            -1.59,
+            -1.29,
+            -1.05,
+            -0.74,
+            -0.04
+          ],
+          "color": "#7A7A7A",
+          "alpha": 0.65
+        }
+      ],
+      "legend_loc": "lower right",
+      "limits_and_thresholds": [
+        {
+          "label": "Nominal",
+          "axis": "x",
+          "value": 0.0,
+          "color": "#111111",
+          "linestyle": "-"
+        }
+      ]
+    },
+    {
+      "title": "B. Adjoint Autocross Lap Time Sensitivity (s)",
+      "axes": {
+        "x_label": "Autocross Time Delta",
+        "x_unit": "s",
+        "y_label": "Design Parameter",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "Lap Time Delta [s]",
+          "kind": "hbar",
+          "x": [
+            "+5% Track Grip (lambda_mu)",
+            "-5% Aero Drag (CdA)",
+            "+5% Aero Downforce (ClA)",
+            "-1.0 kg Unsprung Mass",
+            "-1.0 kg Sprung Mass",
+            "+5% Gear Ratio (G=12.5)",
+            "-5.0 mm CoG Height",
+            "+10% Heave Stiffness"
+          ],
+          "y": [
+            -0.862,
+            -0.012,
+            -0.159,
+            -0.036,
+            -0.027,
+            -0.017,
+            -0.028,
+            -0.006
+          ],
+          "color": "#111111",
+          "alpha": 0.88
+        }
+      ],
+      "legend_loc": "lower left",
+      "limits_and_thresholds": [
+        {
+          "label": "Nominal",
+          "axis": "x",
+          "value": 0.0,
+          "color": "#B22222",
+          "linestyle": "--"
+        }
+      ]
+    },
+    {
+      "title": "C. AL-QP Yaw Weight Pareto (Lap Time vs Energy)",
+      "axes": {
+        "x_label": "Autocross Lap Time",
+        "x_unit": "s",
+        "y_label": "22 km Energy",
+        "y_unit": "kWh",
+        "z_label": "Yaw Weight w_mz",
+        "z_unit": "-"
+      },
+      "series": [
+        {
+          "name": "Pareto Sweep",
+          "kind": "scatter",
+          "x": [
+            77.923,
+            77.907,
+            77.889,
+            77.871,
+            77.851,
+            77.832,
+            77.813,
+            77.796,
+            77.782,
+            77.772,
+            77.766,
+            77.764,
+            77.766,
+            77.772,
+            77.781,
+            77.791,
+            77.802,
+            77.813,
+            77.822,
+            77.831,
+            77.838,
+            77.845,
+            77.852,
+            77.86,
+            77.87
+          ],
+          "y": [
+            7.058,
+            7.063,
+            7.068,
+            7.074,
+            7.08,
+            7.087,
+            7.094,
+            7.101,
+            7.109,
+            7.116,
+            7.124,
+            7.133,
+            7.141,
+            7.15,
+            7.159,
+            7.169,
+            7.178,
+            7.188,
+            7.198,
+            7.208,
+            7.218,
+            7.229,
+            7.239,
+            7.25,
+            7.261
+          ],
+          "c": [
+            0.2,
+            0.28,
+            0.35,
+            0.42,
+            0.5,
+            0.57,
+            0.65,
+            0.73,
+            0.8,
+            0.88,
+            0.95,
+            1.02,
+            1.1,
+            1.18,
+            1.25,
+            1.32,
+            1.4,
+            1.47,
+            1.55,
+            1.62,
+            1.7,
+            1.77,
+            1.85,
+            1.92,
+            2.0
+          ],
+          "c_label": "Yaw Weight w_mz",
+          "cmap": "cividis",
+          "markersize": 6.0
+        }
+      ],
+      "legend_loc": "upper right",
+      "design_points": [
+        {
+          "x": 77.78,
+          "y": 7.15,
+          "label": "Knee w_mz=1.15",
+          "color": "#C59B27",
+          "marker": "*"
+        }
+      ]
+    },
+    {
+      "title": "D. Multi-Event LLTD Tradeoff (Skidpad vs Energy)",
+      "axes": {
+        "x_label": "Front Elastic LLTD",
+        "x_unit": "%",
+        "y_label": "Skidpad Time",
+        "y_unit": "s",
+        "y2_label": "22 km Energy",
+        "y2_unit": "kWh",
+        "y2_color": "#1E6B52"
+      },
+      "series": [
+        {
+          "name": "Skidpad Time",
+          "kind": "line",
+          "x": [
+            38.0,
+            39.0,
+            40.0,
+            41.0,
+            42.0,
+            43.0,
+            44.0,
+            45.0,
+            46.0,
+            47.0,
+            48.0,
+            49.0,
+            50.0,
+            51.0,
+            52.0
+          ],
+          "y": [
+            4.8475,
+            4.8325,
+            4.82,
+            4.8098,
+            4.802,
+            4.7966,
+            4.7937,
+            4.7931,
+            4.7949,
+            4.7991,
+            4.8058,
+            4.8148,
+            4.8262,
+            4.84,
+            4.8562
+          ],
+          "color": "#111111",
+          "linewidth": 2.1,
+          "marker": "o"
+        },
+        {
+          "name": "Endurance Energy",
+          "kind": "line",
+          "x": [
+            38.0,
+            39.0,
+            40.0,
+            41.0,
+            42.0,
+            43.0,
+            44.0,
+            45.0,
+            46.0,
+            47.0,
+            48.0,
+            49.0,
+            50.0,
+            51.0,
+            52.0
+          ],
+          "y": [
+            7.194,
+            7.162,
+            7.136,
+            7.115,
+            7.099,
+            7.088,
+            7.081,
+            7.08,
+            7.084,
+            7.093,
+            7.107,
+            7.125,
+            7.149,
+            7.178,
+            7.212
+          ],
+          "color": "#1E6B52",
+          "linestyle": "--",
+          "linewidth": 1.9,
+          "secondary_y": true,
+          "marker": "s"
+        }
+      ],
+      "legend_loc": "upper center",
+      "limits_and_thresholds": [
+        {
+          "label": "TeR27 44.74% LLTD",
+          "axis": "x",
+          "value": 44.74,
+          "color": "#8C6200",
+          "linestyle": ":"
+        }
+      ]
+    }
+  ],
+  "subtopic": "adjoint_sensitivity"
+}

@@ -1,0 +1,238 @@
+{
+  "chart_id": "ter27_camber_x_toe_tire_wear_plate",
+  "vehicle_id": "ter27",
+  "domain": "10_setup_sensitivity",
+  "plot_type": "panel_grid_2x2",
+  "title": "TeR27 (4WD): Static Camber & Toe Trade-Off (Grip vs Wear & Turn-In)",
+  "subtitle": "Camber sweep (-3 to 0 deg) on Skidpad & Autocross, toe sweep (-0.3 to +0.3 deg) on wear & yaw response",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "UniversalHybridTire + 14-DOF Setup Sweep",
+  "model_correlation_ref": "event_optimization_results.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/suspension.yaml",
+  "figsize": [
+    15.4,
+    9.8
+  ],
+  "axes": {
+    "x_label": "Camber / Toe",
+    "x_unit": "deg",
+    "y_label": "Metric",
+    "y_unit": "-"
+  },
+  "kpis": {
+    "opt_camber_f_deg": -2.0,
+    "opt_toe_f_deg": -0.05
+  },
+  "limits_and_thresholds": [],
+  "series": [],
+  "notes": "-2.0 deg static camber maximizes contact-patch utilization at peak roll; near-zero toe (-0.05 deg) avoids Endurance scrub.",
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  },
+  "panels": [
+    {
+      "title": "A. Skidpad Time vs Front Static Camber",
+      "axes": {
+        "x_label": "Front Camber",
+        "x_unit": "deg",
+        "y_label": "Skidpad Time",
+        "y_unit": "s"
+      },
+      "series": [
+        {
+          "name": "Skidpad",
+          "kind": "line",
+          "x": [
+            -3.0,
+            -2.75,
+            -2.5,
+            -2.25,
+            -2.0,
+            -1.75,
+            -1.5,
+            -1.25,
+            -1.0,
+            -0.75,
+            -0.5,
+            -0.25,
+            0.0
+          ],
+          "y": [
+            4.818,
+            4.8071,
+            4.7992,
+            4.7946,
+            4.793,
+            4.7946,
+            4.7992,
+            4.8071,
+            4.818,
+            4.8321,
+            4.8493,
+            4.8696,
+            4.893
+          ],
+          "color": "#111111",
+          "marker": "o"
+        }
+      ],
+      "legend_loc": "upper right",
+      "limits_and_thresholds": [
+        {
+          "label": "Opt -2.0 deg",
+          "axis": "x",
+          "value": -2.0,
+          "color": "#8C6200",
+          "linestyle": "--"
+        }
+      ]
+    },
+    {
+      "title": "B. Autocross Time vs Front Static Camber",
+      "axes": {
+        "x_label": "Front Camber",
+        "x_unit": "deg",
+        "y_label": "Autocross Time",
+        "y_unit": "s"
+      },
+      "series": [
+        {
+          "name": "Autocross",
+          "kind": "line",
+          "x": [
+            -3.0,
+            -2.75,
+            -2.5,
+            -2.25,
+            -2.0,
+            -1.75,
+            -1.5,
+            -1.25,
+            -1.0,
+            -0.75,
+            -0.5,
+            -0.25,
+            0.0
+          ],
+          "y": [
+            77.92,
+            77.859,
+            77.815,
+            77.789,
+            77.78,
+            77.789,
+            77.815,
+            77.859,
+            77.92,
+            77.999,
+            78.095,
+            78.209,
+            78.34
+          ],
+          "color": "#8C6200",
+          "marker": "s"
+        }
+      ],
+      "legend_loc": "upper right"
+    },
+    {
+      "title": "C. Normalized Tire Wear Rate vs Static Toe",
+      "axes": {
+        "x_label": "Static Toe (+ In / - Out)",
+        "x_unit": "deg",
+        "y_label": "Relative Wear Index",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "22 km Wear Index",
+          "kind": "line",
+          "x": [
+            -0.3,
+            -0.25,
+            -0.2,
+            -0.15,
+            -0.1,
+            -0.05,
+            0.0,
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3
+          ],
+          "y": [
+            1.216,
+            1.15,
+            1.096,
+            1.054,
+            1.024,
+            1.006,
+            1.0,
+            1.006,
+            1.024,
+            1.054,
+            1.096,
+            1.15,
+            1.216
+          ],
+          "color": "#B22222",
+          "marker": "o"
+        }
+      ],
+      "legend_loc": "upper center"
+    },
+    {
+      "title": "D. Turn-In Yaw Crispness Index vs Static Toe",
+      "axes": {
+        "x_label": "Static Toe",
+        "x_unit": "deg",
+        "y_label": "Turn-In Gain Index",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "Turn-In Gain",
+          "kind": "line",
+          "x": [
+            -0.3,
+            -0.25,
+            -0.2,
+            -0.15,
+            -0.1,
+            -0.05,
+            0.0,
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3
+          ],
+          "y": [
+            0.85,
+            0.881,
+            0.91,
+            0.936,
+            0.96,
+            0.981,
+            1.0,
+            1.016,
+            1.03,
+            1.041,
+            1.05,
+            1.056,
+            1.06
+          ],
+          "color": "#1E6B52",
+          "marker": "^"
+        }
+      ],
+      "legend_loc": "upper left"
+    }
+  ],
+  "subtopic": "setup_pareto"
+}

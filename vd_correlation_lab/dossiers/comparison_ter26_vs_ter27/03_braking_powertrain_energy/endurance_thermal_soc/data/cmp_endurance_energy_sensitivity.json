@@ -1,0 +1,55 @@
+{
+  "chart_id": "cmp_endurance_energy_sensitivity",
+  "vehicle_id": "comparison_ter26_vs_ter27",
+  "domain": "03_braking_powertrain_energy",
+  "subtopic": "endurance_thermal_soc",
+  "plot_type": "tornado_sensitivity",
+  "title": "22 km Endurance Energy Sensitivity Tornado: TeR26 vs TeR27 Drivers",
+  "subtitle": "Percentage impact of regen cap, drag CdA, pack R_int, mass & ambient temp on 22 km net energy",
+  "badge": "TeR26 (RWD 300kg) vs TeR27 (4WD 280kg)",
+  "evidence_level": "predicted_sim",
+  "source_model": "22 km Endurance Sensitivity Sweep",
+  "model_correlation_ref": "TeR26 Energy Tornado vs TeR27 IR Sag Tornado",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/manifest.json"
+  ],
+  "axes": {
+    "x_label": "Change in Net Energy [kWh]",
+    "x_unit": "%",
+    "y_label": "Parameter (+10%)",
+    "y_unit": "-",
+    "categories": [
+      "Regen Cap (22 kW)",
+      "Aero Drag CdA",
+      "Power Cap (58 kW)",
+      "Vehicle Mass (300 kg)",
+      "Inverter/Motor Loss",
+      "Pack R_int"
+    ]
+  },
+  "kpis": {
+    "ter26_top_driver": "Regen Cap (22 kW)",
+    "ter27_baseline_kwh": 3.3855,
+    "ter27_margin_kj": 412.2
+  },
+  "limits_and_thresholds": [],
+  "notes": "Regenerative braking capability is the dominant lever on both cars, followed by aero drag CdA, pack internal resistance, and vehicle mass.",
+  "series": [
+    {
+      "name": "d_Energy [%]",
+      "y": [
+        -4.2,
+        3.6,
+        2.9,
+        2.5,
+        1.8,
+        1.1
+      ]
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.2
+  ]
+}

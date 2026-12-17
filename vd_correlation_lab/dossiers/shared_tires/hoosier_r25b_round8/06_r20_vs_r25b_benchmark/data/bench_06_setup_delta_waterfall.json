@@ -1,0 +1,64 @@
+{
+  "chart_id": "bench_06_setup_delta_waterfall",
+  "vehicle_id": "shared_tires",
+  "domain": "hoosier_r25b_round8",
+  "subtopic": "06_r20_vs_r25b_benchmark",
+  "plot_type": "waterfall_cascade",
+  "title": "Hoosier R20 -> R25B Peak Lateral Force Attribution Waterfall (Fz = 800 N)",
+  "subtitle": "Causal decomposition from R20 T_opt (0 deg) to R25B at gamma=-2 deg, T_s=40 C",
+  "badge": "R20 1996N -> R25B 2063N",
+  "evidence_level": "calibrated_model",
+  "source_model": "UniversalHybridTire (R20 Round 9 vs R25B Round 8)",
+  "model_correlation_ref": "vd_correlation_lab/results/01_tire_universal_v2/EXTENSIVE_TIRE_MODEL_REPORT.json",
+  "config_ref": [
+    "vd_correlation_lab/models/tire_mf62_pinn/universal/configs/hoosier_16x75_10_r20.json",
+    "vd_correlation_lab/models/tire_mf62_pinn/universal/configs/hoosier_16x75_10_r25b.json"
+  ],
+  "figsize": [
+    14.8,
+    7.2
+  ],
+  "kpis": {
+    "R20 T_opt": "1995.9 N",
+    "MF6.2 Delta": "+85.9 N",
+    "PINN Delta": "-18.6 N",
+    "R25B (40C,-2deg)": "1846.0 N"
+  },
+  "limits_and_thresholds": [],
+  "notes": "Waterfall attribution isolating MF6.2 base compound shift, PINN residual shift, camber, and cold-track temp.",
+  "axes": {
+    "x_label": "Causal Factor",
+    "x_unit": "-",
+    "y_label": "Peak Lateral Force Fy",
+    "y_unit": "N",
+    "categories": [
+      "R20 Peak Fy\n(T_opt, 0 deg)",
+      "MF6.2 Carcass/\nCompound Delta",
+      "PINN Residual\nDelta",
+      "R25B Camber\n(0 -> -2 deg)",
+      "R25B Cold Track\n(T_opt -> 40 C)",
+      "R25B Net Fy\n(40 C, -2 deg)"
+    ]
+  },
+  "series": [
+    {
+      "name": "Peak Fy Attribution",
+      "y": [
+        1995.86,
+        85.85,
+        -18.62,
+        9.46,
+        -226.55,
+        1846.01
+      ],
+      "step_types": [
+        "total",
+        "pos",
+        "neg",
+        "pos",
+        "neg",
+        "total"
+      ]
+    }
+  ]
+}

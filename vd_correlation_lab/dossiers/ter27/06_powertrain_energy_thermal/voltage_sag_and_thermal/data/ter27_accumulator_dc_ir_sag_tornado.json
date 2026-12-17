@@ -1,0 +1,61 @@
+{
+  "chart_id": "ter27_accumulator_dc_ir_sag_tornado",
+  "vehicle_id": "ter27",
+  "domain": "06_powertrain_energy_thermal",
+  "plot_type": "tornado_sensitivity",
+  "title": "TeR27: 22 km Endurance Net HV Energy Sensitivity Tornado (Baseline = 3.3855 kWh < 3.50 kWh)",
+  "subtitle": "Impact of Internal Resistance, Regen Availability, Drag & Mass on Net Pack Energy [kJ]",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "powertrain_endurance_energy_sensitivity",
+  "model_correlation_ref": "results/03_torque_vectoring_and_4wd_control/CONTROL_4WD_POWERTRAIN_AUDIT_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/powertrain/drivetrain.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "22 km Net Pack Energy Increase delta_E22",
+    "x_unit": "kJ",
+    "y_label": "Powertrain / Vehicle Perturbation",
+    "y_unit": "-",
+    "categories": [
+      "Pack Internal R_int (+20%)",
+      "Ambient Temp (40 C vs 25 C)",
+      "Regen Disabled (-25 -> 0 kW)",
+      "Aero Drag CdA (+8%)",
+      "Vehicle Mass (+10 kg)",
+      "Gear Mesh Eff (-1.5%)"
+    ]
+  },
+  "kpis": {
+    "baseline_e22_kwh": 3.3855,
+    "e22_target_cap_kwh": 3.5,
+    "margin_kj": 412.2,
+    "regen_loss_penalty_kj": 745.0
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "3.50 kWh Budget Margin (+412 kJ)",
+      "axis": "x",
+      "value": 412.2,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "series": [
+    {
+      "name": "Delta E_22km [kJ]",
+      "kind": "hbar",
+      "y": [
+        185.0,
+        142.0,
+        745.0,
+        210.0,
+        125.0,
+        165.0
+      ]
+    }
+  ],
+  "notes": "22 km Endurance energy has +412 kJ (0.1145 kWh) margin below 3.50 kWh; -25 kW regen (+745 kJ saved) is essential to close the budget."
+}

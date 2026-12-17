@@ -1,0 +1,292 @@
+{
+  "chart_id": "ter27_rotor_thermal_occlusion_sensitivity",
+  "vehicle_id": "ter27",
+  "domain": "05_braking_hydraulics_regen",
+  "plot_type": "multi_line",
+  "title": "TeR27: Front Brake Rotor Peak Temperature vs Cooling Airflow Occlusion (22 km Endurance)",
+  "subtitle": "Regen-On (44.2 C) vs Hyd-Only Max-Attack (149.8 C -> 253.4 C @ 50% Occlusion)",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "brake_rotor_thermal_occlusion",
+  "model_correlation_ref": "results/06_master_vehicle_closure/BRAKE_SYSTEM_BLENDING_AUDIT_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/brakes/brakes.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Wheel-Hub Cooling Airflow Occlusion",
+    "x_unit": "%",
+    "y_label": "Peak Front Rotor Temperature",
+    "y_unit": "C"
+  },
+  "kpis": {
+    "regen_on_0pct_occ_c": 44.18,
+    "hyd_max_attack_0pct_occ_c": 149.75,
+    "hyd_max_attack_50pct_occ_c": 253.36,
+    "dot4_dry_boil_c": 230.0
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "DOT4 Dry Boil Limit (230 C)",
+      "axis": "y",
+      "value": 230.0,
+      "color": "#B22222",
+      "linestyle": "--"
+    },
+    {
+      "label": "AP R4 / SRF Boil Limit (320 C)",
+      "axis": "y",
+      "value": 320.0,
+      "color": "#8C6200",
+      "linestyle": ":"
+    }
+  ],
+  "series": [
+    {
+      "name": "22 km Regen-On (-25 kW, 94.6% Recov)",
+      "kind": "line",
+      "x": [
+        0.0,
+        2.5,
+        5.0,
+        7.5,
+        10.0,
+        12.5,
+        15.0,
+        17.5,
+        20.0,
+        22.5,
+        25.0,
+        27.5,
+        30.0,
+        32.5,
+        35.0,
+        37.5,
+        40.0,
+        42.5,
+        45.0,
+        47.5,
+        50.0,
+        52.5,
+        55.0,
+        57.5,
+        60.0
+      ],
+      "y": [
+        44.2,
+        44.3,
+        44.4,
+        44.5,
+        44.6,
+        44.7,
+        44.9,
+        45.0,
+        45.1,
+        45.3,
+        45.5,
+        45.6,
+        45.8,
+        46.0,
+        46.2,
+        46.5,
+        46.7,
+        47.0,
+        47.2,
+        47.6,
+        47.9,
+        48.3,
+        48.7,
+        49.1,
+        49.6
+      ],
+      "color": "#1E6B52",
+      "linewidth": 2.6
+    },
+    {
+      "name": "22 km Hydraulic-Only (3.5 kWh Pace)",
+      "kind": "line",
+      "x": [
+        0.0,
+        2.5,
+        5.0,
+        7.5,
+        10.0,
+        12.5,
+        15.0,
+        17.5,
+        20.0,
+        22.5,
+        25.0,
+        27.5,
+        30.0,
+        32.5,
+        35.0,
+        37.5,
+        40.0,
+        42.5,
+        45.0,
+        47.5,
+        50.0,
+        52.5,
+        55.0,
+        57.5,
+        60.0
+      ],
+      "y": [
+        115.4,
+        117.2,
+        119.1,
+        121.1,
+        123.2,
+        125.4,
+        127.7,
+        130.2,
+        132.8,
+        135.6,
+        138.5,
+        141.6,
+        145.0,
+        148.5,
+        152.3,
+        156.4,
+        160.8,
+        165.5,
+        170.6,
+        176.2,
+        182.2,
+        188.8,
+        196.0,
+        204.0,
+        212.8
+      ],
+      "color": "#111111",
+      "linewidth": 2.2
+    },
+    {
+      "name": "22 km Hydraulic-Only (Max Attack)",
+      "kind": "line",
+      "x": [
+        0.0,
+        2.5,
+        5.0,
+        7.5,
+        10.0,
+        12.5,
+        15.0,
+        17.5,
+        20.0,
+        22.5,
+        25.0,
+        27.5,
+        30.0,
+        32.5,
+        35.0,
+        37.5,
+        40.0,
+        42.5,
+        45.0,
+        47.5,
+        50.0,
+        52.5,
+        55.0,
+        57.5,
+        60.0
+      ],
+      "y": [
+        149.8,
+        152.4,
+        155.2,
+        158.1,
+        161.1,
+        164.4,
+        167.8,
+        171.4,
+        175.2,
+        179.2,
+        183.5,
+        188.0,
+        192.9,
+        198.0,
+        203.6,
+        209.5,
+        215.9,
+        222.8,
+        230.2,
+        238.3,
+        247.1,
+        256.7,
+        267.2,
+        278.8,
+        291.7
+      ],
+      "color": "#B22222",
+      "linestyle": "--",
+      "linewidth": 2.4
+    }
+  ],
+  "notes": "Even if in-hub motor packaging occludes 50% of rotor cooling air, -25 kW regen keeps rotor peak <49 C vs 253.4 C hydraulic-only.",
+  "regime_zones": [
+    {
+      "axis": "y",
+      "low": 30.0,
+      "high": 100.0,
+      "banner": "Regen-Protected Safe Zone (<100 C)",
+      "color": "#1E6B52",
+      "alpha": 0.1,
+      "banner_x": 0.02
+    },
+    {
+      "axis": "y",
+      "low": 230.0,
+      "high": 320.0,
+      "banner": "DOT4 Boil Violation (230-320 C)",
+      "color": "#B22222",
+      "alpha": 0.13,
+      "banner_x": 0.02
+    },
+    {
+      "axis": "x",
+      "low": 35.0,
+      "high": 60.0,
+      "banner": "In-Hub Wheel Occlusion Risk (35-60%)",
+      "color": "#C59B27",
+      "alpha": 0.1
+    }
+  ],
+  "design_points": [
+    {
+      "x": 0.0,
+      "y": 149.75,
+      "label": "0% Occ Hyd-Max (149.8 C)",
+      "marker": "o",
+      "color": "#111111",
+      "xytext": [
+        14,
+        -14
+      ]
+    },
+    {
+      "x": 50.0,
+      "y": 247.1,
+      "label": "50% Occ Hyd-Max (247.1 C > DOT4!)",
+      "marker": "X",
+      "color": "#B22222",
+      "xytext": [
+        -185,
+        14
+      ]
+    },
+    {
+      "x": 50.0,
+      "y": 47.9,
+      "label": "50% Occ Regen-On (47.9 C SAFE)",
+      "marker": "*",
+      "color": "#1E6B52",
+      "xytext": [
+        -185,
+        14
+      ]
+    }
+  ]
+}

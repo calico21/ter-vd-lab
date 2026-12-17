@@ -1,0 +1,73 @@
+{
+  "chart_id": "cmp_mass_inertia_lollipop",
+  "vehicle_id": "comparison_ter26_vs_ter27",
+  "domain": "01_architecture_mass_aero",
+  "subtopic": "mass_inertia_packaging",
+  "plot_type": "lollipop_range",
+  "title": "Mass, Unsprung Ratio, Principal Inertia & CG Height: TeR26 vs TeR27",
+  "subtitle": "Direct dumbbell comparison of mass distribution and principal inertia tensor components",
+  "badge": "TeR26 (RWD 300kg) vs TeR27 (4WD 280kg)",
+  "evidence_level": "calibrated_model",
+  "source_model": "SSOT Mass/Inertia Manifests",
+  "model_correlation_ref": "TeR26 & TeR27 CAD/Weighing SSOT",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/manifest.json"
+  ],
+  "axes": {
+    "x_label": "Parameter Value",
+    "x_unit": "kg | kg*m^2 | cm",
+    "y_label": "Mass / Inertia Metric",
+    "y_unit": "-",
+    "categories": [
+      "Total Mass [kg]",
+      "Sprung Mass [kg]",
+      "Unsprung Mass [kg]",
+      "Ixx Roll [kg*m^2]",
+      "Iyy Pitch [kg*m^2]",
+      "Izz Yaw [kg*m^2]",
+      "z_CG [mm/10]"
+    ]
+  },
+  "kpis": {
+    "mass_delta_kg": -20.0,
+    "unsprung_delta_kg": "+23.0",
+    "izz_delta_pct": "+26.0%"
+  },
+  "limits_and_thresholds": [],
+  "notes": "Moving motors into the hubs cuts total mass (-20 kg) but increases unsprung mass (31 -> 54 kg) and yaw inertia Izz (63.14 -> 79.58 kg*m^2).",
+  "series": [
+    {
+      "name": "TeR26 (RWD 300 kg)",
+      "y": [
+        300.0,
+        269.0,
+        31.0,
+        13.8,
+        74.5,
+        63.13591,
+        21.0
+      ],
+      "color": "#3D3D3D",
+      "marker": "o"
+    },
+    {
+      "name": "TeR27 (4WD 280 kg)",
+      "y": [
+        280.0,
+        226.0,
+        54.0,
+        14.75,
+        80.63,
+        79.58,
+        29.0
+      ],
+      "color": "#B8860B",
+      "marker": "D"
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.2
+  ]
+}

@@ -1,0 +1,1711 @@
+{
+  "generated_utc": "2026-12-05T12:42:23Z",
+  "standard": "vd_correlation_lab_canonical_6folder_v2",
+  "summary": {
+    "n_suites": 9,
+    "total_pngs": 150,
+    "total_jsons": 38,
+    "total_png_size_mb": 127.367,
+    "total_csvs": 13,
+    "total_ed_ter27_pngs": 48,
+    "total_ed_ter27_deep_pngs": 55
+  },
+  "suites": [
+    {
+      "code": "01",
+      "folder": "01_tire_universal_v2",
+      "title": "UniversalHybridTire v2",
+      "subtitle": "Buckingham-Pi MF 6.2 + 2x64 PINN + 2-State Thermo",
+      "tag": "TIRE V2",
+      "primary_metrics_json": "EXTENSIVE_TIRE_MODEL_REPORT.json",
+      "json_files": [
+        "DEEP_TIRE_PHYSICS_AUDIT_TER27.json",
+        "EXTENSIVE_TIRE_MODEL_REPORT.json",
+        "TIRE_PHYSICS_MAPS_TER27.json",
+        "UNIVERSAL_TIRE_REPORT.json",
+        "c99_benchmark.json",
+        "cpp_14dof_benchmark.json",
+        "global_14dof_correlation.json",
+        "phi_calibrated_44dof_v2.json",
+        "phi_calibrated_legacy_v1.json",
+        "phi_calibrated_universal.json",
+        "ter26_lambda_track.json",
+        "ter26_sysid_results.json",
+        "transferability_results.json"
+      ],
+      "csv_files": [
+        "tire_load_sensitivity.csv",
+        "tire_pure_combined_sweeps.csv"
+      ],
+      "n_figures": 22,
+      "kpis": [
+        {
+          "label": "Passivity Compliance",
+          "value": "100.0%",
+          "status": "pass"
+        },
+        {
+          "label": "C99 f64 Latency",
+          "value": "1.52 us/whl",
+          "status": "pass"
+        }
+      ],
+      "figures": [
+        {
+          "filename": "ed_ter27_deep_tire_3d_force_surfaces.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_deep_tire_3d_force_surfaces.png",
+          "title": "3D & Contour Force/Moment Surfaces: Fy(alpha,Fz), Fx(kappa,Fz), Mz(alpha,Fz)",
+          "description": "Full operating-domain 3D surfaces and contour projections for Hoosier 16.0x7.5-10 R20 (Pacejka MF 6.2 + 2x64 PINN).",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 1661.7,
+          "width_px": 4635,
+          "height_px": 2894
+        },
+        {
+          "filename": "ed_ter27_deep_tire_calspan_residual_decomposition.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_deep_tire_calspan_residual_decomposition.png",
+          "title": "Calspan TTC Stratified Residual Audit (MF 6.2 Base vs MF 6.2 + 2x64 PINN)",
+          "description": "112,978-sample Calspan R20 residual breakdown by Fz load bin, camber gamma, inflation pressure, and linear vs saturated slip regime.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 609.81,
+          "width_px": 4577,
+          "height_px": 2756
+        },
+        {
+          "filename": "ed_ter27_deep_tire_camber_thrust_decomposition.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_deep_tire_camber_thrust_decomposition.png",
+          "title": "Slip-Angle vs Camber-Thrust Force Decomposition (gamma in [-4, +2] deg)",
+          "description": "Separation of alpha-driven lateral force from camber thrust across Fz in [200, 1600] N identifying optimal static camber for Skidpad and Autocross.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 1138.66,
+          "width_px": 4577,
+          "height_px": 2743
+        },
+        {
+          "filename": "ed_ter27_deep_tire_combined_slip_polar_grid.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_deep_tire_combined_slip_polar_grid.png",
+          "title": "Combined-Slip Polar Grid: Resultant Force & Slip-Vector Misalignment",
+          "description": "Multi-load polar force vectors, resultant friction coefficient, and force-vs-slip misalignment angles (+/-14.4 deg at 800 N) for Hoosier R20.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 1301.91,
+          "width_px": 4577,
+          "height_px": 2770
+        },
+        {
+          "filename": "ed_ter27_deep_tire_pinn_jacobian_hessian_maps.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_deep_tire_pinn_jacobian_hessian_maps.png",
+          "title": "CasADi AD First-Derivative Jacobian & Second-Derivative Hessian Maps",
+          "description": "Exact analytic dFy/dalpha, dFx/dkappa, and Hessian curvature maps proving artifact-free C^inf smoothness for direct-collocation optimization.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 938.6,
+          "width_px": 4593,
+          "height_px": 2742
+        },
+        {
+          "filename": "ed_ter27_deep_tire_relaxation_transient_lag.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_deep_tire_relaxation_transient_lag.png",
+          "title": "Tire Relaxation Length Transient Lag & Attenuation (20, 50, 90 km/h)",
+          "description": "Load-dependent relaxation lengths sigma_alpha(Fz) and sigma_kappa(Fz) governing step-steer rise lag and harmonic slalom phase attenuation.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 872.12,
+          "width_px": 4577,
+          "height_px": 2744
+        },
+        {
+          "filename": "ed_ter27_deep_tire_thermal_stint_evolution.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_deep_tire_thermal_stint_evolution.png",
+          "title": "Coupled Surface/Bulk/Gas Tire Thermal Evolution (Autocross & Endurance)",
+          "description": "Tread surface, bulk carcass, and inner gas temperature/pressure trajectories across 1 Autocross lap and 22.2 km Endurance with C_alpha and mu_peak drift.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 1025.92,
+          "width_px": 4577,
+          "height_px": 2742
+        },
+        {
+          "filename": "ed_ter27_pinn_passivity_smoothness.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_pinn_passivity_smoothness.png",
+          "title": "Mathematical Physics Certification: Passivity, Zero-Load Gate & C^inf Smoothness",
+          "description": "Passivity dissipation P_diss >= 0 W (100.0% across 34,452 points), smooth Fz->0 roll-off, analytic 1st/2nd derivatives, and AD vs FD relative error (<= 2.01e-10).",
+          "category": "engineering_design_defense",
+          "size_kb": 1226.87,
+          "width_px": 4344,
+          "height_px": 2696
+        },
+        {
+          "filename": "ed_ter27_pinn_vs_pacejka_calspan.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_pinn_vs_pacejka_calspan.png",
+          "title": "Calspan TTC R20 Validation & 2x64 PINN Neural Residual Decomposition",
+          "description": "Calspan TTC R20 sweep comparison (MF6.2 base 109.80 N vs MF6.2+PINN 28.11 N train RMSE, R^2=0.99966), error distribution, and 2D Delta F_PINN(alpha, kappa) maps.",
+          "category": "engineering_design_defense",
+          "size_kb": 1148.49,
+          "width_px": 4403,
+          "height_px": 2750
+        },
+        {
+          "filename": "ed_ter27_tire_aligning_torque_trail.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_tire_aligning_torque_trail.png",
+          "title": "Self-Aligning Torque Mz(alpha, Fz) & Pneumatic Trail t_p(alpha, Fz) (R20)",
+          "description": "Pure-lateral aligning torque Mz (4.14 -> 91.69 Nm peak), pneumatic trail collapse t_p(alpha), load scaling, and Gough Mz-vs-Fy steering feel curves.",
+          "category": "engineering_design_defense",
+          "size_kb": 1110.62,
+          "width_px": 4344,
+          "height_px": 2696
+        },
+        {
+          "filename": "ed_ter27_tire_c99_latency_parity.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_tire_c99_latency_parity.png",
+          "title": "Zero-Heap C99 Real-Time Inference Latency & Numerical Parity (1,000-Pt Audit)",
+          "description": "Single-wheel C99 inference latency (1.735 us f64 / 1.711 us f32) vs Python NumPy & CasADi SX, 1 kHz frame budget, and 1,000-pt parity error histograms (<= 6.4e-9 N f64).",
+          "category": "engineering_design_defense",
+          "size_kb": 652.91,
+          "width_px": 4344,
+          "height_px": 2698
+        },
+        {
+          "filename": "ed_ter27_tire_combined_friction_ellipses.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_tire_combined_friction_ellipses.png",
+          "title": "Combined-Slip Friction Ellipses & Anisotropic Grip Envelope (R20)",
+          "description": "Polar Fx vs Fy friction ellipses across Fz in {400, 800, 1200, 1600} N vs isotropic circles, constant-alpha combined sweeps, and MF6.2 weighting factors Gyk/Gxa.",
+          "category": "engineering_design_defense",
+          "size_kb": 1096.13,
+          "width_px": 4344,
+          "height_px": 2696
+        },
+        {
+          "filename": "ed_ter27_tire_load_sensitivity_curves.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_tire_load_sensitivity_curves.png",
+          "title": "Tire Load Sensitivity, Cornering Stiffness & Track Scaling (Fz in [200, 1800] N)",
+          "description": "Load sensitivity of mu_y_peak (2.626 -> 2.422), mu_x_peak, C_alpha (8.12 -> 32.66 kN/rad), C_kappa, and relaxation lengths across R20, R25B, and FSG_RUBBERED.",
+          "category": "engineering_design_defense",
+          "size_kb": 951.43,
+          "width_px": 4344,
+          "height_px": 2696
+        },
+        {
+          "filename": "ed_ter27_tire_pure_fy_fx_families.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_tire_pure_fy_fx_families.png",
+          "title": "Pure-Slip Lateral & Longitudinal Force Families (Hoosier 16.0x7.5-10 R20)",
+          "description": "Pure lateral Fy(alpha, Fz) and longitudinal Fx(kappa, Fz) curves across Fz in [200, 1800] N plus camber sensitivity gamma in [-4, +2] deg at 800 N.",
+          "category": "engineering_design_defense",
+          "size_kb": 1014.46,
+          "width_px": 4344,
+          "height_px": 2696
+        },
+        {
+          "filename": "ed_ter27_tire_thermal_grip_sensitivity.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_tire_thermal_grip_sensitivity.png",
+          "title": "Two-State Tire Thermodynamics & 120 s Autocross Grip Warmup (R20)",
+          "description": "Viscoelastic grip bell mu_therm(T_s) peaking at 55 C, ideal-gas P_hot(T_b) and carcass stiffness, plus 120 s Autocross warmup from 22 C to 36.2 C (+131 N Fy gain).",
+          "category": "engineering_design_defense",
+          "size_kb": 941.23,
+          "width_px": 4344,
+          "height_px": 2696
+        },
+        {
+          "filename": "fig01_ttc_combined_slip_and_physics_constraints.png",
+          "rel_path": "01_tire_universal_v2/figures/fig01_ttc_combined_slip_and_physics_constraints.png",
+          "title": "Fig01 Ttc Combined Slip And Physics Constraints",
+          "size_kb": 556.92,
+          "width_px": 3900,
+          "height_px": 2760
+        },
+        {
+          "filename": "fig02_mf62_base_vs_pinn_residual_decomposition_and_camber.png",
+          "rel_path": "01_tire_universal_v2/figures/fig02_mf62_base_vs_pinn_residual_decomposition_and_camber.png",
+          "title": "Fig02 Mf62 Base Vs Pinn Residual Decomposition And Camber",
+          "size_kb": 687.06,
+          "width_px": 3960,
+          "height_px": 2760
+        },
+        {
+          "filename": "fig02_ter26_corrected_logs_and_blind_telemetry_parity.png",
+          "rel_path": "01_tire_universal_v2/figures/fig02_ter26_corrected_logs_and_blind_telemetry_parity.png",
+          "title": "Fig02 Ter26 Corrected Logs And Blind Telemetry Parity",
+          "size_kb": 831.04,
+          "width_px": 4050,
+          "height_px": 2850
+        },
+        {
+          "filename": "fig03_two_state_thermodynamics_flash_bulk_and_pressure.png",
+          "rel_path": "01_tire_universal_v2/figures/fig03_two_state_thermodynamics_flash_bulk_and_pressure.png",
+          "title": "Fig03 Two State Thermodynamics Flash Bulk And Pressure",
+          "size_kb": 710.55,
+          "width_px": 3900,
+          "height_px": 2640
+        },
+        {
+          "filename": "fig04_cross_vehicle_transferability_ter26_to_ter27.png",
+          "rel_path": "01_tire_universal_v2/figures/fig04_cross_vehicle_transferability_ter26_to_ter27.png",
+          "title": "Fig04 Cross Vehicle Transferability Ter26 To Ter27",
+          "size_kb": 794.13,
+          "width_px": 4050,
+          "height_px": 2850
+        },
+        {
+          "filename": "fig04_ter26_telemetry_calibration_and_observability.png",
+          "rel_path": "01_tire_universal_v2/figures/fig04_ter26_telemetry_calibration_and_observability.png",
+          "title": "Fig04 Ter26 Telemetry Calibration And Observability",
+          "size_kb": 230.86,
+          "width_px": 4140,
+          "height_px": 1380
+        },
+        {
+          "filename": "fig05_cross_vehicle_transferability_ter26_to_ter27.png",
+          "rel_path": "01_tire_universal_v2/figures/fig05_cross_vehicle_transferability_ter26_to_ter27.png",
+          "title": "Fig05 Cross Vehicle Transferability Ter26 To Ter27",
+          "size_kb": 399.77,
+          "width_px": 4140,
+          "height_px": 1380
+        }
+      ]
+    },
+    {
+      "code": "02",
+      "folder": "02_suspension_elastokinematics_v2",
+      "title": "TeR_Suspension v2",
+      "subtitle": "3D Kinematics + 6x6 Compliance + Series Coilovers + Dahl Damper",
+      "tag": "SUSPENSION V2",
+      "primary_metrics_json": "SUSPENSION_V2_REPORT.json",
+      "json_files": [
+        "DEEP_KINEMATICS_MONTECARLO_TER27.json",
+        "KINEMATICS_ELASTOKINEMATICS_SWEEP_TER27.json",
+        "SUSPENSION_V2_REPORT.json"
+      ],
+      "csv_files": [
+        "hardpoint_montecarlo_500.csv",
+        "kinematics_heave_sweep.csv",
+        "kinematics_roll_sweep.csv",
+        "kinematics_steering_sweep.csv"
+      ],
+      "n_figures": 24,
+      "kpis": [
+        {
+          "label": "Coupled 14-DOF States",
+          "value": "44",
+          "status": "pass"
+        },
+        {
+          "label": "ISO-B Stall Pct",
+          "value": "0.0%",
+          "status": "pass"
+        }
+      ],
+      "figures": [
+        {
+          "filename": "ed_ter27_anti_dive_anti_squat_curves.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_anti_dive_anti_squat_curves.png",
+          "title": "TeR27 Anti-Dive, Anti-Squat & 3D SVSA Instant-Center Geometry",
+          "description": "Nonlinear front anti-dive (56.9% nominal) and rear anti-squat (41.2% nominal) vs wheel travel, 3D SVSA instant-center loci, and pitch-center migration.",
+          "category": "engineering_design_defense",
+          "size_kb": 691.47,
+          "width_px": 4053,
+          "height_px": 2589
+        },
+        {
+          "filename": "ed_ter27_bearing_reaction_envelope.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_bearing_reaction_envelope.png",
+          "title": "TeR27 Wheel Hub & 7075-T653 Rocker Bearing Reaction Envelope",
+          "description": "Wheel hub bearing radial/axial thrust forces (up to 3045.0 N resultant in 2.0g cornering), tilting moment (528.3 Nm max), hub brake torque, and rocker pivot reaction envelope.",
+          "category": "engineering_design_defense",
+          "size_kb": 628.84,
+          "width_px": 4177,
+          "height_px": 2588
+        },
+        {
+          "filename": "ed_ter27_bump_steer_toe_curves.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_bump_steer_toe_curves.png",
+          "title": "TeR27 Kinematic Bump Steer & Compliance Toe Envelope",
+          "description": "Front (-0.905 deg/m) and rear (-0.477 deg/m) bump steer curves and derivatives across -35..+35 mm heave, roll steer, and 6x6 elastokinematic lateral compliance toe deflection.",
+          "category": "engineering_design_defense",
+          "size_kb": 781.93,
+          "width_px": 4053,
+          "height_px": 2535
+        },
+        {
+          "filename": "ed_ter27_camber_gain_heave_roll.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_camber_gain_heave_roll.png",
+          "title": "TeR27 3D Suspension Camber Gain & Roll Camber Recovery",
+          "description": "Front (-18.12 deg/m) and rear (-28.74 deg/m) camber curves across -35..+35 mm travel and outer-wheel ground camber recovery across -3..+3 deg roll.",
+          "category": "engineering_design_defense",
+          "size_kb": 853.9,
+          "width_px": 4053,
+          "height_px": 2588
+        },
+        {
+          "filename": "ed_ter27_combined_heave_roll_surface.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_combined_heave_roll_surface.png",
+          "title": "TeR27 Combined Heave x Roll Effective Camber & Ride-Height Maps",
+          "description": "2D contour surfaces of loaded outer-wheel ground camber and minimum front diffuser ride height (10.0 mm stall contour) over the heave x roll grid.",
+          "category": "engineering_design_defense",
+          "size_kb": 608.85,
+          "width_px": 4196,
+          "height_px": 2642
+        },
+        {
+          "filename": "ed_ter27_deep_antigeometry_tradeoff_sweep.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_deep_antigeometry_tradeoff_sweep.png",
+          "title": "Anti-Dive (0..80%) & Anti-Squat (0..70%) Multi-Objective Trade-Off",
+          "description": "Trade-off between pitch/aero-loss reduction, jacking force, braking caster loss, and bump harshness justifying 56.9% anti-dive / 41.2% anti-squat.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 961.45,
+          "width_px": 4430,
+          "height_px": 2804
+        },
+        {
+          "filename": "ed_ter27_deep_contact_patch_scrub_migration.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_deep_contact_patch_scrub_migration.png",
+          "title": "Contact Patch Lateral Scrub & Longitudinal Wheelbase Migration",
+          "description": "Half-track scrub and longitudinal wheelbase migration across heave, roll, and steer quantifying parasitic scrub slip angle and lateral force delta.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 926.92,
+          "width_px": 4453,
+          "height_px": 2913
+        },
+        {
+          "filename": "ed_ter27_deep_decoupled_heave_roll_arb_map.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_deep_decoupled_heave_roll_arb_map.png",
+          "title": "Decoupled Heave-Roll Suspension Stiffness & Aero RH vs Bump Compliance Map",
+          "description": "Decoupled heave vs roll stiffness space demonstrating aero ride-height preservation at 105-130 km/h without sacrificing mechanical kerb/bump compliance.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 1108.64,
+          "width_px": 4315,
+          "height_px": 2805
+        },
+        {
+          "filename": "ed_ter27_deep_elastokinematics_compliance_2p5g.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_deep_elastokinematics_compliance_2p5g.png",
+          "title": "6x6 Elastokinematic Compliance vs Rigid Kinematics (2.5g Lat / -2.0g Brk)",
+          "description": "Real 6x6 compliance deflections in camber, toe, and contact patch shift under 2.5g lateral, -2.0g braking, and combined cornering.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 831.95,
+          "width_px": 4315,
+          "height_px": 2805
+        },
+        {
+          "filename": "ed_ter27_deep_hardpoint_montecarlo_tolerances.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_deep_hardpoint_montecarlo_tolerances.png",
+          "title": "Hardpoint Monte Carlo (N=500 x 3 Tiers) & Sobol Jig Sensitivity",
+          "description": "P5/P50/P95 confidence bands for +/-0.5, +/-1.0, +/-2.0 mm tolerances on camber gain, bump steer, z_RC, anti-dive, and anti-squat with Sobol critical jig ranking.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 606.89,
+          "width_px": 4897,
+          "height_px": 2844
+        },
+        {
+          "filename": "ed_ter27_deep_instant_screw_axis_analysis.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_deep_instant_screw_axis_analysis.png",
+          "title": "3D Instantaneous Screw Axis (ISA) Evolution of Front & Rear Uprights",
+          "description": "3D screw-axis orientation, pitch, and spatial locus for front and rear uprights across vertical wheel travel and steering sweep.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 860.42,
+          "width_px": 4430,
+          "height_px": 2913
+        },
+        {
+          "filename": "ed_ter27_deep_kingpin_jacking_steering_torque.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_deep_kingpin_jacking_steering_torque.png",
+          "title": "Kingpin Geometry, Vertical Jacking & Full Steering Column Torque (0..2.5g)",
+          "description": "Caster, KPI, scrub radius, mechanical trail, kingpin jacking lift, and total steering column torque (tire Mz + trail + jacking) across 0..2.5g.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 895.29,
+          "width_px": 4315,
+          "height_px": 2805
+        },
+        {
+          "filename": "ed_ter27_deep_pushrod_buckling_wishbone_envelope.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_deep_pushrod_buckling_wishbone_envelope.png",
+          "title": "Pushrod Euler/Johnson Buckling & Wishbone Polar Load Envelope",
+          "description": "4130 pushrod column buckling safety factors up to -4984.5 N in 3.5g bump and polar tension/compression envelopes across all wishbone arms and tie-rods.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 989.67,
+          "width_px": 4315,
+          "height_px": 2804
+        },
+        {
+          "filename": "ed_ter27_deep_rc_migration_coupled_3d.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_deep_rc_migration_coupled_3d.png",
+          "title": "Coupled 3D Roll Center Migration & Jacking Force (Entry / Apex / Exit)",
+          "description": "Roll center (y_RC, z_RC), roll axis inclination, roll-moment lever arm, and wheel jacking forces under simultaneous heave + roll + pitch + steer.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 771.31,
+          "width_px": 4315,
+          "height_px": 2805
+        },
+        {
+          "filename": "ed_ter27_deep_rocker_bearing_load_spectrum.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_deep_rocker_bearing_load_spectrum.png",
+          "title": "7075-T653 Rocker 3D Force Vectors & Dia-15mm Pivot Bearing L10 Life",
+          "description": "3D rocker force vectors and radial/axial bearing loads on 2x 6202-2RS DGBB + 1x AXK1528 needle thrust (> 4 kN), static SF, and Miner L10h fatigue life.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 681.34,
+          "width_px": 4315,
+          "height_px": 2748
+        },
+        {
+          "filename": "ed_ter27_kingpin_caster_scrub_envelope.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_kingpin_caster_scrub_envelope.png",
+          "title": "TeR27 Kingpin, Caster, Mechanical Trail & Scrub Radius Envelope",
+          "description": "Caster (5.00 deg), KPI (10.00 deg), mechanical trail (18.0 mm cal / 13.0 mm 3D), and scrub radius (12.0 mm cal / 10.0 mm 3D) across steering and heave with 2.0g steering torque sensitivity.",
+          "category": "engineering_design_defense",
+          "size_kb": 900.3,
+          "width_px": 4192,
+          "height_px": 2589
+        },
+        {
+          "filename": "ed_ter27_motion_ratio_wheel_rate.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_motion_ratio_wheel_rate.png",
+          "title": "TeR27 Motion Ratios, Kinematic Progressivity & Series Wheel Rate",
+          "description": "Progressive spring/damper (0.889 F / 0.875 R 3D) and ARB motion ratios, series wheel rates (27.41 N/mm F / 37.59 N/mm R + helper droop), and ride/wheel-hop frequencies.",
+          "category": "engineering_design_defense",
+          "size_kb": 903.28,
+          "width_px": 4167,
+          "height_px": 2643
+        },
+        {
+          "filename": "ed_ter27_roll_center_migration_3d.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_roll_center_migration_3d.png",
+          "title": "TeR27 3D Roll Center Migration & Roll-Moment Geometry",
+          "description": "Roll center height vs travel, 2D (y_RC, z_RC) migration under pure roll and combined heave+roll (z_RC_f=19.59 mm, z_RC_r=40.03 mm static), and roll-axis lever arm.",
+          "category": "engineering_design_defense",
+          "size_kb": 763.15,
+          "width_px": 4053,
+          "height_px": 2589
+        },
+        {
+          "filename": "ed_ter27_steering_ackermann_geometry.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_steering_ackermann_geometry.png",
+          "title": "TeR27 Steering Geometry, Anti-Ackermann & Tie-Rod Toggle Envelope",
+          "description": "Inner vs outer wheel steer across -53..+53 mm rack travel, real anti-Ackermann (-19.90% at 15 deg) vs ideal Ackermann, and tie-rod toggle margin (53.83 mm lock vs 32.0 mm stop).",
+          "category": "engineering_design_defense",
+          "size_kb": 779.43,
+          "width_px": 4053,
+          "height_px": 2589
+        },
+        {
+          "filename": "ed_ter27_wishbone_pushrod_load_cases.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_wishbone_pushrod_load_cases.png",
+          "title": "TeR27 Wishbone, Pushrod & 7075-T653 Rocker Limit Load Cases",
+          "description": "Signed axial member forces (UCA, LCA, pushrod up to -4984.5 N in 3.5g bump, coilover, tie-rod, ARB link) and 7075-T653 rocker pivot loads across 3 limit cases.",
+          "category": "engineering_design_defense",
+          "size_kb": 583.08,
+          "width_px": 4170,
+          "height_px": 2534
+        },
+        {
+          "filename": "fig01_3d_kinematics_motion_ratios_and_antidive_antisquat.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/fig01_3d_kinematics_motion_ratios_and_antidive_antisquat.png",
+          "title": "Fig01 3D Kinematics Motion Ratios And Antidive Antisquat",
+          "size_kb": 696.1,
+          "width_px": 3450,
+          "height_px": 2460
+        },
+        {
+          "filename": "fig02_elastokinematics_6x6_camber_toe_deflection_under_load.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/fig02_elastokinematics_6x6_camber_toe_deflection_under_load.png",
+          "title": "Fig02 Elastokinematics 6X6 Camber Toe Deflection Under Load",
+          "size_kb": 346.69,
+          "width_px": 3450,
+          "height_px": 1440
+        },
+        {
+          "filename": "fig03_nonlinear_4way_damper_blowoff_and_dahl_hysteresis.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/fig03_nonlinear_4way_damper_blowoff_and_dahl_hysteresis.png",
+          "title": "Fig03 Nonlinear 4Way Damper Blowoff And Dahl Hysteresis",
+          "size_kb": 364.63,
+          "width_px": 3450,
+          "height_px": 1440
+        },
+        {
+          "filename": "fig04_iso8608_bumpy_track_heave_tradeoff_and_diffuser_margin.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/fig04_iso8608_bumpy_track_heave_tradeoff_and_diffuser_margin.png",
+          "title": "Fig04 Iso8608 Bumpy Track Heave Tradeoff And Diffuser Margin",
+          "size_kb": 561.91,
+          "width_px": 3540,
+          "height_px": 1470
+        }
+      ]
+    },
+    {
+      "code": "03",
+      "folder": "03_torque_vectoring_and_4wd_control",
+      "title": "4WD Torque Vectoring & TeR_ECU",
+      "subtitle": "Conic-AL-QP + CBF + Tri-Layer TC + VFF-RLS + 125ms CAN",
+      "tag": "CONTROL STACK",
+      "primary_metrics_json": "EXTENSIVE_TORQUE_VECTORING_REPORT.json",
+      "json_files": [
+        "CHAMPIONSHIP_STACK_REPORT.json",
+        "CONTROL_4WD_POWERTRAIN_AUDIT_TER27.json",
+        "EXTENSIVE_TORQUE_VECTORING_REPORT.json",
+        "FMEA_FAULT_INJECTION_AUDIT_TER27.json",
+        "c99_sil_stm32_metrics.json",
+        "godot_skidpad_parity_trace.json"
+      ],
+      "csv_files": [
+        "ecu_200hz_sil_traces.csv",
+        "fmea_fault_injection_traces.csv",
+        "powertrain_electrothermal_map.csv"
+      ],
+      "n_figures": 28,
+      "kpis": [
+        {
+          "label": "STM32F405 WCET",
+          "value": "0.219 ms",
+          "status": "pass"
+        },
+        {
+          "label": "Autocross Gain",
+          "value": "-1.43 s",
+          "status": "pass"
+        }
+      ],
+      "figures": [
+        {
+          "filename": "ed_ter27_active_pitch_aero_control.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_active_pitch_aero_control.png",
+          "title": "TeR27 Active Pitch & Aero-Platform Control (56.9% Anti-Dive / 41.2% Anti-Squat)",
+          "description": "Active longitudinal split modulation (0.45 -> 0.71 braking, 0.29 accel) yielding -14.53% |theta| pitch reduction at 95 km/h, CoP stabilization, 10.0 mm RH floor guard, and 0 BSPD trips.",
+          "category": "engineering_design_defense",
+          "size_kb": 984.49,
+          "width_px": 4693,
+          "height_px": 2874
+        },
+        {
+          "filename": "ed_ter27_autocross_endurance_energy_thermal.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_autocross_endurance_energy_thermal.png",
+          "title": "TeR27 Autocross & 22 km Endurance Energy Budget & Thermal Derating",
+          "description": "Autocross (0.2244 kWh net, P_dc in [-23.92, +79.95] kW) and 22 km Endurance (3.3855 kWh <= 3.50 kWh, 30.94% regen) power/energy/temperature traces plus hot-soak thermal derating test.",
+          "category": "engineering_design_defense",
+          "size_kb": 1154.65,
+          "width_px": 4693,
+          "height_px": 2873
+        },
+        {
+          "filename": "ed_ter27_can_delay_phase_margin.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_can_delay_phase_margin.png",
+          "title": "TeR27 125 ms CAN Delay Robustness & Phase Margin Restoration",
+          "description": "18 m slalom yaw tracking with vs without 125 ms CAN delay compensation (yaw RMSE 0.134 vs 0.282 rad/s, max |beta| 0.81 vs 6.90 deg) and +90.2..+135.0 deg phase margin restoration.",
+          "category": "engineering_design_defense",
+          "size_kb": 884.74,
+          "width_px": 4693,
+          "height_px": 2873
+        },
+        {
+          "filename": "ed_ter27_deep_ctrl_alqp_convergence_active_set.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_deep_ctrl_alqp_convergence_active_set.png",
+          "title": "Conic-AL-QP 16-Iteration Convergence & Autocross Active-Constraint Map",
+          "description": "Primal/dual residual decay per iteration, Hessian kappa(H) <= 54.16, and active constraint timeline (+80 kW, -25 kW, motor cap, eta_mu, CBF, thermal).",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 753.59,
+          "width_px": 4606,
+          "height_px": 2790
+        },
+        {
+          "filename": "ed_ter27_deep_ctrl_energy_recovery_regen_strategy.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_deep_ctrl_energy_recovery_regen_strategy.png",
+          "title": "-25 kW Regenerative Braking Map, Cornering Split & 22 km Endurance Savings",
+          "description": "Regen recovery efficiency map (88.29% peak), trail-brake F/R split without yaw instability, and 1.517 kWh (30.94%) 22 km Endurance battery savings.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 812.96,
+          "width_px": 4606,
+          "height_px": 2790
+        },
+        {
+          "filename": "ed_ter27_deep_ctrl_fmea_sensor_faults_can_delay.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_deep_ctrl_fmea_sensor_faults_can_delay.png",
+          "title": "FMEA #2: Wheel Encoder Dropout, IMU Bias Drift & 250 ms CAN Delay Jump",
+          "description": "IEKF NIS innovation detection (peak 65.0 > 11.34 chi2 threshold), covariance inflation, clean degraded fallback (2.54 deg vs 84.2 deg spin), 0 HV/BSPD trips.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 939.53,
+          "width_px": 4674,
+          "height_px": 2790
+        },
+        {
+          "filename": "ed_ter27_deep_ctrl_fmea_single_motor_failure.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_deep_ctrl_fmea_single_motor_failure.png",
+          "title": "FMEA #1: Sudden Single In-Hub Motor Failure at 1.8g Cornering",
+          "description": "15 ms AL-QP reconfiguration to 3WD graceful degradation vs passive failure: yaw rate, sideslip (5.87 deg max), lateral deviation, and 3-wheel redistribution.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 952.11,
+          "width_px": 4606,
+          "height_px": 2790
+        },
+        {
+          "filename": "ed_ter27_deep_ctrl_iekf_observability_covariance.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_deep_ctrl_iekf_observability_covariance.png",
+          "title": "IEKF + PINN Observability Gramian, Covariance Ellipses & NIS Audit",
+          "description": "Estimation covariance (P_vx, P_beta, P_mu), NIS traces, model-mismatch sweep (+/-25% C_alpha), and 13.37x observability gain in limit cornering vs straight.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 920.02,
+          "width_px": 4606,
+          "height_px": 2790
+        },
+        {
+          "filename": "ed_ter27_deep_ctrl_powertrain_loss_breakdown.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_deep_ctrl_powertrain_loss_breakdown.png",
+          "title": "5-Component Electro-Thermal Powertrain Loss Breakdown (Autocross & Endurance)",
+          "description": "Stator I^2 R copper, iron core, inverter conduction+switching, planetary gear (G=12.5), and HV battery I^2 R_int ohmic losses across full events.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 1098.31,
+          "width_px": 4606,
+          "height_px": 2791
+        },
+        {
+          "filename": "ed_ter27_deep_ctrl_split_mu_transient_anatomy.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_deep_ctrl_split_mu_transient_anatomy.png",
+          "title": "Split-Mu Exit Millisecond Anatomy: Pre-Convergence Transient & Recovery",
+          "description": "200 Hz ms-by-ms zoom explaining the RL eta_mu=1.88/1.35 pre-convergence mu_hat transient, 20 ms torque cut, RR transfer, and unit-circle recovery.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 911.3,
+          "width_px": 4684,
+          "height_px": 2790
+        },
+        {
+          "filename": "ed_ter27_deep_ctrl_thermal_network_endurance_22km.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_deep_ctrl_thermal_network_endurance_22km.png",
+          "title": "4-Node Coupled Thermal Network Over 22 km Endurance (Stator/Rotor/Inv/Cell)",
+          "description": "Lap-by-lap stator, rotor, inverter, and battery cell temperatures comparing hot-soak baseline (141.5 C derating, +90.8 s) vs predictive PMP+2WD (52.0 C).",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 772.13,
+          "width_px": 4684,
+          "height_px": 2790
+        },
+        {
+          "filename": "ed_ter27_deep_ctrl_tube_mpc_invariant_sets.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_deep_ctrl_tube_mpc_invariant_sets.png",
+          "title": "Asymmetric Stochastic Tube-MPC mRPI Invariant Sets & CBF Margin",
+          "description": "Exact 32x32 CasADi covariance mRPI error tubes (0.0603 m asymmetric) and split-mu corridor clearance (0 cones vs 907 deterministic cone hits).",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 883.74,
+          "width_px": 4606,
+          "height_px": 2790
+        },
+        {
+          "filename": "ed_ter27_deep_ctrl_voltage_sag_torque_envelope.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_deep_ctrl_voltage_sag_torque_envelope.png",
+          "title": "HV Battery Voltage Sag (100% -> 15% SoC) & Field-Weakening Torque Envelope",
+          "description": "Loaded bus sag (580.7 V -> 457.6 V at +80 kW) shifting field-weakening onset from 10,216 rpm to 8,050 rpm (-21.2% single-axle power at 100 km/h).",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 984.18,
+          "width_px": 4606,
+          "height_px": 2790
+        },
+        {
+          "filename": "ed_ter27_iekf_pinn_split_mu_observer.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_iekf_pinn_split_mu_observer.png",
+          "title": "TeR27 Sensorless IEKF + PINN + VFF-RLS Observer Convergence",
+          "description": "Sensorless vx_hat, beta_hat, and online mu_hat estimation under 125 ms CAN delay across split-mu exit and step high-to-low mu jump (0.57 -> 0.40).",
+          "category": "engineering_design_defense",
+          "size_kb": 912.57,
+          "width_px": 4693,
+          "height_px": 3012
+        },
+        {
+          "filename": "ed_ter27_in_hub_motor_efficiency_loss_map.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_in_hub_motor_efficiency_loss_map.png",
+          "title": "TeR27 In-Hub PMSM + Inverter Electro-Thermal Efficiency & Loss Map",
+          "description": "Torque-speed (G=12.5, 1000..18600 rpm) efficiency map (89.52% drive / 88.29% regen peak), [-25, +80] kW DC envelope, Joule/inverter/iron loss breakdown, and 135-155 C thermal derating.",
+          "category": "engineering_design_defense",
+          "size_kb": 1143.1,
+          "width_px": 4693,
+          "height_px": 2873
+        },
+        {
+          "filename": "ed_ter27_stm32f405_realtime_budget.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_stm32f405_realtime_budget.png",
+          "title": "TeR27 STM32F405 @ 168 MHz Deterministic Real-Time Certification",
+          "description": "10,000-cycle + SIL FLOP histograms, WCET 0.2194 ms vs 5.00 ms 200 Hz deadline (4.39% CPU), KKT fast-path hit rates (97.5-99.0% SIL), and 1,564 B zero-heap static SRAM breakdown.",
+          "category": "engineering_design_defense",
+          "size_kb": 764.62,
+          "width_px": 4693,
+          "height_px": 2873
+        },
+        {
+          "filename": "ed_ter27_tire_friction_circle_utilization.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_tire_friction_circle_utilization.png",
+          "title": "TeR27 Tire Friction-Circle Utilization & Saturation Equalization",
+          "description": "Per-corner eta_mu_i comparing passive fixed 45/55 split vs active SOC Conic-AL-QP (-20.2% mean utilization in slalom), peak saturation margin, and normalized friction-circle occupancy.",
+          "category": "engineering_design_defense",
+          "size_kb": 1036.53,
+          "width_px": 4693,
+          "height_px": 2873
+        },
+        {
+          "filename": "ed_ter27_tube_mpc_cbf_safety_envelope.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_tube_mpc_cbf_safety_envelope.png",
+          "title": "TeR27 Asymmetric Stochastic Tube-MPC & Beal-Gerdes CBF Safety Envelope",
+          "description": "Phase-plane (beta, wz) trajectories inside the Beal-Gerdes CBF polytope, 2-sigma asymmetric Tube-MPC yaw uncertainty tubes (up to 673.0 Nm), and dMz/dbeta = -680 Nm/rad stability.",
+          "category": "engineering_design_defense",
+          "size_kb": 1169.98,
+          "width_px": 4693,
+          "height_px": 2873
+        },
+        {
+          "filename": "ed_ter27_tv_4wd_torque_allocation_sil.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_tv_4wd_torque_allocation_sil.png",
+          "title": "TeR27 200 Hz SIL 4WD Torque Vectoring & Conic-AL-QP Allocation",
+          "description": "200 Hz SIL telemetry on 18 m slalom & hairpin trail-brake: yaw rate tracking, independent 4-wheel torques, generated Mz, and AL-QP fast-path vs 16-iter fallback (max kappa(H)=52.25).",
+          "category": "engineering_design_defense",
+          "size_kb": 984.99,
+          "width_px": 4693,
+          "height_px": 2873
+        },
+        {
+          "filename": "fig01_can_delay_phase_and_estimator_parity.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/fig01_can_delay_phase_and_estimator_parity.png",
+          "title": "Fig01 Can Delay Phase And Estimator Parity",
+          "size_kb": 606.95,
+          "width_px": 3600,
+          "height_px": 2340
+        },
+        {
+          "filename": "fig01_equal_torque_vs_active_tv_yaw_tracking_and_beta.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/fig01_equal_torque_vs_active_tv_yaw_tracking_and_beta.png",
+          "title": "Fig01 Equal Torque Vs Active Tv Yaw Tracking And Beta",
+          "size_kb": 639.09,
+          "width_px": 3960,
+          "height_px": 2640
+        },
+        {
+          "filename": "fig02_four_wheel_torque_allocation_and_friction_circle_utilization.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/fig02_four_wheel_torque_allocation_and_friction_circle_utilization.png",
+          "title": "Fig02 Four Wheel Torque Allocation And Friction Circle Utilization",
+          "size_kb": 637.35,
+          "width_px": 3960,
+          "height_px": 2640
+        },
+        {
+          "filename": "fig02_unified_conic_allocator_pitch_and_cbf.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/fig02_unified_conic_allocator_pitch_and_cbf.png",
+          "title": "Fig02 Unified Conic Allocator Pitch And Cbf",
+          "size_kb": 551.35,
+          "width_px": 3600,
+          "height_px": 2340
+        },
+        {
+          "filename": "fig03_split_mu_traction_control_and_rls_grip_convergence.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/fig03_split_mu_traction_control_and_rls_grip_convergence.png",
+          "title": "Fig03 Split Mu Traction Control And Rls Grip Convergence",
+          "size_kb": 321.56,
+          "width_px": 4140,
+          "height_px": 1380
+        },
+        {
+          "filename": "fig03_trilayer_mtte_ism_acceleration_and_thermal.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/fig03_trilayer_mtte_ism_acceleration_and_thermal.png",
+          "title": "Fig03 Trilayer Mtte Ism Acceleration And Thermal",
+          "size_kb": 373.73,
+          "width_px": 4050,
+          "height_px": 1320
+        },
+        {
+          "filename": "fig04_endurance_22km_pmp_aecms_and_2wd_deactivation.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/fig04_endurance_22km_pmp_aecms_and_2wd_deactivation.png",
+          "title": "Fig04 Endurance 22Km Pmp Aecms And 2Wd Deactivation",
+          "size_kb": 384.8,
+          "width_px": 4050,
+          "height_px": 1320
+        },
+        {
+          "filename": "fig04_hv_power_80kw_regen_25kw_and_can_125ms_delay_robustness.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/fig04_hv_power_80kw_regen_25kw_and_can_125ms_delay_robustness.png",
+          "title": "Fig04 Hv Power 80Kw Regen 25Kw And Can 125Ms Delay Robustness",
+          "size_kb": 514.9,
+          "width_px": 4140,
+          "height_px": 1380
+        },
+        {
+          "filename": "fig05_autocross_lap_delta_time_and_ecu_c99_latency_profile.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/fig05_autocross_lap_delta_time_and_ecu_c99_latency_profile.png",
+          "title": "Fig05 Autocross Lap Delta Time And Ecu C99 Latency Profile",
+          "size_kb": 286.48,
+          "width_px": 4140,
+          "height_px": 1380
+        }
+      ]
+    },
+    {
+      "code": "04",
+      "folder": "04_setup_and_fsg_optimization",
+      "title": "Joint Setup & FSG Optimizer",
+      "subtitle": "40-State Direct Collocation + Cold Pressure + Design Sensitivities",
+      "tag": "OPTIMIZATION",
+      "primary_metrics_json": "JOINT_SETUP_OPTIMIZER_REPORT.json",
+      "json_files": [
+        "JOINT_SETUP_OPTIMIZER_REPORT.json",
+        "design_event_sensitivities.json",
+        "event_optimization_results.json",
+        "trackside_setup_optimization_report.json"
+      ],
+      "csv_files": [],
+      "n_figures": 15,
+      "kpis": [
+        {
+          "label": "FSG Pts Gain",
+          "value": "+19.9 pts",
+          "status": "pass"
+        },
+        {
+          "label": "Endurance 22km",
+          "value": "3.500 kWh",
+          "status": "pass"
+        }
+      ],
+      "figures": [
+        {
+          "filename": "ed_ter27_arb_lltd_sensitivity.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/ed_ter27_arb_lltd_sensitivity.png",
+          "title": "TeR27 4130 Anti-Roll Bar (ARB) Stiffness, LLTD & Handling Balance Sweep",
+          "description": "2D 4130 ARB stiffness contour (k_arb_f vs k_arb_r) mapping elastic LLTD, understeer gradient K_us [deg/g], roll gradient [deg/g], and 2.0g inside-wheel Fz margin.",
+          "category": "engineering_design_defense",
+          "size_kb": 1090.57,
+          "width_px": 4315,
+          "height_px": 2697
+        },
+        {
+          "filename": "ed_ter27_corner_weight_sensitivity.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/ed_ter27_corner_weight_sensitivity.png",
+          "title": "TeR27 UniversalHybridTire R20 Axle Grip & Corner-Weight Sensitivity",
+          "description": "UniversalHybridTire R20 FSG_RUBBERED axle grip sensitivity across static camber (-4..0 deg), hot pressure (68..98 kPa), and static front weight distribution (42..50%).",
+          "category": "engineering_design_defense",
+          "size_kb": 1193.15,
+          "width_px": 4315,
+          "height_px": 2697
+        },
+        {
+          "filename": "ed_ter27_deep_aero_balance_vs_mechanical_balance.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/ed_ter27_deep_aero_balance_vs_mechanical_balance.png",
+          "title": "Total Vehicle Balance (Aero + Mechanical) & Static Margin (30..110 km/h)",
+          "description": "Speed-dependent migration of understeer gradient K_us(vx) and Static Margin combining 45/55% weight, 44.74% LLTD, compliance, and 48/52% aero.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 864.82,
+          "width_px": 4095,
+          "height_px": 2683
+        },
+        {
+          "filename": "ed_ter27_deep_aero_braking_distance_stability.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/ed_ter27_deep_aero_braking_distance_stability.png",
+          "title": "High-Speed Braking Distance (105 -> 0 km/h) & Active Pitch Stability",
+          "description": "Stopping distance, deceleration profile (-2.85g -> -1.5g), axle load transfer, and split-mu yaw stability comparing ClA=4.68 + active pitch vs ClA=0.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 1022.15,
+          "width_px": 4094,
+          "height_px": 2683
+        },
+        {
+          "filename": "ed_ter27_deep_aero_fsg_events_tradeoff.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/ed_ter27_deep_aero_fsg_events_tradeoff.png",
+          "title": "ClA vs CdA / L/D Trade-Off Across All FSG Dynamic & Efficiency Events",
+          "description": "Event-by-event lap times, 22 km Endurance energy, and FSG points across ClA and L/D justifying the 4.68 m^2 / 1.50 m^2 aero package.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 905.41,
+          "width_px": 4095,
+          "height_px": 2683
+        },
+        {
+          "filename": "ed_ter27_deep_aero_sensitivity_uncertainty_bands.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/ed_ter27_deep_aero_sensitivity_uncertainty_bands.png",
+          "title": "CFD-to-Track Aero Uncertainty Bands & Trackside Wing AoA Trim Chart",
+          "description": "Impact of +/-15% ClA, +/-10% CdA, +/-5% CoP deviations on Autocross time and Endurance energy plus trackside F/R wing AoA adjustment matrix.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 905.36,
+          "width_px": 4085,
+          "height_px": 2683
+        },
+        {
+          "filename": "ed_ter27_deep_vd_skidpad_limit_analysis.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/ed_ter27_deep_vd_skidpad_limit_analysis.png",
+          "title": "FSG Skidpad (R = 9.125 m, 4.793 s) Limit Dynamics & Setup Sensitivity",
+          "description": "4-corner Fz, axle slip angles, effective camber, friction utilization eta_mu, and lap-time sensitivity to LLTD, static camber, and 4WD TV.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 760.02,
+          "width_px": 4897,
+          "height_px": 2710
+        },
+        {
+          "filename": "ed_ter27_deep_vd_tradeoff_10inch_vs_13inch_wheels.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/ed_ter27_deep_vd_tradeoff_10inch_vs_13inch_wheels.png",
+          "title": "Wheel & Tire Package Trade-Off: Hoosier 10-inch vs 13-inch Assembly",
+          "description": "Impact of unsprung mass, equivalent spin inertia (0.5075 kg*m^2), planetary packaging, wheel-hop frequency, ISO-B load CoV, and 0-75 m acceleration.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 685.14,
+          "width_px": 4897,
+          "height_px": 2710
+        },
+        {
+          "filename": "ed_ter27_deep_vd_tradeoff_4wd_inhub_vs_rwd.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/ed_ter27_deep_vd_tradeoff_4wd_inhub_vs_rwd.png",
+          "title": "Architectural Trade-Off: 4WD In-Hub (280 kg, G=12.5) vs RWD (260 kg)",
+          "description": "Quantitative comparison on corner-exit traction, -25 kW braking regen, G-G envelope, all 4 dynamic events, and +109.0 FSG points gain.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 789.09,
+          "width_px": 5027,
+          "height_px": 2653
+        },
+        {
+          "filename": "ed_ter27_laptime_sensitivity_tornado.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/ed_ter27_laptime_sensitivity_tornado.png",
+          "title": "TeR27 Autocross & Skidpad +/-10% Lap-Time Sensitivity Tornado",
+          "description": "Autocross and Skidpad +/-10% sensitivity tornados from CasADi+IPOPT adjoint multipliers (lambda_mu, mass, ClA, CdA) and direct perturbations (LLTD, Izz, 4WD torque bias), plus 280 kg attribution and FSG points.",
+          "category": "engineering_design_defense",
+          "size_kb": 780.8,
+          "width_px": 4402,
+          "height_px": 2696
+        },
+        {
+          "filename": "ed_ter27_spring_damper_modal_analysis.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/ed_ter27_spring_damper_modal_analysis.png",
+          "title": "TeR27 Spring-Damper Modal Analysis & 4-Way Nonlinear Damper Response",
+          "description": "Bounce/pitch/roll (3.32 Hz F / 3.40 Hz R) and wheel-hop (16.35/16.92 Hz) modal frequencies, 4-way blow-off damper force-velocity curves with Dahl hysteresis, damping ratio zeta vs clicks, and 0.5..25 Hz transmissibility.",
+          "category": "engineering_design_defense",
+          "size_kb": 1006.89,
+          "width_px": 4325,
+          "height_px": 2696
+        },
+        {
+          "filename": "fig01_baseline_vs_optimized_setup_laptime_and_fsg_points.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/fig01_baseline_vs_optimized_setup_laptime_and_fsg_points.png",
+          "title": "Fig01 Baseline Vs Optimized Setup Laptime And Fsg Points",
+          "size_kb": 513.79,
+          "width_px": 4050,
+          "height_px": 2850
+        },
+        {
+          "filename": "fig02_autocross_optimal_trajectory_and_diffuser_rh_margin.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/fig02_autocross_optimal_trajectory_and_diffuser_rh_margin.png",
+          "title": "Fig02 Autocross Optimal Trajectory And Diffuser Rh Margin",
+          "size_kb": 1308.46,
+          "width_px": 4050,
+          "height_px": 2850
+        },
+        {
+          "filename": "fig03_endurance_22km_cold_pressure_and_thermal_window.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/fig03_endurance_22km_cold_pressure_and_thermal_window.png",
+          "title": "Fig03 Endurance 22Km Cold Pressure And Thermal Window",
+          "size_kb": 654.11,
+          "width_px": 4050,
+          "height_px": 2850
+        },
+        {
+          "filename": "fig04_design_event_tornado_sensitivities_dt_dp.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/fig04_design_event_tornado_sensitivities_dt_dp.png",
+          "title": "Fig04 Design Event Tornado Sensitivities Dt Dp",
+          "size_kb": 630.11,
+          "width_px": 4050,
+          "height_px": 2850
+        }
+      ]
+    },
+    {
+      "code": "05",
+      "folder": "05_all_telemetry_signals_vs_model",
+      "title": "All Telemetry Signals vs 44-State Model",
+      "subtitle": "Full Channel Audit Across Calib & Blind TeR26 Corrected Logs",
+      "tag": "TELEMETRY",
+      "primary_metrics_json": "ALL_TELEMETRY_SIGNALS_REPORT.json",
+      "json_files": [
+        "ALL_TELEMETRY_SIGNALS_REPORT.json",
+        "DEEP_VALIDATION_VMODEL_AUDIT_TER27.json",
+        "TELEMETRY_CORRELATION_AUDIT.json"
+      ],
+      "csv_files": [],
+      "n_figures": 15,
+      "kpis": [
+        {
+          "label": "Blind wz R",
+          "value": "0.9770",
+          "status": "pass"
+        },
+        {
+          "label": "Blind ay R",
+          "value": "0.9250",
+          "status": "pass"
+        }
+      ],
+      "figures": [
+        {
+          "filename": "ed_ter27_blind_telemetry_time_series.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/ed_ter27_blind_telemetry_time_series.png",
+          "title": "Blind Real-Track Validation: Telemetry vs 7-DOF, 14-DOF, and 44-DOF Models",
+          "description": "Continuous 100 Hz blind validation on TeR26 run 20261004T095356.855Z (n=47,872) comparing real zero-phase telemetry against 7/14/44-DOF on wz, ay, ax, vx, and rear wheel encoders.",
+          "category": "engineering_design_defense",
+          "size_kb": 1446.24,
+          "width_px": 4752,
+          "height_px": 3801
+        },
+        {
+          "filename": "ed_ter27_correlation_scatter_residuals.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/ed_ter27_correlation_scatter_residuals.png",
+          "title": "Blind Validation Parity Scatter & Error Distribution: 44-DOF vs 7-DOF",
+          "description": "Predicted vs measured parity scatter (1:1 +/-1/2 sigma bands) and residual histograms with P50/P95/P99 error percentiles across wz, ay, ax, and vx.",
+          "category": "engineering_design_defense",
+          "size_kb": 2251.37,
+          "width_px": 4897,
+          "height_px": 2615
+        },
+        {
+          "filename": "ed_ter27_deep_val_error_vs_operating_regime.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/ed_ter27_deep_val_error_vs_operating_regime.png",
+          "title": "Model Residual Error Maps Projected Over G-G Envelope & Speed vx",
+          "description": "RMSE and bias heatmaps of wz, ay, ax over (ay, ax) and vx identifying high-G error concentration and CAN ay lag reduction (-23.4% RMSE).",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 791.15,
+          "width_px": 4974,
+          "height_px": 2860
+        },
+        {
+          "filename": "ed_ter27_deep_val_parameter_identifiability_fim.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/ed_ter27_deep_val_parameter_identifiability_fim.png",
+          "title": "Fisher Information Matrix (FIM) & Cramer-Rao Parameter Identifiability",
+          "description": "CAN telemetry observability ranking and 95% confidence intervals across re_scale (+/-0.25%), mu_track (+/-9.1%), C_alpha (+/-14.1%), Izz, LLTD, and ClA.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 770.57,
+          "width_px": 4822,
+          "height_px": 2871
+        },
+        {
+          "filename": "ed_ter27_deep_val_telemetry_corner_by_corner.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/ed_ter27_deep_val_telemetry_corner_by_corner.png",
+          "title": "Blind Real-Track Validation: Corner-by-Corner & 4-Regime Error Decomposition",
+          "description": "Top-10 high-G corner and 4-regime (straight brake, entry/trail, steady apex, exit traction) RMSE comparison across 7-DOF, 14-DOF, and 44-DOF.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 1022.15,
+          "width_px": 4810,
+          "height_px": 2967
+        },
+        {
+          "filename": "ed_ter27_ir_sensor_channel_swap_proof.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/ed_ter27_ir_sensor_channel_swap_proof.png",
+          "title": "Telemetry Hygiene Proof: Physical IR Channel Swap (FR <-> RL) & Zero-Phase Filtering",
+          "description": "Slip-energy thermal proxy correlation before (R=-0.5159) vs after (R=+1.0000) FR <-> RL IR sensor remap, causal 35.0 ms vs zero-phase 0.0 ms lag, and all 6 sanity gates.",
+          "category": "engineering_design_defense",
+          "size_kb": 2006.23,
+          "width_px": 4606,
+          "height_px": 2859
+        },
+        {
+          "filename": "ed_ter27_model_tier_validation_summary.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/ed_ter27_model_tier_validation_summary.png",
+          "title": "Model Tier Validation Summary: 7-DOF vs 14-DOF vs 44-DOF Across Splits & Regimes",
+          "description": "Comparative R, R^2, and RMSE heatmaps across 7/14/44-DOF over calibration (n=50,824), blind validation (n=47,872), and 5 maneuver regimes.",
+          "category": "engineering_design_defense",
+          "size_kb": 1009.2,
+          "width_px": 4940,
+          "height_px": 3216
+        },
+        {
+          "filename": "ed_ter27_spectral_psd_phase_coherence.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/ed_ter27_spectral_psd_phase_coherence.png",
+          "title": "Spectral Fidelity: Welch PSD (0.1 - 15 Hz), Coherence & Zero-Phase Distortion Proof",
+          "description": "Welch PSD, magnitude-squared coherence gamma^2(f), and cross-spectral phase lag across wz, ay, and ax verifying zero phase distortion in the 0.1..15 Hz vehicle dynamics band.",
+          "category": "engineering_design_defense",
+          "size_kb": 1677.18,
+          "width_px": 4797,
+          "height_px": 3325
+        },
+        {
+          "filename": "fig01_all_signals_time_overlay_blind_validation.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/fig01_all_signals_time_overlay_blind_validation.png",
+          "title": "Fig01 All Signals Time Overlay Blind Validation",
+          "size_kb": 1436.53,
+          "width_px": 4050,
+          "height_px": 3300
+        },
+        {
+          "filename": "fig02_all_signals_time_overlay_calib_runs.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/fig02_all_signals_time_overlay_calib_runs.png",
+          "title": "Fig02 All Signals Time Overlay Calib Runs",
+          "size_kb": 1133.06,
+          "width_px": 4050,
+          "height_px": 3150
+        },
+        {
+          "filename": "fig03_parity_scatter_and_residuals_every_channel.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/fig03_parity_scatter_and_residuals_every_channel.png",
+          "title": "Fig03 Parity Scatter And Residuals Every Channel",
+          "size_kb": 1371.98,
+          "width_px": 4350,
+          "height_px": 3000
+        },
+        {
+          "filename": "fig04_gg_diagram_understeer_and_tire_force_saturation.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/fig04_gg_diagram_understeer_and_tire_force_saturation.png",
+          "title": "Fig04 Gg Diagram Understeer And Tire Force Saturation",
+          "size_kb": 1126.06,
+          "width_px": 4200,
+          "height_px": 1380
+        },
+        {
+          "filename": "fig05_spectral_psd_0_to_30hz_all_imu_and_wheel_channels.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/fig05_spectral_psd_0_to_30hz_all_imu_and_wheel_channels.png",
+          "title": "Fig05 Spectral Psd 0 To 30Hz All Imu And Wheel Channels",
+          "size_kb": 502.04,
+          "width_px": 4050,
+          "height_px": 2280
+        },
+        {
+          "filename": "fig06_unmeasured_latent_channels_fz_alpha_kappa_thermal_rh.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/fig06_unmeasured_latent_channels_fz_alpha_kappa_thermal_rh.png",
+          "title": "Fig06 Unmeasured Latent Channels Fz Alpha Kappa Thermal Rh",
+          "size_kb": 987.02,
+          "width_px": 4140,
+          "height_px": 2280
+        },
+        {
+          "filename": "fig07_before_vs_after_44dof_physics_upgrade.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/fig07_before_vs_after_44dof_physics_upgrade.png",
+          "title": "Fig07 Before Vs After 44Dof Physics Upgrade",
+          "size_kb": 1214.33,
+          "width_px": 4140,
+          "height_px": 3060
+        }
+      ]
+    },
+    {
+      "code": "06",
+      "folder": "06_master_vehicle_closure",
+      "title": "Master 44-State Vehicle Closure",
+      "subtitle": "End-to-End Integration, Latency & Parity Scorecard",
+      "tag": "CLOSURE",
+      "primary_metrics_json": "MASTER_VEHICLE_CLOSURE_REPORT.json",
+      "json_files": [
+        "AERO_VALIDATION_AND_PLATFORM_TER27.json",
+        "BRAKE_SYSTEM_BLENDING_AUDIT_TER27.json",
+        "MASTER_VEHICLE_CLOSURE_REPORT.json",
+        "PARAMETRIC_AUDIT_AND_CLOSURE_TER27.json"
+      ],
+      "csv_files": [
+        "aero_rh_map_2d.csv"
+      ],
+      "n_figures": 16,
+      "kpis": [
+        {
+          "label": "Full State Vector",
+          "value": "44 States",
+          "status": "pass"
+        },
+        {
+          "label": "Speed Governor",
+          "value": "<= 105 km/h",
+          "status": "pass"
+        }
+      ],
+      "figures": [
+        {
+          "filename": "ed_ter27_aero_platform_map.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_aero_platform_map.png",
+          "title": "TeR27 Aerodynamic Platform Map, Ride-Height Compression & Pitch Control",
+          "description": "Aero map across 0..120 km/h (ClA=4.68 m^2, CdA=1.50 m^2, L/D=3.12, 48/52% balance), drag power vs 80 kW DC cap, aero ride-height compression, and 56.9% anti-dive / 41.2% anti-squat pitch sensitivity.",
+          "category": "engineering_design_defense",
+          "size_kb": 1063.33,
+          "width_px": 4315,
+          "height_px": 2696
+        },
+        {
+          "filename": "ed_ter27_deep_aero_coastdown_validation_model.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_deep_aero_coastdown_validation_model.png",
+          "title": "Experimental Track Coast-Down Identification Model for CdA",
+          "description": "Coast-down deceleration ax(vx) decomposed into aero drag, tire rolling resistance, and in-hub drivetrain drag with 95% CI regression for CdA ID.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 983.42,
+          "width_px": 4094,
+          "height_px": 2683
+        },
+        {
+          "filename": "ed_ter27_deep_aero_ground_clearance_margin.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_deep_aero_ground_clearance_margin.png",
+          "title": "4-Point Underbody Ground Clearance Margin Under Combined Limit Loads",
+          "description": "Minimum clearance at front splitter, flat floor, diffuser throat, and belly pan under 105 km/h aero + -2.0g brake + 2.5g roll + 15 mm bump.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 791.8,
+          "width_px": 4095,
+          "height_px": 2683
+        },
+        {
+          "filename": "ed_ter27_deep_aero_pitch_roll_yaw_sensitivity.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_deep_aero_pitch_roll_yaw_sensitivity.png",
+          "title": "3D Attitude Aero Sensitivity: Pitch, Roll & Crosswind Yaw",
+          "description": "Downforce loss, CoP shift, and aerodynamic yaw moment across pitch [-2, +2] deg, roll [-3, +3] deg, and crosswind yaw [0, 12] deg.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 1007.22,
+          "width_px": 4092,
+          "height_px": 2682
+        },
+        {
+          "filename": "ed_ter27_deep_aero_potentiometer_cla_validation.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_deep_aero_potentiometer_cla_validation.png",
+          "title": "Experimental ClA Identification via Suspension Potentiometers (100 m Straight)",
+          "description": "Linear delta_z vs vx^2 regression correcting MR (0.889/0.875) and wheel rates (27.41/37.59 N/mm) with sensor noise and ISO-B asphalt roughness.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 1343.64,
+          "width_px": 4094,
+          "height_px": 2683
+        },
+        {
+          "filename": "ed_ter27_deep_aero_ride_height_map_2d.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_deep_aero_ride_height_map_2d.png",
+          "title": "2D Aerodynamic Ride-Height Map (ClA, CdA, L/D, CoP) & Diffuser Stall",
+          "description": "Contour maps of ClA, CdA, L/D, and aero balance over h_f x h_r [8..45 mm], marking diffuser stall region and TeR27 operating window.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 1110.51,
+          "width_px": 4072,
+          "height_px": 2741
+        },
+        {
+          "filename": "ed_ter27_deep_aero_suspension_coupled_equilibrium.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_deep_aero_suspension_coupled_equilibrium.png",
+          "title": "Iterative Coupled Aero <-> Suspension Equilibrium Solver (0..120 km/h)",
+          "description": "Converged h_f(v), h_r(v), steady pitch, CoP shift, and net ClA comparing baseline vs 14 mm packer against rigid 4.68 m^2 assumption.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 892.77,
+          "width_px": 4092,
+          "height_px": 2683
+        },
+        {
+          "filename": "ed_ter27_deep_brake_parabolic_bias_curve.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_deep_brake_parabolic_bias_curve.png",
+          "title": "Ideal Parabolic Braking Curve vs AP Racing Hydraulic & -25 kW Regen",
+          "description": "Ideal Fx_r vs Fx_f curves at 30, 70, 105 km/h (with ClA=4.68 m^2) vs AP Racing CP4226/CP4227 + CP7855 bias proving FSE front-lock-first safety.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 890.2,
+          "width_px": 4577,
+          "height_px": 2174
+        },
+        {
+          "filename": "ed_ter27_deep_brake_pedal_pressure_balancebar.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_deep_brake_pedal_pressure_balancebar.png",
+          "title": "Brake Pedal Force, Circuit Pressure, Balance Bar & BSPD Margin",
+          "description": "Pedal force (0..1000 N) to F/R hydraulic pressure (bar), balance-bar sweep, net braking force with/without -25 kW regen, and BSPD threshold margin.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 1120.62,
+          "width_px": 4519,
+          "height_px": 2743
+        },
+        {
+          "filename": "ed_ter27_deep_brake_rotor_thermal_endurance.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_deep_brake_rotor_thermal_endurance.png",
+          "title": "Brake Rotor Transient Thermal Evolution (Autocross & 22 km Endurance)",
+          "description": "Front/rear rotor temperatures under pure hydraulic braking vs -25 kW regen blending (-73% to -95% thermal load) vs pad fade and fluid boil limits.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 1177.61,
+          "width_px": 4577,
+          "height_px": 2742
+        },
+        {
+          "filename": "ed_ter27_deep_val_shakedown_vmodel_protocol.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_deep_val_shakedown_vmodel_protocol.png",
+          "title": "TeR27 V-Model Shakedown Validation Protocol & Quantitative Acceptance Gates",
+          "description": "Traceability matrix linking digital-twin subsystems to T1-T5 track tests (coast-down, pots, skidpad, step steer, STM32F405 shadow mode) and pass gates.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 1032.71,
+          "width_px": 4926,
+          "height_px": 3109
+        },
+        {
+          "filename": "ed_ter27_deep_val_uncertainty_propagation_fsg.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_deep_val_uncertainty_propagation_fsg.png",
+          "title": "End-to-End Monte Carlo (N=10,000) Uncertainty Propagation to FSG Score",
+          "description": "Propagation of hardpoint tolerances, +/-15% aero, sensor noise, and grip variance into Skidpad (4.81 s), Autocross (78.08 s), and FSG points (546.1 +/- 27.5).",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 678.06,
+          "width_px": 4693,
+          "height_px": 2767
+        },
+        {
+          "filename": "ed_ter27_design_targets_radar.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_design_targets_radar.png",
+          "title": "TeR27 4WD Executive Design Defense Scorecard vs Targets & TeR26 (RWD)",
+          "description": "6-axis normalized target achievement radar (Skidpad, Accel, Autocross, Endurance energy, Peak Lat G, STM32F405 WCET), physical deltas vs TeR26 RWD, and FSG dynamic points (+75.5 pts).",
+          "category": "engineering_design_defense",
+          "size_kb": 789.03,
+          "width_px": 4720,
+          "height_px": 2528
+        },
+        {
+          "filename": "ed_ter27_load_transfer_budget.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_load_transfer_budget.png",
+          "title": "TeR27 4WD Lateral & Longitudinal Load Transfer Budget Closure",
+          "description": "Lateral (0..2.5g) load transfer split into elastic spring/ARB (LLTD_elastic=44.74%), geometric RC jacking (z_RC_f=19.59 mm, z_RC_r=40.03 mm), and unsprung transfer, plus longitudinal load transfer and 0 vs 25 m/s aero corner loads.",
+          "category": "engineering_design_defense",
+          "size_kb": 968.86,
+          "width_px": 4320,
+          "height_px": 2675
+        },
+        {
+          "filename": "ed_ter27_mass_inertia_breakdown.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_mass_inertia_breakdown.png",
+          "title": "TeR27 4WD Mass, Center-of-Gravity & Inertia Tensor Closure",
+          "description": "Sprung (226.0 kg) vs unsprung (54.0 kg = 4x13.5 kg) mass, 45/55% weight split, vertical CoG closure (0.290 m), Steiner yaw inertia waterfall (79.58 -> 133.62 kg*m^2), and full 3D inertia tensor.",
+          "category": "engineering_design_defense",
+          "size_kb": 769.51,
+          "width_px": 4315,
+          "height_px": 2708
+        },
+        {
+          "filename": "fig01_44state_vehicle_closure_scorecard.png",
+          "rel_path": "06_master_vehicle_closure/figures/fig01_44state_vehicle_closure_scorecard.png",
+          "title": "Fig01 44State Vehicle Closure Scorecard",
+          "size_kb": 364.78,
+          "width_px": 3960,
+          "height_px": 2640
+        }
+      ]
+    },
+    {
+      "code": "07",
+      "folder": "07_online_self_calibration",
+      "title": "TeR_OnlineSysID Self-Calibration",
+      "subtitle": "Zero-Heap C99 PE-Gated VFF-RLS + MCAP/Parquet + Adaptive TV",
+      "tag": "ONLINE SYSID",
+      "primary_metrics_json": "ONLINE_SELF_CALIBRATION_REPORT.json",
+      "json_files": [
+        "ONLINE_SELF_CALIBRATION_REPORT.json"
+      ],
+      "csv_files": [],
+      "n_figures": 6,
+      "kpis": [
+        {
+          "label": "STM32F405 WCET",
+          "value": "0.0452 ms",
+          "status": "pass"
+        },
+        {
+          "label": "Slow Cruise Drift",
+          "value": "0.0000%",
+          "status": "pass"
+        }
+      ],
+      "figures": [
+        {
+          "filename": "fig01_ter26_real_telemetry_online_convergence_and_blind_eval.png",
+          "rel_path": "07_online_self_calibration/figures/fig01_ter26_real_telemetry_online_convergence_and_blind_eval.png",
+          "title": "Fig01 Ter26 Real Telemetry Online Convergence And Blind Eval",
+          "size_kb": 780.63,
+          "width_px": 3960,
+          "height_px": 2580
+        },
+        {
+          "filename": "fig02_ter26_pe_gates_saturation_masking_and_observability.png",
+          "rel_path": "07_online_self_calibration/figures/fig02_ter26_pe_gates_saturation_masking_and_observability.png",
+          "title": "Fig02 Ter26 Pe Gates Saturation Masking And Observability",
+          "size_kb": 365.82,
+          "width_px": 3960,
+          "height_px": 2580
+        },
+        {
+          "filename": "fig03_ter27_blind_start_25pct_error_convergence_under_15s.png",
+          "rel_path": "07_online_self_calibration/figures/fig03_ter27_blind_start_25pct_error_convergence_under_15s.png",
+          "title": "Fig03 Ter27 Blind Start 25Pct Error Convergence Under 15S",
+          "size_kb": 430.47,
+          "width_px": 4140,
+          "height_px": 2520
+        },
+        {
+          "filename": "fig04_dry_to_wet_to_dry_adaptive_torque_vectoring_closed_loop.png",
+          "rel_path": "07_online_self_calibration/figures/fig04_dry_to_wet_to_dry_adaptive_torque_vectoring_closed_loop.png",
+          "title": "Fig04 Dry To Wet To Dry Adaptive Torque Vectoring Closed Loop",
+          "size_kb": 635.27,
+          "width_px": 3960,
+          "height_px": 2580
+        },
+        {
+          "filename": "fig05_sensor_dropout_and_low_excitation_zero_drift_audit.png",
+          "rel_path": "07_online_self_calibration/figures/fig05_sensor_dropout_and_low_excitation_zero_drift_audit.png",
+          "title": "Fig05 Sensor Dropout And Low Excitation Zero Drift Audit",
+          "size_kb": 212.35,
+          "width_px": 3900,
+          "height_px": 1440
+        },
+        {
+          "filename": "fig06_c99_parity_and_stm32f405_200hz_wcet_budget.png",
+          "rel_path": "07_online_self_calibration/figures/fig06_c99_parity_and_stm32f405_200hz_wcet_budget.png",
+          "title": "Fig06 C99 Parity And Stm32F405 200Hz Wcet Budget",
+          "size_kb": 247.06,
+          "width_px": 3900,
+          "height_px": 1440
+        }
+      ]
+    },
+    {
+      "code": "08",
+      "folder": "08_model_complexity_comparison",
+      "title": "Multi-Fidelity Tier 1..5 Benchmark",
+      "subtitle": "Linear Bicycle to 44-State Twin vs. Real TeR26 Telemetry",
+      "tag": "HIERARCHY",
+      "primary_metrics_json": "MODEL_COMPLEXITY_COMPARISON_REPORT.json",
+      "json_files": [
+        "DEEP_VD_YMD_HANDLING_AUDIT_TER27.json",
+        "MODEL_COMPLEXITY_COMPARISON_REPORT.json",
+        "MULTIFIDELITY_DYNAMICS_AUDIT_TER27.json"
+      ],
+      "csv_files": [
+        "gg_envelope_ter27.csv",
+        "milliken_ymd_ter27.csv",
+        "phase_plane_ter27.csv"
+      ],
+      "n_figures": 20,
+      "kpis": [
+        {
+          "label": "Tier 1 -> 5 ay RMSE",
+          "value": "5.63->2.80",
+          "status": "pass"
+        },
+        {
+          "label": "Tier 5 Rel RMSE",
+          "value": "0.57x",
+          "status": "pass"
+        }
+      ],
+      "figures": [
+        {
+          "filename": "ed_ter27_compute_vs_fidelity_pareto.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_compute_vs_fidelity_pareto.png",
+          "title": "Compute vs Physical Fidelity Pareto: Hybrid SIL / STM32 / MPC Architecture",
+          "description": "Pareto frontier across 7 model implementations (80.2 us C++ 14-DOF = 62.3x RT, 163.2 us C++ Universal, 477.1 us 7-DOF, 3292.6 us 44-DOF) with Fz/ay RMSE and Py/C++ parity.",
+          "category": "engineering_design_defense",
+          "size_kb": 728.55,
+          "width_px": 4752,
+          "height_px": 2658
+        },
+        {
+          "filename": "ed_ter27_deep_vd_damper_velocity_histograms.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_deep_vd_damper_velocity_histograms.png",
+          "title": "4-Way Nonlinear Damper Shaft Velocity Histograms (Platform vs Bump)",
+          "description": "Autocross kerb vs ISO 8608 Class-B damper velocity distributions separating low-speed platform control (< 50 mm/s) from high-speed blow-off (> 50 mm/s).",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 581.9,
+          "width_px": 4897,
+          "height_px": 1836
+        },
+        {
+          "filename": "ed_ter27_deep_vd_load_transfer_4corner_decomposition.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_deep_vd_load_transfer_4corner_decomposition.png",
+          "title": "4-Corner Dynamic Vertical Load Fz_i(t) Physical Term Decomposition",
+          "description": "Time-domain Fz_{FL,FR,RL,RR}(t) breakdown in trail-braking cornering into static, aero, geometric RC/anti-geometry, elastic spring/ARB, and unsprung inertia.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 1011.72,
+          "width_px": 4897,
+          "height_px": 2710
+        },
+        {
+          "filename": "ed_ter27_deep_vd_milliken_ymd_speeds.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_deep_vd_milliken_ymd_speeds.png",
+          "title": "Milliken Yaw Moment Diagrams (C_N vs ay) at 40, 70, and 105 km/h",
+          "description": "Full YMD beta/delta isolines quantifying Control (dCN/ddelta), Stability (dCN/dbeta), Trim line (CN=0), peak ay, and limit balance across speeds.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 1187.26,
+          "width_px": 4897,
+          "height_px": 2792
+        },
+        {
+          "filename": "ed_ter27_deep_vd_milliken_ymd_tv_vs_passive.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_deep_vd_milliken_ymd_tv_vs_passive.png",
+          "title": "Milliken YMD Overlay: Passive Fixed Split vs Active 4WD AL-QP TV",
+          "description": "Direct YMD comparison showing +20.6..+42.0% convex hull expansion, +70..+195% limit control reserve gain, and sideslip stabilization with AL-QP TV.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 1099.57,
+          "width_px": 4897,
+          "height_px": 1854
+        },
+        {
+          "filename": "ed_ter27_deep_vd_step_steer_metrics_iso7401.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_deep_vd_step_steer_metrics_iso7401.png",
+          "title": "ISO 7401 Step-Steer Transient Response Metrics Across Speeds & Amplitudes",
+          "description": "Yaw rise time T_{r,wz}, lateral accel rise time T_{r,ay}, overshoot %, TB-factor, and steady yaw gain comparing passive vs AL-QP 4WD TV.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 876.12,
+          "width_px": 4897,
+          "height_px": 2710
+        },
+        {
+          "filename": "ed_ter27_deep_vd_understeer_handling_diagram.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_deep_vd_understeer_handling_diagram.png",
+          "title": "Pacejka/Milliken Handling Diagram & K_us Physical Contribution Breakdown",
+          "description": "Handling curves (delta - L/R vs ay) and K_us(ay) decomposed into tire load sensitivity, camber, bump/roll steer, 6x6 compliance, aero, and active TV.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 635.49,
+          "width_px": 4897,
+          "height_px": 1836
+        },
+        {
+          "filename": "ed_ter27_deep_vd_yaw_damping_eigenvalues.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_deep_vd_yaw_damping_eigenvalues.png",
+          "title": "Linearized Yaw-Sideslip Root Locus & Modal Damping (7-DOF vs 14-DOF)",
+          "description": "CasADi AD eigenvalue locus (omega_n, zeta_yaw) across 20..120 km/h and grip mu comparing 7-DOF planar against 14-DOF with roll & tire relaxation.",
+          "category": "engineering_design_defense_deep",
+          "size_kb": 691.06,
+          "width_px": 4897,
+          "height_px": 1784
+        },
+        {
+          "filename": "ed_ter27_frequency_response_bode.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_frequency_response_bode.png",
+          "title": "Steering Frequency Response Bode (0.1..10 Hz): 7-DOF vs 14-DOF",
+          "description": "Harmonic Bode magnitude and phase response for wz/delta and ay/delta (0.1..10 Hz) at 50 and 90 km/h contrasting 14-DOF C++ .so against 7-DOF planar.",
+          "category": "engineering_design_defense",
+          "size_kb": 854.36,
+          "width_px": 4606,
+          "height_px": 2712
+        },
+        {
+          "filename": "ed_ter27_gg_envelope_aero_speeds.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_gg_envelope_aero_speeds.png",
+          "title": "TeR27 Full G-G Performance Envelopes: Aero Downforce & Speed Scaling",
+          "description": "Full G-G diagrams at 40, 70, and 105 km/h comparing ClA=4.68 m^2 (2.490 g peak lateral, +73.4%) vs ClA=0 baseline, total vertical load, and 80 kW / -25 kW HV caps.",
+          "category": "engineering_design_defense",
+          "size_kb": 972.69,
+          "width_px": 4692,
+          "height_px": 2710
+        },
+        {
+          "filename": "ed_ter27_multifidelity_step_steer.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_multifidelity_step_steer.png",
+          "title": "Multi-Fidelity Step-Steer Response: 7-DOF vs 14-DOF vs 44-DOF Twin",
+          "description": "Overlaid 7-DOF, 14-DOF C++ .so, and 44-DOF step-steer waveforms (wz, ay, beta, roll phi, pitch theta, heave z) plus tire relaxation length sensitivity (sigma_y = 0.02 / 0.18 / 0.36 m).",
+          "category": "engineering_design_defense",
+          "size_kb": 959.32,
+          "width_px": 4897,
+          "height_px": 2710
+        },
+        {
+          "filename": "ed_ter27_phase_plane_stability_mu.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_phase_plane_stability_mu.png",
+          "title": "TeR27 Phase-Plane Yaw Stability & Region of Attraction Across Grip mu",
+          "description": "Phase-plane portraits (beta vs wz) at 70 km/h across mu in {0.6, 0.9, 1.2, 1.5} showing vector fields, ROA expansion (14.0% -> 86.8%), 16 stable equilibria (Re(eig) < 0), and saddle separatrices.",
+          "category": "engineering_design_defense",
+          "size_kb": 1174.76,
+          "width_px": 4897,
+          "height_px": 2819
+        },
+        {
+          "filename": "ed_ter27_sine_with_dwell_slalom.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_sine_with_dwell_slalom.png",
+          "title": "Transient Yaw Damping & Load Transfer: Sine-with-Dwell and 18 m Slalom",
+          "description": "Sine-with-dwell post-dwell yaw damping, 18 m cone slalom phase lag (40 ms / 6.5 deg), and 4-corner dynamic vertical load transients comparing 7/14/44-DOF.",
+          "category": "engineering_design_defense",
+          "size_kb": 1146.86,
+          "width_px": 4606,
+          "height_px": 2710
+        },
+        {
+          "filename": "ed_ter27_trail_braking_weight_transfer.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_trail_braking_weight_transfer.png",
+          "title": "Coupled Trail Braking: Pitch, Heave, Weight Transfer & Tire Friction Circle",
+          "description": "Combined braking-to-cornering pitch (56.9% anti-dive), heave (-20.4 mm), 4-corner Fz_i(t) redistribution, G-G path, and per-wheel (Fy, Fx) friction-circle trajectories.",
+          "category": "engineering_design_defense",
+          "size_kb": 1124.79,
+          "width_px": 4606,
+          "height_px": 2710
+        },
+        {
+          "filename": "ed_ter27_zero_speed_wheel_lift_stability.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_zero_speed_wheel_lift_stability.png",
+          "title": "Numerical Robustness Certification: Zero-Speed & Wheel-Lift (Fz -> 0)",
+          "description": "Launch from vx=0.00 m/s, straight braking to exact 0.000 m/s, and J-turn 50 mm road-drop wheel lift (Fz_min ~ 2.7e-4 N) across 7/14/44-DOF with zero NaN/Inf.",
+          "category": "engineering_design_defense",
+          "size_kb": 987.08,
+          "width_px": 4701,
+          "height_px": 2710
+        },
+        {
+          "filename": "fig01_blind_validation_all_5_tiers_time_overlay.png",
+          "rel_path": "08_model_complexity_comparison/figures/fig01_blind_validation_all_5_tiers_time_overlay.png",
+          "title": "Fig01 Blind Validation All 5 Tiers Time Overlay",
+          "size_kb": 1367.62,
+          "width_px": 4080,
+          "height_px": 3360
+        },
+        {
+          "filename": "fig02_zoomed_maneuvers_linear_vs_limit_cornering_vs_braking.png",
+          "rel_path": "08_model_complexity_comparison/figures/fig02_zoomed_maneuvers_linear_vs_limit_cornering_vs_braking.png",
+          "title": "Fig02 Zoomed Maneuvers Linear Vs Limit Cornering Vs Braking",
+          "size_kb": 856.04,
+          "width_px": 4200,
+          "height_px": 2280
+        },
+        {
+          "filename": "fig03_correlation_and_rmse_progression_by_regime.png",
+          "rel_path": "08_model_complexity_comparison/figures/fig03_correlation_and_rmse_progression_by_regime.png",
+          "title": "Fig03 Correlation And Rmse Progression By Regime",
+          "size_kb": 347.93,
+          "width_px": 4050,
+          "height_px": 1530
+        },
+        {
+          "filename": "fig04_gg_envelope_and_understeer_curve_tier1_to_tier5.png",
+          "rel_path": "08_model_complexity_comparison/figures/fig04_gg_envelope_and_understeer_curve_tier1_to_tier5.png",
+          "title": "Fig04 Gg Envelope And Understeer Curve Tier1 To Tier5",
+          "size_kb": 943.09,
+          "width_px": 4050,
+          "height_px": 1620
+        },
+        {
+          "filename": "fig05_pareto_frontier_accuracy_vs_compute_cost_and_psd.png",
+          "rel_path": "08_model_complexity_comparison/figures/fig05_pareto_frontier_accuracy_vs_compute_cost_and_psd.png",
+          "title": "Fig05 Pareto Frontier Accuracy Vs Compute Cost And Psd",
+          "size_kb": 507.97,
+          "width_px": 4080,
+          "height_px": 1560
+        }
+      ]
+    },
+    {
+      "code": "09",
+      "folder": "09_port_hamiltonian_pinn",
+      "title": "TeR_PH_PINN Lyapunov & Passivity",
+      "subtitle": "44-State Exact Skew J + PSD R + 2x64 Neural Residual",
+      "tag": "PH-PINN",
+      "primary_metrics_json": "PORT_HAMILTONIAN_PINN_REPORT.json",
+      "json_files": [
+        "PORT_HAMILTONIAN_PINN_REPORT.json"
+      ],
+      "csv_files": [],
+      "n_figures": 4,
+      "kpis": [
+        {
+          "label": "OOD Spurious Energy",
+          "value": "0.0 J",
+          "status": "pass"
+        },
+        {
+          "label": "Blind wz R",
+          "value": "0.9620",
+          "status": "pass"
+        }
+      ],
+      "figures": [
+        {
+          "filename": "fig01_hamiltonian_energy_decomposition_and_power_balance.png",
+          "rel_path": "09_port_hamiltonian_pinn/figures/fig01_hamiltonian_energy_decomposition_and_power_balance.png",
+          "title": "Fig01 Hamiltonian Energy Decomposition And Power Balance",
+          "size_kb": 778.01,
+          "width_px": 4080,
+          "height_px": 2460
+        },
+        {
+          "filename": "fig02_lyapunov_lasalle_autonomous_decay_ph_pinn_vs_blackbox.png",
+          "rel_path": "09_port_hamiltonian_pinn/figures/fig02_lyapunov_lasalle_autonomous_decay_ph_pinn_vs_blackbox.png",
+          "title": "Fig02 Lyapunov Lasalle Autonomous Decay Ph Pinn Vs Blackbox",
+          "size_kb": 648.42,
+          "width_px": 4080,
+          "height_px": 2460
+        },
+        {
+          "filename": "fig03_out_of_distribution_fishhook_passivity_violation_audit.png",
+          "rel_path": "09_port_hamiltonian_pinn/figures/fig03_out_of_distribution_fishhook_passivity_violation_audit.png",
+          "title": "Fig03 Out Of Distribution Fishhook Passivity Violation Audit",
+          "size_kb": 606.53,
+          "width_px": 4080,
+          "height_px": 2460
+        },
+        {
+          "filename": "fig04_spectral_eigenvalues_R_dissipation_and_ter26_blind_parity.png",
+          "rel_path": "09_port_hamiltonian_pinn/figures/fig04_spectral_eigenvalues_R_dissipation_and_ter26_blind_parity.png",
+          "title": "Fig04 Spectral Eigenvalues R Dissipation And Ter26 Blind Parity",
+          "size_kb": 447.2,
+          "width_px": 4080,
+          "height_px": 1530
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "chart_id": "ter27_adjoint_fsg_points_tornado",
+  "vehicle_id": "ter27",
+  "domain": "10_setup_sensitivity",
+  "plot_type": "tornado_sensitivity",
+  "title": "TeR27 (4WD): CasADi Adjoint Sensitivity d(FSG Points)/dq Tornado",
+  "subtitle": "Exact algorithmic differentiation gradients ranked by total FSG dynamic score impact",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "CasADi Adjoint Sensitivity",
+  "model_correlation_ref": "design_event_sensitivities.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/chassis.yaml",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "FSG Total Points Sensitivity",
+    "x_unit": "pts",
+    "y_label": "Design Parameter",
+    "y_unit": "-",
+    "categories": [
+      "+5% Track Grip (lambda_mu)",
+      "-5% Aero Drag (CdA)",
+      "+5% Aero Downforce (ClA)",
+      "-1.0 kg Unsprung Mass",
+      "-1.0 kg Sprung Mass",
+      "+5% Gear Ratio (G=12.5)",
+      "-5.0 mm CoG Height",
+      "+10% Heave Stiffness"
+    ]
+  },
+  "kpis": {
+    "top_driver_pts": 27.55,
+    "fd_verified": "True"
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "d(FSG)/dq",
+      "y": [
+        27.55,
+        11.7,
+        2.65,
+        1.59,
+        1.29,
+        1.05,
+        0.74,
+        0.04
+      ]
+    }
+  ],
+  "notes": "Track grip lambda_mu, aero downforce ClA, and vehicle mass dominate total FSG points sensitivity.",
+  "subtopic": "adjoint_sensitivity"
+}

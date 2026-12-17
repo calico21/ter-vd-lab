@@ -1,0 +1,71 @@
+{
+  "chart_id": "ter26_lltd_contribution_waterfall",
+  "vehicle_id": "ter26",
+  "domain": "02_suspension_kinematics_compliance",
+  "plot_type": "waterfall_cascade",
+  "title": "TeR26 (RWD): Front Lateral Load Transfer Distribution (LLTD = 43.10%) Waterfall",
+  "subtitle": "Decomposition of front axle roll-stiffness share vs 46.0% static weight distribution (-2.90% rear bias)",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "ter26_lltd_stiffness_decomposition",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/suspension/springs_dampers.json",
+  "axes": {
+    "x_label": "Stiffness / Geometry Contributor",
+    "x_unit": "-",
+    "y_label": "Front LLTD Share",
+    "y_unit": "%",
+    "categories": [
+      "Static WF%",
+      "Front Coil",
+      "Front ARB",
+      "Rear Coil+ARB",
+      "Tire Vert Kt",
+      "RC Height",
+      "Net LLTD%"
+    ]
+  },
+  "kpis": {
+    "lltd_front_pct": 43.1,
+    "static_wf_pct": 46.0,
+    "lltd_offset_pct": -2.9
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Static WF% (46.0%)",
+      "axis": "y",
+      "value": 46.0,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "notes": "Softening front ARB relative to rear shifts LLTD to 43.10% (-2.90% below WF%), sharpening turn-in bite on tight FSG corners.",
+  "series": [
+    {
+      "name": "LLTD Attribution [%]",
+      "y": [
+        46.0,
+        12.4,
+        9.8,
+        -23.5,
+        1.8,
+        -3.4,
+        43.1
+      ],
+      "step_types": [
+        "total",
+        "pos",
+        "pos",
+        "neg",
+        "pos",
+        "neg",
+        "total"
+      ]
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.2
+  ],
+  "subtopic": "dampers_and_lltd"
+}

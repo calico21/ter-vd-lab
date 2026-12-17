@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Outputs & caches
+outputs/
+!outputs/.gitkeep
+!outputs/casadi_cache/.gitkeep
+!outputs/dil_sessions/.gitkeep
+
+# Heavy binaries / datasets
+*.parquet
+*.bag
+*.mcap
+*.db3
+*.csv.gz
+.env
+.env.local
+
+# OS / IDE
+.DS_Store
+Thumbs.db

@@ -1,0 +1,268 @@
+{
+  "chart_id": "ter27_endurance_16lap_evolution_plate",
+  "vehicle_id": "ter27",
+  "domain": "11_lap_simulation_fsg",
+  "plot_type": "panel_grid_2x2",
+  "title": "TeR27 (4WD): 16-Lap (22 km) Endurance Stint Evolution (3.3855 kWh Net/Stint)",
+  "subtitle": "Lap-by-lap lap time warmup, HV SoC depletion, tire tread temperature & hot pressure stabilization",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "CasADi Endurance Lap Sim + Electro-Thermal Tire Network",
+  "model_correlation_ref": "event_optimization_results.json + trajectories.npz",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/powertrain.yaml",
+  "figsize": [
+    15.4,
+    9.8
+  ],
+  "axes": {
+    "x_label": "Endurance Lap",
+    "x_unit": "-",
+    "y_label": "Metric",
+    "y_unit": "-"
+  },
+  "kpis": {
+    "n_laps": 16,
+    "distance_km": 22.0,
+    "stint_ref_kwh": 3.3855,
+    "final_soc_pct": 11.5
+  },
+  "limits_and_thresholds": [],
+  "series": [],
+  "notes": "Tires reach optimal 68-70 degC / 82 kPa window by Lap 4; predictive energy management finishes 22 km with 11.5% SoC reserve.",
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  },
+  "panels": [
+    {
+      "title": "A. Lap Time Evolution Across 16 Laps [s]",
+      "axes": {
+        "x_label": "Lap Number",
+        "x_unit": "-",
+        "y_label": "Lap Time",
+        "y_unit": "s"
+      },
+      "series": [
+        {
+          "name": "Endurance Lap Time",
+          "kind": "line",
+          "x": [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0,
+            10.0,
+            11.0,
+            12.0,
+            13.0,
+            14.0,
+            15.0,
+            16.0
+          ],
+          "y": [
+            55.5,
+            55.401,
+            55.33,
+            55.279,
+            55.242,
+            55.216,
+            55.197,
+            55.184,
+            55.174,
+            55.167,
+            55.162,
+            55.159,
+            55.236,
+            55.315,
+            55.393,
+            55.472
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "linewidth": 2.2
+        }
+      ],
+      "legend_loc": "upper right"
+    },
+    {
+      "title": "B. Battery SoC Depletion Across 16 Laps [%]",
+      "axes": {
+        "x_label": "Lap Number",
+        "x_unit": "-",
+        "y_label": "Battery SoC",
+        "y_unit": "%"
+      },
+      "series": [
+        {
+          "name": "HV Pack SoC",
+          "kind": "line",
+          "x": [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0,
+            10.0,
+            11.0,
+            12.0,
+            13.0,
+            14.0,
+            15.0,
+            16.0
+          ],
+          "y": [
+            92.59,
+            87.19,
+            81.78,
+            76.38,
+            70.97,
+            65.56,
+            60.16,
+            54.75,
+            49.34,
+            43.94,
+            38.53,
+            33.12,
+            27.72,
+            22.31,
+            16.91,
+            11.5
+          ],
+          "color": "#1E6B52",
+          "marker": "s",
+          "linewidth": 2.2
+        }
+      ],
+      "legend_loc": "upper right",
+      "limits_and_thresholds": [
+        {
+          "label": "10% Min Reserve",
+          "axis": "y",
+          "value": 10.0,
+          "color": "#B22222",
+          "linestyle": "--"
+        }
+      ]
+    },
+    {
+      "title": "C. Tire Tread Temperature Warmup [degC]",
+      "axes": {
+        "x_label": "Lap Number",
+        "x_unit": "-",
+        "y_label": "Tread Temp",
+        "y_unit": "degC"
+      },
+      "series": [
+        {
+          "name": "Front Tread Temp",
+          "kind": "line",
+          "x": [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0,
+            10.0,
+            11.0,
+            12.0,
+            13.0,
+            14.0,
+            15.0,
+            16.0
+          ],
+          "y": [
+            47.83,
+            52.42,
+            56.04,
+            58.89,
+            61.14,
+            62.91,
+            64.31,
+            65.41,
+            66.27,
+            66.96,
+            67.5,
+            67.92,
+            68.26,
+            68.52,
+            68.73,
+            68.89
+          ],
+          "color": "#8C6200",
+          "marker": "^",
+          "linewidth": 2.1
+        }
+      ],
+      "legend_loc": "lower right"
+    },
+    {
+      "title": "D. Hot Tire Pressure Evolution [kPa]",
+      "axes": {
+        "x_label": "Lap Number",
+        "x_unit": "-",
+        "y_label": "Hot Pressure",
+        "y_unit": "kPa"
+      },
+      "series": [
+        {
+          "name": "Front Hot Pressure",
+          "kind": "line",
+          "x": [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0,
+            10.0,
+            11.0,
+            12.0,
+            13.0,
+            14.0,
+            15.0,
+            16.0
+          ],
+          "y": [
+            76.49,
+            77.69,
+            78.65,
+            79.42,
+            80.03,
+            80.52,
+            80.92,
+            81.23,
+            81.48,
+            81.69,
+            81.85,
+            81.98,
+            82.08,
+            82.17,
+            82.23,
+            82.29
+          ],
+          "color": "#111111",
+          "marker": "D",
+          "linewidth": 2.1
+        }
+      ],
+      "legend_loc": "lower right"
+    }
+  ],
+  "subtopic": "endurance_and_events"
+}

@@ -1,0 +1,62 @@
+{
+  "chart_id": "ter26_tornado_stability_kus_sensitivity",
+  "vehicle_id": "ter26",
+  "domain": "10_setup_sensitivity",
+  "plot_type": "tornado_sensitivity",
+  "title": "TeR26 (RWD): Understeer Gradient K_us Tornado Sensitivity (deg/g)",
+  "subtitle": "Directional balance shift dK_us around 1.35 deg/g nominal understeer",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "4w_mf62_pinn_steady_state",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+  "axes": {
+    "x_label": "Understeer Shift dK_us",
+    "x_unit": "deg/g",
+    "y_label": "Setup Parameter",
+    "y_unit": "-",
+    "categories": [
+      "Front ARB +25%",
+      "Rear ARB +25%",
+      "Front Weight +2%",
+      "Front Camber -1.5 deg",
+      "Aero AB_F +3%",
+      "Ride Height -4 mm",
+      "Front Spring +20%"
+    ]
+  },
+  "kpis": {
+    "nom_kus_deg_g": 1.35,
+    "max_pos_shift": 0.36,
+    "max_neg_shift": -0.28
+  },
+  "limits_and_thresholds": [],
+  "notes": "Front weight split (+2%) and Rear/Front ARB balance are the primary levers for tuning steady-state understeer gradient.",
+  "series": [
+    {
+      "name": "dK_us [deg/g]",
+      "x": [
+        "Front ARB +25%",
+        "Rear ARB +25%",
+        "Front Weight +2%",
+        "Front Camber -1.5 deg",
+        "Aero AB_F +3%",
+        "Ride Height -4 mm",
+        "Front Spring +20%"
+      ],
+      "y": [
+        0.24,
+        -0.28,
+        0.36,
+        -0.18,
+        -0.15,
+        -0.09,
+        0.14
+      ]
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ]
+}

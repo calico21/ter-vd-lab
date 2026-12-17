@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "vehicle_id": "ter_template_draft",
+  "display_name": "TeR Template (Draft)",
+  "status": "draft",
+  "drivetrain_layout": "awd_4wd",
+  "tire_variant": "R20",
+  "godot_export_enabled": false,
+  "notes": "Copy this directory to vehicles/<new_vehicle_id>/ to start a new vehicle concept. Drafts are invisible to Godot export."
+}

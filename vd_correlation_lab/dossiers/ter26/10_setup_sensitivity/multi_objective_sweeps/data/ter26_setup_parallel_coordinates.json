@@ -1,0 +1,321 @@
+{
+  "chart_id": "ter26_setup_parallel_coordinates",
+  "vehicle_id": "ter26",
+  "domain": "10_setup_sensitivity",
+  "plot_type": "parallel_coordinates",
+  "cmap": "cividis",
+  "title": "TeR26 (RWD): 16-Configuration Setup Trade-Study Parallel Coordinates",
+  "subtitle": "Multi-axis coupling from ARB/spring/camber/CG split to K_us [deg/g], Energy [Wh/km] & FSG Autocross [s]",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "qss_lapsim + ter_suspension_v2 + universal_hybrid_tire",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/setups/default.json",
+  "figsize": [
+    15.0,
+    7.2
+  ],
+  "axes": {
+    "x_label": "Setup & Performance Axis",
+    "x_unit": "-",
+    "y_label": "Normalized Axis Value",
+    "y_unit": "-",
+    "z_label": "Autocross Lap Time",
+    "z_unit": "s",
+    "categories": [
+      "ARB_F [kN/m]",
+      "ARB_R [kN/m]",
+      "k_spring_F [kN/m]",
+      "Camber_F [deg]",
+      "Weight_F [%]",
+      "K_us [deg/g]",
+      "Energy [Wh/km]",
+      "Autocross [s]"
+    ],
+    "bounds": [
+      [
+        3.5,
+        14.0
+      ],
+      [
+        3.0,
+        22.0
+      ],
+      [
+        28.0,
+        62.0
+      ],
+      [
+        -2.8,
+        -0.5
+      ],
+      [
+        43.0,
+        49.0
+      ],
+      [
+        -1.97,
+        -0.09
+      ],
+      [
+        261.1,
+        263.0
+      ],
+      [
+        52.71,
+        53.05
+      ]
+    ]
+  },
+  "kpis": {
+    "n_configs": 16,
+    "default_autocross_s": 52.71,
+    "best_autocross_s": 52.71,
+    "best_delta_s": 0.0
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "default.json (Baseline) (Fastest)",
+      "y": [
+        8.08,
+        16.23,
+        44.0,
+        -0.5,
+        46.0,
+        -1.203,
+        262.9,
+        52.71
+      ],
+      "objective": 52.71,
+      "highlight": true,
+      "color": "#1E6B52"
+    },
+    {
+      "name": "skidpad.json",
+      "y": [
+        4.4,
+        4.8,
+        34.0,
+        -2.4,
+        46.0,
+        -0.574,
+        262.1,
+        52.977
+      ],
+      "objective": 52.977,
+      "highlight": false
+    },
+    {
+      "name": "autocross_wet.json",
+      "y": [
+        3.5,
+        3.0,
+        28.0,
+        -1.6,
+        46.0,
+        -0.823,
+        262.9,
+        52.756
+      ],
+      "objective": 52.756,
+      "highlight": false
+    },
+    {
+      "name": "Cfg04 Low-Drag/Camber",
+      "y": [
+        6.0,
+        14.0,
+        48.0,
+        -2.0,
+        45.0,
+        -1.167,
+        262.3,
+        52.772
+      ],
+      "objective": 52.772,
+      "highlight": false
+    },
+    {
+      "name": "Cfg05 High-Front-Grip",
+      "y": [
+        5.5,
+        18.5,
+        42.0,
+        -2.5,
+        45.0,
+        -1.184,
+        261.8,
+        52.922
+      ],
+      "objective": 52.922,
+      "highlight": false
+    },
+    {
+      "name": "Cfg06 Stiff Aero Platform",
+      "y": [
+        10.0,
+        18.0,
+        62.0,
+        -1.8,
+        46.0,
+        -0.817,
+        262.8,
+        52.791
+      ],
+      "objective": 52.791,
+      "highlight": false
+    },
+    {
+      "name": "Cfg07 Rear-Biased Launch",
+      "y": [
+        7.0,
+        15.0,
+        44.0,
+        -1.5,
+        43.0,
+        -1.968,
+        261.1,
+        52.847
+      ],
+      "objective": 52.847,
+      "highlight": false
+    },
+    {
+      "name": "Cfg08 Neutral LLTD",
+      "y": [
+        9.2,
+        12.0,
+        46.0,
+        -1.2,
+        47.0,
+        -0.593,
+        263.0,
+        52.788
+      ],
+      "objective": 52.788,
+      "highlight": false
+    },
+    {
+      "name": "Cfg09 Soft Mechanical",
+      "y": [
+        4.5,
+        11.0,
+        32.0,
+        -2.2,
+        46.0,
+        -0.872,
+        262.2,
+        52.9
+      ],
+      "objective": 52.9,
+      "highlight": false
+    },
+    {
+      "name": "Cfg10 High Front Roll",
+      "y": [
+        14.0,
+        11.0,
+        50.0,
+        -0.8,
+        48.0,
+        -0.227,
+        262.1,
+        52.869
+      ],
+      "objective": 52.869,
+      "highlight": false
+    },
+    {
+      "name": "Cfg11 Aggressive Camber",
+      "y": [
+        6.5,
+        17.5,
+        46.0,
+        -2.8,
+        45.0,
+        -1.014,
+        261.6,
+        53.051
+      ],
+      "objective": 53.051,
+      "highlight": false
+    },
+    {
+      "name": "Cfg12 Balanced Endurance",
+      "y": [
+        8.0,
+        15.5,
+        40.0,
+        -1.4,
+        46.0,
+        -1.016,
+        262.8,
+        52.736
+      ],
+      "objective": 52.736,
+      "highlight": false
+    },
+    {
+      "name": "Cfg13 Track Attack",
+      "y": [
+        5.2,
+        19.5,
+        54.0,
+        -2.6,
+        44.0,
+        -1.437,
+        261.5,
+        52.893
+      ],
+      "objective": 52.893,
+      "highlight": false
+    },
+    {
+      "name": "Cfg14 Forward CG 49%",
+      "y": [
+        8.5,
+        16.0,
+        44.0,
+        -1.0,
+        49.0,
+        -0.092,
+        261.2,
+        52.968
+      ],
+      "objective": 52.968,
+      "highlight": false
+    },
+    {
+      "name": "Cfg15 Soft ARB / Stiff Spr",
+      "y": [
+        4.0,
+        10.0,
+        60.0,
+        -2.0,
+        46.0,
+        -0.746,
+        262.7,
+        52.84
+      ],
+      "objective": 52.84,
+      "highlight": false
+    },
+    {
+      "name": "Cfg16 Stiff Rear ARB",
+      "y": [
+        6.0,
+        22.0,
+        44.0,
+        -2.1,
+        45.0,
+        -1.329,
+        262.0,
+        52.797
+      ],
+      "objective": 52.797,
+      "highlight": false
+    }
+  ],
+  "notes": "Negative front camber (-2.5 deg) combined with rear-biased roll stiffness unlocks front turn-in grip without sacrificing 46/54 RWD launch traction."
+}

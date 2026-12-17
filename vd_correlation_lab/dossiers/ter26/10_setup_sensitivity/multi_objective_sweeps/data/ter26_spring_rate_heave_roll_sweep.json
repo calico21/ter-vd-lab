@@ -1,0 +1,221 @@
+{
+  "chart_id": "ter26_spring_rate_heave_roll_sweep",
+  "vehicle_id": "ter26",
+  "domain": "10_setup_sensitivity",
+  "plot_type": "multi_line",
+  "title": "TeR26 (RWD): Front Spring Rate Sweep (26 to 74 kN/m) vs Ride Freq, Roll & CPLV",
+  "subtitle": "Pareto trade-off between aero platform roll stiffness and ISO-B contact patch load variation",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "TeRSuspensionV2 + ISO8608RoadProfile",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+  "axes": {
+    "x_label": "Front Spring Rate k_sf",
+    "x_unit": "kN/m",
+    "y_label": "Ride Freq [Hz] | Roll Grad [deg/g]",
+    "y_unit": "Hz | deg/g",
+    "y2_label": "ISO-B CPLV Grip Loss",
+    "y2_unit": "%"
+  },
+  "kpis": {
+    "nom_ksf_knm": 44.0,
+    "nom_fride_hz": 2.972,
+    "nom_cplv_pct": 1.76
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Default k_sf (44 kN/m)",
+      "axis": "x",
+      "value": 44.0,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "notes": "44 kN/m front springs sit at the Pareto knee: ~2.9 Hz ride frequency, <1.15 deg/g roll, and <2% ISO-B CPLV loss.",
+  "series": [
+    {
+      "name": "Front Ride Freq [Hz]",
+      "kind": "line",
+      "x": [
+        26.0,
+        30.0,
+        34.0,
+        38.0,
+        42.0,
+        46.0,
+        50.0,
+        54.0,
+        58.0,
+        62.0,
+        66.0,
+        70.0,
+        74.0
+      ],
+      "y": [
+        2.496,
+        2.636,
+        2.76,
+        2.871,
+        2.972,
+        3.064,
+        3.148,
+        3.225,
+        3.296,
+        3.362,
+        3.424,
+        3.481,
+        3.535
+      ],
+      "color": "#111111",
+      "marker": "o",
+      "linewidth": 2.3
+    },
+    {
+      "name": "Roll Gradient [deg/g]",
+      "kind": "line",
+      "x": [
+        26.0,
+        30.0,
+        34.0,
+        38.0,
+        42.0,
+        46.0,
+        50.0,
+        54.0,
+        58.0,
+        62.0,
+        66.0,
+        70.0,
+        74.0
+      ],
+      "y": [
+        1.946,
+        1.687,
+        1.488,
+        1.332,
+        1.205,
+        1.1,
+        1.012,
+        0.937,
+        0.872,
+        0.816,
+        0.767,
+        0.723,
+        0.684
+      ],
+      "color": "#1E6B52",
+      "marker": "s",
+      "linewidth": 2.2
+    },
+    {
+      "name": "ISO-B CPLV Grip Loss [%]",
+      "kind": "line",
+      "x": [
+        26.0,
+        30.0,
+        34.0,
+        38.0,
+        42.0,
+        46.0,
+        50.0,
+        54.0,
+        58.0,
+        62.0,
+        66.0,
+        70.0,
+        74.0
+      ],
+      "y": [
+        1.5,
+        1.55,
+        1.61,
+        1.68,
+        1.76,
+        1.85,
+        1.95,
+        2.05,
+        2.17,
+        2.29,
+        2.42,
+        2.55,
+        2.69
+      ],
+      "color": "#B8860B",
+      "marker": "D",
+      "linestyle": "--",
+      "secondary_y": true
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "design_points": [
+    {
+      "x": 26.0,
+      "y": 1.946,
+      "label": "26 kN/m: Roll=1.95 deg/g",
+      "marker": "o",
+      "color": "#B8860B",
+      "xytext": [
+        10,
+        10
+      ],
+      "ha": "left",
+      "va": "bottom"
+    },
+    {
+      "x": 42.0,
+      "y": 2.972,
+      "label": "42 kN/m: f_ride=2.97 Hz, CPLV=1.76%",
+      "marker": "*",
+      "color": "#1E6B52",
+      "xytext": [
+        10,
+        12
+      ],
+      "ha": "left",
+      "va": "bottom"
+    },
+    {
+      "x": 74.0,
+      "y": 3.535,
+      "label": "74 kN/m: f_ride=3.54 Hz, CPLV=2.69%",
+      "marker": "s",
+      "color": "#B22222",
+      "xytext": [
+        -12,
+        -14
+      ],
+      "ha": "right",
+      "va": "top"
+    }
+  ],
+  "target_bands": [
+    {
+      "axis": "x",
+      "low": 26.0,
+      "high": 38.0,
+      "banner": "Soft Ride (Excess Roll)",
+      "color": "#B8860B",
+      "alpha": 0.09
+    },
+    {
+      "axis": "x",
+      "low": 38.0,
+      "high": 52.0,
+      "banner": "Pareto Aero-Ride Knee (38-52 kN/m)",
+      "color": "#1E6B52",
+      "alpha": 0.1
+    },
+    {
+      "axis": "x",
+      "low": 52.0,
+      "high": 74.0,
+      "banner": "Stiff Platform (CPLV Penalty)",
+      "color": "#B22222",
+      "alpha": 0.08
+    }
+  ]
+}

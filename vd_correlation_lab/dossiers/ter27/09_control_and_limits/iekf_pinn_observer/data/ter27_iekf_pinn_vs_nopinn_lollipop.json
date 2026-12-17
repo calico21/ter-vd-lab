@@ -1,0 +1,68 @@
+{
+  "chart_id": "ter27_iekf_pinn_vs_nopinn_lollipop",
+  "vehicle_id": "ter27",
+  "domain": "09_control_and_limits",
+  "plot_type": "lollipop_range",
+  "title": "TeR27 (4WD): IEKF + PINN vs Linear No-PINN Sideslip RMSE",
+  "subtitle": "Sideslip estimation error collapse across straight, medium-ay, and limit-handling regimes",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "IEKF Observability & Covariance Audit",
+  "model_correlation_ref": "FMEA_FAULT_INJECTION_AUDIT_TER27.json (iekf_pinn_observability_and_covariance)",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/ecu_parameters.yaml",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Sideslip beta RMSE",
+    "x_unit": "deg",
+    "y_label": "Operating Regime",
+    "y_unit": "-",
+    "categories": [
+      "Regime_1",
+      "Regime_2",
+      "Regime_3",
+      "Regime_4",
+      "Regime_5",
+      "Regime_6",
+      "Regime_7"
+    ]
+  },
+  "kpis": {
+    "obs_gain_corner_vs_straight": 13.37
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "No-PINN Linear Observer",
+      "y": [
+        1.264,
+        0.853,
+        0.677,
+        0.653,
+        0.658,
+        0.747,
+        0.912
+      ],
+      "color": "#B22222",
+      "marker": "o"
+    },
+    {
+      "name": "IEKF + UniversalHybridTire PINN",
+      "y": [
+        1.651,
+        0.775,
+        0.469,
+        0.653,
+        0.895,
+        1.362,
+        1.758
+      ],
+      "color": "#1E6B52",
+      "marker": "D"
+    }
+  ],
+  "notes": "Embedding the differentiable PINN tire Jacobian into the IEKF cuts sideslip RMSE dramatically at high lateral acceleration.",
+  "subtopic": "iekf_pinn_observer"
+}

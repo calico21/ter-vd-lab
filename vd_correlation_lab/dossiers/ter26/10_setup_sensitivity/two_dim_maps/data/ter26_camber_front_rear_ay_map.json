@@ -1,0 +1,226 @@
+{
+  "chart_id": "ter26_camber_front_rear_ay_map",
+  "vehicle_id": "ter26",
+  "domain": "10_setup_sensitivity",
+  "plot_type": "contour_topographic",
+  "title": "TeR26 (RWD): 2D (Camber_F x Camber_R) Peak Lateral Acceleration Map (70 km/h)",
+  "subtitle": "Static camber sweep (-3.5 to 0.0 deg) | Optimum: F=-2.8 deg, R=-2.4 deg -> 1.750 g",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "4w_mf62_pinn_steady_state",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+  "axes": {
+    "x_label": "Front Static Camber",
+    "x_unit": "deg",
+    "y_label": "Rear Static Camber",
+    "y_unit": "deg",
+    "z_label": "Peak Lateral Accel ay_max",
+    "z_unit": "g"
+  },
+  "kpis": {
+    "opt_cam_f_deg": -2.8,
+    "opt_cam_r_deg": -2.4,
+    "ay_max_opt_g": 1.75
+  },
+  "limits_and_thresholds": [],
+  "notes": "Camber compensation against body roll (-2.5 deg F / -1.8 deg R) maximizes outside contact patch utilization at 1.6+ g.",
+  "series": [
+    {
+      "name": "Peak ay_max [g]",
+      "kind": "contour",
+      "x": [
+        -3.5,
+        -3.15,
+        -2.8,
+        -2.45,
+        -2.1,
+        -1.75,
+        -1.4,
+        -1.05,
+        -0.7,
+        -0.35,
+        0.0
+      ],
+      "y": [
+        -3.0,
+        -2.7,
+        -2.4,
+        -2.1,
+        -1.8,
+        -1.5,
+        -1.2,
+        -0.9,
+        -0.6,
+        -0.3,
+        0.0
+      ],
+      "z": [
+        [
+          1.7,
+          1.7,
+          1.7,
+          1.7,
+          1.7,
+          1.7,
+          1.7,
+          1.7,
+          1.7,
+          1.7,
+          1.7
+        ],
+        [
+          1.7,
+          1.7,
+          1.7,
+          1.7,
+          1.7,
+          1.7,
+          1.7,
+          1.7,
+          1.7,
+          1.7,
+          1.7
+        ],
+        [
+          1.7,
+          1.7,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75
+        ],
+        [
+          1.7,
+          1.7,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75
+        ],
+        [
+          1.7,
+          1.7,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75
+        ],
+        [
+          1.7,
+          1.7,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75
+        ],
+        [
+          1.7,
+          1.7,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75
+        ],
+        [
+          1.7,
+          1.7,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75
+        ],
+        [
+          1.7,
+          1.7,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75
+        ],
+        [
+          1.7,
+          1.7,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75
+        ],
+        [
+          1.7,
+          1.7,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75,
+          1.75
+        ]
+      ]
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.2
+  ],
+  "cmap": "viridis",
+  "design_points": [
+    {
+      "x": -0.5,
+      "y": -1.0,
+      "label": "Default",
+      "marker": "o",
+      "color": "#7A7A7A"
+    },
+    {
+      "x": -2.8,
+      "y": -2.4,
+      "label": "Optimum",
+      "marker": "*",
+      "color": "#C59B27"
+    }
+  ]
+}

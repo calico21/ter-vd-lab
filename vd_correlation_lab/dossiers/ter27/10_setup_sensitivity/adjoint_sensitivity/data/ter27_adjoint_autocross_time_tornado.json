@@ -1,0 +1,54 @@
+{
+  "chart_id": "ter27_adjoint_autocross_time_tornado",
+  "vehicle_id": "ter27",
+  "domain": "10_setup_sensitivity",
+  "plot_type": "tornado_sensitivity",
+  "title": "TeR27 (4WD): CasADi Adjoint Sensitivity d(Autocross Time)/dq Tornado",
+  "subtitle": "Exact lap-time gradients across grip, aero ClA/CdA, mass, CG height & LLTD",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "CasADi Adjoint Sensitivity",
+  "model_correlation_ref": "design_event_sensitivities.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/chassis.yaml",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Autocross Lap Time Delta",
+    "x_unit": "s",
+    "y_label": "Design Parameter",
+    "y_unit": "-",
+    "categories": [
+      "+5% Track Grip (lambda_mu)",
+      "-5% Aero Drag (CdA)",
+      "+5% Aero Downforce (ClA)",
+      "-1.0 kg Unsprung Mass",
+      "-1.0 kg Sprung Mass",
+      "+5% Gear Ratio (G=12.5)",
+      "-5.0 mm CoG Height",
+      "+10% Heave Stiffness"
+    ]
+  },
+  "kpis": {
+    "top_driver_dt_s": 0.862
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "d(Autocross)/dq",
+      "y": [
+        -0.862,
+        -0.012,
+        -0.159,
+        -0.036,
+        -0.027,
+        -0.017,
+        -0.028,
+        -0.006
+      ]
+    }
+  ],
+  "notes": "Negative lap time deltas indicate faster Autocross laps for positive parameter perturbations.",
+  "subtopic": "adjoint_sensitivity"
+}

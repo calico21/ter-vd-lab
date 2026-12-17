@@ -1,0 +1,53 @@
+{
+  "chart_id": "ter27_regen_94p6pct_recovery_waterfall",
+  "vehicle_id": "ter27",
+  "domain": "05_braking_hydraulics_regen",
+  "plot_type": "waterfall_cascade",
+  "title": "TeR27: 22 km Endurance Braking Energy Recovery Waterfall (94.55% HV Regen)",
+  "subtitle": "Total braking demand 10787 kJ -> -25 kW In-Hub regen absorbs 10199 kJ (94.55%) -> only 588 kJ rotor friction",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "endurance_22km_regen_thermal_audit",
+  "model_correlation_ref": "results/06_master_vehicle_closure/BRAKE_SYSTEM_BLENDING_AUDIT_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/brakes/brakes.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Endurance Braking Energy Sink",
+    "x_unit": "-",
+    "y_label": "Cumulative 22 km Braking Energy",
+    "y_unit": "kJ",
+    "categories": [
+      "Total 22 km\nBraking Work",
+      "-25 kW HV\nRegen Absorbed",
+      "Residual Rotor\nFriction Heat"
+    ]
+  },
+  "kpis": {
+    "e_braking_total_kj": 10786.8,
+    "e_regen_absorbed_kj": 10198.53,
+    "regen_share_pct": 94.55,
+    "residual_friction_kj": 588.27,
+    "autocross_regen_share_pct": 73.34
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "22 km Braking Energy [kJ]",
+      "kind": "bar",
+      "y": [
+        10786.8,
+        -10198.5,
+        588.3
+      ],
+      "step_types": [
+        "total",
+        "neg",
+        "total"
+      ]
+    }
+  ],
+  "notes": "94.55% Endurance regen share slashes front rotor peak temperature from 149.8 C (hydraulic max-attack) to 44.2 C."
+}

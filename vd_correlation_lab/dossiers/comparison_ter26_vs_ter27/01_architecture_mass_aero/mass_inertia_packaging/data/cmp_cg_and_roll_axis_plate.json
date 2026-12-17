@@ -1,0 +1,501 @@
+{
+  "chart_id": "cmp_cg_and_roll_axis_plate",
+  "vehicle_id": "comparison_ter26_vs_ter27",
+  "domain": "01_architecture_mass_aero",
+  "subtopic": "mass_inertia_packaging",
+  "plot_type": "panel_grid_2x2",
+  "title": "CG Geometry, Roll-Axis Lever Arm & Static Corner Weights: TeR26 vs TeR27",
+  "subtitle": "Side-view roll axis, static corner Fz, lateral load transfer & wheelbase/track footprint comparison",
+  "badge": "TeR26 (RWD 300kg) vs TeR27 (4WD 280kg)",
+  "evidence_level": "calibrated_model",
+  "source_model": "SSOT Geometry + Static Corner Weight & Roll-Axis Kinematics",
+  "model_correlation_ref": "TeR26 & TeR27 Suspension Geometry",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/manifest.json"
+  ],
+  "axes": {
+    "x_label": "Normalized Wheelbase",
+    "x_unit": "-",
+    "y_label": "Height / Load",
+    "y_unit": "mm | N"
+  },
+  "kpis": {
+    "z_cg_27_vs_26_mm": "290 vs 210",
+    "lever_27_vs_26_mm": "259 vs 159",
+    "track_f_r_27_m": "1.23 / 1.23"
+  },
+  "limits_and_thresholds": [],
+  "notes": "Wider 1.23 m track (+30/+50 mm) on TeR27 helps offset its higher 290 mm CG while 45/55 static weight bias aids 4WD longitudinal load transfer.",
+  "panels": [
+    {
+      "panel_type": "line",
+      "title": "A: Normalized Side-View Roll Axis & CG Lever Arm",
+      "axes": {
+        "x_label": "Normalized Wheelbase x/L (0=Front, 1=Rear)",
+        "x_unit": "-",
+        "y_label": "Height Above Ground z",
+        "y_unit": "mm",
+        "x_lim": [
+          -0.08,
+          1.08
+        ],
+        "y_lim": [
+          0.0,
+          340.0
+        ]
+      },
+      "series": [
+        {
+          "name": "TeR26 Roll Axis",
+          "x": [
+            0.0,
+            1.0
+          ],
+          "y": [
+            40.0,
+            60.28
+          ],
+          "color": "#3D3D3D",
+          "linestyle": "--",
+          "linewidth": 2.0
+        },
+        {
+          "name": "TeR26 CG Lever (160 mm)",
+          "x": [
+            0.54,
+            0.54
+          ],
+          "y": [
+            50.9512,
+            210.0
+          ],
+          "color": "#3D3D3D",
+          "linestyle": ":",
+          "linewidth": 1.8
+        },
+        {
+          "name": "TeR27 Roll Axis",
+          "x": [
+            0.0,
+            1.0
+          ],
+          "y": [
+            19.59,
+            40.03
+          ],
+          "color": "#B8860B",
+          "linewidth": 2.4
+        },
+        {
+          "name": "TeR27 CG Lever (259 mm)",
+          "x": [
+            0.55,
+            0.55
+          ],
+          "y": [
+            30.832,
+            290.0
+          ],
+          "color": "#111111",
+          "linewidth": 2.0
+        }
+      ],
+      "design_points": [
+        {
+          "x": 0.54,
+          "y": 210.0,
+          "label": "TeR26 CG (210 mm)",
+          "color": "#7A7A7A",
+          "marker": "o",
+          "xytext": [
+            -75,
+            -18
+          ]
+        },
+        {
+          "x": 0.55,
+          "y": 290.0,
+          "label": "TeR27 CG (290 mm)",
+          "color": "#B8860B",
+          "marker": "*",
+          "xytext": [
+            -75,
+            8
+          ]
+        }
+      ],
+      "legend_loc": "upper left"
+    },
+    {
+      "panel_type": "hbar",
+      "title": "B: Static Corner Loads & Weight Distribution",
+      "axes": {
+        "x_label": "Load / Share",
+        "x_unit": "N | %",
+        "y_label": "Corner / Axle",
+        "y_unit": "-",
+        "categories": [
+          "Front Static Fz/wheel [N]",
+          "Rear Static Fz/wheel [N]",
+          "Front Weight Share [%]",
+          "Rear Weight Share [%]"
+        ]
+      },
+      "series": [
+        {
+          "name": "TeR26 (46/54, 300 kg)",
+          "y": [
+            676.89,
+            794.61,
+            46.0,
+            54.0
+          ],
+          "color": "#3D3D3D",
+          "kind": "hbar",
+          "x": [
+            "Front Static Fz/wheel [N]",
+            "Rear Static Fz/wheel [N]",
+            "Front Weight Share [%]",
+            "Rear Weight Share [%]"
+          ]
+        },
+        {
+          "name": "TeR27 (45/55, 280 kg)",
+          "y": [
+            618.03,
+            755.37,
+            45.0,
+            55.0
+          ],
+          "color": "#B8860B",
+          "kind": "hbar",
+          "x": [
+            "Front Static Fz/wheel [N]",
+            "Rear Static Fz/wheel [N]",
+            "Front Weight Share [%]",
+            "Rear Weight Share [%]"
+          ]
+        }
+      ],
+      "limits_and_thresholds": [],
+      "legend_loc": "lower right"
+    },
+    {
+      "panel_type": "line",
+      "title": "C: Front Inner/Outer Fz vs Lateral Accel (No Aero)",
+      "axes": {
+        "x_label": "Lateral Acceleration ay",
+        "x_unit": "g",
+        "y_label": "Front Wheel Vertical Load Fz",
+        "y_unit": "N"
+      },
+      "series": [
+        {
+          "name": "TeR27 Front Outer",
+          "x": [
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0,
+            1.1,
+            1.2,
+            1.3,
+            1.4,
+            1.5,
+            1.6,
+            1.7,
+            1.8,
+            1.9,
+            2.0,
+            2.1,
+            2.2
+          ],
+          "y": [
+            618.0,
+            646.8,
+            675.5,
+            704.2,
+            732.9,
+            761.6,
+            790.4,
+            819.1,
+            847.8,
+            876.5,
+            905.2,
+            934.0,
+            962.7,
+            991.4,
+            1020.1,
+            1048.8,
+            1077.6,
+            1106.3,
+            1135.0,
+            1163.7,
+            1192.4,
+            1221.2,
+            1249.9
+          ],
+          "color": "#B8860B",
+          "linewidth": 2.3
+        },
+        {
+          "name": "TeR27 Front Inner",
+          "x": [
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0,
+            1.1,
+            1.2,
+            1.3,
+            1.4,
+            1.5,
+            1.6,
+            1.7,
+            1.8,
+            1.9,
+            2.0,
+            2.1,
+            2.2
+          ],
+          "y": [
+            618.0,
+            589.3,
+            560.6,
+            531.9,
+            503.1,
+            474.4,
+            445.7,
+            417.0,
+            388.3,
+            359.5,
+            330.8,
+            302.1,
+            273.4,
+            244.7,
+            215.9,
+            187.2,
+            158.5,
+            129.8,
+            101.1,
+            72.3,
+            43.6,
+            14.9,
+            -13.8
+          ],
+          "color": "#111111",
+          "linewidth": 2.0
+        },
+        {
+          "name": "TeR26 Front Outer",
+          "x": [
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0,
+            1.1,
+            1.2,
+            1.3,
+            1.4,
+            1.5,
+            1.6,
+            1.7,
+            1.8,
+            1.9,
+            2.0,
+            2.1,
+            2.2
+          ],
+          "y": [
+            676.9,
+            699.1,
+            721.3,
+            743.5,
+            765.7,
+            787.9,
+            810.1,
+            832.3,
+            854.5,
+            876.7,
+            898.8,
+            921.0,
+            943.2,
+            965.4,
+            987.6,
+            1009.8,
+            1032.0,
+            1054.2,
+            1076.4,
+            1098.6,
+            1120.8,
+            1143.0,
+            1165.2
+          ],
+          "color": "#3D3D3D",
+          "linestyle": "--",
+          "linewidth": 2.0
+        },
+        {
+          "name": "TeR26 Front Inner",
+          "x": [
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0,
+            1.1,
+            1.2,
+            1.3,
+            1.4,
+            1.5,
+            1.6,
+            1.7,
+            1.8,
+            1.9,
+            2.0,
+            2.1,
+            2.2
+          ],
+          "y": [
+            676.9,
+            654.7,
+            632.5,
+            610.3,
+            588.1,
+            565.9,
+            543.7,
+            521.5,
+            499.3,
+            477.1,
+            454.9,
+            432.7,
+            410.5,
+            388.3,
+            366.2,
+            344.0,
+            321.8,
+            299.6,
+            277.4,
+            255.2,
+            233.0,
+            210.8,
+            188.6
+          ],
+          "color": "#7A7A7A",
+          "linestyle": ":",
+          "linewidth": 1.8
+        }
+      ],
+      "limits_and_thresholds": [
+        {
+          "axis": "y",
+          "value": 0.0,
+          "label": "Wheel Lift Threshold (0 N)",
+          "color": "#B22222",
+          "linestyle": "--"
+        }
+      ],
+      "legend_loc": "upper left"
+    },
+    {
+      "panel_type": "hbar",
+      "title": "D: Chassis Footprint & Packaging Geometry [mm]",
+      "axes": {
+        "x_label": "Dimension",
+        "x_unit": "mm",
+        "y_label": "Dimension",
+        "y_unit": "-",
+        "categories": [
+          "Wheelbase L",
+          "Front Track t_f",
+          "Rear Track t_r",
+          "Front RC Height",
+          "Rear RC Height",
+          "CG Height z_CG"
+        ]
+      },
+      "series": [
+        {
+          "name": "TeR26",
+          "y": [
+            1550.0,
+            1200.0,
+            1180.0,
+            40.0,
+            60.28,
+            210.0
+          ],
+          "color": "#3D3D3D",
+          "kind": "hbar",
+          "x": [
+            "Wheelbase L",
+            "Front Track t_f",
+            "Rear Track t_r",
+            "Front RC Height",
+            "Rear RC Height",
+            "CG Height z_CG"
+          ]
+        },
+        {
+          "name": "TeR27",
+          "y": [
+            1540.0,
+            1230.0,
+            1230.0,
+            19.59,
+            40.03,
+            290.0
+          ],
+          "color": "#B8860B",
+          "kind": "hbar",
+          "x": [
+            "Wheelbase L",
+            "Front Track t_f",
+            "Rear Track t_r",
+            "Front RC Height",
+            "Rear RC Height",
+            "CG Height z_CG"
+          ]
+        }
+      ],
+      "limits_and_thresholds": [],
+      "legend_loc": "lower right"
+    }
+  ],
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  },
+  "figsize": [
+    15.4,
+    9.8
+  ]
+}

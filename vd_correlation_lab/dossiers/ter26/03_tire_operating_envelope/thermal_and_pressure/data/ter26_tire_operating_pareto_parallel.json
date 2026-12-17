@@ -1,0 +1,122 @@
+{
+  "chart_id": "ter26_tire_operating_pareto_parallel",
+  "vehicle_id": "ter26",
+  "domain": "03_tire_operating_envelope",
+  "plot_type": "parallel_coordinates",
+  "title": "TeR26 (RWD): Tire Setup (Cold Pressure, Camber, Toe) Multi-Objective Pareto",
+  "subtitle": "72 kPa cold / -2.0 deg camber / 0.3 deg toe maximizes peak mu (1.61) while keeping Endurance T_surf at 82 C",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "ter26_tire_setup_pareto",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/chassis/vehicle.json",
+  "axes": {
+    "x_label": "Setup / Performance Axis",
+    "x_unit": "-",
+    "y_label": "Normalized",
+    "y_unit": "-",
+    "z_label": "Peak mu_y",
+    "z_unit": "-",
+    "categories": [
+      "Cold P [kPa]",
+      "Camber [deg]",
+      "Toe [deg]",
+      "Peak mu_y",
+      "T_surf [C]",
+      "C_alpha [N/deg]"
+    ],
+    "bounds": [
+      [
+        65.0,
+        90.0
+      ],
+      [
+        -3.0,
+        -0.5
+      ],
+      [
+        0.0,
+        0.6
+      ],
+      [
+        1.48,
+        1.63
+      ],
+      [
+        65.0,
+        90.0
+      ],
+      [
+        205.0,
+        232.0
+      ]
+    ]
+  },
+  "kpis": {
+    "selected_cold_kpa": 72.0,
+    "selected_camber_deg": -2.0,
+    "peak_mu_y": 1.61
+  },
+  "limits_and_thresholds": [],
+  "notes": "72 kPa cold hits the 84 kPa hot sweet spot after 4 min of Endurance running without overheating the tread shoulder.",
+  "series": [
+    {
+      "name": "Cold 68 kPa, -2.5 deg (Quali)",
+      "y": [
+        68.0,
+        -2.5,
+        0.5,
+        1.6,
+        86.0,
+        212.0
+      ],
+      "objective": 1.6,
+      "highlight": false
+    },
+    {
+      "name": "Cold 72 kPa, -2.0 deg (TeR26 Race)",
+      "y": [
+        72.0,
+        -2.0,
+        0.3,
+        1.61,
+        82.0,
+        218.0
+      ],
+      "objective": 1.61,
+      "highlight": true
+    },
+    {
+      "name": "Cold 78 kPa, -1.5 deg (Endurance)",
+      "y": [
+        78.0,
+        -1.5,
+        0.2,
+        1.58,
+        76.0,
+        224.0
+      ],
+      "objective": 1.58,
+      "highlight": false
+    },
+    {
+      "name": "Cold 85 kPa, -1.0 deg (Rain/Low Temp)",
+      "y": [
+        85.0,
+        -1.0,
+        0.0,
+        1.51,
+        68.0,
+        228.0
+      ],
+      "objective": 1.51,
+      "highlight": false
+    }
+  ],
+  "cmap": "cividis",
+  "figsize": [
+    14.6,
+    7.2
+  ],
+  "subtopic": "thermal_and_pressure"
+}

@@ -1,0 +1,66 @@
+{
+  "chart_id": "ter27_mass_reduction_waterfall",
+  "vehicle_id": "ter27",
+  "domain": "01_mass_inertia_packaging",
+  "plot_type": "waterfall_cascade",
+  "title": "TeR27: Mass Evolution Bridge from TeR26 RWD (300.0 kg) to TeR27 4WD (280.0 kg)",
+  "subtitle": "Sprung chassis/aero/HV diet (-43.0 kg) offsets 4x In-Hub motor/planetary unsprung addition (+23.0 kg) -> -20.0 kg net",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "mass_and_cog_closure_ssot",
+  "model_correlation_ref": "results/06_master_vehicle_closure/PARAMETRIC_AUDIT_AND_CLOSURE_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/chassis/vehicle.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Vehicle Mass Architecture Transition Stage",
+    "x_unit": "-",
+    "y_label": "Total Vehicle Mass (with 70 kg Driver)",
+    "y_unit": "kg",
+    "categories": [
+      "TeR26 RWD\nBaseline",
+      "Sprung Chassis\n& Aero Diet",
+      "4x In-Hub\nUnsprung Add",
+      "TeR27 4WD\nClosure"
+    ]
+  },
+  "kpis": {
+    "ter26_total_kg": 300.0,
+    "sprung_delta_kg": -43.0,
+    "unsprung_delta_kg": 23.0,
+    "ter27_total_kg": 280.0,
+    "ter27_sprung_kg": 226.0,
+    "ter27_unsprung_kg": 54.0,
+    "unsprung_share_pct": 19.29
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "TeR27 Target Mass (280.0 kg)",
+      "axis": "y",
+      "value": 280.0,
+      "color": "#1E6B52",
+      "linestyle": "--"
+    }
+  ],
+  "series": [
+    {
+      "name": "Mass Bridge [kg]",
+      "kind": "bar",
+      "y": [
+        300.0,
+        -43.0,
+        23.0,
+        280.0
+      ],
+      "step_types": [
+        "total",
+        "neg",
+        "pos",
+        "total"
+      ]
+    }
+  ],
+  "notes": "Exact SSOT mass closure: TeR26 (269 sprung + 31 unsprung = 300 kg) to TeR27 (226 sprung + 54 unsprung = 280 kg)."
+}

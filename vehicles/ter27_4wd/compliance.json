@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "mode": "rigid_only",
+  "units_translation": "m/N",
+  "units_rotation": "rad/Nm",
+  "front": {
+    "matrix_6x6": [
+      [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    ],
+    "provenance": "assumed",
+    "notes": "Zero compliance (rigid_only default)."
+  },
+  "rear": {
+    "matrix_6x6": [
+      [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    ],
+    "provenance": "assumed",
+    "notes": "Zero compliance (rigid_only default)."
+  },
+  "notes": "Default rigid_only compliance template."
+}

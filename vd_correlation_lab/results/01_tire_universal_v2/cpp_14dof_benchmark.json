@@ -1,0 +1,14 @@
+{
+  "library_path": "outputs/casadi_cache/libter_diff_14dof_universal.so",
+  "c_size_mb": 73.5,
+  "library_size_kb": 13352.01,
+  "nx": 40,
+  "include_thermal_states": true,
+  "step_dynamics_us": 120.734,
+  "step_jacobians_us": 3919.131,
+  "jacobians_finite": true,
+  "max_abs_Ax": 37.22602,
+  "parity_max_step_diff": 3.9898639947466563e-17,
+  "parity_max_jac_diff": 1.5631940186722204e-13,
+  "n_iters": 1000
+}

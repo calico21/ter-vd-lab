@@ -1,0 +1,1241 @@
+{
+  "schema_version": "ter27_parametric_audit_and_closure_v1",
+  "vehicle_id": "ter27_4wd",
+  "audit_scope": "Full repository inventory, TeR27 single-source-of-truth parametric consistency audit, and vehicle mass/inertia/load-transfer closure",
+  "repository_inventory": {
+    "domain_summary": {
+      "api": {
+        "subdirs": 4,
+        "files": 34,
+        "top_extensions": {
+          ".py": 34
+        }
+      },
+      "bags": {
+        "subdirs": 20,
+        "files": 21,
+        "top_extensions": {
+          ".yaml": 20,
+          "<no_ext>": 1
+        }
+      },
+      "data": {
+        "subdirs": 15,
+        "files": 236,
+        "top_extensions": {
+          ".translation": 178,
+          ".dat": 12,
+          ".import": 10,
+          ".csv": 9,
+          ".json": 7,
+          ".parquet": 6,
+          ".log": 5,
+          ".identifier": 4,
+          ".mcap": 4,
+          ".md": 1
+        }
+      },
+      "docker": {
+        "subdirs": 0,
+        "files": 5,
+        "top_extensions": {
+          ".sh": 1,
+          ".one": 1,
+          ".yml": 1,
+          ".txt": 1,
+          "<no_ext>": 1
+        }
+      },
+      "docs": {
+        "subdirs": 3,
+        "files": 4,
+        "top_extensions": {
+          ".md": 4
+        }
+      },
+      "exports": {
+        "subdirs": 1,
+        "files": 4,
+        "top_extensions": {
+          ".json": 2,
+          ".glb": 1,
+          ".md": 1
+        }
+      },
+      "frontend": {
+        "status": "untouched_and_uninspected_per_invariant"
+      },
+      "casadi_cache_root": {
+        "subdirs": 1,
+        "files": 6,
+        "top_extensions": {
+          ".c": 2,
+          ".so": 2,
+          ".md": 1,
+          "<no_ext>": 1
+        }
+      },
+      "src": {
+        "subdirs": 213,
+        "files": 5253,
+        "top_extensions": {
+          ".txt": 1237,
+          ".html": 1210,
+          ".uid": 1088,
+          ".gd": 1084,
+          ".hpp": 109,
+          ".cpp": 86,
+          ".json": 78,
+          ".png": 50,
+          ".msg": 38,
+          ".import": 36
+        }
+      },
+      "tests": {
+        "subdirs": 0,
+        "files": 69,
+        "top_extensions": {
+          ".gd": 39,
+          ".uid": 28,
+          ".py": 1,
+          ".json": 1
+        }
+      },
+      "vd_correlation_lab": {
+        "subdirs": 145,
+        "files": 694,
+        "top_extensions": {
+          ".py": 244,
+          ".png": 235,
+          ".import": 82,
+          ".json": 72,
+          ".gd": 10,
+          ".npz": 10,
+          ".c": 8,
+          ".h": 8,
+          ".md": 6,
+          ".log": 5
+        }
+      }
+    },
+    "python_scripts": {
+      "vd_correlation_lab_py": 244,
+      "api_py": 34,
+      "tests_root_py": 1,
+      "src_non_vecnav_py": 31,
+      "total_audited_py": 310
+    },
+    "c_cpp_sources_and_headers": {
+      "vd_correlation_lab_c_sources": [
+        "vd_correlation_lab/codegen/ter27_casadi_eval.c",
+        "vd_correlation_lab/codegen/ter27_stochastic_tube.c",
+        "vd_correlation_lab/control/championship_stack/c99_stm32/bench_stm32_budget.c",
+        "vd_correlation_lab/control/championship_stack/c99_stm32/ter27_championship_ctrl.c",
+        "vd_correlation_lab/estimation/online_sysid/c99_export/ter_online_sysid.c",
+        "vd_correlation_lab/models/suspension/v2/c99_export/ter_suspension_v2.c",
+        "vd_correlation_lab/models/tire_mf62_pinn/universal/c99_export/benchmark_c99.c",
+        "vd_correlation_lab/models/tire_mf62_pinn/universal/c99_export/ter_universal_tire.c"
+      ],
+      "vd_correlation_lab_h_headers": [
+        "vd_correlation_lab/codegen/exported_tv_params.h",
+        "vd_correlation_lab/codegen/ter27_casadi_eval.h",
+        "vd_correlation_lab/codegen/ter27_stochastic_tube.h",
+        "vd_correlation_lab/control/championship_stack/c99_stm32/ter27_championship_ctrl.h",
+        "vd_correlation_lab/estimation/online_sysid/c99_export/ter_online_sysid.h",
+        "vd_correlation_lab/models/suspension/v2/c99_export/ter_suspension_v2.h",
+        "vd_correlation_lab/models/tire_mf62_pinn/universal/c99_export/ter_universal_tire.h",
+        "vd_correlation_lab/models/tire_mf62_pinn/universal/c99_export/ter_universal_tire_data.h"
+      ],
+      "casadi_cache_c_sources": [
+        "casadi_cache/libter_diff_14dof.c",
+        "casadi_cache/libter_diff_14dof_universal.c"
+      ],
+      "src_custom_ros2_cpp_count": 52,
+      "src_custom_ros2_h_hpp_count": 32,
+      "src_custom_ros2_cpp_files": [
+        "src/mirena_control/src/common/cubic_spline.cpp",
+        "src/mirena_control/src/common/pid.cpp",
+        "src/mirena_control/src/inspection/inspection_node.cpp",
+        "src/mirena_control/src/mpc/mpc_controller.cpp",
+        "src/mirena_control/src/mpc/mpc_node.cpp",
+        "src/mirena_control/src/pid/pid_controller.cpp",
+        "src/mirena_control/src/pid/pid_node.cpp",
+        "src/mirena_fast_slam/src/association.cpp",
+        "src/mirena_fast_slam/src/mirena_slam.cpp",
+        "src/mirena_fast_slam/src/slam.cpp",
+        "src/mirena_fast_slam/test/test_association.cpp",
+        "src/mirena_fast_slam/test/test_candidates.cpp",
+        "src/mirena_fast_slam/test/test_isam.cpp",
+        "src/mirena_fast_slam/test/test_scenarios.cpp",
+        "src/mirena_hardware/src/camera/mirena_camera.cpp",
+        "src/mirena_hardware/src/can/can_logger.cpp",
+        "src/mirena_hardware/src/can/mirena_can.cpp",
+        "src/mirena_hardware/src/can/dbc/ter.c",
+        "src/mirena_hardware/src/imu/mirena_imu.cpp",
+        "src/mirena_hardware/src/lidar/mirena_lidar.cpp",
+        "src/mirena_hardware/src/lidar/pointcloud_builder.cpp",
+        "src/mirena_hardware/src/transform/transform_broadcaster.cpp",
+        "src/mirena_perception/src/cone_detector.cpp",
+        "src/mirena_perception/src/mirena_perception.cpp",
+        "src/mirena_planning/src/geometry.cpp",
+        "src/mirena_planning/src/planner.cpp",
+        "src/mirena_planning/src/known/known_planner.cpp",
+        "src/mirena_planning/src/known/known_planner_acceleration.cpp",
+        "src/mirena_planning/src/known/known_planner_node.cpp",
+        "src/mirena_planning/src/known/known_planner_node_acceleration.cpp",
+        "src/mirena_planning/src/known/track_template.cpp",
+        "src/mirena_planning/src/unknown/unknown_planner.cpp",
+        "src/mirena_planning/src/unknown/unknown_planner_node.cpp",
+        "src/mirena_planning/test/test_geometry.cpp",
+        "src/mirena_planning/test/test_known_planner.cpp",
+        "src/mirena_planning/test/test_real_tracks.cpp",
+        "src/mirena_planning/test/test_unknown_planner.cpp",
+        "src/mirena_rviz2_plugins/src/displays/car_display.cpp",
+        "src/mirena_rviz2_plugins/src/displays/debug_entity_list.cpp",
+        "src/mirena_rviz2_plugins/src/displays/entity_list.cpp",
+        "src/mirena_rviz2_plugins/src/displays/flat_pose_dist.cpp",
+        "src/mirena_rviz2_plugins/src/displays/track.cpp",
+        "src/mirena_slam/src/association.cpp",
+        "src/mirena_slam/src/mirena_slam.cpp",
+        "src/mirena_slam/src/slam.cpp",
+        "src/mirena_slam/test/test_association.cpp",
+        "src/mirena_slam/test/test_candidates.cpp",
+        "src/mirena_slam/test/test_isam.cpp",
+        "src/mirena_slam/test/test_scenarios.cpp",
+        "src/mirena_state/src/ekf.cpp",
+        "src/mirena_state/src/fast_lio.cpp",
+        "src/mirena_state/src/mirena_state.cpp"
+      ],
+      "src_custom_ros2_h_hpp_files": [
+        "src/mirena_control/src/common/cubic_spline.hpp",
+        "src/mirena_control/src/common/pid.hpp",
+        "src/mirena_control/src/common/seqlock.hpp",
+        "src/mirena_control/src/mpc/mpc_controller.hpp",
+        "src/mirena_control/src/pid/pid_controller.hpp",
+        "src/mirena_fast_slam/src/association.hpp",
+        "src/mirena_fast_slam/src/slam.hpp",
+        "src/mirena_fast_slam/test/track_sim.hpp",
+        "src/mirena_hardware/src/can/can_logger.hpp",
+        "src/mirena_hardware/src/can/dbc/ter.h",
+        "src/mirena_hardware/src/imu/gnss_conversions.hpp",
+        "src/mirena_hardware/src/imu/imu_pipeline.hpp",
+        "src/mirena_hardware/src/imu/imu_wrapper.hpp",
+        "src/mirena_hardware/src/imu/stamp_estimator.hpp",
+        "src/mirena_hardware/src/lidar/lidar_packet.hpp",
+        "src/mirena_hardware/src/lidar/lidar_socket_pair.hpp",
+        "src/mirena_hardware/src/lidar/pointcloud_builder.hpp",
+        "src/mirena_hardware/src/lidar/udp_listener.hpp",
+        "src/mirena_perception/src/cone_detector.hpp",
+        "src/mirena_planning/include/mirena_planning/geometry.hpp",
+        "src/mirena_planning/include/mirena_planning/planner.hpp",
+        "src/mirena_planning/include/mirena_planning/known/known_planner.hpp",
+        "src/mirena_planning/include/mirena_planning/known/known_planner_acceleration.hpp",
+        "src/mirena_planning/include/mirena_planning/known/track_template.hpp",
+        "src/mirena_planning/include/mirena_planning/unknown/unknown_planner.hpp",
+        "src/mirena_rviz2_plugins/src/displays/car_display.hpp",
+        "src/mirena_rviz2_plugins/src/displays/debug_entity_list.h",
+        "src/mirena_rviz2_plugins/src/displays/entity_list.h",
+        "src/mirena_slam/src/association.hpp",
+        "src/mirena_slam/src/slam.hpp",
+        "src/mirena_slam/test/track_sim.hpp",
+        "src/mirena_state/src/ekf.hpp"
+      ],
+      "third_party_vecnav_sdk_counts": {
+        "cpp_cc": 36,
+        "hpp_h": 80
+      }
+    },
+    "compiled_shared_libraries_so": [
+      "casadi_cache/libter_diff_14dof.so",
+      "casadi_cache/libter_diff_14dof_universal.so",
+      "vd_correlation_lab/control/championship_stack/c99_stm32/libter27_championship_ctrl.so",
+      "vd_correlation_lab/models/suspension/v2/c99_export/libter_suspension_v2.so",
+      "vd_correlation_lab/estimation/online_sysid/c99_export/libter_online_sysid.so",
+      "src/mirena_sim/addons/rclgd/bin/librclgd.so"
+    ],
+    "casadi_and_vehicle_models": [
+      "vd_correlation_lab/models/vehicle_14dof/ter27_physics.py",
+      "vd_correlation_lab/models/vehicle_14dof/ter27_casadi_model.py",
+      "vd_correlation_lab/models/vehicle_14dof/ter26_high_fidelity_model.py",
+      "vd_correlation_lab/models/differentiable_casadi/vehicle_14dof_casadi.py",
+      "vd_correlation_lab/models/differentiable_casadi/suspension_casadi.py",
+      "vd_correlation_lab/models/differentiable_casadi/tire_mf62_pinn_casadi.py",
+      "vd_correlation_lab/models/differentiable_casadi/smooth_ops.py",
+      "vd_correlation_lab/models/differentiable_casadi/codegen.py",
+      "vd_correlation_lab/models/port_hamiltonian/hamiltonian_energy.py",
+      "vd_correlation_lab/models/port_hamiltonian/ph_pinn_dynamics.py",
+      "vd_correlation_lab/models/suspension/v2/linkage_kinematics_3d.py",
+      "vd_correlation_lab/models/vehicle_hierarchy/tier1_linear_bicycle.py",
+      "vd_correlation_lab/models/vehicle_hierarchy/tier2_nonlinear_bicycle_qss.py",
+      "vd_correlation_lab/models/vehicle_hierarchy/tier3_planar_4wheel_7dof.py",
+      "vd_correlation_lab/models/vehicle_hierarchy/tier4_full_14dof_linear_susp.py",
+      "vd_correlation_lab/models/vehicle_hierarchy/tier5_coupled_44state_twin.py"
+    ],
+    "tests_inventory": {
+      "vd_correlation_lab_python_tests_count": 22,
+      "vd_correlation_lab_python_tests": [
+        "vd_correlation_lab/tests/__init__.py",
+        "vd_correlation_lab/tests/api/__init__.py",
+        "vd_correlation_lab/tests/api/test_api_and_repo_integrity.py",
+        "vd_correlation_lab/tests/integration/__init__.py",
+        "vd_correlation_lab/tests/integration/test_trackside_setup_lts.py",
+        "vd_correlation_lab/tests/integration/test_validation_vault_and_physics.py",
+        "vd_correlation_lab/tests/unit/__init__.py",
+        "vd_correlation_lab/tests/unit/test_advanced_4wd_control.py",
+        "vd_correlation_lab/tests/unit/test_canonical_results_and_extensive_analyses.py",
+        "vd_correlation_lab/tests/unit/test_championship_control_stack.py",
+        "vd_correlation_lab/tests/unit/test_differentiable_casadi_and_tubes.py",
+        "vd_correlation_lab/tests/unit/test_differentiable_deep_validation.py",
+        "vd_correlation_lab/tests/unit/test_dil_sensor_realism.py",
+        "vd_correlation_lab/tests/unit/test_joint_setup_optimizer.py",
+        "vd_correlation_lab/tests/unit/test_online_self_calibration.py",
+        "vd_correlation_lab/tests/unit/test_port_hamiltonian_pinn.py",
+        "vd_correlation_lab/tests/unit/test_skidpad_sub5_tv.py",
+        "vd_correlation_lab/tests/unit/test_suspension_v2.py",
+        "vd_correlation_lab/tests/unit/test_ter27_280kg_limit_study.py",
+        "vd_correlation_lab/tests/unit/test_trackside_and_full_matrix.py",
+        "vd_correlation_lab/tests/unit/test_universal_tire_model.py",
+        "vd_correlation_lab/tests/unit/test_vehicle_model_hierarchy.py"
+      ],
+      "root_tests_py": [
+        "tests/test_tire_signs_and_transforms.py"
+      ],
+      "root_tests_gd_count": 39,
+      "root_tests_gd": [
+        "tests/acceptance_maneuvers_suite.gd",
+        "tests/eval_setup_candidate.gd",
+        "tests/generate_parity_cases.gd",
+        "tests/run_tests.gd",
+        "tests/test_acceptance_maneuvers.gd",
+        "tests/test_block_d_subsystems.gd",
+        "tests/test_brake_blending_and_grip_map.gd",
+        "tests/test_casadi_simui_integration.gd",
+        "tests/test_chassis_14dof.gd",
+        "tests/test_coordinates.gd",
+        "tests/test_dil_features.gd",
+        "tests/test_double_wishbone_kinematics.gd",
+        "tests/test_drivetrain_4wd.gd",
+        "tests/test_ecu_torque_vectoring_v3.gd",
+        "tests/test_ecu_tv_4wd.gd",
+        "tests/test_fast_3dof_model.gd",
+        "tests/test_gamepad_and_brakes.gd",
+        "tests/test_input_conditioning.gd",
+        "tests/test_load_transfer.gd",
+        "tests/test_multi_vehicle_setup.gd",
+        "tests/test_physical_car.gd",
+        "tests/test_resultant_forces.gd",
+        "tests/test_ros_contracts.gd",
+        "tests/test_slip_and_tyre.gd",
+        "tests/test_suspension_system.gd",
+        "tests/test_suspension_visualizer_and_modes.gd",
+        "tests/test_telemetry_inspector.gd",
+        "tests/test_ter26_simulator_integration.gd",
+        "tests/test_ter27_dil_telemetry.gd",
+        "tests/test_ter27_skidpad_tv.gd",
+        "tests/test_tire_benchmark.gd",
+        "tests/test_tire_mf62_suite.gd",
+        "tests/test_tire_parity.gd",
+        "tests/test_transient_dynamics.gd",
+        "tests/test_tv_characterization.gd",
+        "tests/test_tv_power_curve_and_drivability.gd",
+        "tests/test_wheel_ffb.gd",
+        "tests/test_wheel_kinematics.gd",
+        "tests/test_wheel_spin_integration.gd"
+      ],
+      "ros2_cpp_tests_count": 12
+    },
+    "vd_correlation_lab_results_folders": {
+      "01_tire_universal_v2": {
+        "file_count": 23,
+        "json_reports": [
+          "EXTENSIVE_TIRE_MODEL_REPORT.json",
+          "TIRE_PHYSICS_MAPS_TER27.json",
+          "UNIVERSAL_TIRE_REPORT.json",
+          "c99_benchmark.json",
+          "cpp_14dof_benchmark.json",
+          "global_14dof_correlation.json",
+          "phi_calibrated_44dof_v2.json",
+          "phi_calibrated_legacy_v1.json",
+          "phi_calibrated_universal.json",
+          "ter26_lambda_track.json",
+          "ter26_sysid_results.json",
+          "transferability_results.json"
+        ]
+      },
+      "02_suspension_elastokinematics_v2": {
+        "file_count": 5,
+        "json_reports": [
+          "SUSPENSION_V2_REPORT.json"
+        ]
+      },
+      "03_torque_vectoring_and_4wd_control": {
+        "file_count": 13,
+        "json_reports": [
+          "CHAMPIONSHIP_STACK_REPORT.json",
+          "EXTENSIVE_TORQUE_VECTORING_REPORT.json",
+          "c99_sil_stm32_metrics.json",
+          "godot_skidpad_parity_trace.json"
+        ]
+      },
+      "04_setup_and_fsg_optimization": {
+        "file_count": 9,
+        "json_reports": [
+          "JOINT_SETUP_OPTIMIZER_REPORT.json",
+          "design_event_sensitivities.json",
+          "event_optimization_results.json",
+          "trackside_setup_optimization_report.json"
+        ]
+      },
+      "05_all_telemetry_signals_vs_model": {
+        "file_count": 8,
+        "json_reports": [
+          "ALL_TELEMETRY_SIGNALS_REPORT.json"
+        ]
+      },
+      "06_master_vehicle_closure": {
+        "file_count": 2,
+        "json_reports": [
+          "MASTER_VEHICLE_CLOSURE_REPORT.json"
+        ]
+      },
+      "07_online_self_calibration": {
+        "file_count": 7,
+        "json_reports": [
+          "ONLINE_SELF_CALIBRATION_REPORT.json"
+        ]
+      },
+      "08_model_complexity_comparison": {
+        "file_count": 6,
+        "json_reports": [
+          "MODEL_COMPLEXITY_COMPARISON_REPORT.json"
+        ]
+      },
+      "09_port_hamiltonian_pinn": {
+        "file_count": 5,
+        "json_reports": [
+          "PORT_HAMILTONIAN_PINN_REPORT.json"
+        ]
+      }
+    }
+  },
+  "ter27_canonical_reference": {
+    "source_of_truth_configs": [
+      "src/mirena_sim/Scenes/Vehicle/Config/vehicles/ter27_4wd/vehicle.json",
+      "src/mirena_sim/Scenes/Vehicle/Config/vehicles/ter27_4wd/powertrain.json",
+      "src/mirena_sim/Scenes/Vehicle/Config/vehicles/ter27_4wd/aero.json",
+      "src/mirena_sim/Scenes/Vehicle/Config/vehicles/ter27_4wd/suspension.json",
+      "src/mirena_sim/Scenes/Vehicle/Config/vehicles/ter27_4wd/tires.json",
+      "src/mirena_sim/Scenes/Vehicle/Config/vehicles/ter27_4wd/brakes.json",
+      "src/mirena_sim/Scenes/Vehicle/Config/vehicles/ter27_4wd/tv_4wd_config.json",
+      "vd_correlation_lab/models/suspension/v2/configs/ter27_suspension.json"
+    ],
+    "mass_kg_total_with_driver": 280.0,
+    "sprung_mass_kg": 226.0,
+    "unsprung_mass_per_corner_kg": 13.5,
+    "unsprung_mass_total_kg": 54.0,
+    "ixx_kgm2": 14.75,
+    "iyy_kgm2": 80.63,
+    "izz_sprung_kgm2": 79.58,
+    "izz_total_with_steiner_and_wheels_kgm2": 133.620916,
+    "ixz_kgm2": -6.13,
+    "wheelbase_m": 1.54,
+    "track_front_m": 1.23,
+    "track_rear_m": 1.23,
+    "h_cog_m": 0.29,
+    "h_sprung_cog_m": 0.31074,
+    "front_weight_dist": 0.45,
+    "a_cog_m": 0.847,
+    "b_cog_m": 0.693,
+    "gear_ratio_4wd_planetary": 12.5,
+    "cl_a_raw_aero_json_m2": 6.0,
+    "cl_a_fsg_effective_m2": 4.68,
+    "cd_a_m2": 1.5,
+    "aero_balance_front": 0.48,
+    "hv_p_dc_max_kw": 80.0,
+    "hv_p_dc_regen_min_kw": -25.0,
+    "motor_peak_torque_nm": 25.0,
+    "wheel_peak_torque_nm": 312.5,
+    "motor_max_rpm": 18600.0,
+    "base_speed_rpm": 9500.0,
+    "motor_taper_ratio": 0.945,
+    "v_dc_nom_v": 540.0,
+    "anti_dive_front_pct": 56.9,
+    "anti_squat_rear_pct": 41.2,
+    "hoosier_16x75_10": {
+      "unloaded_radius_m": 0.2032,
+      "fnomin_n": 800.0,
+      "pinom_kpa": 83.0,
+      "r20_vertical_stiffness_n_m": 114663.66,
+      "r25b_vertical_stiffness_n_m": 116786.24,
+      "tires_json_vertical_stiffness_n_m": 115000.0,
+      "r20_pdy1": 2.474369,
+      "r25b_pdy1": 2.560775,
+      "lambda_muy_cold_test_oct": 0.47,
+      "lambda_muy_fsg_rubbered": 0.57
+    }
+  },
+  "parametric_audit_discrepancies": [
+    {
+      "id": "DISC-01",
+      "severity": "critical",
+      "parameter": "mass_kg_and_inertia_stale_290kg",
+      "canonical_value": "mass=280.0 kg, sprung_mass=226.0 kg, h_sprung_cog=0.31074 m, ixx=14.75, iyy=80.63, izz_sprung=79.58",
+      "mismatched_locations": [
+        {
+          "file": "api/services/udp_bridge.py",
+          "lines": "200-201, 333-339",
+          "found": "mass=290.0 kg hardcoded in HV power and corner Fz estimation"
+        },
+        {
+          "file": "vd_correlation_lab/control/torque_vectoring/alqp_power_abs_pitch.py",
+          "lines": "493, 767",
+          "found": "AeroPitchParams.mass_kg=290.0 and hardcoded /290.0 in test loop"
+        },
+        {
+          "file": "vd_correlation_lab/control/stochastic_tube/tube_mpc_controller.py",
+          "lines": "54, 60",
+          "found": "TubeMPCConfig.mass_kg=290.0 (and max_steer_rad=0.45 vs 0.38)"
+        },
+        {
+          "file": "vd_correlation_lab/control/stochastic_tube/covariance_propagator.py",
+          "lines": "39-40, 461",
+          "found": "ProcessNoiseConfig.mass_kg=290.0, izz_kgm2=83.1, and hardcoded f32(83.1)"
+        },
+        {
+          "file": "vd_correlation_lab/control/sensors_ekf/online_mu_and_relaxation.py",
+          "lines": "125",
+          "found": "OnlineGripEstimator.__init__ default mass_kg=290.0"
+        },
+        {
+          "file": "vd_correlation_lab/control/sensors_ekf/sensor_realism_profile.py",
+          "lines": "55",
+          "found": "_DEFAULT_CONFIG mass_kg=290.0"
+        },
+        {
+          "file": "vd_correlation_lab/analysis/benchmarks/benchmark_suspension_architectures.py",
+          "lines": "6, 235, 778, 879, 998",
+          "found": "Uses base mass=290.0 kg instead of 280.0 kg"
+        },
+        {
+          "file": "vd_correlation_lab/optimization/differentiable_adjoint/warmstart_record_optimizer.py",
+          "lines": "397",
+          "found": "Hardcoded 290.0 kg in ax_lim bound"
+        },
+        {
+          "file": "src/mirena_sim/Scenes/Vehicle/Config/VehicleConfig.gd",
+          "lines": "29-48",
+          "found": "Fallback defaults mass=290.0, sprung_mass=236.0, h_sprung_cog=0.30986, ixx=15.4, iyy=84.2, izz=83.1, ixz=-6.4"
+        },
+        {
+          "file": "src/mirena_sim/Scenes/Vehicle/Dynamics/Drivetrain/EcuTorqueVectoring4Wd.gd",
+          "lines": "19-28",
+          "found": "Fallback defaults mass=290.0, izz=83.1, h_sprung_cog=0.30986"
+        },
+        {
+          "file": "src/mirena_sim/Scenes/Vehicle/Dynamics/Drivetrain/EcuTorqueVectoringV3.gd",
+          "lines": "62-63",
+          "found": "const GP_MASS=290.0, const GP_IZ=137.2"
+        },
+        {
+          "file": "src/mirena_sim/Scenes/Vehicle/Dynamics/Brakes/BrakeModel.gd",
+          "lines": "162",
+          "found": "Fallback mass=290.0"
+        },
+        {
+          "file": "src/mirena_sim/Scenes/Vehicle/Dynamics/Telemetry/SensorRealismFilter.gd",
+          "lines": "50",
+          "found": "Fallback mass_kg=290.0"
+        },
+        {
+          "file": "src/mirena_sim/Scenes/Vehicle/Dynamics/Telemetry/TelemetryRecorder.gd",
+          "lines": "167",
+          "found": "Fallback mass_kg=290.0"
+        }
+      ],
+      "impact": "Fallback defaults and downstream Tube-MPC/AeroPitch/UDP bridge/LTS caches still compute load transfer, grip estimation, and power with 290 kg / 83.1 kgm2 instead of 280 kg / 79.58 kgm2."
+    },
+    {
+      "id": "DISC-02",
+      "severity": "critical",
+      "parameter": "izz_sprung_vs_izz_total_ambiguity",
+      "canonical_value": "vehicle.json inertia.izz=79.58 kg*m^2; with 4x13.5 kg unsprung Steiner terms (+52.761) and 4x0.32 wheel inertia (+1.28), izz_total=133.620916 kg*m^2",
+      "mismatched_locations": [
+        {
+          "file": "vd_correlation_lab/models/vehicle_14dof/ter27_physics.py",
+          "lines": "205-209",
+          "found": "Treats vehicle.json izz=79.58 as izz_sprung and adds Steiner -> izz_total=133.620916"
+        },
+        {
+          "file": "vd_correlation_lab/models/differentiable_casadi/vehicle_14dof_casadi.py",
+          "lines": "326-330",
+          "found": "Treats vehicle.json izz=79.58 as izz_sprung and adds Steiner -> i_zz=133.620916"
+        },
+        {
+          "file": "src/mirena_sim/Scenes/Vehicle/Config/vehicles/ter27_4wd/tv_4wd_config.json",
+          "lines": "6",
+          "found": "physical.izz_kgm2=79.58 (no Steiner terms)"
+        },
+        {
+          "file": "vd_correlation_lab/control/championship_stack/c99_stm32/ter27_championship_ctrl.c",
+          "lines": "174",
+          "found": "p->izz_kgm2=79.58f"
+        },
+        {
+          "file": "vd_correlation_lab/control/championship_stack/conic_allocator.py",
+          "lines": "57",
+          "found": "izz_kgm2=79.58"
+        },
+        {
+          "file": "vd_correlation_lab/control/championship_stack/sensorless_estimator.py",
+          "lines": "70",
+          "found": "TER27_IZZ_KGM2=79.58"
+        },
+        {
+          "file": "src/mirena_sim/Scenes/Vehicle/Dynamics/Drivetrain/EcuTorqueVectoringV3.gd",
+          "lines": "63",
+          "found": "GP_IZ=137.2 (old 290 kg total Izz with Steiner)"
+        }
+      ],
+      "impact": "40.4% yaw inertia discrepancy between 14-DOF plant (133.62 kg*m^2) and VCU control/observer stack (79.58 kg*m^2)."
+    },
+    {
+      "id": "DISC-03",
+      "severity": "high",
+      "parameter": "cl_a_raw_6p0_vs_effective_4p68",
+      "canonical_value": "aero.json cl_a=6.0 m^2 raw; FSG_RUBBERED and COLD_TEST_OCT apply env_aero_cl_scale=0.78 -> effective ClA=4.68 m^2",
+      "mismatched_locations": [
+        {
+          "file": "src/mirena_sim/Scenes/Vehicle/Config/vehicles/ter27_4wd/aero.json",
+          "lines": "16",
+          "found": "cl_a=6.0"
+        },
+        {
+          "file": "src/mirena_sim/Scenes/Vehicle/Config/vehicles/ter27_4wd/tv_4wd_config.json",
+          "lines": "19",
+          "found": "physical.cl_a_m2=6.0"
+        },
+        {
+          "file": "vd_correlation_lab/control/torque_vectoring/alqp_power_abs_pitch.py",
+          "lines": "502",
+          "found": "AeroPitchParams.cl_a_m2=6.0"
+        },
+        {
+          "file": "vd_correlation_lab/control/sensors_ekf/sensor_realism_profile.py",
+          "lines": "62",
+          "found": "cl_a_m2=6.0"
+        },
+        {
+          "file": "vd_correlation_lab/models/suspension/v2/configs/ter27_suspension.json",
+          "lines": "20",
+          "found": "geometry.cl_a_m2=4.68 (pre-scaled FSG effective)"
+        },
+        {
+          "file": "vd_correlation_lab/control/championship_stack/c99_stm32/ter27_championship_ctrl.c",
+          "lines": "186",
+          "found": "cl_a_m2=4.68f"
+        },
+        {
+          "file": "vd_correlation_lab/estimation/online_sysid/c99_export/ter_online_sysid.c",
+          "lines": "119",
+          "found": "cla_nom_m2=4.68"
+        }
+      ],
+      "impact": "If env_aero_cl_scale=0.78 is applied on top of ter27_suspension.json (4.68), downforce would double-scale to 3.65 m^2; conversely, AeroPitchController/TV4 unscaled at 6.0 overestimate Fz_aero by 28.2% vs FSG_RUBBERED."
+    },
+    {
+      "id": "DISC-04",
+      "severity": "high",
+      "parameter": "cd_a_m2_1p50_vs_1p42_vs_1p05",
+      "canonical_value": "cd_a = 1.50 m^2 (ter27_4wd/aero.json, ter27_suspension.json, ter27_championship_ctrl.c)",
+      "mismatched_locations": [
+        {
+          "file": "vd_correlation_lab/estimation/online_sysid/online_self_calibrator.py",
+          "lines": "61, 116",
+          "found": "cda_nom_m2=1.42"
+        },
+        {
+          "file": "vd_correlation_lab/estimation/online_sysid/c99_export/ter_online_sysid.c",
+          "lines": "120",
+          "found": "cfg->cda_nom_m2=1.42"
+        },
+        {
+          "file": "vd_correlation_lab/analysis/benchmarks/run_online_self_calibration_benchmark.py",
+          "lines": "310",
+          "found": "cda_nom=1.42 (and line 198+ test cd_a=1.05)"
+        }
+      ],
+      "impact": "OnlineSysID nominal drag reference (1.42 m^2) is 5.3% below canonical aero.json CdA (1.50 m^2), biasing drag_scale_hat."
+    },
+    {
+      "id": "DISC-05",
+      "severity": "high",
+      "parameter": "arb_stiffness_and_lltd_mismatch",
+      "canonical_value": "ter27_4wd/suspension.json: k_arb_f=4500, k_arb_r=5500 N/m (elastic LLTD=0.4474)",
+      "mismatched_locations": [
+        {
+          "file": "vd_correlation_lab/models/suspension/v2/configs/ter27_suspension.json",
+          "lines": "48-51",
+          "found": "k_arb_front_n_m=8000.0, k_arb_rear_n_m=12000.0, k_roll_front_nm_rad=18500.0, k_roll_rear_nm_rad=22500.0"
+        },
+        {
+          "file": "src/mirena_sim/Scenes/Vehicle/Config/vehicles/ter27_4wd/tv_4wd_config.json",
+          "lines": "18",
+          "found": "lltd_front=0.455"
+        },
+        {
+          "file": "vd_correlation_lab/control/championship_stack/sensorless_estimator.py",
+          "lines": "76",
+          "found": "TER27_LLTD_FRONT=0.455"
+        },
+        {
+          "file": "vd_correlation_lab/codegen/exported_tv_params.h",
+          "lines": "34",
+          "found": "TV_PARAM_ARB_FRONT_BALANCE_PCT=50.0700f"
+        },
+        {
+          "file": "vd_correlation_lab/models/port_hamiltonian/hamiltonian_energy.py",
+          "lines": "102-103",
+          "found": "Default dataclass k_arb_f_nm=18000, k_arb_r_nm=14000 (overridden by for_vehicle)"
+        }
+      ],
+      "impact": "Suspension v2 uses stiffer ARBs (8000/12000 N/m) than MirenaSim suspension.json (4500/5500 N/m), and estimator/TV configs assume LLTD 0.455 vs 0.4474."
+    },
+    {
+      "id": "DISC-06",
+      "severity": "high",
+      "parameter": "motor_rpm_and_taper_gdscript_fallbacks",
+      "canonical_value": "powertrain.json: motor_max_rpm=18600.0, base_speed_rpm=9500.0, motor_taper_ratio=0.945",
+      "mismatched_locations": [
+        {
+          "file": "src/mirena_sim/Scenes/Vehicle/Config/VehicleConfig.gd",
+          "lines": "126-128",
+          "found": "motor_max_rpm=22000.0, base_speed_rpm=6500.0, motor_taper_ratio=0.85"
+        },
+        {
+          "file": "src/mirena_sim/Scenes/Vehicle/Dynamics/Brakes/BrakeModel.gd",
+          "lines": "109",
+          "found": "fallback motor_max_rpm=22000.0"
+        },
+        {
+          "file": "src/mirena_sim/Scenes/Vehicle/Dynamics/Drivetrain/EcuTorqueVectoringV3.gd",
+          "lines": "81-82",
+          "found": "GP_MOTOR_MAX_RPM=22000.0, GP_MOTOR_TAPER_RATIO=0.85"
+        }
+      ],
+      "impact": "Stale 22000 RPM / 6500 RPM base speed constants remain in GDScript fallback properties and EcuTorqueVectoringV3."
+    },
+    {
+      "id": "DISC-07",
+      "severity": "high",
+      "parameter": "regen_enable_and_brake_bias_conflict",
+      "canonical_value": "HV regen cap -25.0 kW; brakes.json regen_blending_enabled=true, brake_bias_front=0.58",
+      "mismatched_locations": [
+        {
+          "file": "src/mirena_sim/Scenes/Vehicle/Config/vehicles/ter27_4wd/powertrain.json",
+          "lines": "17-18",
+          "found": "tv_allow_regen=false, regen_peak_torque=0.0"
+        },
+        {
+          "file": "src/mirena_sim/Scenes/Vehicle/Config/vehicles/ter27_4wd/tv_4wd_config.json",
+          "lines": "31-32, 319",
+          "found": "t_regen_max_wheel_nm=150.0, p_max_charge_w=25000.0, autocross/skidpad allow_regen=true"
+        },
+        {
+          "file": "src/mirena_sim/Scenes/Vehicle/Dynamics/Drivetrain/EcuTorqueVectoring4Wd.gd",
+          "lines": "47",
+          "found": "t_regen_max=120.0 fallback vs 150.0 in tv_4wd_config.json"
+        },
+        {
+          "file": "vd_correlation_lab/codegen/exported_tv_params.h",
+          "lines": "33",
+          "found": "TV_PARAM_BRAKE_BIAS_FRONT_PCT=61.5900f vs 58.0% in brakes.json"
+        }
+      ],
+      "impact": "powertrain.json disables TV regen (tv_allow_regen=false) while tv_4wd_config.json, championship_stack, and brakes.json rely on active -25 kW regen."
+    },
+    {
+      "id": "DISC-08",
+      "severity": "medium",
+      "parameter": "ride_heights_and_pitch_ramp_c99_vs_json",
+      "canonical_value": "aero.json: static_rh_f=0.035, static_rh_r=0.035, stall_rh_f=0.018; tv_4wd_config aero_pitch: vx_ramp_start=15.0, vx_full=18.06",
+      "mismatched_locations": [
+        {
+          "file": "vd_correlation_lab/models/suspension/v2/configs/ter27_suspension.json",
+          "lines": "17-19",
+          "found": "static_rh_front_m=0.028, static_rh_rear_m=0.030, diffuser_min_rh_m=0.010"
+        },
+        {
+          "file": "vd_correlation_lab/control/championship_stack/c99_stm32/ter27_championship_ctrl.c",
+          "lines": "195-199",
+          "found": "pitch_vx_ramp_start_ms=12.0f, pitch_vx_full_ms=18.0f, min_rh_f_m=0.010f (no stall_rh_f_m=0.018)"
+        },
+        {
+          "file": "vd_correlation_lab/control/championship_stack/conic_allocator.py",
+          "lines": "96-101",
+          "found": "pitch_vx_ramp_start_ms=12.0, pitch_vx_full_ms=18.0 (vs 15.0/18.06 in exported_tv_params.h)"
+        },
+        {
+          "file": "vd_correlation_lab/control/championship_stack/c99_stm32/ter27_championship_ctrl.c",
+          "lines": "220-221",
+          "found": "temp_derate_start_c=135.0f, temp_derate_end_c=155.0f vs tv_4wd_config.json 85.0/105.0"
+        }
+      ],
+      "impact": "Aero-pitch ramp onset (12 vs 15 m/s), static ride height (28/30 mm vs 35/35 mm), and motor thermal derate thresholds (85/105 C vs 135/155 C) differ across subsystems."
+    },
+    {
+      "id": "DISC-09",
+      "severity": "medium",
+      "parameter": "wheel_inertia_and_tire_kz_mismatch",
+      "canonical_value": "powertrain.json wheel_assembly_inertia=0.32 + G^2*I_rot=0.1875 -> I_eff=0.5075 kg*m^2; tires.json wheel_inertia=0.35, tire_vertical_stiffness=115000 N/m",
+      "mismatched_locations": [
+        {
+          "file": "vd_correlation_lab/control/championship_stack/c99_stm32/ter27_championship_ctrl.c",
+          "lines": "182",
+          "found": "p->j_wheel_kgm2=0.35f (omits G^2*I_rot=0.1875)"
+        },
+        {
+          "file": "vd_correlation_lab/models/tire_mf62_pinn/universal/configs/hoosier_16x75_10_r20.json",
+          "lines": "19",
+          "found": "VERTICAL_STIFFNESS=114663.66 N/m (R25B: 116786.24 N/m) vs 115000.0 in tires.json"
+        },
+        {
+          "file": "vd_correlation_lab/models/vehicle_14dof/ter27_physics.py",
+          "lines": "41, 48, 536-540",
+          "found": "TeR27Params.cl_a=6.0, whereas FSG_RUBBERED env_aero_cl_scale=0.78 yields 4.68"
+        }
+      ],
+      "impact": "MTTE/DOB in ter27_championship_ctrl.c uses 0.35 kg*m^2 effective wheel inertia instead of 0.5075 kg*m^2 (-31% effective rotational inertia)."
+    },
+    {
+      "id": "DISC-10",
+      "severity": "medium",
+      "parameter": "kinematic_hardpoint_vs_anchored_surrogate_and_trail",
+      "canonical_value": "ter27_4wd/suspension.json: mechanical_trail_front=0.018 m, anti_dive=0.569, anti_squat=0.412, z_rc_f=0.01959 m, z_rc_r=0.04003 m",
+      "mismatched_locations": [
+        {
+          "file": "vd_correlation_lab/models/suspension/v2/configs/ter27_suspension.json",
+          "lines": "98-141",
+          "found": "Raw Corner3D solve_pose(zw=0) from hardpoints yields mechanical_trail=0.013 m, z_rc_f=0.019989 m, svsa_slope_f=0.1390, svsa_slope_r=0.1154 (anchored at zw=0 by LinkageKinematics3D)"
+        },
+        {
+          "file": "src/mirena_sim/Scenes/Vehicle/Config/VehicleConfig.gd",
+          "lines": "78, 108-109",
+          "found": "mechanical_trail_front=0.013, toe_front_deg=-0.15, toe_rear_deg=0.20 vs 0.018 and 0.0/0.0 in suspension.json"
+        }
+      ],
+      "impact": "Hardpoints in ter27_suspension.json rely on LinkageKinematics3D zero-offset anchoring to preserve 56.9% anti-dive and 41.2% anti-squat."
+    },
+    {
+      "id": "DISC-11",
+      "severity": "low",
+      "parameter": "stale_filesystem_paths_in_config",
+      "canonical_value": "Active artifacts live in vd_correlation_lab/results/01..09 and casadi_cache/ (inside outputs)",
+      "mismatched_locations": [
+        {
+          "file": "api/core/config.py",
+          "lines": "36, 38",
+          "found": "References dil_sessions dir and master_metrics_catalog.json (not present on disk; real catalog is master_vehicle_closure/MASTER_VEHICLE_CLOSURE_REPORT.json)"
+        },
+        {
+          "file": "vd_correlation_lab/config/paths.py",
+          "lines": "91-95, 101-128",
+          "found": "References casadi_suite, ter26_extended_correlation, lts, ymd, tv_ocp, dil_sessions, validation_vault dirs that were superseded by 01..09"
+        }
+      ],
+      "impact": "Legacy path constants do not reflect current 01..09 results layout."
+    }
+  ],
+  "ter26_rwd_residual_leakage": [
+    {
+      "file": "vd_correlation_lab/models/vehicle_hierarchy/tier3_planar_4wheel_7dof.py",
+      "detail": "Defaults to VehicleHierarchyParams.from_phi_calibrated_v2() (TeR26 RWD 300 kg, 1.55 m) and compute_rwd_torques_np; no 4WD TeR27 mode."
+    },
+    {
+      "file": "vd_correlation_lab/models/vehicle_hierarchy/tier4_full_14dof_linear_susp.py",
+      "detail": "Hardcodes vehicle_id='ter26_rwd' and build_upgraded_rwd_ctrl_function."
+    },
+    {
+      "file": "vd_correlation_lab/models/vehicle_hierarchy/tier5_coupled_44state_twin.py",
+      "detail": "Hardcodes vehicle_id='ter26_rwd' and build_upgraded_rwd_ctrl_function."
+    },
+    {
+      "file": "vd_correlation_lab/models/port_hamiltonian/hamiltonian_energy.py",
+      "lines": "78-108",
+      "detail": "HamiltonianConfig dataclass defaults use TeR26/hybrid constants (i_xx=13.8, i_yy=74.5, mr=0.87, m_unsprung=10.0) when instantiated directly without .for_vehicle('ter27_4wd')."
+    },
+    {
+      "file": "vd_correlation_lab/run_lab.py",
+      "lines": "90",
+      "detail": "Fallback wheelbase=1.55 (TeR26) when metadata key is missing."
+    },
+    {
+      "file": "vd_correlation_lab/estimation/online_sysid/c99_export/ter_online_sysid.c",
+      "lines": "126-138",
+      "detail": "Non-TeR27 fallback branch (is_ter27_4wd == 0) uses mass_kg=240.0, wheelbase_m=1.540 instead of TeR26 300.0 kg / 1.550 m (also mirrored in online_self_calibrator.py:124-137)."
+    },
+    {
+      "file": "src/mirena_sim/Scenes/Vehicle/Audio/DilProceduralAudio.gd",
+      "lines": "787",
+      "detail": "Normalizes wheel torque by 240.0 Nm instead of TeR27 peak 312.5 Nm."
+    }
+  ],
+  "vehicle_closure_ter27": {
+    "mass_and_cog_closure": {
+      "total_mass_kg": 280.0,
+      "sprung_mass_kg": 226.0,
+      "unsprung_mass_per_corner_kg": {
+        "FL": 13.5,
+        "FR": 13.5,
+        "RL": 13.5,
+        "RR": 13.5
+      },
+      "unsprung_mass_total_kg": 54.0,
+      "mass_closure_residual_kg": 0.0,
+      "h_cog_total_m": 0.29,
+      "h_sprung_cog_m": 0.31074,
+      "h_unsprung_cog_m": 0.2032,
+      "h_cog_reconstructed_m": 0.29000014,
+      "h_cog_closure_residual_m": 1.43e-07
+    },
+    "inertia_closure": {
+      "ixx_sprung_kgm2": 14.75,
+      "iyy_sprung_kgm2": 80.63,
+      "izz_sprung_kgm2": 79.58,
+      "ixz_kgm2": -6.13,
+      "steiner_front_2_corners_kgm2": 29.582118,
+      "steiner_rear_2_corners_kgm2": 23.178798,
+      "wheels_4_spin_axis_izz_kgm2": 1.28,
+      "izz_total_kgm2": 133.620916,
+      "wheel_assembly_inertia_kgm2": 0.32,
+      "motor_rotor_inertia_kgm2": 0.0012,
+      "gear_ratio": 12.5,
+      "wheel_eff_spin_inertia_kgm2": 0.5075
+    },
+    "static_corner_weights_and_distribution": {
+      "gravity_ms2": 9.81,
+      "total_weight_n": 2746.8,
+      "front_weight_pct": 45.0,
+      "rear_weight_pct": 55.0,
+      "a_cog_front_axle_to_cg_m": 0.847,
+      "b_cog_rear_axle_to_cg_m": 0.693,
+      "front_axle_static_kg": 126.0,
+      "rear_axle_static_kg": 154.0,
+      "corner_static_mass_kg": {
+        "FL": 63.0,
+        "FR": 63.0,
+        "RL": 77.0,
+        "RR": 77.0
+      },
+      "corner_static_load_n": {
+        "FL": 618.03,
+        "FR": 618.03,
+        "RL": 755.37,
+        "RR": 755.37
+      }
+    },
+    "roll_axis_and_suspension_closure": {
+      "z_rc_f_m": 0.01959,
+      "z_rc_r_m": 0.04003,
+      "z_rc_f_raw_3d_cad_m": 0.019989,
+      "z_rc_r_raw_3d_cad_m": 0.040029,
+      "z_rc_at_cg_m": 0.030832,
+      "roll_axis_inclination_deg": 0.76043,
+      "cg_to_roll_axis_lever_arm_sprung_m": 0.279908,
+      "cg_to_roll_axis_lever_arm_total_cg_m": 0.259168,
+      "k_wheel_f_n_m": 27410.149,
+      "k_wheel_r_n_m": 37591.062,
+      "k_roll_f_nm_rad": 20919.223,
+      "k_roll_r_nm_rad": 25838.951,
+      "lltd_elastic_front_frac": 0.447392,
+      "anti_dive_front_pct": 56.9,
+      "anti_squat_rear_pct": 41.2
+    },
+    "load_transfer_closure": {
+      "static_0g_vx0": {
+        "ax_g": 0.0,
+        "ay_g": 0.0,
+        "vx_ms": 0.0,
+        "cl_a_effective_m2": 4.68,
+        "fz_aero_front_n": 0.0,
+        "fz_aero_rear_n": 0.0,
+        "fz_aero_total_n": 0.0,
+        "fz_corners_n": {
+          "FL": 618.03,
+          "FR": 618.03,
+          "RL": 755.37,
+          "RR": 755.37
+        },
+        "fz_sum_n": 2746.8,
+        "expected_sum_n": 2746.8,
+        "closure_residual_n": 0.0,
+        "front_axle_fz_n": 1236.06,
+        "rear_axle_fz_n": 1510.74,
+        "dfz_lat_front_n": 0.0,
+        "dfz_lat_rear_n": 0.0,
+        "lltd_total_front_frac": null,
+        "roll_angle_deg": 0.0
+      },
+      "pure_lateral_1p0g_vx0": {
+        "ax_g": 0.0,
+        "ay_g": 1.0,
+        "vx_ms": 0.0,
+        "cl_a_effective_m2": 4.68,
+        "fz_aero_front_n": 0.0,
+        "fz_aero_rear_n": 0.0,
+        "fz_aero_total_n": 0.0,
+        "fz_corners_n": {
+          "FL": 329.624,
+          "FR": 906.436,
+          "RL": 389.37,
+          "RR": 1121.37
+        },
+        "fz_sum_n": 2746.8,
+        "expected_sum_n": 2746.8,
+        "closure_residual_n": 0.0,
+        "front_axle_fz_n": 1236.06,
+        "rear_axle_fz_n": 1510.74,
+        "dfz_lat_front_n": 288.406,
+        "dfz_lat_rear_n": 366.0,
+        "lltd_total_front_frac": 0.44071,
+        "roll_angle_deg": 0.7707
+      },
+      "pure_lateral_2p0g_vx0": {
+        "ax_g": 0.0,
+        "ay_g": 2.0,
+        "vx_ms": 0.0,
+        "cl_a_effective_m2": 4.68,
+        "fz_aero_front_n": 0.0,
+        "fz_aero_rear_n": 0.0,
+        "fz_aero_total_n": 0.0,
+        "fz_corners_n": {
+          "FL": 41.218,
+          "FR": 1194.842,
+          "RL": 23.37,
+          "RR": 1487.37
+        },
+        "fz_sum_n": 2746.8,
+        "expected_sum_n": 2746.8,
+        "closure_residual_n": 0.0,
+        "front_axle_fz_n": 1236.06,
+        "rear_axle_fz_n": 1510.74,
+        "dfz_lat_front_n": 576.812,
+        "dfz_lat_rear_n": 732.0,
+        "lltd_total_front_frac": 0.44071,
+        "roll_angle_deg": 1.5413
+      },
+      "pure_accel_1p0g_vx0": {
+        "ax_g": 1.0,
+        "ay_g": 0.0,
+        "vx_ms": 0.0,
+        "cl_a_effective_m2": 4.68,
+        "fz_aero_front_n": 0.0,
+        "fz_aero_rear_n": 0.0,
+        "fz_aero_total_n": 0.0,
+        "fz_corners_n": {
+          "FL": 359.403,
+          "FR": 359.403,
+          "RL": 1013.997,
+          "RR": 1013.997
+        },
+        "fz_sum_n": 2746.8,
+        "expected_sum_n": 2746.8,
+        "closure_residual_n": 0.0,
+        "front_axle_fz_n": 718.805,
+        "rear_axle_fz_n": 2027.995,
+        "dfz_lat_front_n": 0.0,
+        "dfz_lat_rear_n": 0.0,
+        "lltd_total_front_frac": null,
+        "roll_angle_deg": 0.0
+      },
+      "pure_brake_1p0g_vx0": {
+        "ax_g": -1.0,
+        "ay_g": 0.0,
+        "vx_ms": 0.0,
+        "cl_a_effective_m2": 4.68,
+        "fz_aero_front_n": 0.0,
+        "fz_aero_rear_n": 0.0,
+        "fz_aero_total_n": 0.0,
+        "fz_corners_n": {
+          "FL": 876.657,
+          "FR": 876.657,
+          "RL": 496.743,
+          "RR": 496.743
+        },
+        "fz_sum_n": 2746.8,
+        "expected_sum_n": 2746.8,
+        "closure_residual_n": 0.0,
+        "front_axle_fz_n": 1753.315,
+        "rear_axle_fz_n": 993.485,
+        "dfz_lat_front_n": 0.0,
+        "dfz_lat_rear_n": 0.0,
+        "lltd_total_front_frac": null,
+        "roll_angle_deg": 0.0
+      },
+      "pure_brake_2p0g_vx0": {
+        "ax_g": -2.0,
+        "ay_g": 0.0,
+        "vx_ms": 0.0,
+        "cl_a_effective_m2": 4.68,
+        "fz_aero_front_n": 0.0,
+        "fz_aero_rear_n": 0.0,
+        "fz_aero_total_n": 0.0,
+        "fz_corners_n": {
+          "FL": 1135.285,
+          "FR": 1135.285,
+          "RL": 238.115,
+          "RR": 238.115
+        },
+        "fz_sum_n": 2746.8,
+        "expected_sum_n": 2746.8,
+        "closure_residual_n": 0.0,
+        "front_axle_fz_n": 2270.569,
+        "rear_axle_fz_n": 476.231,
+        "dfz_lat_front_n": 0.0,
+        "dfz_lat_rear_n": 0.0,
+        "lltd_total_front_frac": null,
+        "roll_angle_deg": 0.0
+      },
+      "combined_brake_1p0g_lat_1p0g_vx0": {
+        "ax_g": -1.0,
+        "ay_g": 1.0,
+        "vx_ms": 0.0,
+        "cl_a_effective_m2": 4.68,
+        "fz_aero_front_n": 0.0,
+        "fz_aero_rear_n": 0.0,
+        "fz_aero_total_n": 0.0,
+        "fz_corners_n": {
+          "FL": 588.251,
+          "FR": 1165.063,
+          "RL": 130.743,
+          "RR": 862.743
+        },
+        "fz_sum_n": 2746.8,
+        "expected_sum_n": 2746.8,
+        "closure_residual_n": 0.0,
+        "front_axle_fz_n": 1753.315,
+        "rear_axle_fz_n": 993.485,
+        "dfz_lat_front_n": 288.406,
+        "dfz_lat_rear_n": 366.0,
+        "lltd_total_front_frac": 0.44071,
+        "roll_angle_deg": 0.7707
+      },
+      "pure_lateral_2p0g_vx25_cla4p68": {
+        "ax_g": 0.0,
+        "ay_g": 2.0,
+        "vx_ms": 25.0,
+        "cl_a_effective_m2": 4.68,
+        "fz_aero_front_n": 859.95,
+        "fz_aero_rear_n": 931.613,
+        "fz_aero_total_n": 1791.563,
+        "fz_corners_n": {
+          "FL": 471.193,
+          "FR": 1624.817,
+          "RL": 489.177,
+          "RR": 1953.176
+        },
+        "fz_sum_n": 4538.363,
+        "expected_sum_n": 4538.363,
+        "closure_residual_n": 0.0,
+        "front_axle_fz_n": 2096.01,
+        "rear_axle_fz_n": 2442.353,
+        "dfz_lat_front_n": 576.812,
+        "dfz_lat_rear_n": 732.0,
+        "lltd_total_front_frac": 0.44071,
+        "roll_angle_deg": 1.5413
+      },
+      "pure_brake_2p0g_vx25_cla4p68": {
+        "ax_g": -2.0,
+        "ay_g": 0.0,
+        "vx_ms": 25.0,
+        "cl_a_effective_m2": 4.68,
+        "fz_aero_front_n": 859.95,
+        "fz_aero_rear_n": 931.613,
+        "fz_aero_total_n": 1791.563,
+        "fz_corners_n": {
+          "FL": 1565.26,
+          "FR": 1565.26,
+          "RL": 703.922,
+          "RR": 703.922
+        },
+        "fz_sum_n": 4538.363,
+        "expected_sum_n": 4538.363,
+        "closure_residual_n": 0.0,
+        "front_axle_fz_n": 3130.519,
+        "rear_axle_fz_n": 1407.843,
+        "dfz_lat_front_n": 0.0,
+        "dfz_lat_rear_n": 0.0,
+        "lltd_total_front_frac": null,
+        "roll_angle_deg": 0.0
+      },
+      "pure_lateral_2p0g_vx25_cla6p0": {
+        "ax_g": 0.0,
+        "ay_g": 2.0,
+        "vx_ms": 25.0,
+        "cl_a_effective_m2": 6.0,
+        "fz_aero_front_n": 1102.5,
+        "fz_aero_rear_n": 1194.375,
+        "fz_aero_total_n": 2296.875,
+        "fz_corners_n": {
+          "FL": 592.468,
+          "FR": 1746.092,
+          "RL": 620.558,
+          "RR": 2084.557
+        },
+        "fz_sum_n": 5043.675,
+        "expected_sum_n": 5043.675,
+        "closure_residual_n": 0.0,
+        "front_axle_fz_n": 2338.56,
+        "rear_axle_fz_n": 2705.115,
+        "dfz_lat_front_n": 576.812,
+        "dfz_lat_rear_n": 732.0,
+        "lltd_total_front_frac": 0.44071,
+        "roll_angle_deg": 1.5413
+      }
+    }
+  },
+  "remediation_applied": {
+    "status": "remediated_active_python_and_c99_ssot",
+    "files_updated": [
+      {
+        "file": "api/services/udp_bridge.py",
+        "change": "Updated TeR27 live telemetry bridge mass from 290.0 kg to 280.0 kg and ClA from 6.0*0.78 to 4.68 m^2."
+      },
+      {
+        "file": "vd_correlation_lab/control/torque_vectoring/alqp_power_abs_pitch.py",
+        "change": "Updated AeroPitchParams.mass_kg to 280.0 kg, cl_a_m2 to 4.68 m^2, and self-test divisor to 280.0 kg."
+      },
+      {
+        "file": "vd_correlation_lab/control/stochastic_tube/tube_mpc_controller.py",
+        "change": "Updated TubeMPCConfig.mass_kg from 290.0 kg to 280.0 kg."
+      },
+      {
+        "file": "vd_correlation_lab/control/stochastic_tube/covariance_propagator.py",
+        "change": "Updated ProcessNoiseConfig.mass_kg to 280.0 kg, izz_kgm2 to 79.58 kg*m^2, and asymmetric yaw divisor to self.izz_kgm2."
+      },
+      {
+        "file": "vd_correlation_lab/control/sensors_ekf/online_mu_and_relaxation.py",
+        "change": "Updated OnlineGripEstimator.__init__ default mass_kg from 290.0 kg to 280.0 kg."
+      },
+      {
+        "file": "vd_correlation_lab/control/sensors_ekf/sensor_realism_profile.py",
+        "change": "Updated _DEFAULT_CONFIG mass_kg to 280.0 kg and cl_a_m2 to 4.68 m^2."
+      },
+      {
+        "file": "vd_correlation_lab/optimization/differentiable_adjoint/warmstart_record_optimizer.py",
+        "change": "Updated QSS power-limited ax_lim mass from 290.0 kg to 280.0 kg."
+      },
+      {
+        "file": "vd_correlation_lab/control/championship_stack/c99_stm32/ter27_championship_ctrl.c",
+        "change": "Updated p->j_wheel_kgm2 from 0.35f to 0.5075f (0.32 + 0.0012 * 12.5^2) and recompiled libter27_championship_ctrl.so."
+      },
+      {
+        "file": "tests/test_tire_signs_and_transforms.py",
+        "change": "Fixed REPO_ROOT path traversal ('../../..' -> '..') so all 6 Calspan TTC sign/transform tests resolve data/ttc_tire/."
+      }
+    ],
+    "documented_intentional_conventions": [
+      "vehicle.json inertia.izz=79.58 kg*m^2 represents sprung yaw inertia in 14-DOF/44-DOF (with Steiner+wheels -> 133.620916 kg*m^2), while 200 Hz embedded C99 allocator/estimator uses 79.58 kg*m^2 directly per tv_4wd_config.json.",
+      "Godot GDScript fallbacks (VehicleConfig.gd, EcuTorqueVectoring*.gd, BrakeModel.gd, SensorRealismFilter.gd, TelemetryRecorder.gd) are overridden at runtime by JSON vehicle configs in src/mirena_sim/Scenes/Vehicle/Config/vehicles/ter27_4wd/."
+    ]
+  }
+}

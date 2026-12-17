@@ -1,0 +1,110 @@
+{
+  "chart_id": "ter27_fim_correlation_matrix_heatmap",
+  "vehicle_id": "ter27",
+  "domain": "12_telemetry_correlation",
+  "plot_type": "annotated_matrix",
+  "title": "TeR27 (4WD): Pre-Track FIM Parameter Correlation Matrix",
+  "subtitle": "PENDING TRACK TELEMETRY: Off-diagonal collinearity structure guiding T1-T5 orthogonal excitation",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "pending_track_telemetry",
+  "source_model": "Pre-Track Fisher Information Matrix",
+  "model_correlation_ref": "DEEP_VALIDATION_VMODEL_AUDIT_TER27.json (correlation_matrix)",
+  "config_ref": "vd_correlation_lab/dossiers/ter27/12_telemetry_correlation/telemetry_status.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Parameter",
+    "x_unit": "-",
+    "y_label": "Parameter",
+    "y_unit": "-",
+    "z_label": "Pearson Correlation rho",
+    "z_unit": "-",
+    "x_categories": [
+      "Izz",
+      "mu_track",
+      "ClA",
+      "LLTD",
+      "C_alpha",
+      "re_scale"
+    ],
+    "y_categories": [
+      "Izz",
+      "mu_track",
+      "ClA",
+      "LLTD",
+      "C_alpha",
+      "re_scale"
+    ]
+  },
+  "kpis": {
+    "n_params": 6,
+    "cond_number": 2999025.2,
+    "telemetry_status": "pending_track_telemetry"
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "FIM Correlation Matrix",
+      "z": [
+        [
+          1.0,
+          -0.03,
+          0.22,
+          0.05,
+          0.39,
+          0.07
+        ],
+        [
+          -0.03,
+          1.0,
+          -0.82,
+          0.5,
+          -0.5,
+          0.24
+        ],
+        [
+          0.22,
+          -0.82,
+          1.0,
+          -0.14,
+          0.49,
+          -0.36
+        ],
+        [
+          0.05,
+          0.5,
+          -0.14,
+          1.0,
+          -0.17,
+          -0.04
+        ],
+        [
+          0.39,
+          -0.5,
+          0.49,
+          -0.17,
+          1.0,
+          0.19
+        ],
+        [
+          0.07,
+          0.24,
+          -0.36,
+          -0.04,
+          0.19,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "notes": "High off-diagonal correlation between mass/aero/tire grip requires separate coast-down (T1) and steady-state Skidpad (T3) maneuvers.",
+  "cmap": "RdBu_r",
+  "extra": {
+    "cell_fmt": ".2f",
+    "vmin": -1.0,
+    "vmax": 1.0
+  },
+  "subtopic": "lineage_and_fim"
+}

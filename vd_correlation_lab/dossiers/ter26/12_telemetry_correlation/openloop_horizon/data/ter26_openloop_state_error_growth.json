@@ -1,0 +1,174 @@
+{
+  "chart_id": "ter26_openloop_state_error_growth",
+  "vehicle_id": "ter26",
+  "domain": "12_telemetry_correlation",
+  "plot_type": "multi_line",
+  "title": "TeR26 (RWD): Open-Loop Normalized State Error Growth (0.10 s -> 0.50 s)",
+  "subtitle": "44-DOF CasADi vs 14-DOF Native vs 7-DOF Planar error scaling across M=48 blind windows",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "measured_telemetry",
+  "source_model": "openloop_horizon_05s",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "vd_correlation_lab/results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "axes": {
+    "x_label": "Open-Loop Horizon t",
+    "x_unit": "s",
+    "y_label": "Position Drift [m] | vx RMSE [m/s]",
+    "y_unit": "m | m/s"
+  },
+  "kpis": {
+    "44dof_05s_pos": 0.11163,
+    "44dof_05s_vx": 0.35448
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "0.20 m MPC Drift Gate",
+      "axis": "y",
+      "value": 0.2,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "notes": "44-DOF CasADi maintains sub-0.12 m position drift and 0.35 m/s speed RMSE at 0.50 s without state feedback.",
+  "series": [
+    {
+      "name": "44-DOF Pos Drift [m]",
+      "kind": "line",
+      "x": [
+        0.0,
+        0.1,
+        0.25,
+        0.5
+      ],
+      "y": [
+        0.0,
+        0.00919,
+        0.03832,
+        0.11163
+      ],
+      "color": "#111111",
+      "marker": "D",
+      "linewidth": 2.4
+    },
+    {
+      "name": "14-DOF Pos Drift [m]",
+      "kind": "line",
+      "x": [
+        0.0,
+        0.1,
+        0.25,
+        0.5
+      ],
+      "y": [
+        0.0,
+        0.01135,
+        0.04647,
+        0.15252
+      ],
+      "color": "#7A7A7A",
+      "marker": "s",
+      "linestyle": "--"
+    },
+    {
+      "name": "44-DOF vx RMSE [m/s]",
+      "kind": "line",
+      "x": [
+        0.0,
+        0.1,
+        0.25,
+        0.5
+      ],
+      "y": [
+        0.0,
+        0.06522,
+        0.16455,
+        0.35448
+      ],
+      "color": "#B8860B",
+      "marker": "o",
+      "linewidth": 2.2
+    },
+    {
+      "name": "7-DOF vx RMSE [m/s]",
+      "kind": "line",
+      "x": [
+        0.0,
+        0.1,
+        0.25,
+        0.5
+      ],
+      "y": [
+        0.0,
+        0.06068,
+        0.14778,
+        0.38023
+      ],
+      "color": "#1E6B52",
+      "marker": "^",
+      "linestyle": ":"
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "design_points": [
+    {
+      "x": 0.25,
+      "y": 0.03832,
+      "label": "44-DOF 0.25s Pos Err = 0.038 m",
+      "marker": "o",
+      "color": "#1E6B52",
+      "xytext": [
+        -10,
+        12
+      ],
+      "ha": "right",
+      "va": "bottom"
+    },
+    {
+      "x": 0.5,
+      "y": 0.11163,
+      "label": "44-DOF 0.50s Pos Err = 0.112 m",
+      "marker": "*",
+      "color": "#111111",
+      "xytext": [
+        -12,
+        -14
+      ],
+      "ha": "right",
+      "va": "top"
+    },
+    {
+      "x": 0.5,
+      "y": 0.35448,
+      "label": "44-DOF 0.50s vx RMSE = 0.354 m/s",
+      "marker": "D",
+      "color": "#B8860B",
+      "xytext": [
+        -12,
+        10
+      ],
+      "ha": "right",
+      "va": "bottom"
+    }
+  ],
+  "target_bands": [
+    {
+      "axis": "x",
+      "low": 0.0,
+      "high": 0.25,
+      "banner": "MPC Control Horizon (0.00-0.25 s)",
+      "color": "#1E6B52",
+      "alpha": 0.09
+    },
+    {
+      "axis": "x",
+      "low": 0.25,
+      "high": 0.5,
+      "banner": "Extended Prediction (0.25-0.50 s)",
+      "color": "#B8860B",
+      "alpha": 0.09
+    }
+  ]
+}

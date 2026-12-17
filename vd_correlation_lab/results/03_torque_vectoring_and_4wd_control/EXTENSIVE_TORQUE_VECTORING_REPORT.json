@@ -1,0 +1,107 @@
+{
+  "schema_version": "extensive_torque_vectoring_report_v2",
+  "vehicle_model": "44-State DifferentiableVehicle14Dof (TeR27 280.0 kg, G=12.5, ClA=4.68, CdA=1.50, 56.9% AD / 41.2% AS)",
+  "max_speed_cap_kmh": 105.0,
+  "skidpad_r9p125m": {
+    "equal_torque_4wd": {
+      "lap_s": 5.4805,
+      "mean_ay_g": 1.2226,
+      "yaw_rmse_rads": 0.145,
+      "max_beta_deg": 1.337
+    },
+    "active_tv_ter_ecu": {
+      "lap_s": 5.385,
+      "mean_ay_g": 1.2663,
+      "yaw_rmse_rads": 0.1828,
+      "max_beta_deg": 1.9
+    },
+    "lap_delta_s": -0.0955
+  },
+  "slalom_18m": {
+    "equal_torque_4wd": {
+      "yaw_rmse_rads": 0.2187,
+      "max_beta_deg": 4.063,
+      "min_clear_m": 0.4407
+    },
+    "active_tv_ter_ecu": {
+      "yaw_rmse_rads": 0.1614,
+      "max_beta_deg": 2.974,
+      "min_clear_m": 0.4565
+    }
+  },
+  "trail_braking_hairpin": {
+    "equal_torque_4wd": {
+      "min_p_dc_kw": -21.12,
+      "min_rh_f_mm": 9.935,
+      "max_beta_deg": 1.02
+    },
+    "active_tv_ter_ecu": {
+      "min_p_dc_kw": -22.378,
+      "min_rh_f_mm": 10.232,
+      "max_beta_deg": 0.244
+    },
+    "regen_within_minus25kw": true,
+    "no_diffuser_stall_ge_10mm": true
+  },
+  "split_mu_hairpin_exit_tc_and_rls": {
+    "equal_torque_4wd": {
+      "peak_kappa": 1.0,
+      "v_exit_ms": 0.544,
+      "max_beta_deg": 87.516
+    },
+    "active_tv_ter_ecu": {
+      "peak_kappa": 0.1038,
+      "v_exit_ms": 11.23,
+      "max_beta_deg": 3.387,
+      "mu_hat_final": 0.5148
+    }
+  },
+  "autocross_iso8608_class_b": {
+    "equal_torque_4wd_sector": {
+      "sector_dist_m": 56.25,
+      "max_speed_kmh": 95.06,
+      "max_500ms_hv_kw": 77.283,
+      "max_beta_deg": 88.792
+    },
+    "active_tv_ter_ecu_sector": {
+      "sector_dist_m": 77.96,
+      "max_speed_kmh": 100.8,
+      "max_500ms_hv_kw": 79.92,
+      "max_beta_deg": 6.955
+    },
+    "fsg2023_lap_equal_torque_s": 60.665,
+    "fsg2023_lap_active_tv_s": 59.239,
+    "fsg2023_lap_delta_s": -1.426,
+    "hv_500ms_within_80kw": true
+  },
+  "can_125ms_delay_robustness": {
+    "uncompensated_125ms": {
+      "yaw_rmse_rads": 0.2196,
+      "max_beta_deg": 4.089,
+      "min_clear_m": 0.4399
+    },
+    "compensated_ter_ecu": {
+      "yaw_rmse_rads": 0.1614,
+      "max_beta_deg": 2.974,
+      "min_clear_m": 0.4565
+    }
+  },
+  "c99_ecu_10k_latency_profile": {
+    "n_ticks": 10000,
+    "host_p50_us": 3.566,
+    "host_p95_us": 3.78,
+    "host_p99_us": 5.102,
+    "host_worst_case_ms": 0.10011,
+    "stm32f405_wcet_ms": 0.2194,
+    "stm32f405_cpu_pct_200hz": 4.39,
+    "static_sram_kb": 1.527
+  },
+  "figures": [
+    "vd_correlation_lab/results/03_torque_vectoring_and_4wd_control/figures/fig01_equal_torque_vs_active_tv_yaw_tracking_and_beta.png",
+    "vd_correlation_lab/results/03_torque_vectoring_and_4wd_control/figures/fig02_four_wheel_torque_allocation_and_friction_circle_utilization.png",
+    "vd_correlation_lab/results/03_torque_vectoring_and_4wd_control/figures/fig03_split_mu_traction_control_and_rls_grip_convergence.png",
+    "vd_correlation_lab/results/03_torque_vectoring_and_4wd_control/figures/fig04_hv_power_80kw_regen_25kw_and_can_125ms_delay_robustness.png",
+    "vd_correlation_lab/results/03_torque_vectoring_and_4wd_control/figures/fig05_autocross_lap_delta_time_and_ecu_c99_latency_profile.png"
+  ],
+  "wall_time_s": 29.48
+}

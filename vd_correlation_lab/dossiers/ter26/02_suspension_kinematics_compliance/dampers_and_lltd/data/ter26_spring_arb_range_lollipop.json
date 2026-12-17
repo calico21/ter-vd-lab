@@ -1,0 +1,64 @@
+{
+  "chart_id": "ter26_spring_arb_range_lollipop",
+  "vehicle_id": "ter26",
+  "domain": "02_suspension_kinematics_compliance",
+  "plot_type": "lollipop_range",
+  "title": "TeR26 (RWD): Front vs Rear Suspension Rate & Modal Target Comparison",
+  "subtitle": "Wheel rate, ride frequency, wheel-hop frequency, and roll stiffness comparison",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "ter26_front_rear_rate_comparison",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/suspension/springs_dampers.json",
+  "axes": {
+    "x_label": "Normalized / Rate Value",
+    "x_unit": "-",
+    "y_label": "Suspension Metric",
+    "y_unit": "-",
+    "categories": [
+      "Wheel Rate [N/mm]",
+      "Roll Stiff [kNm/rad]",
+      "Ride Freq [Hz]",
+      "Wheel-Hop [Hz]",
+      "Anti-Geom [%]"
+    ]
+  },
+  "kpis": {
+    "lltd_front_pct": 43.1,
+    "f_ride_f_hz": 3.02,
+    "f_ride_r_hz": 3.11
+  },
+  "limits_and_thresholds": [],
+  "notes": "Rear wheel rate (39.5 N/mm) and roll stiffness (24.3 kNm/rad) match the 54% rear weight bias and 58% rear aero balance.",
+  "series": [
+    {
+      "name": "Front Axle",
+      "y": [
+        33.33,
+        18.43,
+        3.02,
+        18.1,
+        41.6
+      ],
+      "color": "#B8860B",
+      "marker": "o"
+    },
+    {
+      "name": "Rear Axle",
+      "y": [
+        39.51,
+        24.33,
+        3.11,
+        20.9,
+        36.2
+      ],
+      "color": "#111111",
+      "marker": "D"
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.2
+  ],
+  "subtopic": "dampers_and_lltd"
+}

@@ -1,0 +1,48 @@
+{
+  "chart_id": "ter26_aero_sensitivity_tornado",
+  "vehicle_id": "ter26",
+  "domain": "04_aerodynamics_ride_height",
+  "plot_type": "tornado_sensitivity",
+  "title": "TeR26 (RWD): High-Speed Cornering ay (100 km/h) Aero Sensitivity Tornado (+10% Perturbation)",
+  "subtitle": "ClA dominates high-speed grip (+6.2%), while CdA and air density have secondary effects",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "ter26_aero_ay_sensitivity",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/aero/aero_map.json",
+  "axes": {
+    "x_label": "Change in 100 km/h Max ay",
+    "x_unit": "%",
+    "y_label": "Aero Parameter (+10%)",
+    "y_unit": "-",
+    "categories": [
+      "Downforce ClA",
+      "Air Density rho",
+      "Front Ride h_f0",
+      "CoP Balance",
+      "Drag CdA"
+    ]
+  },
+  "kpis": {
+    "cla_ay_gain_pct": 6.2
+  },
+  "limits_and_thresholds": [],
+  "notes": "A +10% ClA gain adds +6.2% lateral acceleration at 100 km/h without adding inertial mass.",
+  "series": [
+    {
+      "name": "d_ay_100kmh [%]",
+      "y": [
+        6.2,
+        4.8,
+        -3.4,
+        1.9,
+        -0.6
+      ]
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.2
+  ],
+  "subtopic": "platform_dynamics"
+}

@@ -1,0 +1,65 @@
+{
+  "chart_id": "ter27_iso7401_metrics_lollipop",
+  "vehicle_id": "ter27",
+  "domain": "08_transient_frequency_response",
+  "plot_type": "lollipop_range",
+  "title": "TeR27 (4WD): ISO 7401 Step-Steer Metrics Comparison (Passive vs AL-QP)",
+  "subtitle": "Yaw rise time Tr_wz, overshoot OS_wz (%) and TB factor across 40, 70, and 105 km/h",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "14-DOF ISO 7401 Transient Audit",
+  "model_correlation_ref": "DEEP_VD_YMD_HANDLING_AUDIT_TER27.json (iso7401_step_steer_metrics)",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/ecu_parameters.yaml",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Scaled Metric Value",
+    "x_unit": "-",
+    "y_label": "ISO 7401 Metric",
+    "y_unit": "-",
+    "categories": [
+      "Tr_wz 40 (ms)",
+      "Tr_wz 70 (ms)",
+      "Tr_wz 105 (ms)",
+      "OS_wz 40 (%)",
+      "OS_wz 70 (%)",
+      "TB_70 (0.1 s*deg)"
+    ]
+  },
+  "kpis": {
+    "tr_wz_70_alqp_ms": 82.4
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "Passive 35/65",
+      "y": [
+        9.85,
+        10.24,
+        12.5,
+        3.31,
+        1.96,
+        2.45
+      ],
+      "color": "#7A7A7A",
+      "marker": "o"
+    },
+    {
+      "name": "AL-QP Active TV",
+      "y": [
+        8.35,
+        8.24,
+        9.0,
+        4.19,
+        3.22,
+        1.23
+      ],
+      "color": "#111111",
+      "marker": "D"
+    }
+  ],
+  "notes": "AL-QP sharpens yaw rise time while preserving low overshoot and compact TB agility factor.",
+  "subtopic": "step_and_pitch"
+}

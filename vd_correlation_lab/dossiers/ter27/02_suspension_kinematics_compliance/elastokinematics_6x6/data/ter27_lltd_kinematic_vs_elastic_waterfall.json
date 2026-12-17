@@ -1,0 +1,71 @@
+{
+  "chart_id": "ter27_lltd_kinematic_vs_elastic_waterfall",
+  "vehicle_id": "ter27",
+  "domain": "02_suspension_kinematics_compliance",
+  "plot_type": "waterfall_cascade",
+  "title": "TeR27: Front Lateral Load Transfer Distribution (LLTD) Decomposition",
+  "subtitle": "Springs only (42.17%) -> +4130 ARBs (+0.67%) -> +Tire series (+1.90% -> 44.74% elastic) -> +RC share (-1.72%) = 43.02%",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "lltd_4130_arb_tire_rc_closure",
+  "model_correlation_ref": "results/02_suspension_elastokinematics_v2/KINEMATICS_ELASTOKINEMATICS_SWEEP_TER27.json",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/suspension/kinematics.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/suspension/springs_dampers.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/suspension/elastokinematics.json"
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Roll Stiffness & Kinematic Contribution",
+    "x_unit": "-",
+    "y_label": "Front LLTD Share",
+    "y_unit": "%",
+    "categories": [
+      "Main Springs\nOnly (35/48)",
+      "+4130 ARBs\n(4500/5500)",
+      "+Series Tire\n(115 N/mm)",
+      "+Kinematic RC\n(19.6 vs 40.0mm)",
+      "Net Total\nVehicle LLTD"
+    ]
+  },
+  "kpis": {
+    "lltd_springs_only_pct": 42.169,
+    "lltd_elastic_wheel_pct": 42.835,
+    "lltd_elastic_with_tire_pct": 44.739,
+    "lltd_total_with_rc_pct": 43.022,
+    "static_front_weight_pct": 45.0
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Static Weight Share (45.0% Front)",
+      "axis": "y",
+      "value": 45.0,
+      "color": "#8C6200",
+      "linestyle": "--"
+    }
+  ],
+  "series": [
+    {
+      "name": "Front LLTD Bridge [%]",
+      "kind": "bar",
+      "y": [
+        42.169,
+        0.666,
+        1.904,
+        -1.717,
+        43.022
+      ],
+      "step_types": [
+        "total",
+        "pos",
+        "pos",
+        "neg",
+        "total"
+      ]
+    }
+  ],
+  "notes": "Elastic LLTD with series tire compliance reaches 44.74% (neutral vs 45% weight); rear RC=40.0 mm reduces total geometric LLTD to 43.02%."
+}

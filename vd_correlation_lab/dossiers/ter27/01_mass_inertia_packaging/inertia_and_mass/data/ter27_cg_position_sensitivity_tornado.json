@@ -1,0 +1,52 @@
+{
+  "chart_id": "ter27_cg_position_sensitivity_tornado",
+  "vehicle_id": "ter27",
+  "domain": "01_mass_inertia_packaging",
+  "plot_type": "tornado_sensitivity",
+  "title": "TeR27: CG Position & Geometry Sensitivity on Inside-Front Wheel Lift Threshold (80 km/h)",
+  "subtitle": "Baseline FL Lift Threshold = 3.306 g at 80 km/h (h_CG=290 mm, tf=1230 mm)",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "vehicle_closure_cg_sensitivity",
+  "model_correlation_ref": "results/06_master_vehicle_closure/PARAMETRIC_AUDIT_AND_CLOSURE_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/chassis/vehicle.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Change in FL Wheel-Lift Threshold delta_ay_lift",
+    "x_unit": "g",
+    "y_label": "Packaging / Mass Perturbation",
+    "y_unit": "-",
+    "categories": [
+      "CG Height h_CG (-20 mm)",
+      "Front LLTD (-3.0%)",
+      "Front Track Width (+20 mm)",
+      "Front Weight Dist (+3.0%)",
+      "Aero ClA (+10%)",
+      "Total Mass (-10 kg)"
+    ]
+  },
+  "kpis": {
+    "baseline_fl_lift_80kmh_g": 3.306,
+    "top_driver": "CG Height (-20 mm)",
+    "top_gain_g": 0.2449
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "Delta ay_lift [g]",
+      "kind": "hbar",
+      "y": [
+        0.2449,
+        0.2376,
+        0.0537,
+        0.1422,
+        0.1173,
+        0.0434
+      ]
+    }
+  ],
+  "notes": "Lowering h_CG by 20 mm and trimming front LLTD by -3% provide the largest wheel-lift margin gains for 4WD in-hub traction."
+}

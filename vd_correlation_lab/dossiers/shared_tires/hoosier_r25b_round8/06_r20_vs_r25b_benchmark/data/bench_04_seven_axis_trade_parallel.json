@@ -1,0 +1,104 @@
+{
+  "chart_id": "bench_04_seven_axis_trade_parallel",
+  "vehicle_id": "shared_tires",
+  "domain": "hoosier_r25b_round8",
+  "subtopic": "06_r20_vs_r25b_benchmark",
+  "plot_type": "parallel_coordinates",
+  "title": "Hoosier R20 vs R25B: 7-Axis Tire Capability Trade Study",
+  "subtitle": "Normalized capability profile across Peak mu_y, mu_x, C_alpha, sigma_alpha, T_opt, Warmup Grip, and TTC RMSE",
+  "badge": "7-Axis Compound Trade",
+  "evidence_level": "calibrated_model",
+  "source_model": "UniversalHybridTire (R20 Round 9 vs R25B Round 8)",
+  "model_correlation_ref": "vd_correlation_lab/results/01_tire_universal_v2/EXTENSIVE_TIRE_MODEL_REPORT.json",
+  "config_ref": [
+    "vd_correlation_lab/models/tire_mf62_pinn/universal/configs/hoosier_16x75_10_r20.json",
+    "vd_correlation_lab/models/tire_mf62_pinn/universal/configs/hoosier_16x75_10_r25b.json"
+  ],
+  "figsize": [
+    15.2,
+    7.6
+  ],
+  "kpis": {
+    "R20 Peak mu_y": "2.495",
+    "R25B Peak mu_y": "2.579",
+    "R20 T_opt": "55.0 C",
+    "R25B T_opt": "68.0 C"
+  },
+  "limits_and_thresholds": [],
+  "notes": "Parallel coordinates trade study comparing R20 (Round 9, highlight) vs R25B (Round 8).",
+  "axes": {
+    "x_label": "Engineering Capability Axis",
+    "x_unit": "-",
+    "y_label": "Normalized Capability (0-1)",
+    "y_unit": "-",
+    "categories": [
+      "Peak mu_y\n@800N [-]",
+      "Peak mu_x\n@800N [-]",
+      "C_alpha\n@800N [N/deg]",
+      "sigma_alpha\n@800N [m]",
+      "T_opt\n[C]",
+      "90s Warmup\nGrip [%]",
+      "TTC Val Fy\nRMSE [N]"
+    ],
+    "bounds": [
+      [
+        2.0,
+        2.7
+      ],
+      [
+        1.7,
+        2.4
+      ],
+      [
+        350.0,
+        580.0
+      ],
+      [
+        0.24,
+        0.34
+      ],
+      [
+        45.0,
+        75.0
+      ],
+      [
+        70.0,
+        100.0
+      ],
+      [
+        50.0,
+        120.0
+      ]
+    ]
+  },
+  "series": [
+    {
+      "name": "Hoosier R20 (Round 9, Highlight)",
+      "y": [
+        2.4948,
+        2.0796,
+        488.66,
+        0.2799,
+        55.0,
+        94.29,
+        70.89
+      ],
+      "color": "#111111",
+      "highlight": true
+    },
+    {
+      "name": "Hoosier R25B (Round 8)",
+      "y": [
+        2.5789,
+        2.2189,
+        568.41,
+        0.2799,
+        68.0,
+        82.87,
+        100.67
+      ],
+      "color": "#B8860B",
+      "linewidth": 2.4
+    }
+  ]
+}

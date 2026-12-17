@@ -1,0 +1,71 @@
+{
+  "chart_id": "ter27_fsg_points_waterfall_cascade",
+  "vehicle_id": "ter27",
+  "domain": "11_lap_simulation_fsg",
+  "plot_type": "waterfall_cascade",
+  "title": "TeR27 (4WD): FSG Dynamic Points Attribution Waterfall (440.33 -> 549.32 pts)",
+  "subtitle": "NOVEL #5: Exact FSG points cascade from RWD 260 kg baseline to 4WD In-Hub Championship Stack",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "14-DOF Coupled Physics + FSG Scoring Model",
+  "model_correlation_ref": "DEEP_VD_YMD_HANDLING_AUDIT_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/chassis.yaml",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "FSG Attribution Step",
+    "x_unit": "-",
+    "y_label": "FSG Dynamic Points",
+    "y_unit": "pts",
+    "categories": [
+      "RWD 260kg",
+      "+Skidpad",
+      "+Accel",
+      "+AutoX",
+      "+Endur.",
+      "+Effic.",
+      "4WD 280kg"
+    ]
+  },
+  "kpis": {
+    "rwd_baseline_pts": 440.33,
+    "ter27_4wd_pts": 549.32,
+    "net_gain_pts": 108.99
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "500 pts Benchmark",
+      "axis": "y",
+      "value": 500.0,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "series": [
+    {
+      "name": "FSG Points Cascade",
+      "y": [
+        440.33,
+        7.51,
+        37.8,
+        19.57,
+        34.61,
+        9.5,
+        549.32
+      ],
+      "step_types": [
+        "total",
+        "pos",
+        "pos",
+        "pos",
+        "pos",
+        "pos",
+        "total"
+      ]
+    }
+  ],
+  "notes": "NOVEL #5: Exact FSG dynamic score cascade showing +37.80 pts from Accel, +34.61 pts from Endurance, and +19.57 pts from Autocross.",
+  "subtopic": "architecture_tradeoff"
+}

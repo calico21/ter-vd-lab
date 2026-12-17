@@ -1,0 +1,10 @@
+{
+  "max_steer_angle_rad": 0.38,
+  "steering_ratio": 4.2,
+  "ackermann_factor": -0.11,
+  "fs_steer_wheel_max_deg": 115.0,
+  "ffb_damping_nms_rad": 0.35,
+  "ffb_max_wheel_torque_nm": 8.0,
+  "ffb_soft_lock_stiffness_nm_rad": 28.0,
+  "steering_compliance_stiffness_nm_rad": 9500.0
+}

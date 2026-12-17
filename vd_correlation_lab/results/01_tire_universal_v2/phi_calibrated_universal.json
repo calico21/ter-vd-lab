@@ -1,0 +1,458 @@
+{
+  "method": "Joint 22-param 14-DOF CasADi reverse-mode adjoint L-BFGS-B (use_universal_tire=True, include_thermal_states=True)",
+  "data_source": "data/telemetry_ter26_corrected/ter26_corrected_all.parquet",
+  "calib_run_ids": [
+    "20261003T172622.377Z",
+    "20261004T093600.310Z"
+  ],
+  "held_out_val_run_id": "20261004T095356.855Z",
+  "n_calib_windows": 12,
+  "window_len_samples_100hz": 180,
+  "observability": {
+    "ir_frames_found": 0,
+    "mz_sensor_present": false,
+    "front_wheel_speed_present": false,
+    "freeze_lambda_therm": true,
+    "freeze_lambda_mz": true,
+    "freeze_lambda_kx": true,
+    "t_init_c": 20.0
+  },
+  "frozen_parameters": {
+    "lambda_kx": 1.0,
+    "lambda_mz": 1.0,
+    "lambda_therm": 1.0
+  },
+  "ad_vs_fd_rel_err_check": 4.912363870634741e-09,
+  "converged": false,
+  "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+  "n_iterations": 25,
+  "n_evaluations": 32,
+  "initial_data_loss": 0.811206,
+  "final_data_loss": 0.572785,
+  "loss_reduction_pct": 29.391,
+  "wall_time_s": 290.5,
+  "phi_calibrated_universal": [
+    2.2,
+    1.4581371430966064,
+    45.0,
+    42695.37115624409,
+    55079.07154125089,
+    7792.094957580284,
+    17388.471802490305,
+    11930.813526121465,
+    0.039999999999999994,
+    0.04000000000000001,
+    0.9265637463879898,
+    3159.5539965525377,
+    0.7074598368329594,
+    107.15935507646691,
+    0.029189660726404002,
+    0.021715328772575117,
+    -0.005738674137549503,
+    0.22113106756079082,
+    0.06552525447515581
+  ],
+  "identified_lambda_track_14dof": {
+    "lambda_mux": 0.5898567885082653,
+    "lambda_muy": 0.5481743326331985,
+    "lambda_kx": 1.0,
+    "lambda_ky": 0.5076598272429084,
+    "lambda_mz": 1.0,
+    "lambda_therm": 1.0
+  },
+  "parameters": {
+    "cl_a": {
+      "nominal": 3.188874,
+      "calibrated": 2.2,
+      "bounds": [
+        2.2,
+        5.5
+      ],
+      "at_bound": true
+    },
+    "cd_a": {
+      "nominal": 1.031749,
+      "calibrated": 1.458137,
+      "bounds": [
+        0.55,
+        2.0
+      ],
+      "at_bound": false
+    },
+    "i_zz": {
+      "nominal": 63.135911,
+      "calibrated": 45.0,
+      "bounds": [
+        45.0,
+        115.0
+      ],
+      "at_bound": true
+    },
+    "k_spring_f": {
+      "nominal": 44000.0,
+      "calibrated": 42695.371156,
+      "bounds": [
+        28600.0,
+        66000.0
+      ],
+      "at_bound": false
+    },
+    "k_spring_r": {
+      "nominal": 53000.0,
+      "calibrated": 55079.071541,
+      "bounds": [
+        34450.0,
+        79500.0
+      ],
+      "at_bound": false
+    },
+    "k_arb_f": {
+      "nominal": 8079.2801,
+      "calibrated": 7792.094958,
+      "bounds": [
+        3635.676045,
+        16158.5602
+      ],
+      "at_bound": false
+    },
+    "k_arb_r": {
+      "nominal": 16226.9132,
+      "calibrated": 17388.471802,
+      "bounds": [
+        7302.11094,
+        32453.8264
+      ],
+      "at_bound": false
+    },
+    "k_steer_comp": {
+      "nominal": 2500.0,
+      "calibrated": 11930.813526,
+      "bounds": [
+        1800.0,
+        25000.0
+      ],
+      "at_bound": false
+    },
+    "sigma_y": {
+      "nominal": 0.06,
+      "calibrated": 0.04,
+      "bounds": [
+        0.04,
+        0.55
+      ],
+      "at_bound": true
+    },
+    "sigma_x": {
+      "nominal": 0.12,
+      "calibrated": 0.04,
+      "bounds": [
+        0.04,
+        0.45
+      ],
+      "at_bound": true
+    },
+    "eta_drive": {
+      "nominal": 1.0,
+      "calibrated": 0.926564,
+      "bounds": [
+        0.75,
+        1.15
+      ],
+      "at_bound": false
+    },
+    "k_brake_gain": {
+      "nominal": 3300.0,
+      "calibrated": 3159.553997,
+      "bounds": [
+        1500.0,
+        4200.0
+      ],
+      "at_bound": false
+    },
+    "brake_bias_f": {
+      "nominal": 0.7,
+      "calibrated": 0.70746,
+      "bounds": [
+        0.52,
+        0.8
+      ],
+      "at_bound": false
+    },
+    "f_coast_drag": {
+      "nominal": 140.0,
+      "calibrated": 107.159355,
+      "bounds": [
+        0.0,
+        240.0
+      ],
+      "at_bound": false
+    },
+    "imu_yaw_rad": {
+      "nominal": 0.0,
+      "calibrated": 0.02919,
+      "bounds": [
+        -0.1,
+        0.1
+      ],
+      "at_bound": false
+    },
+    "imu_pitch_rad": {
+      "nominal": 0.0,
+      "calibrated": 0.021715,
+      "bounds": [
+        -0.05,
+        0.05
+      ],
+      "at_bound": false
+    },
+    "imu_roll_rad": {
+      "nominal": 0.0,
+      "calibrated": -0.005739,
+      "bounds": [
+        -0.05,
+        0.05
+      ],
+      "at_bound": false
+    },
+    "ax_bias": {
+      "nominal": 0.0,
+      "calibrated": 0.221131,
+      "bounds": [
+        -0.45,
+        0.45
+      ],
+      "at_bound": false
+    },
+    "ay_bias": {
+      "nominal": 0.0,
+      "calibrated": 0.065525,
+      "bounds": [
+        -0.45,
+        0.45
+      ],
+      "at_bound": false
+    },
+    "lambda_mux": {
+      "nominal": 0.532799,
+      "calibrated": 0.589857,
+      "bounds": [
+        0.35,
+        1.15
+      ],
+      "at_bound": false
+    },
+    "lambda_muy": {
+      "nominal": 0.850632,
+      "calibrated": 0.548174,
+      "bounds": [
+        0.35,
+        1.15
+      ],
+      "at_bound": false
+    },
+    "kya_scale": {
+      "nominal": 0.674759,
+      "calibrated": 0.50766,
+      "bounds": [
+        0.35,
+        1.15
+      ],
+      "at_bound": false
+    }
+  },
+  "any_tire_lambda_at_bound": false,
+  "convergence_history": [
+    {
+      "eval": 0,
+      "data_loss": 0.811206,
+      "total_loss": 0.811206,
+      "grad_norm": 0.128367
+    },
+    {
+      "eval": 1,
+      "data_loss": 0.794971,
+      "total_loss": 0.795014,
+      "grad_norm": 0.124116
+    },
+    {
+      "eval": 2,
+      "data_loss": 0.874625,
+      "total_loss": 0.919347,
+      "grad_norm": 0.559108
+    },
+    {
+      "eval": 3,
+      "data_loss": 0.64813,
+      "total_loss": 0.658244,
+      "grad_norm": 0.092062
+    },
+    {
+      "eval": 4,
+      "data_loss": 0.644283,
+      "total_loss": 0.675354,
+      "grad_norm": 0.215535
+    },
+    {
+      "eval": 5,
+      "data_loss": 0.61866,
+      "total_loss": 0.63655,
+      "grad_norm": 0.070095
+    },
+    {
+      "eval": 6,
+      "data_loss": 0.600693,
+      "total_loss": 0.623786,
+      "grad_norm": 0.33654
+    },
+    {
+      "eval": 7,
+      "data_loss": 0.601104,
+      "total_loss": 0.626568,
+      "grad_norm": 0.056415
+    },
+    {
+      "eval": 8,
+      "data_loss": 0.598863,
+      "total_loss": 0.622691,
+      "grad_norm": 0.033217
+    },
+    {
+      "eval": 9,
+      "data_loss": 0.597287,
+      "total_loss": 0.622046,
+      "grad_norm": 0.027933
+    },
+    {
+      "eval": 10,
+      "data_loss": 0.592531,
+      "total_loss": 0.618921,
+      "grad_norm": 0.022453
+    },
+    {
+      "eval": 11,
+      "data_loss": 0.583986,
+      "total_loss": 0.610476,
+      "grad_norm": 0.039111
+    },
+    {
+      "eval": 12,
+      "data_loss": 0.582643,
+      "total_loss": 0.609229,
+      "grad_norm": 0.020898
+    },
+    {
+      "eval": 13,
+      "data_loss": 0.587077,
+      "total_loss": 0.616333,
+      "grad_norm": 0.076627
+    },
+    {
+      "eval": 14,
+      "data_loss": 0.581379,
+      "total_loss": 0.608566,
+      "grad_norm": 0.020425
+    },
+    {
+      "eval": 15,
+      "data_loss": 0.580261,
+      "total_loss": 0.607912,
+      "grad_norm": 0.018612
+    },
+    {
+      "eval": 16,
+      "data_loss": 0.572807,
+      "total_loss": 0.604914,
+      "grad_norm": 0.022351
+    },
+    {
+      "eval": 17,
+      "data_loss": 0.5697,
+      "total_loss": 0.606331,
+      "grad_norm": 0.023529
+    },
+    {
+      "eval": 18,
+      "data_loss": 0.572012,
+      "total_loss": 0.60483,
+      "grad_norm": 0.021056
+    },
+    {
+      "eval": 19,
+      "data_loss": 0.573055,
+      "total_loss": 0.604006,
+      "grad_norm": 0.017101
+    },
+    {
+      "eval": 20,
+      "data_loss": 0.573365,
+      "total_loss": 0.60315,
+      "grad_norm": 0.013718
+    },
+    {
+      "eval": 21,
+      "data_loss": 0.573284,
+      "total_loss": 0.602997,
+      "grad_norm": 0.013468
+    },
+    {
+      "eval": 22,
+      "data_loss": 0.572845,
+      "total_loss": 0.602772,
+      "grad_norm": 0.013452
+    },
+    {
+      "eval": 23,
+      "data_loss": 0.572758,
+      "total_loss": 0.602613,
+      "grad_norm": 0.013464
+    },
+    {
+      "eval": 24,
+      "data_loss": 0.572952,
+      "total_loss": 0.602487,
+      "grad_norm": 0.013348
+    },
+    {
+      "eval": 25,
+      "data_loss": 0.572965,
+      "total_loss": 0.602448,
+      "grad_norm": 0.013734
+    },
+    {
+      "eval": 26,
+      "data_loss": 0.573093,
+      "total_loss": 0.60242,
+      "grad_norm": 0.013585
+    },
+    {
+      "eval": 27,
+      "data_loss": 0.573108,
+      "total_loss": 0.602363,
+      "grad_norm": 0.013294
+    },
+    {
+      "eval": 28,
+      "data_loss": 0.573039,
+      "total_loss": 0.602334,
+      "grad_norm": 0.012984
+    },
+    {
+      "eval": 29,
+      "data_loss": 0.572914,
+      "total_loss": 0.602325,
+      "grad_norm": 0.012924
+    },
+    {
+      "eval": 30,
+      "data_loss": 0.572878,
+      "total_loss": 0.602321,
+      "grad_norm": 0.012917
+    },
+    {
+      "eval": 31,
+      "data_loss": 0.572785,
+      "total_loss": 0.602313,
+      "grad_norm": 0.012897
+    }
+  ]
+}

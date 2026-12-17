@@ -1,0 +1,130 @@
+{
+  "schema_version": "ter27_brake_system_blending_audit_v1",
+  "vehicle_id": "ter27_4wd",
+  "canonical_specs": {
+    "mass_kg": 280.0,
+    "front_weight_dist": 0.45,
+    "wheelbase_m": 1.54,
+    "h_cg_m": 0.29,
+    "cl_a_fsg_effective_m2": 4.68,
+    "aero_balance_front": 0.48,
+    "cd_a_m2": 1.5,
+    "r_eff_m": 0.2032,
+    "brakes_json_brake_bias_front": 0.58,
+    "regen_limit_kw": -25.0
+  },
+  "ap_racing_hardware": {
+    "front_caliper": "4-piston opposed 25.4 mm pistons (area 20.27 cm^2; note AP catalog lists CP4227-2S0 as 4x25.4mm and CP4226-2S0 as 2x25.4mm)",
+    "rear_caliper": "2-piston opposed 25.4 mm pistons (area 10.13 cm^2)",
+    "master_cylinders": "AP Racing CP7855 spherical-bearing series (19.05 mm / 3/4 in CP7855-92PRTE and 15.88 mm / 5/8 in CP7855-90PRTE)",
+    "a_cal_front_cm2": 20.268,
+    "a_cal_rear_cm2": 10.134,
+    "rotor_od_mm": 210.0,
+    "rotor_eff_radius_m": 0.088,
+    "pad_compound": "AP Racing RQ3 (BrakeModel.gd thermal curve)"
+  },
+  "parabolic_bias_and_fse_safety": {
+    "mu_x_fsg_rubbered_peak": 1.4204,
+    "ideal_front_bias_at_1p45g": {
+      "30_kmh": 0.7292,
+      "70_kmh": 0.7486,
+      "105_kmh": 0.7655
+    },
+    "crossover_g_for_58pct_bias": {
+      "30_kmh": 0.6579,
+      "70_kmh": 0.5546,
+      "105_kmh": 0.4647
+    },
+    "crossover_g_for_75pct_bias": {
+      "30_kmh": 1.5607,
+      "70_kmh": 1.4573,
+      "105_kmh": 1.3675
+    },
+    "regen_25kw_max_braking_force_n": {
+      "30_kmh": 3000.0,
+      "70_kmh": 1285.7,
+      "105_kmh": 857.1
+    }
+  },
+  "pedal_pressure_balance_bar_and_bspd": {
+    "pedal_ratio": 4.5,
+    "rotor_eff_radius_m": 0.088,
+    "pad_mu_nominal": 0.45,
+    "bspd_pressure_threshold_bar": 25.0,
+    "twin_19mm_neutral_bias_pct": 66.67,
+    "twin_19mm_plus10pct_trim_bias_pct": 75.0,
+    "staggered_19_16mm_neutral_bias_pct": 58.14,
+    "bspd_pedal_force_regen_off_75_25_n": 263.9,
+    "bspd_pedal_force_regen_off_58_42_n": 317.6,
+    "pressure_at_600n_pedal_twin19_75_25_bar": {
+      "front": 56.84,
+      "rear": 37.89
+    },
+    "lockup_pedal_force_70kmh_1p45g_n": 556.7
+  },
+  "rotor_thermal_endurance": {
+    "thermal_model_params": {
+      "c_disc_j_k": 1350.0,
+      "h_base_w_k": 12.0,
+      "h_speed_w_k_per_ms": 1.8,
+      "t_ambient_c": 40.0,
+      "t_disc_max_c": 650.0,
+      "pad_fade_onset_c": 520.0,
+      "dot4_dry_boil_c": 230.0,
+      "ap_r4_srf_dry_boil_c": 320.0
+    },
+    "autocross_1lap": {
+      "e_braking_total_kj": 856.77,
+      "e_regen_absorbed_kj": 628.37,
+      "regen_share_pct": 73.34,
+      "hyd_only_peak_T_f_c": 132.74,
+      "hyd_only_peak_T_r_c": 69.64,
+      "regen_on_peak_T_f_c": 64.47,
+      "regen_on_peak_T_r_c": 48.09,
+      "pad_fade_margin_regen_on_c": 455.53
+    },
+    "endurance_22km_19laps": {
+      "e_braking_total_kj": 10786.8,
+      "e_regen_absorbed_kj": 10198.53,
+      "regen_share_pct": 94.55,
+      "hyd_only_3p5kwh_peak_T_f_c": 115.36,
+      "regen_on_3p5kwh_peak_T_f_c": 44.18,
+      "hyd_only_max_attack_peak_T_f_c": 149.75,
+      "hyd_only_max_attack_50pct_occluded_peak_T_f_c": 253.36,
+      "pad_fade_margin_regen_on_c": 475.82,
+      "ap_r4_boil_margin_regen_on_c": 275.82
+    }
+  },
+  "figures": [
+    {
+      "path": "vd_correlation_lab/results/06_master_vehicle_closure/figures/ed_ter27_deep_brake_parabolic_bias_curve.png",
+      "width_px": 4577,
+      "height_px": 2174,
+      "dpi": [
+        300.0,
+        300.0
+      ],
+      "size_kb": 890.2
+    },
+    {
+      "path": "vd_correlation_lab/results/06_master_vehicle_closure/figures/ed_ter27_deep_brake_pedal_pressure_balancebar.png",
+      "width_px": 4519,
+      "height_px": 2743,
+      "dpi": [
+        300.0,
+        300.0
+      ],
+      "size_kb": 1120.6
+    },
+    {
+      "path": "vd_correlation_lab/results/06_master_vehicle_closure/figures/ed_ter27_deep_brake_rotor_thermal_endurance.png",
+      "width_px": 4577,
+      "height_px": 2742,
+      "dpi": [
+        300.0,
+        300.0
+      ],
+      "size_kb": 1177.6
+    }
+  ]
+}

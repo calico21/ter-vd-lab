@@ -1,0 +1,429 @@
+{
+  "schema_version": "ter27_44state_master_vehicle_closure_v2",
+  "vehicle_specs": {
+    "ter27_mass_kg": 280.0,
+    "gear_ratio": 12.5,
+    "cl_a_m2": 4.68,
+    "cd_a_m2": 1.5,
+    "anti_dive_pct": 56.9,
+    "anti_squat_pct": 41.2,
+    "diffuser_stall_floor_mm": 10.0,
+    "max_track_speed_kmh": 105.0,
+    "hv_500ms_limit_kw": 80.0,
+    "regen_limit_kw": -25.0
+  },
+  "subsystems": {
+    "01_tire_universal_v2": {
+      "passivity_pct": 100.0,
+      "pinn_2x64_share_pct": 3.396,
+      "c99_f64_us_per_wheel": 1.519384,
+      "any_free_lambda_at_bound": false
+    },
+    "02_suspension_elastokinematics_v2": {
+      "nx_eff_coupled": 44,
+      "ad_fd_max_err": 1.8869441298363654e-06,
+      "c99_max_abs_diff": 0.0,
+      "c99_4corners_us": 0.63302218,
+      "iso_b_opt_t_lap_s": 46.406993621398776,
+      "iso_b_opt_min_rh_f_mm": 10.100081091062387,
+      "iso_b_stall_pct": 0.0
+    },
+    "03_torque_vectoring_and_4wd_control": {
+      "championship_stack_gates_passed": true,
+      "skidpad_delta_s": -0.0955,
+      "autocross_lap_delta_s": -1.426,
+      "split_mu_peak_kappa_tv": 0.1038,
+      "hv_500ms_within_80kw": true,
+      "regen_within_minus25kw": true,
+      "c99_ecu_host_worst_ms": 0.10011,
+      "stm32f405_wcet_ms": 0.2194,
+      "stm32f405_cpu_pct": 4.39
+    },
+    "04_setup_and_fsg_optimization": {
+      "fsg_dynamic_pts_gain": 19.93,
+      "endurance_22km_kwh": 3.5,
+      "design_event_fd_verified": true
+    },
+    "05_all_telemetry_signals_vs_model": {
+      "channels_evaluated": 17,
+      "figures_count": 7,
+      "blind_wz_r": 0.97704,
+      "blind_ay_r": 0.92495,
+      "blind_ax_prop_r": 0.83151,
+      "blind_vx_r": 0.99345,
+      "blind_omega_rl_r": 0.9844,
+      "before_vs_after_44dof_upgrade": {
+        "common_n": 47872,
+        "channels": {
+          "wz_rads": {
+            "before_v1": {
+              "n": 47872,
+              "pearson_r": 0.97798,
+              "r2": 0.94699,
+              "rmse": 0.19015,
+              "mae": 0.11728,
+              "bias": -0.00811,
+              "p50_abs_err": 0.07936,
+              "p95_abs_err": 0.3344,
+              "max_abs_err": 2.25322,
+              "lag_ms": 0.0
+            },
+            "after_44dof_v2": {
+              "n": 47872,
+              "pearson_r": 0.97704,
+              "r2": 0.95337,
+              "rmse": 0.17833,
+              "mae": 0.10133,
+              "bias": -0.02324,
+              "p50_abs_err": 0.06578,
+              "p95_abs_err": 0.28231,
+              "max_abs_err": 2.44307,
+              "lag_ms": 0.0
+            },
+            "rmse_delta_pct": -6.22,
+            "p95_delta_pct": -15.58,
+            "r_delta": -0.00094
+          },
+          "ay_cg_ms2": {
+            "before_v1": {
+              "n": 47872,
+              "pearson_r": 0.93781,
+              "r2": 0.86626,
+              "rmse": 2.48861,
+              "mae": 1.77862,
+              "bias": -0.28347,
+              "p50_abs_err": 1.38892,
+              "p95_abs_err": 4.57566,
+              "max_abs_err": 24.3012,
+              "lag_ms": 80.0
+            },
+            "after_44dof_v2": {
+              "n": 47872,
+              "pearson_r": 0.92495,
+              "r2": 0.83617,
+              "rmse": 2.75438,
+              "mae": 1.84387,
+              "bias": -0.17143,
+              "p50_abs_err": 1.25642,
+              "p95_abs_err": 5.32694,
+              "max_abs_err": 28.00323,
+              "lag_ms": 110.0
+            },
+            "rmse_delta_pct": 10.68,
+            "p95_delta_pct": 16.42,
+            "r_delta": -0.01286
+          },
+          "ax_cg_ms2": {
+            "before_v1": {
+              "n": 47872,
+              "pearson_r": 0.90578,
+              "r2": 0.72143,
+              "rmse": 1.38911,
+              "mae": 1.15304,
+              "bias": -0.72695,
+              "p50_abs_err": 0.9901,
+              "p95_abs_err": 2.55522,
+              "max_abs_err": 5.31283,
+              "lag_ms": -30.0
+            },
+            "after_44dof_v2": {
+              "n": 47872,
+              "pearson_r": 0.9217,
+              "r2": 0.81303,
+              "rmse": 1.13803,
+              "mae": 0.8506,
+              "bias": -0.43578,
+              "p50_abs_err": 0.65286,
+              "p95_abs_err": 2.5065,
+              "max_abs_err": 6.25902,
+              "lag_ms": 0.0
+            },
+            "rmse_delta_pct": -18.07,
+            "p95_delta_pct": -1.91,
+            "r_delta": 0.01592
+          },
+          "vx_ms": {
+            "before_v1": {
+              "n": 47872,
+              "pearson_r": 0.97157,
+              "r2": 0.85227,
+              "rmse": 1.19036,
+              "mae": 1.00617,
+              "bias": -0.91707,
+              "p50_abs_err": 1.0163,
+              "p95_abs_err": 2.0409,
+              "max_abs_err": 2.44546,
+              "lag_ms": -100.0
+            },
+            "after_44dof_v2": {
+              "n": 47872,
+              "pearson_r": 0.99345,
+              "r2": 0.96562,
+              "rmse": 0.57428,
+              "mae": 0.48231,
+              "bias": 0.45088,
+              "p50_abs_err": 0.44541,
+              "p95_abs_err": 0.98591,
+              "max_abs_err": 2.29676,
+              "lag_ms": 10.0
+            },
+            "rmse_delta_pct": -51.76,
+            "p95_delta_pct": -51.69,
+            "r_delta": 0.02188
+          },
+          "omega_rl_rads": {
+            "before_v1": {
+              "n": 47872,
+              "pearson_r": 0.95363,
+              "r2": 0.89702,
+              "rmse": 4.49279,
+              "mae": 3.65221,
+              "bias": -1.54426,
+              "p50_abs_err": 3.58128,
+              "p95_abs_err": 7.11247,
+              "max_abs_err": 45.9431,
+              "lag_ms": -140.0
+            },
+            "after_44dof_v2": {
+              "n": 47872,
+              "pearson_r": 0.9844,
+              "r2": 0.91234,
+              "rmse": 4.14509,
+              "mae": 3.54273,
+              "bias": 3.28358,
+              "p50_abs_err": 3.51911,
+              "p95_abs_err": 6.50588,
+              "max_abs_err": 41.9483,
+              "lag_ms": 0.0
+            },
+            "rmse_delta_pct": -7.74,
+            "p95_delta_pct": -8.53,
+            "r_delta": 0.03077
+          },
+          "omega_rr_rads": {
+            "before_v1": {
+              "n": 47872,
+              "pearson_r": 0.97329,
+              "r2": 0.93548,
+              "rmse": 3.93989,
+              "mae": 3.38985,
+              "bias": -1.64359,
+              "p50_abs_err": 3.38466,
+              "p95_abs_err": 6.57523,
+              "max_abs_err": 26.27198,
+              "lag_ms": -110.0
+            },
+            "after_44dof_v2": {
+              "n": 47872,
+              "pearson_r": 0.99297,
+              "r2": 0.94796,
+              "rmse": 3.53832,
+              "mae": 3.09962,
+              "bias": 3.02012,
+              "p50_abs_err": 3.00662,
+              "p95_abs_err": 5.9466,
+              "max_abs_err": 29.68053,
+              "lag_ms": 0.0
+            },
+            "rmse_delta_pct": -10.19,
+            "p95_delta_pct": -9.56,
+            "r_delta": 0.01968
+          },
+          "omega_fl_rads": {
+            "before_v1": {
+              "n": 47872,
+              "pearson_r": 0.96869,
+              "r2": 0.84466,
+              "rmse": 5.7836,
+              "mae": 4.88506,
+              "bias": -4.38361,
+              "p50_abs_err": 4.97992,
+              "p95_abs_err": 9.73129,
+              "max_abs_err": 38.00925,
+              "lag_ms": -40.0
+            },
+            "after_44dof_v2": {
+              "n": 47872,
+              "pearson_r": 0.9916,
+              "r2": 0.94966,
+              "rmse": 3.29248,
+              "mae": 2.83492,
+              "bias": 2.68864,
+              "p50_abs_err": 2.69996,
+              "p95_abs_err": 5.34708,
+              "max_abs_err": 18.31711,
+              "lag_ms": 20.0
+            },
+            "rmse_delta_pct": -43.07,
+            "p95_delta_pct": -45.05,
+            "r_delta": 0.02291
+          },
+          "omega_fr_rads": {
+            "before_v1": {
+              "n": 47872,
+              "pearson_r": 0.97335,
+              "r2": 0.86535,
+              "rmse": 5.93,
+              "mae": 4.95358,
+              "bias": -4.42208,
+              "p50_abs_err": 4.89742,
+              "p95_abs_err": 10.13505,
+              "max_abs_err": 39.93637,
+              "lag_ms": -60.0
+            },
+            "after_44dof_v2": {
+              "n": 47872,
+              "pearson_r": 0.99301,
+              "r2": 0.96003,
+              "rmse": 3.23097,
+              "mae": 2.7884,
+              "bias": 2.59192,
+              "p50_abs_err": 2.68398,
+              "p95_abs_err": 5.22703,
+              "max_abs_err": 14.6013,
+              "lag_ms": 10.0
+            },
+            "rmse_delta_pct": -45.51,
+            "p95_delta_pct": -48.43,
+            "r_delta": 0.01966
+          },
+          "wx_rads": {
+            "before_v1": {
+              "n": 47872,
+              "pearson_r": 0.08875,
+              "r2": -0.02751,
+              "rmse": 0.07076,
+              "mae": 0.05662,
+              "bias": -5e-05,
+              "p50_abs_err": 0.04893,
+              "p95_abs_err": 0.13361,
+              "max_abs_err": 0.45448,
+              "lag_ms": -200.0
+            },
+            "after_44dof_v2": {
+              "n": 47872,
+              "pearson_r": 0.13177,
+              "r2": -0.06136,
+              "rmse": 0.07192,
+              "mae": 0.05758,
+              "bias": -0.00384,
+              "p50_abs_err": 0.04917,
+              "p95_abs_err": 0.13888,
+              "max_abs_err": 0.41329,
+              "lag_ms": -240.0
+            },
+            "rmse_delta_pct": 1.64,
+            "p95_delta_pct": 3.94,
+            "r_delta": 0.04302
+          },
+          "ax_propulsion_ms2": {
+            "before_v1": {
+              "n": 39381,
+              "pearson_r": 0.80714,
+              "r2": 0.222,
+              "rmse": 1.43524,
+              "mae": 1.19195,
+              "bias": -1.06114,
+              "p50_abs_err": 1.01581,
+              "p95_abs_err": 2.6556,
+              "max_abs_err": 5.31283,
+              "lag_ms": -140.0
+            },
+            "after_44dof_v2": {
+              "n": 39381,
+              "pearson_r": 0.83151,
+              "r2": 0.49082,
+              "rmse": 1.1611,
+              "mae": 0.87133,
+              "bias": -0.48663,
+              "p50_abs_err": 0.66509,
+              "p95_abs_err": 2.57378,
+              "max_abs_err": 4.63336,
+              "lag_ms": -40.0
+            },
+            "rmse_delta_pct": -19.1,
+            "p95_delta_pct": -3.08,
+            "r_delta": 0.02437
+          }
+        },
+        "regime_diagnostics": {
+          "mid_throttle_accel": {
+            "n": 2532,
+            "real_mean_ax_ms2": 3.626,
+            "before_mean_ax_ms2": 2.9237,
+            "after_mean_ax_ms2": 3.7775,
+            "before_rmse_ms2": 0.7303,
+            "after_rmse_ms2": 0.3479
+          },
+          "sustained_cornering_ax": {
+            "n": 10043,
+            "real_mean_ax_ms2": 0.9797,
+            "before_mean_ax_ms2": -0.6558,
+            "after_mean_ax_ms2": -0.1385,
+            "before_rmse_ms2": 1.8657,
+            "after_rmse_ms2": 1.5159
+          },
+          "false_front_lockup": {
+            "n_braking_high_speed": 8491,
+            "before_false_lockup_samples": 1,
+            "after_false_lockup_samples": 0,
+            "before_braking_omega_fl_rmse": 5.7175,
+            "after_braking_omega_fl_rmse": 1.9728
+          },
+          "lateral_peak_ay": {
+            "n_high_g": 7991,
+            "real_p99_abs_ay_ms2": 13.2365,
+            "before_p99_abs_ay_ms2": 10.9507,
+            "after_p99_abs_ay_ms2": 14.2419,
+            "before_high_g_rmse_ms2": 3.6932,
+            "after_high_g_rmse_ms2": 3.5175
+          },
+          "roll_rate_reset_spikes": {
+            "before_max_abs_wx_err_rads": 0.4545,
+            "after_max_abs_wx_err_rads": 0.4133,
+            "before_p95_abs_wx_err_rads": 0.1336,
+            "after_p95_abs_wx_err_rads": 0.1389,
+            "before_reset_spike_steps_gt15rads2": 15,
+            "after_reset_spike_steps_gt15rads2": 0
+          }
+        }
+      }
+    },
+    "07_online_self_calibration": {
+      "mcap_slow_taxi_max_drift_pct": 0.0,
+      "blind_ay_delta_pct": -15.42,
+      "blind_wz_delta_pct": -9.54,
+      "max_time_to_4pct_s": 9.475,
+      "autocross_lap_gain_s": 8.685,
+      "adaptive_ecu_max_beta_deg": 4.455,
+      "dropout_cruise_max_drift_pct": 0.0,
+      "stm32f405_osys_wcet_ms": 0.0452,
+      "stm32f405_combined_wcet_ms": 0.2646,
+      "sram_footprint_bytes": 1152,
+      "c99_max_abs_diff": 0.0
+    },
+    "08_model_complexity_comparison": {
+      "tiers_compared": 5,
+      "tier1_blind_ay_rmse": 5.63117,
+      "tier5_blind_ay_rmse": 2.80454,
+      "tier1_blind_wz_rmse": 0.3783,
+      "tier5_blind_wz_rmse": 0.17956,
+      "tier5_comp_rmse_rel_tier1": 0.5723,
+      "tier3_cpu_ms_per_sim_s": 43.381,
+      "tier5_cpu_ms_per_sim_s": 286.585
+    },
+    "09_port_hamiltonian_pinn": {
+      "grad_h_ad_vs_fd_max_err": 7.810717889907979e-11,
+      "blind_ph_pinn_wz_r": 0.96205,
+      "blind_ph_pinn_ay_rmse": 3.01622,
+      "lasalle_u0_max_dh_dt_w": -209.53859522778657,
+      "ood_fishhook_ph_spurious_j": 0.0,
+      "ood_fishhook_bb_spurious_j": 1167.0754,
+      "iso_b_min_lambda_dyn_r": 8.33333970512873e-05
+    }
+  },
+  "figures": [
+    "vd_correlation_lab/results/06_master_vehicle_closure/figures/fig01_44state_vehicle_closure_scorecard.png"
+  ],
+  "wall_time_s": 0.44
+}

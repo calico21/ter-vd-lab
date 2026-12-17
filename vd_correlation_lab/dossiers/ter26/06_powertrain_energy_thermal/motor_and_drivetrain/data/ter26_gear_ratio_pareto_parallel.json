@@ -1,0 +1,127 @@
+{
+  "chart_id": "ter26_gear_ratio_pareto_parallel",
+  "vehicle_id": "ter26",
+  "domain": "06_powertrain_energy_thermal",
+  "plot_type": "parallel_coordinates",
+  "cmap": "cividis",
+  "title": "TeR26 (RWD): Final Drive Gear Ratio G Multi-Objective Pareto Trade Study",
+  "subtitle": "G=11.5 balances 0-75 m=4.75 s, 0-100 km/h=4.80 s & V_max=133.2 km/h",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "ter26_drivetrain_gearing_sweep",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/powertrain/drivetrain.json",
+  "axes": {
+    "x_label": "Design Metric",
+    "x_unit": "-",
+    "y_label": "Normalized Axis",
+    "y_unit": "-",
+    "z_label": "0-75 m Time",
+    "z_unit": "s",
+    "categories": [
+      "Gear Ratio G",
+      "0-75m Time [s]",
+      "0-100 km/h [s]",
+      "V_max [km/h]"
+    ],
+    "bounds": [
+      [
+        9.0,
+        15.0
+      ],
+      [
+        3.5,
+        4.2
+      ],
+      [
+        4.5,
+        5.5
+      ],
+      [
+        100.0,
+        165.0
+      ]
+    ]
+  },
+  "kpis": {
+    "selected_G": 11.5,
+    "t_75m_s": 4.75,
+    "t_100kmh_s": 4.8,
+    "v_max_kmh": 133.2
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "G=9.5",
+      "y": [
+        9.5,
+        5.13,
+        5.45,
+        161.3
+      ],
+      "objective": 5.13,
+      "highlight": false
+    },
+    {
+      "name": "G=10.5",
+      "y": [
+        10.5,
+        4.91,
+        5.08,
+        145.9
+      ],
+      "objective": 4.91,
+      "highlight": false
+    },
+    {
+      "name": "G=11.5 (TeR26 Spec)",
+      "y": [
+        11.5,
+        4.75,
+        4.8,
+        133.2
+      ],
+      "objective": 4.75,
+      "highlight": true
+    },
+    {
+      "name": "G=12.5",
+      "y": [
+        12.5,
+        4.61,
+        4.58,
+        122.6
+      ],
+      "objective": 4.61,
+      "highlight": false
+    },
+    {
+      "name": "G=13.5",
+      "y": [
+        13.5,
+        4.5,
+        4.39,
+        113.5
+      ],
+      "objective": 4.5,
+      "highlight": false
+    },
+    {
+      "name": "G=14.5",
+      "y": [
+        14.5,
+        4.41,
+        4.25,
+        105.7
+      ],
+      "objective": 4.41,
+      "highlight": false
+    }
+  ],
+  "notes": "G=11.5 sits at the Pareto knee where 0-75 m acceleration saturates against rear tire grip while retaining >130 km/h straight headroom.",
+  "figsize": [
+    14.6,
+    7.2
+  ],
+  "subtopic": "motor_and_drivetrain"
+}

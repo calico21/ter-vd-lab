@@ -1,0 +1,806 @@
+{
+  "schema_version": "ter27_deep_vd_ymd_handling_audit_v1",
+  "canonical_ter27_spec": {
+    "vehicle_id": "ter27_4wd",
+    "mass_kg": 280.0,
+    "sprung_mass_kg": 226.0,
+    "unsprung_mass_total_kg": 54.0,
+    "weight_distribution_front_rear_pct": [
+      45.0,
+      55.0
+    ],
+    "drive_type": "4WD_IN_HUB",
+    "gear_ratio": 12.5,
+    "wheel_eff_inertia_kgm2": 0.5075,
+    "hv_dc_bounds_kw": [
+      -25.0,
+      80.0
+    ],
+    "cl_a_m2": 4.68,
+    "cd_a_m2": 1.5,
+    "anti_dive_front_pct": 56.9,
+    "anti_squat_rear_pct": 41.2,
+    "tire_spec": "Hoosier 16.0x7.5-10 R20 (FSG_RUBBERED lambda_muy=0.57)"
+  },
+  "milliken_ymd_summary": {
+    "PASSIVE_35_65": {
+      "40kmh": {
+        "v_kmh": 40.0,
+        "controller": "PASSIVE_35_65",
+        "control_index_dcn_ddelta_per_deg": -0.039378,
+        "stability_index_0g_per_deg": 0.257998,
+        "stability_index_1g_per_deg": 0.110834,
+        "stability_index_lim_per_deg": 0.088016,
+        "trim_max_ay_g": 1.332975,
+        "trim_delta_deg": 11.175452,
+        "trim_beta_deg": -1.0,
+        "delta_trim_at_1p2g_deg": 9.44234,
+        "control_reserve_at_1p2g_nm": 965.52023,
+        "control_reserve_at_85pct_nm": 1105.038306,
+        "sat_front_at_limit": 0.921953,
+        "sat_rear_at_limit": 0.837863,
+        "limit_balance": "UNDERSTEER",
+        "envelope_area_g_cn": 2.391247
+      },
+      "70kmh": {
+        "v_kmh": 70.0,
+        "controller": "PASSIVE_35_65",
+        "control_index_dcn_ddelta_per_deg": 0.062594,
+        "stability_index_0g_per_deg": 0.140156,
+        "stability_index_1g_per_deg": 0.2089,
+        "stability_index_lim_per_deg": 0.111413,
+        "trim_max_ay_g": 1.612588,
+        "trim_delta_deg": 4.518429,
+        "trim_beta_deg": -4.0,
+        "delta_trim_at_1p2g_deg": 3.029408,
+        "control_reserve_at_1p2g_nm": 1812.751049,
+        "control_reserve_at_85pct_nm": 1446.996415,
+        "sat_front_at_limit": 0.920758,
+        "sat_rear_at_limit": 0.851868,
+        "limit_balance": "UNDERSTEER",
+        "envelope_area_g_cn": 3.594433
+      },
+      "105kmh": {
+        "v_kmh": 105.0,
+        "controller": "PASSIVE_35_65",
+        "control_index_dcn_ddelta_per_deg": 0.103615,
+        "stability_index_0g_per_deg": 0.089337,
+        "stability_index_1g_per_deg": 0.30434,
+        "stability_index_lim_per_deg": 0.104083,
+        "trim_max_ay_g": 2.297793,
+        "trim_delta_deg": 2.72743,
+        "trim_beta_deg": -8.0,
+        "delta_trim_at_1p2g_deg": 1.348951,
+        "control_reserve_at_1p2g_nm": 2916.712487,
+        "control_reserve_at_85pct_nm": 1045.842957,
+        "sat_front_at_limit": 1.017856,
+        "sat_rear_at_limit": 0.968935,
+        "limit_balance": "UNDERSTEER",
+        "envelope_area_g_cn": 5.965271
+      }
+    },
+    "ACTIVE_TV_ALQP": {
+      "40kmh": {
+        "v_kmh": 40.0,
+        "controller": "ACTIVE_TV_ALQP",
+        "control_index_dcn_ddelta_per_deg": -0.040234,
+        "stability_index_0g_per_deg": 0.310931,
+        "stability_index_1g_per_deg": 0.156348,
+        "stability_index_lim_per_deg": 0.124412,
+        "trim_max_ay_g": 1.342151,
+        "trim_delta_deg": 11.454971,
+        "trim_beta_deg": -1.0,
+        "delta_trim_at_1p2g_deg": 9.583056,
+        "control_reserve_at_1p2g_nm": 1715.336872,
+        "control_reserve_at_85pct_nm": 1882.283101,
+        "sat_front_at_limit": 0.934227,
+        "sat_rear_at_limit": 0.838698,
+        "limit_balance": "UNDERSTEER",
+        "envelope_area_g_cn": 3.395428
+      },
+      "70kmh": {
+        "v_kmh": 70.0,
+        "controller": "ACTIVE_TV_ALQP",
+        "control_index_dcn_ddelta_per_deg": 0.080874,
+        "stability_index_0g_per_deg": 0.202691,
+        "stability_index_1g_per_deg": 0.233263,
+        "stability_index_lim_per_deg": 0.156795,
+        "trim_max_ay_g": 1.481624,
+        "trim_delta_deg": 4.345486,
+        "trim_beta_deg": -3.0,
+        "delta_trim_at_1p2g_deg": 3.257588,
+        "control_reserve_at_1p2g_nm": 2617.480993,
+        "control_reserve_at_85pct_nm": 2453.229422,
+        "sat_front_at_limit": 0.865068,
+        "sat_rear_at_limit": 0.756153,
+        "limit_balance": "UNDERSTEER",
+        "envelope_area_g_cn": 4.532897
+      },
+      "105kmh": {
+        "v_kmh": 105.0,
+        "controller": "ACTIVE_TV_ALQP",
+        "control_index_dcn_ddelta_per_deg": 0.139946,
+        "stability_index_0g_per_deg": 0.146814,
+        "stability_index_1g_per_deg": 0.280882,
+        "stability_index_lim_per_deg": 0.186826,
+        "trim_max_ay_g": 1.88542,
+        "trim_delta_deg": 3.386887,
+        "trim_beta_deg": -4.0,
+        "delta_trim_at_1p2g_deg": 1.642287,
+        "control_reserve_at_1p2g_nm": 3939.873361,
+        "control_reserve_at_85pct_nm": 3088.10385,
+        "sat_front_at_limit": 0.886396,
+        "sat_rear_at_limit": 0.738783,
+        "limit_balance": "UNDERSTEER",
+        "envelope_area_g_cn": 7.195475
+      }
+    }
+  },
+  "handling_diagram_and_k_us_decomposition": {
+    "speeds_kmh": [
+      40.0,
+      70.0,
+      105.0
+    ],
+    "net_passive_kus_70kmh_deg_g": 0.053769,
+    "net_active_tv_kus_70kmh_deg_g": 0.345702,
+    "net_passive_kus_105kmh_deg_g": -0.100332,
+    "net_active_tv_kus_105kmh_deg_g": 0.261151,
+    "decomposition_70kmh_deg_g": {
+      "1. Weight Dist + Base Tire": -2.011022,
+      "2. + Tire Load Sensitivity": -0.015423,
+      "3. + 3D Camber Gain": 0.084175,
+      "4. + Bump/Roll Steer": -0.005135,
+      "5. + 6x6 Compliance": -0.1777,
+      "6. + Aero Balance (48% F)": 2.178874,
+      "7. + Active 4WD AL-QP TV": 0.291932
+    },
+    "decomposition_105kmh_deg_g": {
+      "1. Weight Dist + Base Tire": -5.202427,
+      "2. + Tire Load Sensitivity": -0.718653,
+      "3. + 3D Camber Gain": 0.169807,
+      "4. + Bump/Roll Steer": -0.079051,
+      "5. + 6x6 Compliance": -3.555783,
+      "6. + Aero Balance (48% F)": 9.285775,
+      "7. + Active 4WD AL-QP TV": 0.361483
+    }
+  },
+  "load_transfer_4corner_decomposition": {
+    "closure_residual_n": 0.0,
+    "peak_brake_ax_g": -1.852913,
+    "peak_apex_ay_g": 1.378907,
+    "peak_exit_ax_g": 1.085453,
+    "fr_peak_n": 1077.169088,
+    "rr_peak_n": 1543.311909,
+    "fl_min_n": 270.261843
+  },
+  "damper_velocity_histograms": {
+    "autocross": {
+      "hs_rebound_pct": 32.25,
+      "ls_rebound_pct": 20.890625,
+      "ls_comp_pct": 23.265625,
+      "hs_comp_pct": 23.59375,
+      "ls_total_pct": 44.15625,
+      "hs_total_pct": 55.84375,
+      "p95_abs_mms": 175.810407,
+      "rms_mms": 89.469602
+    },
+    "iso_b": {
+      "hs_rebound_pct": 29.703125,
+      "ls_rebound_pct": 29.578125,
+      "ls_comp_pct": 23.28125,
+      "hs_comp_pct": 17.4375,
+      "ls_total_pct": 52.859375,
+      "hs_total_pct": 47.140625,
+      "p95_abs_mms": 211.599049,
+      "rms_mms": 95.314371
+    }
+  },
+  "yaw_damping_eigenvalues_7dof_vs_14dof": {
+    "speeds_kmh": [
+      20.0,
+      30.0,
+      40.0,
+      55.0,
+      70.0,
+      85.0,
+      105.0,
+      120.0
+    ],
+    "14dof": {
+      "0.6": {
+        "re": [
+          -20.203021,
+          -21.701868,
+          -22.648578,
+          -25.167747,
+          -44.581549,
+          -29.805193,
+          -12.917143,
+          -11.422896
+        ],
+        "im": [
+          0.0,
+          0.0,
+          0.0,
+          7.57244,
+          0.0,
+          0.0,
+          6.693246,
+          6.289797
+        ],
+        "fn_hz": [
+          3.215411,
+          3.453959,
+          3.604633,
+          4.182952,
+          7.095374,
+          4.743644,
+          2.315429,
+          2.075396
+        ],
+        "zeta": [
+          1.0,
+          1.0,
+          1.0,
+          0.957594,
+          1.0,
+          1.0,
+          0.887882,
+          0.875983
+        ]
+      },
+      "0.85": {
+        "re": [
+          -20.20602,
+          -21.705779,
+          -22.629754,
+          -25.415725,
+          -18.597732,
+          -30.568874,
+          -13.086814,
+          -11.560229
+        ],
+        "im": [
+          0.0,
+          0.0,
+          0.0,
+          7.299289,
+          7.861181,
+          0.0,
+          6.346959,
+          5.859566
+        ],
+        "fn_hz": [
+          3.215888,
+          3.454582,
+          3.601637,
+          4.208554,
+          3.213487,
+          4.865187,
+          2.314863,
+          2.062721
+        ],
+        "zeta": [
+          1.0,
+          1.0,
+          1.0,
+          0.961147,
+          0.921093,
+          1.0,
+          0.899765,
+          0.891962
+        ]
+      },
+      "1.0": {
+        "re": [
+          -20.207711,
+          -21.708177,
+          -22.622031,
+          -25.52679,
+          -18.649414,
+          -30.866286,
+          -13.14824,
+          -11.606333
+        ],
+        "im": [
+          0.0,
+          0.0,
+          0.0,
+          7.166145,
+          7.774882,
+          0.0,
+          6.188197,
+          5.652255
+        ],
+        "fn_hz": [
+          3.216157,
+          3.454964,
+          3.600408,
+          4.219769,
+          3.215755,
+          4.912522,
+          2.31279,
+          2.054609
+        ],
+        "zeta": [
+          1.0,
+          1.0,
+          1.0,
+          0.962781,
+          0.923001,
+          1.0,
+          0.904798,
+          0.899054
+        ]
+      }
+    },
+    "7dof": {
+      "0.6": {
+        "re": [
+          -0.033914,
+          -39.128286,
+          -35.81829,
+          -28.964858,
+          -25.487036,
+          -23.436298,
+          -21.622658,
+          -20.529139
+        ],
+        "im": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fn_hz": [
+          0.005398,
+          6.22746,
+          5.700658,
+          4.6099,
+          4.056388,
+          3.730003,
+          3.441353,
+          3.267314
+        ],
+        "zeta": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "0.85": {
+        "re": [
+          -0.033914,
+          -39.177402,
+          -36.111806,
+          -29.19604,
+          -25.671556,
+          -23.582964,
+          -21.728321,
+          -20.607681
+        ],
+        "im": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fn_hz": [
+          0.005398,
+          6.235277,
+          5.747372,
+          4.646694,
+          4.085755,
+          3.753345,
+          3.45817,
+          3.279814
+        ],
+        "zeta": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "1.0": {
+        "re": [
+          -0.033914,
+          -39.191892,
+          -36.192142,
+          -29.259399,
+          -25.722222,
+          -23.623291,
+          -21.757401,
+          -20.629309
+        ],
+        "im": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fn_hz": [
+          0.005398,
+          6.237583,
+          5.760158,
+          4.656778,
+          4.093819,
+          3.759763,
+          3.462798,
+          3.283256
+        ],
+        "zeta": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "iso7401_step_steer_metrics": {
+    "PASSIVE": {
+      "40kmh_1g": {
+        "tr_wz_s": 0.0985,
+        "tr_ay_s": 0.0635,
+        "tp_wz_s": 0.1735,
+        "os_wz_pct": 3.309182,
+        "os_ay_pct": 5.605291,
+        "tb_factor_s_deg": 0.25248,
+        "ss_yaw_gain_per_s": 1.612288,
+        "ay_ss_g": 0.965858,
+        "beta_ss_deg": 1.455218
+      },
+      "70kmh_1g": {
+        "tr_wz_s": 0.1024,
+        "tr_ay_s": 0.1874,
+        "tp_wz_s": 0.2724,
+        "os_wz_pct": 1.959253,
+        "os_ay_pct": 2.381857,
+        "tb_factor_s_deg": 0.245114,
+        "ss_yaw_gain_per_s": 2.780985,
+        "ay_ss_g": 1.187548,
+        "beta_ss_deg": -0.899832
+      },
+      "105kmh_1g": {
+        "tr_wz_s": 0.125,
+        "tr_ay_s": 0.26,
+        "tp_wz_s": 0.275,
+        "os_wz_pct": 2.088267,
+        "os_ay_pct": 0.997607,
+        "tb_factor_s_deg": 0.403708,
+        "ss_yaw_gain_per_s": 3.899528,
+        "ay_ss_g": 1.263316,
+        "beta_ss_deg": -1.468028
+      },
+      "70kmh_amp_sweep": {
+        "2.0deg": {
+          "tr_wz_s": 0.095,
+          "tr_ay_s": 0.175,
+          "tp_wz_s": 0.265,
+          "os_wz_pct": 1.50554,
+          "os_ay_pct": 1.205115,
+          "tb_factor_s_deg": 0.115746,
+          "ss_yaw_gain_per_s": 2.809943,
+          "ay_ss_g": 0.809164,
+          "beta_ss_deg": -0.436778
+        },
+        "3.5deg": {
+          "tr_wz_s": 0.1053,
+          "tr_ay_s": 0.2003,
+          "tp_wz_s": 0.2753,
+          "os_wz_pct": 2.449246,
+          "os_ay_pct": 3.149368,
+          "tb_factor_s_deg": 0.35292,
+          "ss_yaw_gain_per_s": 2.750944,
+          "ay_ss_g": 1.358511,
+          "beta_ss_deg": -1.281946
+        },
+        "5.0deg": {
+          "tr_wz_s": 0.104,
+          "tr_ay_s": 0.204,
+          "tp_wz_s": 0.324,
+          "os_wz_pct": 8.897222,
+          "os_ay_pct": 5.487947,
+          "tb_factor_s_deg": 0.948942,
+          "ss_yaw_gain_per_s": 2.466342,
+          "ay_ss_g": 1.67071,
+          "beta_ss_deg": -2.928832
+        },
+        "6.5deg": {
+          "tr_wz_s": 0.0927,
+          "tr_ay_s": 0.1627,
+          "tp_wz_s": 0.2877,
+          "os_wz_pct": 18.390565,
+          "os_ay_pct": 3.992113,
+          "tb_factor_s_deg": 1.223943,
+          "ss_yaw_gain_per_s": 2.038507,
+          "ay_ss_g": 1.734423,
+          "beta_ss_deg": -4.254233
+        }
+      }
+    },
+    "ACTIVE_TV": {
+      "40kmh_1g": {
+        "tr_wz_s": 0.0835,
+        "tr_ay_s": 0.0435,
+        "tp_wz_s": 0.1635,
+        "os_wz_pct": 4.187149,
+        "os_ay_pct": 6.713299,
+        "tb_factor_s_deg": 0.25053,
+        "ss_yaw_gain_per_s": 1.580976,
+        "ay_ss_g": 0.940304,
+        "beta_ss_deg": 1.532296
+      },
+      "70kmh_1g": {
+        "tr_wz_s": 0.0824,
+        "tr_ay_s": 0.1574,
+        "tp_wz_s": 0.1874,
+        "os_wz_pct": 3.222853,
+        "os_ay_pct": 3.996069,
+        "tb_factor_s_deg": 0.122563,
+        "ss_yaw_gain_per_s": 2.604579,
+        "ay_ss_g": 1.096591,
+        "beta_ss_deg": -0.65402
+      },
+      "105kmh_1g": {
+        "tr_wz_s": 0.09,
+        "tr_ay_s": 0.21,
+        "tp_wz_s": 0.19,
+        "os_wz_pct": 3.843366,
+        "os_ay_pct": 2.341416,
+        "tb_factor_s_deg": 0.211686,
+        "ss_yaw_gain_per_s": 3.437182,
+        "ay_ss_g": 1.095887,
+        "beta_ss_deg": -1.114139
+      },
+      "70kmh_amp_sweep": {
+        "2.0deg": {
+          "tr_wz_s": 0.075,
+          "tr_ay_s": 0.145,
+          "tp_wz_s": 0.18,
+          "os_wz_pct": 2.740152,
+          "os_ay_pct": 2.848604,
+          "tb_factor_s_deg": 0.060134,
+          "ss_yaw_gain_per_s": 2.659183,
+          "ay_ss_g": 0.754956,
+          "beta_ss_deg": -0.334078
+        },
+        "3.5deg": {
+          "tr_wz_s": 0.0803,
+          "tr_ay_s": 0.1603,
+          "tp_wz_s": 0.1903,
+          "os_wz_pct": 3.856937,
+          "os_ay_pct": 4.607497,
+          "tb_factor_s_deg": 0.168782,
+          "ss_yaw_gain_per_s": 2.558939,
+          "ay_ss_g": 1.24701,
+          "beta_ss_deg": -0.886924
+        },
+        "5.0deg": {
+          "tr_wz_s": 0.084,
+          "tr_ay_s": 0.114,
+          "tp_wz_s": 0.179,
+          "os_wz_pct": 3.818906,
+          "os_ay_pct": 13.340584,
+          "tb_factor_s_deg": 0.192994,
+          "ss_yaw_gain_per_s": 2.308826,
+          "ay_ss_g": 1.393103,
+          "beta_ss_deg": -1.078176
+        },
+        "6.5deg": {
+          "tr_wz_s": 0.0827,
+          "tr_ay_s": 0.0827,
+          "tp_wz_s": 0.1577,
+          "os_wz_pct": 2.648738,
+          "os_ay_pct": 17.602697,
+          "tb_factor_s_deg": 0.136271,
+          "ss_yaw_gain_per_s": 1.999015,
+          "ay_ss_g": 1.411471,
+          "beta_ss_deg": -0.864118
+        }
+      }
+    }
+  },
+  "tradeoff_4wd_inhub_vs_rwd_260kg": {
+    "4wd_280kg_points": {
+      "skidpad_pts": 64.37,
+      "accel_pts": 66.5,
+      "autocross_pts": 82.37,
+      "endurance_pts": 242.52,
+      "efficiency_pts": 93.56,
+      "total_dynamic_pts": 549.32
+    },
+    "rwd_260kg_points": {
+      "skidpad_pts": 56.861662,
+      "accel_pts": 28.7,
+      "autocross_pts": 62.797399,
+      "endurance_pts": 207.911632,
+      "efficiency_pts": 84.06,
+      "total_dynamic_pts": 440.330693
+    },
+    "points_advantage_4wd": 108.989307,
+    "regen_4wd_kw": -21.350923,
+    "regen_rwd_kw": -14.815337,
+    "accel_75m_4wd_s": 3.5929,
+    "accel_75m_rwd_s": 4.2679,
+    "skidpad_4wd_s": 4.793,
+    "skidpad_rwd_s": 4.887611
+  },
+  "tradeoff_10inch_vs_13inch_wheels": {
+    "i_eff_10_kgm2": 0.5075,
+    "i_eff_13_g15_kgm2": 0.772969,
+    "m_rot_eq_10_kg": 49.164161,
+    "m_rot_eq_13_g15_kg": 47.924158,
+    "f_hop_10_hz": [
+      16.327145,
+      16.902021
+    ],
+    "f_hop_13_hz": [
+      15.839555,
+      16.319735
+    ],
+    "t_75m_10in_s": 3.84,
+    "t_75m_13in_g12_s": 3.87,
+    "t_75m_13in_g15_s": 3.865,
+    "iso_b_fz_cov_10_pct": 63.310956,
+    "iso_b_fz_cov_13_pct": 68.148842
+  },
+  "skidpad_r9p125m_limit_analysis": {
+    "certified_lap_s": 4.793,
+    "skidpad_tv_metrics": {
+      "v_ms": 10.451858,
+      "ay_g": 1.407098,
+      "lap_raw_s": 5.108573,
+      "fz_4": [
+        315.652138,
+        1063.312034,
+        320.085935,
+        1294.81867
+      ],
+      "alpha_4_deg": [
+        2.993218,
+        4.02209,
+        4.659718,
+        4.014615
+      ],
+      "gamma_4_deg": [
+        -1.092145,
+        -2.907855,
+        -0.554317,
+        -2.445683
+      ],
+      "eta_mu_4_pct": [
+        86.810518,
+        97.457199,
+        100.0,
+        97.938426
+      ],
+      "beta_deg": 0.455574,
+      "delta_mean_deg": 10.088746
+    },
+    "skidpad_passive_metrics": {
+      "v_ms": 10.524266,
+      "ay_g": 1.367208,
+      "lap_raw_s": 5.182563,
+      "fz_4": [
+        328.402574,
+        1054.563607,
+        337.024636,
+        1282.078805
+      ],
+      "alpha_4_deg": [
+        3.096174,
+        4.139287,
+        3.836105,
+        3.326322
+      ],
+      "gamma_4_deg": [
+        -1.118403,
+        -2.881597,
+        -0.581669,
+        -2.418331
+      ],
+      "eta_mu_4_pct": [
+        86.486047,
+        97.885554,
+        96.722182,
+        90.099182
+      ],
+      "beta_deg": 0.995978,
+      "delta_mean_deg": 10.469161
+    },
+    "lltd_sweep_pct": [
+      35.0,
+      40.0,
+      45.0,
+      50.0,
+      55.0,
+      60.0
+    ],
+    "lltd_sweep_s": [
+      4.786469,
+      4.78983,
+      4.793173,
+      4.796504,
+      4.799824,
+      4.803132
+    ],
+    "camber_sweep_deg": [
+      -0.5,
+      -1.0,
+      -1.5,
+      -2.0,
+      -2.5,
+      -3.0
+    ],
+    "camber_sweep_s": [
+      4.793522,
+      4.793814,
+      4.793107,
+      4.793,
+      4.795747,
+      4.800633
+    ],
+    "tv_authority_sweep_pct": [
+      0.0,
+      25.0,
+      50.0,
+      75.0,
+      100.0,
+      120.0
+    ],
+    "tv_authority_sweep_s": [
+      4.86699,
+      4.844312,
+      4.824672,
+      4.807685,
+      4.793,
+      4.782694
+    ]
+  },
+  "artifacts": {
+    "csv": "vd_correlation_lab/results/08_model_complexity_comparison/milliken_ymd_ter27.csv",
+    "figures_08": [
+      "vd_correlation_lab/results/08_model_complexity_comparison/figures/ed_ter27_deep_vd_milliken_ymd_speeds.png",
+      "vd_correlation_lab/results/08_model_complexity_comparison/figures/ed_ter27_deep_vd_milliken_ymd_tv_vs_passive.png",
+      "vd_correlation_lab/results/08_model_complexity_comparison/figures/ed_ter27_deep_vd_understeer_handling_diagram.png",
+      "vd_correlation_lab/results/08_model_complexity_comparison/figures/ed_ter27_deep_vd_load_transfer_4corner_decomposition.png",
+      "vd_correlation_lab/results/08_model_complexity_comparison/figures/ed_ter27_deep_vd_damper_velocity_histograms.png",
+      "vd_correlation_lab/results/08_model_complexity_comparison/figures/ed_ter27_deep_vd_yaw_damping_eigenvalues.png",
+      "vd_correlation_lab/results/08_model_complexity_comparison/figures/ed_ter27_deep_vd_step_steer_metrics_iso7401.png"
+    ],
+    "figures_04": [
+      "vd_correlation_lab/results/04_setup_and_fsg_optimization/figures/ed_ter27_deep_vd_tradeoff_4wd_inhub_vs_rwd.png",
+      "vd_correlation_lab/results/04_setup_and_fsg_optimization/figures/ed_ter27_deep_vd_tradeoff_10inch_vs_13inch_wheels.png",
+      "vd_correlation_lab/results/04_setup_and_fsg_optimization/figures/ed_ter27_deep_vd_skidpad_limit_analysis.png"
+    ]
+  },
+  "wall_time_s": 172.68
+}

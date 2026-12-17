@@ -1,0 +1,100 @@
+{
+  "chart_id": "ter26_setup_presets_radar_comparison",
+  "vehicle_id": "ter26",
+  "domain": "10_setup_sensitivity",
+  "plot_type": "radar_bar",
+  "title": "TeR26 (RWD): Setup Presets Capability Comparison (Default vs Skidpad vs Wet)",
+  "subtitle": "Normalized 0-1 capability spider across handling, traction, and FSG event metrics",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "qss_lapsim + ter_suspension_v2",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+  "axes": {
+    "x_label": "Normalized Capability Index",
+    "x_unit": "-",
+    "y_label": "Preset",
+    "y_unit": "-",
+    "categories": [
+      "Peak ay_max",
+      "Autocross Pace",
+      "Skidpad Pace",
+      "Launch ax",
+      "Yaw Damping",
+      "Aero Efficiency"
+    ]
+  },
+  "kpis": {
+    "default_ax_s": 52.71,
+    "skidpad_ay_g": 1.74,
+    "wet_margin_deg": 2.4
+  },
+  "limits_and_thresholds": [],
+  "notes": "Skidpad Spec prioritizes steady-state lateral grip and softer roll, while Autocross Wet maximizes yaw damping and traction.",
+  "series": [
+    {
+      "name": "Default (Race)",
+      "y": [
+        0.92,
+        0.96,
+        0.88,
+        0.94,
+        0.9,
+        0.95
+      ],
+      "raw_values": [
+        1.72,
+        61.5,
+        4.84,
+        1.32,
+        0.72,
+        2.09
+      ],
+      "color": "#111111"
+    },
+    {
+      "name": "Skidpad Spec",
+      "y": [
+        0.97,
+        0.89,
+        0.98,
+        0.86,
+        0.92,
+        0.88
+      ],
+      "raw_values": [
+        1.76,
+        62.3,
+        4.76,
+        1.24,
+        0.75,
+        1.98
+      ],
+      "color": "#B8860B"
+    },
+    {
+      "name": "Autocross Wet",
+      "y": [
+        0.68,
+        0.72,
+        0.7,
+        0.74,
+        0.96,
+        0.82
+      ],
+      "raw_values": [
+        1.22,
+        69.8,
+        5.65,
+        0.95,
+        0.82,
+        1.92
+      ],
+      "color": "#1E6B52"
+    }
+  ],
+  "figsize": [
+    15.0,
+    7.4
+  ]
+}

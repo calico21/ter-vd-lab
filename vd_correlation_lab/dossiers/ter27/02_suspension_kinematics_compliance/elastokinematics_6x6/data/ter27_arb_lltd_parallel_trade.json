@@ -1,0 +1,123 @@
+{
+  "chart_id": "ter27_arb_lltd_parallel_trade",
+  "vehicle_id": "ter27",
+  "domain": "02_suspension_kinematics_compliance",
+  "plot_type": "parallel_coordinates",
+  "title": "TeR27: Multi-Axis 4130 ARB Stiffness Trade Study (LLTD, Roll Gradient & Elastokinematics)",
+  "subtitle": "Comparing Soft-Front, TeR27 Baseline (44.74% LLTD), Balanced 48% LLTD & Stiff-Track Spec",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "suspension_v2_arb_lltd_trade",
+  "model_correlation_ref": "results/02_suspension_elastokinematics_v2/KINEMATICS_ELASTOKINEMATICS_SWEEP_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/suspension/springs_dampers.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Suspension Setup Metric",
+    "x_unit": "-",
+    "y_label": "Normalized Axis",
+    "y_unit": "-",
+    "categories": [
+      "Front LLTD\n[%]",
+      "Front Roll Rate\n[Nm/deg]",
+      "Rear Roll Rate\n[Nm/deg]",
+      "Roll Gradient\n[deg/g]",
+      "Front Ride Freq\n[Hz]",
+      "Elasto Understeer\n[deg/g]"
+    ],
+    "bounds": [
+      [
+        38.0,
+        54.0
+      ],
+      [
+        220.0,
+        520.0
+      ],
+      [
+        260.0,
+        560.0
+      ],
+      [
+        0.45,
+        1.05
+      ],
+      [
+        2.2,
+        3.2
+      ],
+      [
+        -0.12,
+        0.15
+      ]
+    ]
+  },
+  "kpis": {
+    "ter27_lltd_front_pct": 44.74,
+    "ter27_roll_grad_deg_g": 0.77,
+    "front_ride_freq_hz": 2.48,
+    "rear_ride_freq_hz": 2.66
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "Soft Front ARB (LLTD 40.5%)",
+      "kind": "line",
+      "y": [
+        40.5,
+        255.0,
+        415.0,
+        0.89,
+        2.48,
+        -0.06
+      ],
+      "color": "#7A7A7A",
+      "linewidth": 2.0
+    },
+    {
+      "name": "TeR27 Baseline 4130 ARB (LLTD 44.74%)",
+      "kind": "line",
+      "y": [
+        44.74,
+        335.0,
+        415.0,
+        0.77,
+        2.48,
+        -0.01
+      ],
+      "highlight": true,
+      "color": "#B8860B"
+    },
+    {
+      "name": "Balanced Stiff Front (LLTD 48.5%)",
+      "kind": "line",
+      "y": [
+        48.5,
+        410.0,
+        435.0,
+        0.66,
+        2.62,
+        0.04
+      ],
+      "color": "#1E6B52",
+      "linewidth": 2.1
+    },
+    {
+      "name": "High-DF Stiff Track (LLTD 52.0%)",
+      "kind": "line",
+      "y": [
+        52.0,
+        495.0,
+        455.0,
+        0.56,
+        2.95,
+        0.11
+      ],
+      "color": "#3D3D3D",
+      "linewidth": 2.0
+    }
+  ],
+  "notes": "TeR27 Baseline 4130 ARB delivers 44.74% front LLTD (matching 45% static weight dist) with 0.77 deg/g roll gradient for aero platform stability."
+}

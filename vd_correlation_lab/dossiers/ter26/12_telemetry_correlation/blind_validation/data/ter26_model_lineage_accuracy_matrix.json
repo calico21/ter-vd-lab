@@ -1,0 +1,83 @@
+{
+  "chart_id": "ter26_model_lineage_accuracy_matrix",
+  "vehicle_id": "ter26",
+  "domain": "12_telemetry_correlation",
+  "plot_type": "annotated_matrix",
+  "cmap": "corporate_gold",
+  "title": "TeR26 (RWD): Vehicle Model Lineage Blind Accuracy Matrix (20261004T095356)",
+  "subtitle": "Out-of-sample blind accuracy across 7-DOF, 14-DOF & 44-DOF CasADi (n=47,872 @ 100 Hz; Stage 3 full hygiene)",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "measured_telemetry",
+  "source_model": "7dof + 14dof + 44dof",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "vd_correlation_lab/results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "figsize": [
+    14.8,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Blind Correlation, Error & 0.50 s Drift Metric",
+    "x_unit": "-",
+    "y_label": "Vehicle Dynamics Model Tier",
+    "y_unit": "-",
+    "z_label": "Metric Value",
+    "z_unit": "-",
+    "x_categories": [
+      "R^2 wz",
+      "R ay",
+      "R vx",
+      "R ax",
+      "RMSE wz [rad/s]",
+      "0.5s Pos [m]"
+    ],
+    "y_categories": [
+      "7-DOF Planar (MF6.2+PINN)",
+      "14-DOF Native (MF6.2+PINN)",
+      "44-DOF CasADi Twin"
+    ]
+  },
+  "kpis": {
+    "44dof_wz_r2": 0.94921,
+    "44dof_ay_r": 0.96197,
+    "44dof_05s_pos_m": 0.11163,
+    "14dof_wz_r2": 0.94252
+  },
+  "limits_and_thresholds": [],
+  "extra": {
+    "cell_fmt": ".3f",
+    "vmin": 0.1,
+    "vmax": 1.0
+  },
+  "series": [
+    {
+      "name": "Blind Accuracy Matrix",
+      "z": [
+        [
+          0.9575,
+          0.9758,
+          0.9845,
+          0.9576,
+          0.1637,
+          0.1449
+        ],
+        [
+          0.9564,
+          0.9758,
+          0.9842,
+          0.9571,
+          0.1658,
+          0.1525
+        ],
+        [
+          0.9492,
+          0.962,
+          0.9914,
+          0.9411,
+          0.1789,
+          0.1116
+        ]
+      ]
+    }
+  ],
+  "notes": "All three calibrated tiers achieve R >= 0.941 across yaw rate, lateral, longitudinal, and speed channels on blind 100 Hz telemetry, with 44-DOF reaching 0.112 m 0.5 s drift."
+}

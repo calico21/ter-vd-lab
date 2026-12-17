@@ -1,0 +1,1547 @@
+{
+  "generated_utc": "2026-12-05T12:42:23Z",
+  "standard": "vd_correlation_lab_canonical_6folder_v2",
+  "summary": {
+    "n_suites": 9,
+    "total_pngs": 155,
+    "total_jsons": 40,
+    "total_png_size_mb": 128.937,
+    "total_csvs": 13,
+    "total_ed_ter27_pngs": 48,
+    "total_ed_ter27_deep_pngs": 55
+  },
+  "suites": [
+    {
+      "code": "01",
+      "folder": "01_tire_universal_v2",
+      "title": "UniversalHybridTire v2",
+      "subtitle": "Buckingham-Pi MF 6.2 + 2x64 PINN + 2-State Thermo",
+      "tag": "TIRE V2",
+      "primary_metrics_json": "EXTENSIVE_TIRE_MODEL_REPORT.json",
+      "json_files": [
+        "DEEP_TIRE_PHYSICS_AUDIT_TER27.json",
+        "EXTENSIVE_TIRE_MODEL_REPORT.json",
+        "TIRE_PHYSICS_MAPS_TER27.json",
+        "UNIVERSAL_TIRE_REPORT.json",
+        "c99_benchmark.json",
+        "cpp_14dof_benchmark.json",
+        "global_14dof_correlation.json",
+        "phi_calibrated_44dof_v2.json",
+        "phi_calibrated_legacy_v1.json",
+        "phi_calibrated_universal.json",
+        "ter26_lambda_track.json",
+        "ter26_sysid_results.json",
+        "transferability_results.json"
+      ],
+      "csv_files": [
+        "tire_load_sensitivity.csv",
+        "tire_pure_combined_sweeps.csv"
+      ],
+      "n_figures": 22,
+      "kpis": [
+        {
+          "label": "Passivity Compliance",
+          "value": "100.0%",
+          "status": "pass"
+        },
+        {
+          "label": "C99 f64 Latency",
+          "value": "1.52 us/whl",
+          "status": "pass"
+        }
+      ],
+      "figures": [
+        {
+          "filename": "ed_ter27_deep_tire_3d_force_surfaces.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_deep_tire_3d_force_surfaces.png",
+          "title": "Ed Ter27 Deep Tire 3D Force Surfaces",
+          "size_kb": 1661.7,
+          "width_px": 4635,
+          "height_px": 2894
+        },
+        {
+          "filename": "ed_ter27_deep_tire_calspan_residual_decomposition.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_deep_tire_calspan_residual_decomposition.png",
+          "title": "Ed Ter27 Deep Tire Calspan Residual Decomposition",
+          "size_kb": 609.81,
+          "width_px": 4577,
+          "height_px": 2756
+        },
+        {
+          "filename": "ed_ter27_deep_tire_camber_thrust_decomposition.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_deep_tire_camber_thrust_decomposition.png",
+          "title": "Ed Ter27 Deep Tire Camber Thrust Decomposition",
+          "size_kb": 1138.66,
+          "width_px": 4577,
+          "height_px": 2743
+        },
+        {
+          "filename": "ed_ter27_deep_tire_combined_slip_polar_grid.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_deep_tire_combined_slip_polar_grid.png",
+          "title": "Ed Ter27 Deep Tire Combined Slip Polar Grid",
+          "size_kb": 1301.91,
+          "width_px": 4577,
+          "height_px": 2770
+        },
+        {
+          "filename": "ed_ter27_deep_tire_pinn_jacobian_hessian_maps.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_deep_tire_pinn_jacobian_hessian_maps.png",
+          "title": "Ed Ter27 Deep Tire Pinn Jacobian Hessian Maps",
+          "size_kb": 938.6,
+          "width_px": 4593,
+          "height_px": 2742
+        },
+        {
+          "filename": "ed_ter27_deep_tire_relaxation_transient_lag.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_deep_tire_relaxation_transient_lag.png",
+          "title": "Ed Ter27 Deep Tire Relaxation Transient Lag",
+          "size_kb": 872.12,
+          "width_px": 4577,
+          "height_px": 2744
+        },
+        {
+          "filename": "ed_ter27_deep_tire_thermal_stint_evolution.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_deep_tire_thermal_stint_evolution.png",
+          "title": "Ed Ter27 Deep Tire Thermal Stint Evolution",
+          "size_kb": 1025.92,
+          "width_px": 4577,
+          "height_px": 2742
+        },
+        {
+          "filename": "ed_ter27_pinn_passivity_smoothness.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_pinn_passivity_smoothness.png",
+          "title": "Ed Ter27 Pinn Passivity Smoothness",
+          "size_kb": 1226.87,
+          "width_px": 4344,
+          "height_px": 2696
+        },
+        {
+          "filename": "ed_ter27_pinn_vs_pacejka_calspan.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_pinn_vs_pacejka_calspan.png",
+          "title": "Ed Ter27 Pinn Vs Pacejka Calspan",
+          "size_kb": 1148.49,
+          "width_px": 4403,
+          "height_px": 2750
+        },
+        {
+          "filename": "ed_ter27_tire_aligning_torque_trail.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_tire_aligning_torque_trail.png",
+          "title": "Ed Ter27 Tire Aligning Torque Trail",
+          "size_kb": 1110.62,
+          "width_px": 4344,
+          "height_px": 2696
+        },
+        {
+          "filename": "ed_ter27_tire_c99_latency_parity.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_tire_c99_latency_parity.png",
+          "title": "Ed Ter27 Tire C99 Latency Parity",
+          "size_kb": 652.91,
+          "width_px": 4344,
+          "height_px": 2698
+        },
+        {
+          "filename": "ed_ter27_tire_combined_friction_ellipses.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_tire_combined_friction_ellipses.png",
+          "title": "Ed Ter27 Tire Combined Friction Ellipses",
+          "size_kb": 1096.13,
+          "width_px": 4344,
+          "height_px": 2696
+        },
+        {
+          "filename": "ed_ter27_tire_load_sensitivity_curves.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_tire_load_sensitivity_curves.png",
+          "title": "Ed Ter27 Tire Load Sensitivity Curves",
+          "size_kb": 951.43,
+          "width_px": 4344,
+          "height_px": 2696
+        },
+        {
+          "filename": "ed_ter27_tire_pure_fy_fx_families.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_tire_pure_fy_fx_families.png",
+          "title": "Ed Ter27 Tire Pure Fy Fx Families",
+          "size_kb": 1014.46,
+          "width_px": 4344,
+          "height_px": 2696
+        },
+        {
+          "filename": "ed_ter27_tire_thermal_grip_sensitivity.png",
+          "rel_path": "01_tire_universal_v2/figures/ed_ter27_tire_thermal_grip_sensitivity.png",
+          "title": "Ed Ter27 Tire Thermal Grip Sensitivity",
+          "size_kb": 941.23,
+          "width_px": 4344,
+          "height_px": 2696
+        },
+        {
+          "filename": "fig01_ttc_combined_slip_and_physics_constraints.png",
+          "rel_path": "01_tire_universal_v2/figures/fig01_ttc_combined_slip_and_physics_constraints.png",
+          "title": "Fig01 Ttc Combined Slip And Physics Constraints",
+          "size_kb": 556.92,
+          "width_px": 3900,
+          "height_px": 2760
+        },
+        {
+          "filename": "fig02_mf62_base_vs_pinn_residual_decomposition_and_camber.png",
+          "rel_path": "01_tire_universal_v2/figures/fig02_mf62_base_vs_pinn_residual_decomposition_and_camber.png",
+          "title": "Fig02 Mf62 Base Vs Pinn Residual Decomposition And Camber",
+          "size_kb": 687.06,
+          "width_px": 3960,
+          "height_px": 2760
+        },
+        {
+          "filename": "fig02_ter26_corrected_logs_and_blind_telemetry_parity.png",
+          "rel_path": "01_tire_universal_v2/figures/fig02_ter26_corrected_logs_and_blind_telemetry_parity.png",
+          "title": "Fig02 Ter26 Corrected Logs And Blind Telemetry Parity",
+          "size_kb": 831.04,
+          "width_px": 4050,
+          "height_px": 2850
+        },
+        {
+          "filename": "fig03_two_state_thermodynamics_flash_bulk_and_pressure.png",
+          "rel_path": "01_tire_universal_v2/figures/fig03_two_state_thermodynamics_flash_bulk_and_pressure.png",
+          "title": "Fig03 Two State Thermodynamics Flash Bulk And Pressure",
+          "size_kb": 710.55,
+          "width_px": 3900,
+          "height_px": 2640
+        },
+        {
+          "filename": "fig04_cross_vehicle_transferability_ter26_to_ter27.png",
+          "rel_path": "01_tire_universal_v2/figures/fig04_cross_vehicle_transferability_ter26_to_ter27.png",
+          "title": "Fig04 Cross Vehicle Transferability Ter26 To Ter27",
+          "size_kb": 794.13,
+          "width_px": 4050,
+          "height_px": 2850
+        },
+        {
+          "filename": "fig04_ter26_telemetry_calibration_and_observability.png",
+          "rel_path": "01_tire_universal_v2/figures/fig04_ter26_telemetry_calibration_and_observability.png",
+          "title": "Fig04 Ter26 Telemetry Calibration And Observability",
+          "size_kb": 230.86,
+          "width_px": 4140,
+          "height_px": 1380
+        },
+        {
+          "filename": "fig05_cross_vehicle_transferability_ter26_to_ter27.png",
+          "rel_path": "01_tire_universal_v2/figures/fig05_cross_vehicle_transferability_ter26_to_ter27.png",
+          "title": "Fig05 Cross Vehicle Transferability Ter26 To Ter27",
+          "size_kb": 399.77,
+          "width_px": 4140,
+          "height_px": 1380
+        }
+      ]
+    },
+    {
+      "code": "02",
+      "folder": "02_suspension_elastokinematics_v2",
+      "title": "TeR_Suspension v2",
+      "subtitle": "3D Kinematics + 6x6 Compliance + Series Coilovers + Dahl Damper",
+      "tag": "SUSPENSION V2",
+      "primary_metrics_json": "SUSPENSION_V2_REPORT.json",
+      "json_files": [
+        "DEEP_KINEMATICS_MONTECARLO_TER27.json",
+        "KINEMATICS_ELASTOKINEMATICS_SWEEP_TER27.json",
+        "SUSPENSION_V2_REPORT.json"
+      ],
+      "csv_files": [
+        "hardpoint_montecarlo_500.csv",
+        "kinematics_heave_sweep.csv",
+        "kinematics_roll_sweep.csv",
+        "kinematics_steering_sweep.csv"
+      ],
+      "n_figures": 24,
+      "kpis": [
+        {
+          "label": "Coupled 14-DOF States",
+          "value": "44",
+          "status": "pass"
+        },
+        {
+          "label": "ISO-B Stall Pct",
+          "value": "0.0%",
+          "status": "pass"
+        }
+      ],
+      "figures": [
+        {
+          "filename": "ed_ter27_anti_dive_anti_squat_curves.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_anti_dive_anti_squat_curves.png",
+          "title": "Ed Ter27 Anti Dive Anti Squat Curves",
+          "size_kb": 691.47,
+          "width_px": 4053,
+          "height_px": 2589
+        },
+        {
+          "filename": "ed_ter27_bearing_reaction_envelope.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_bearing_reaction_envelope.png",
+          "title": "Ed Ter27 Bearing Reaction Envelope",
+          "size_kb": 628.84,
+          "width_px": 4177,
+          "height_px": 2588
+        },
+        {
+          "filename": "ed_ter27_bump_steer_toe_curves.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_bump_steer_toe_curves.png",
+          "title": "Ed Ter27 Bump Steer Toe Curves",
+          "size_kb": 781.93,
+          "width_px": 4053,
+          "height_px": 2535
+        },
+        {
+          "filename": "ed_ter27_camber_gain_heave_roll.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_camber_gain_heave_roll.png",
+          "title": "Ed Ter27 Camber Gain Heave Roll",
+          "size_kb": 853.9,
+          "width_px": 4053,
+          "height_px": 2588
+        },
+        {
+          "filename": "ed_ter27_combined_heave_roll_surface.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_combined_heave_roll_surface.png",
+          "title": "Ed Ter27 Combined Heave Roll Surface",
+          "size_kb": 608.85,
+          "width_px": 4196,
+          "height_px": 2642
+        },
+        {
+          "filename": "ed_ter27_deep_antigeometry_tradeoff_sweep.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_deep_antigeometry_tradeoff_sweep.png",
+          "title": "Ed Ter27 Deep Antigeometry Tradeoff Sweep",
+          "size_kb": 961.45,
+          "width_px": 4430,
+          "height_px": 2804
+        },
+        {
+          "filename": "ed_ter27_deep_contact_patch_scrub_migration.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_deep_contact_patch_scrub_migration.png",
+          "title": "Ed Ter27 Deep Contact Patch Scrub Migration",
+          "size_kb": 926.92,
+          "width_px": 4453,
+          "height_px": 2913
+        },
+        {
+          "filename": "ed_ter27_deep_decoupled_heave_roll_arb_map.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_deep_decoupled_heave_roll_arb_map.png",
+          "title": "Ed Ter27 Deep Decoupled Heave Roll Arb Map",
+          "size_kb": 1108.64,
+          "width_px": 4315,
+          "height_px": 2805
+        },
+        {
+          "filename": "ed_ter27_deep_elastokinematics_compliance_2p5g.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_deep_elastokinematics_compliance_2p5g.png",
+          "title": "Ed Ter27 Deep Elastokinematics Compliance 2P5G",
+          "size_kb": 831.95,
+          "width_px": 4315,
+          "height_px": 2805
+        },
+        {
+          "filename": "ed_ter27_deep_hardpoint_montecarlo_tolerances.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_deep_hardpoint_montecarlo_tolerances.png",
+          "title": "Ed Ter27 Deep Hardpoint Montecarlo Tolerances",
+          "size_kb": 606.89,
+          "width_px": 4897,
+          "height_px": 2844
+        },
+        {
+          "filename": "ed_ter27_deep_instant_screw_axis_analysis.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_deep_instant_screw_axis_analysis.png",
+          "title": "Ed Ter27 Deep Instant Screw Axis Analysis",
+          "size_kb": 860.42,
+          "width_px": 4430,
+          "height_px": 2913
+        },
+        {
+          "filename": "ed_ter27_deep_kingpin_jacking_steering_torque.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_deep_kingpin_jacking_steering_torque.png",
+          "title": "Ed Ter27 Deep Kingpin Jacking Steering Torque",
+          "size_kb": 895.29,
+          "width_px": 4315,
+          "height_px": 2805
+        },
+        {
+          "filename": "ed_ter27_deep_pushrod_buckling_wishbone_envelope.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_deep_pushrod_buckling_wishbone_envelope.png",
+          "title": "Ed Ter27 Deep Pushrod Buckling Wishbone Envelope",
+          "size_kb": 989.67,
+          "width_px": 4315,
+          "height_px": 2804
+        },
+        {
+          "filename": "ed_ter27_deep_rc_migration_coupled_3d.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_deep_rc_migration_coupled_3d.png",
+          "title": "Ed Ter27 Deep Rc Migration Coupled 3D",
+          "size_kb": 771.31,
+          "width_px": 4315,
+          "height_px": 2805
+        },
+        {
+          "filename": "ed_ter27_deep_rocker_bearing_load_spectrum.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_deep_rocker_bearing_load_spectrum.png",
+          "title": "Ed Ter27 Deep Rocker Bearing Load Spectrum",
+          "size_kb": 681.34,
+          "width_px": 4315,
+          "height_px": 2748
+        },
+        {
+          "filename": "ed_ter27_kingpin_caster_scrub_envelope.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_kingpin_caster_scrub_envelope.png",
+          "title": "Ed Ter27 Kingpin Caster Scrub Envelope",
+          "size_kb": 900.3,
+          "width_px": 4192,
+          "height_px": 2589
+        },
+        {
+          "filename": "ed_ter27_motion_ratio_wheel_rate.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_motion_ratio_wheel_rate.png",
+          "title": "Ed Ter27 Motion Ratio Wheel Rate",
+          "size_kb": 903.28,
+          "width_px": 4167,
+          "height_px": 2643
+        },
+        {
+          "filename": "ed_ter27_roll_center_migration_3d.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_roll_center_migration_3d.png",
+          "title": "Ed Ter27 Roll Center Migration 3D",
+          "size_kb": 763.15,
+          "width_px": 4053,
+          "height_px": 2589
+        },
+        {
+          "filename": "ed_ter27_steering_ackermann_geometry.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_steering_ackermann_geometry.png",
+          "title": "Ed Ter27 Steering Ackermann Geometry",
+          "size_kb": 779.43,
+          "width_px": 4053,
+          "height_px": 2589
+        },
+        {
+          "filename": "ed_ter27_wishbone_pushrod_load_cases.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/ed_ter27_wishbone_pushrod_load_cases.png",
+          "title": "Ed Ter27 Wishbone Pushrod Load Cases",
+          "size_kb": 583.08,
+          "width_px": 4170,
+          "height_px": 2534
+        },
+        {
+          "filename": "fig01_3d_kinematics_motion_ratios_and_antidive_antisquat.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/fig01_3d_kinematics_motion_ratios_and_antidive_antisquat.png",
+          "title": "Fig01 3D Kinematics Motion Ratios And Antidive Antisquat",
+          "size_kb": 696.1,
+          "width_px": 3450,
+          "height_px": 2460
+        },
+        {
+          "filename": "fig02_elastokinematics_6x6_camber_toe_deflection_under_load.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/fig02_elastokinematics_6x6_camber_toe_deflection_under_load.png",
+          "title": "Fig02 Elastokinematics 6X6 Camber Toe Deflection Under Load",
+          "size_kb": 346.69,
+          "width_px": 3450,
+          "height_px": 1440
+        },
+        {
+          "filename": "fig03_nonlinear_4way_damper_blowoff_and_dahl_hysteresis.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/fig03_nonlinear_4way_damper_blowoff_and_dahl_hysteresis.png",
+          "title": "Fig03 Nonlinear 4Way Damper Blowoff And Dahl Hysteresis",
+          "size_kb": 364.63,
+          "width_px": 3450,
+          "height_px": 1440
+        },
+        {
+          "filename": "fig04_iso8608_bumpy_track_heave_tradeoff_and_diffuser_margin.png",
+          "rel_path": "02_suspension_elastokinematics_v2/figures/fig04_iso8608_bumpy_track_heave_tradeoff_and_diffuser_margin.png",
+          "title": "Fig04 Iso8608 Bumpy Track Heave Tradeoff And Diffuser Margin",
+          "size_kb": 561.91,
+          "width_px": 3540,
+          "height_px": 1470
+        }
+      ]
+    },
+    {
+      "code": "03",
+      "folder": "03_torque_vectoring_and_4wd_control",
+      "title": "4WD Torque Vectoring & TeR_ECU",
+      "subtitle": "Conic-AL-QP + CBF + Tri-Layer TC + VFF-RLS + 125ms CAN",
+      "tag": "CONTROL STACK",
+      "primary_metrics_json": "EXTENSIVE_TORQUE_VECTORING_REPORT.json",
+      "json_files": [
+        "CHAMPIONSHIP_STACK_REPORT.json",
+        "CONTROL_4WD_POWERTRAIN_AUDIT_TER27.json",
+        "EXTENSIVE_TORQUE_VECTORING_REPORT.json",
+        "FMEA_FAULT_INJECTION_AUDIT_TER27.json",
+        "c99_sil_stm32_metrics.json",
+        "godot_skidpad_parity_trace.json"
+      ],
+      "csv_files": [
+        "ecu_200hz_sil_traces.csv",
+        "fmea_fault_injection_traces.csv",
+        "powertrain_electrothermal_map.csv"
+      ],
+      "n_figures": 28,
+      "kpis": [
+        {
+          "label": "STM32F405 WCET",
+          "value": "0.219 ms",
+          "status": "pass"
+        },
+        {
+          "label": "Autocross Gain",
+          "value": "-1.43 s",
+          "status": "pass"
+        }
+      ],
+      "figures": [
+        {
+          "filename": "ed_ter27_active_pitch_aero_control.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_active_pitch_aero_control.png",
+          "title": "Ed Ter27 Active Pitch Aero Control",
+          "size_kb": 984.49,
+          "width_px": 4693,
+          "height_px": 2874
+        },
+        {
+          "filename": "ed_ter27_autocross_endurance_energy_thermal.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_autocross_endurance_energy_thermal.png",
+          "title": "Ed Ter27 Autocross Endurance Energy Thermal",
+          "size_kb": 1154.65,
+          "width_px": 4693,
+          "height_px": 2873
+        },
+        {
+          "filename": "ed_ter27_can_delay_phase_margin.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_can_delay_phase_margin.png",
+          "title": "Ed Ter27 Can Delay Phase Margin",
+          "size_kb": 884.74,
+          "width_px": 4693,
+          "height_px": 2873
+        },
+        {
+          "filename": "ed_ter27_deep_ctrl_alqp_convergence_active_set.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_deep_ctrl_alqp_convergence_active_set.png",
+          "title": "Ed Ter27 Deep Ctrl Alqp Convergence Active Set",
+          "size_kb": 753.59,
+          "width_px": 4606,
+          "height_px": 2790
+        },
+        {
+          "filename": "ed_ter27_deep_ctrl_energy_recovery_regen_strategy.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_deep_ctrl_energy_recovery_regen_strategy.png",
+          "title": "Ed Ter27 Deep Ctrl Energy Recovery Regen Strategy",
+          "size_kb": 812.96,
+          "width_px": 4606,
+          "height_px": 2790
+        },
+        {
+          "filename": "ed_ter27_deep_ctrl_fmea_sensor_faults_can_delay.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_deep_ctrl_fmea_sensor_faults_can_delay.png",
+          "title": "Ed Ter27 Deep Ctrl Fmea Sensor Faults Can Delay",
+          "size_kb": 939.53,
+          "width_px": 4674,
+          "height_px": 2790
+        },
+        {
+          "filename": "ed_ter27_deep_ctrl_fmea_single_motor_failure.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_deep_ctrl_fmea_single_motor_failure.png",
+          "title": "Ed Ter27 Deep Ctrl Fmea Single Motor Failure",
+          "size_kb": 952.11,
+          "width_px": 4606,
+          "height_px": 2790
+        },
+        {
+          "filename": "ed_ter27_deep_ctrl_iekf_observability_covariance.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_deep_ctrl_iekf_observability_covariance.png",
+          "title": "Ed Ter27 Deep Ctrl Iekf Observability Covariance",
+          "size_kb": 920.02,
+          "width_px": 4606,
+          "height_px": 2790
+        },
+        {
+          "filename": "ed_ter27_deep_ctrl_powertrain_loss_breakdown.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_deep_ctrl_powertrain_loss_breakdown.png",
+          "title": "Ed Ter27 Deep Ctrl Powertrain Loss Breakdown",
+          "size_kb": 1098.31,
+          "width_px": 4606,
+          "height_px": 2791
+        },
+        {
+          "filename": "ed_ter27_deep_ctrl_split_mu_transient_anatomy.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_deep_ctrl_split_mu_transient_anatomy.png",
+          "title": "Ed Ter27 Deep Ctrl Split Mu Transient Anatomy",
+          "size_kb": 911.3,
+          "width_px": 4684,
+          "height_px": 2790
+        },
+        {
+          "filename": "ed_ter27_deep_ctrl_thermal_network_endurance_22km.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_deep_ctrl_thermal_network_endurance_22km.png",
+          "title": "Ed Ter27 Deep Ctrl Thermal Network Endurance 22Km",
+          "size_kb": 772.13,
+          "width_px": 4684,
+          "height_px": 2790
+        },
+        {
+          "filename": "ed_ter27_deep_ctrl_tube_mpc_invariant_sets.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_deep_ctrl_tube_mpc_invariant_sets.png",
+          "title": "Ed Ter27 Deep Ctrl Tube Mpc Invariant Sets",
+          "size_kb": 883.74,
+          "width_px": 4606,
+          "height_px": 2790
+        },
+        {
+          "filename": "ed_ter27_deep_ctrl_voltage_sag_torque_envelope.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_deep_ctrl_voltage_sag_torque_envelope.png",
+          "title": "Ed Ter27 Deep Ctrl Voltage Sag Torque Envelope",
+          "size_kb": 984.18,
+          "width_px": 4606,
+          "height_px": 2790
+        },
+        {
+          "filename": "ed_ter27_iekf_pinn_split_mu_observer.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_iekf_pinn_split_mu_observer.png",
+          "title": "Ed Ter27 Iekf Pinn Split Mu Observer",
+          "size_kb": 912.57,
+          "width_px": 4693,
+          "height_px": 3012
+        },
+        {
+          "filename": "ed_ter27_in_hub_motor_efficiency_loss_map.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_in_hub_motor_efficiency_loss_map.png",
+          "title": "Ed Ter27 In Hub Motor Efficiency Loss Map",
+          "size_kb": 1143.1,
+          "width_px": 4693,
+          "height_px": 2873
+        },
+        {
+          "filename": "ed_ter27_stm32f405_realtime_budget.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_stm32f405_realtime_budget.png",
+          "title": "Ed Ter27 Stm32F405 Realtime Budget",
+          "size_kb": 764.62,
+          "width_px": 4693,
+          "height_px": 2873
+        },
+        {
+          "filename": "ed_ter27_tire_friction_circle_utilization.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_tire_friction_circle_utilization.png",
+          "title": "Ed Ter27 Tire Friction Circle Utilization",
+          "size_kb": 1036.53,
+          "width_px": 4693,
+          "height_px": 2873
+        },
+        {
+          "filename": "ed_ter27_tube_mpc_cbf_safety_envelope.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_tube_mpc_cbf_safety_envelope.png",
+          "title": "Ed Ter27 Tube Mpc Cbf Safety Envelope",
+          "size_kb": 1169.98,
+          "width_px": 4693,
+          "height_px": 2873
+        },
+        {
+          "filename": "ed_ter27_tv_4wd_torque_allocation_sil.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/ed_ter27_tv_4wd_torque_allocation_sil.png",
+          "title": "Ed Ter27 Tv 4Wd Torque Allocation Sil",
+          "size_kb": 984.99,
+          "width_px": 4693,
+          "height_px": 2873
+        },
+        {
+          "filename": "fig01_can_delay_phase_and_estimator_parity.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/fig01_can_delay_phase_and_estimator_parity.png",
+          "title": "Fig01 Can Delay Phase And Estimator Parity",
+          "size_kb": 606.95,
+          "width_px": 3600,
+          "height_px": 2340
+        },
+        {
+          "filename": "fig01_equal_torque_vs_active_tv_yaw_tracking_and_beta.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/fig01_equal_torque_vs_active_tv_yaw_tracking_and_beta.png",
+          "title": "Fig01 Equal Torque Vs Active Tv Yaw Tracking And Beta",
+          "size_kb": 639.09,
+          "width_px": 3960,
+          "height_px": 2640
+        },
+        {
+          "filename": "fig02_four_wheel_torque_allocation_and_friction_circle_utilization.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/fig02_four_wheel_torque_allocation_and_friction_circle_utilization.png",
+          "title": "Fig02 Four Wheel Torque Allocation And Friction Circle Utilization",
+          "size_kb": 637.35,
+          "width_px": 3960,
+          "height_px": 2640
+        },
+        {
+          "filename": "fig02_unified_conic_allocator_pitch_and_cbf.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/fig02_unified_conic_allocator_pitch_and_cbf.png",
+          "title": "Fig02 Unified Conic Allocator Pitch And Cbf",
+          "size_kb": 551.35,
+          "width_px": 3600,
+          "height_px": 2340
+        },
+        {
+          "filename": "fig03_split_mu_traction_control_and_rls_grip_convergence.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/fig03_split_mu_traction_control_and_rls_grip_convergence.png",
+          "title": "Fig03 Split Mu Traction Control And Rls Grip Convergence",
+          "size_kb": 321.56,
+          "width_px": 4140,
+          "height_px": 1380
+        },
+        {
+          "filename": "fig03_trilayer_mtte_ism_acceleration_and_thermal.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/fig03_trilayer_mtte_ism_acceleration_and_thermal.png",
+          "title": "Fig03 Trilayer Mtte Ism Acceleration And Thermal",
+          "size_kb": 373.73,
+          "width_px": 4050,
+          "height_px": 1320
+        },
+        {
+          "filename": "fig04_endurance_22km_pmp_aecms_and_2wd_deactivation.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/fig04_endurance_22km_pmp_aecms_and_2wd_deactivation.png",
+          "title": "Fig04 Endurance 22Km Pmp Aecms And 2Wd Deactivation",
+          "size_kb": 384.8,
+          "width_px": 4050,
+          "height_px": 1320
+        },
+        {
+          "filename": "fig04_hv_power_80kw_regen_25kw_and_can_125ms_delay_robustness.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/fig04_hv_power_80kw_regen_25kw_and_can_125ms_delay_robustness.png",
+          "title": "Fig04 Hv Power 80Kw Regen 25Kw And Can 125Ms Delay Robustness",
+          "size_kb": 514.9,
+          "width_px": 4140,
+          "height_px": 1380
+        },
+        {
+          "filename": "fig05_autocross_lap_delta_time_and_ecu_c99_latency_profile.png",
+          "rel_path": "03_torque_vectoring_and_4wd_control/figures/fig05_autocross_lap_delta_time_and_ecu_c99_latency_profile.png",
+          "title": "Fig05 Autocross Lap Delta Time And Ecu C99 Latency Profile",
+          "size_kb": 286.48,
+          "width_px": 4140,
+          "height_px": 1380
+        }
+      ]
+    },
+    {
+      "code": "04",
+      "folder": "04_setup_and_fsg_optimization",
+      "title": "Joint Setup & FSG Optimizer",
+      "subtitle": "40-State Direct Collocation + Cold Pressure + Design Sensitivities",
+      "tag": "OPTIMIZATION",
+      "primary_metrics_json": "JOINT_SETUP_OPTIMIZER_REPORT.json",
+      "json_files": [
+        "JOINT_SETUP_OPTIMIZER_REPORT.json",
+        "design_event_sensitivities.json",
+        "event_optimization_results.json",
+        "trackside_setup_optimization_report.json"
+      ],
+      "csv_files": [],
+      "n_figures": 15,
+      "kpis": [
+        {
+          "label": "FSG Pts Gain",
+          "value": "+19.9 pts",
+          "status": "pass"
+        },
+        {
+          "label": "Endurance 22km",
+          "value": "3.500 kWh",
+          "status": "pass"
+        }
+      ],
+      "figures": [
+        {
+          "filename": "ed_ter27_arb_lltd_sensitivity.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/ed_ter27_arb_lltd_sensitivity.png",
+          "title": "Ed Ter27 Arb Lltd Sensitivity",
+          "size_kb": 1090.57,
+          "width_px": 4315,
+          "height_px": 2697
+        },
+        {
+          "filename": "ed_ter27_corner_weight_sensitivity.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/ed_ter27_corner_weight_sensitivity.png",
+          "title": "Ed Ter27 Corner Weight Sensitivity",
+          "size_kb": 1193.15,
+          "width_px": 4315,
+          "height_px": 2697
+        },
+        {
+          "filename": "ed_ter27_deep_aero_balance_vs_mechanical_balance.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/ed_ter27_deep_aero_balance_vs_mechanical_balance.png",
+          "title": "Ed Ter27 Deep Aero Balance Vs Mechanical Balance",
+          "size_kb": 864.82,
+          "width_px": 4095,
+          "height_px": 2683
+        },
+        {
+          "filename": "ed_ter27_deep_aero_braking_distance_stability.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/ed_ter27_deep_aero_braking_distance_stability.png",
+          "title": "Ed Ter27 Deep Aero Braking Distance Stability",
+          "size_kb": 1022.15,
+          "width_px": 4094,
+          "height_px": 2683
+        },
+        {
+          "filename": "ed_ter27_deep_aero_fsg_events_tradeoff.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/ed_ter27_deep_aero_fsg_events_tradeoff.png",
+          "title": "Ed Ter27 Deep Aero Fsg Events Tradeoff",
+          "size_kb": 905.41,
+          "width_px": 4095,
+          "height_px": 2683
+        },
+        {
+          "filename": "ed_ter27_deep_aero_sensitivity_uncertainty_bands.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/ed_ter27_deep_aero_sensitivity_uncertainty_bands.png",
+          "title": "Ed Ter27 Deep Aero Sensitivity Uncertainty Bands",
+          "size_kb": 905.36,
+          "width_px": 4085,
+          "height_px": 2683
+        },
+        {
+          "filename": "ed_ter27_deep_vd_skidpad_limit_analysis.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/ed_ter27_deep_vd_skidpad_limit_analysis.png",
+          "title": "Ed Ter27 Deep Vd Skidpad Limit Analysis",
+          "size_kb": 760.02,
+          "width_px": 4897,
+          "height_px": 2710
+        },
+        {
+          "filename": "ed_ter27_deep_vd_tradeoff_10inch_vs_13inch_wheels.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/ed_ter27_deep_vd_tradeoff_10inch_vs_13inch_wheels.png",
+          "title": "Ed Ter27 Deep Vd Tradeoff 10Inch Vs 13Inch Wheels",
+          "size_kb": 685.14,
+          "width_px": 4897,
+          "height_px": 2710
+        },
+        {
+          "filename": "ed_ter27_deep_vd_tradeoff_4wd_inhub_vs_rwd.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/ed_ter27_deep_vd_tradeoff_4wd_inhub_vs_rwd.png",
+          "title": "Ed Ter27 Deep Vd Tradeoff 4Wd Inhub Vs Rwd",
+          "size_kb": 789.09,
+          "width_px": 5027,
+          "height_px": 2653
+        },
+        {
+          "filename": "ed_ter27_laptime_sensitivity_tornado.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/ed_ter27_laptime_sensitivity_tornado.png",
+          "title": "Ed Ter27 Laptime Sensitivity Tornado",
+          "size_kb": 780.8,
+          "width_px": 4402,
+          "height_px": 2696
+        },
+        {
+          "filename": "ed_ter27_spring_damper_modal_analysis.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/ed_ter27_spring_damper_modal_analysis.png",
+          "title": "Ed Ter27 Spring Damper Modal Analysis",
+          "size_kb": 1006.89,
+          "width_px": 4325,
+          "height_px": 2696
+        },
+        {
+          "filename": "fig01_baseline_vs_optimized_setup_laptime_and_fsg_points.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/fig01_baseline_vs_optimized_setup_laptime_and_fsg_points.png",
+          "title": "Fig01 Baseline Vs Optimized Setup Laptime And Fsg Points",
+          "size_kb": 513.79,
+          "width_px": 4050,
+          "height_px": 2850
+        },
+        {
+          "filename": "fig02_autocross_optimal_trajectory_and_diffuser_rh_margin.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/fig02_autocross_optimal_trajectory_and_diffuser_rh_margin.png",
+          "title": "Fig02 Autocross Optimal Trajectory And Diffuser Rh Margin",
+          "size_kb": 1308.46,
+          "width_px": 4050,
+          "height_px": 2850
+        },
+        {
+          "filename": "fig03_endurance_22km_cold_pressure_and_thermal_window.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/fig03_endurance_22km_cold_pressure_and_thermal_window.png",
+          "title": "Fig03 Endurance 22Km Cold Pressure And Thermal Window",
+          "size_kb": 654.11,
+          "width_px": 4050,
+          "height_px": 2850
+        },
+        {
+          "filename": "fig04_design_event_tornado_sensitivities_dt_dp.png",
+          "rel_path": "04_setup_and_fsg_optimization/figures/fig04_design_event_tornado_sensitivities_dt_dp.png",
+          "title": "Fig04 Design Event Tornado Sensitivities Dt Dp",
+          "size_kb": 630.11,
+          "width_px": 4050,
+          "height_px": 2850
+        }
+      ]
+    },
+    {
+      "code": "05",
+      "folder": "05_all_telemetry_signals_vs_model",
+      "title": "All Telemetry Signals vs 44-State Model",
+      "subtitle": "Full Channel Audit Across Calib & Blind TeR26 Corrected Logs",
+      "tag": "TELEMETRY",
+      "primary_metrics_json": "ALL_TELEMETRY_SIGNALS_REPORT.json",
+      "json_files": [
+        "ALL_TELEMETRY_SIGNALS_REPORT.json",
+        "DEEP_VALIDATION_VMODEL_AUDIT_TER27.json",
+        "TELEMETRY_CORRELATION_AUDIT.json",
+        "TER26_HYGIENE_BLIND_BENCHMARK.json",
+        "sensor_hygiene_calibration_ter26.json"
+      ],
+      "csv_files": [],
+      "n_figures": 20,
+      "kpis": [
+        {
+          "label": "Blind wz R",
+          "value": "0.9770",
+          "status": "pass"
+        },
+        {
+          "label": "Blind ay R",
+          "value": "0.9250",
+          "status": "pass"
+        }
+      ],
+      "figures": [
+        {
+          "filename": "ed_ter27_blind_telemetry_time_series.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/ed_ter27_blind_telemetry_time_series.png",
+          "title": "Ed Ter27 Blind Telemetry Time Series",
+          "size_kb": 1446.24,
+          "width_px": 4752,
+          "height_px": 3801
+        },
+        {
+          "filename": "ed_ter27_correlation_scatter_residuals.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/ed_ter27_correlation_scatter_residuals.png",
+          "title": "Ed Ter27 Correlation Scatter Residuals",
+          "size_kb": 2251.37,
+          "width_px": 4897,
+          "height_px": 2615
+        },
+        {
+          "filename": "ed_ter27_deep_val_error_vs_operating_regime.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/ed_ter27_deep_val_error_vs_operating_regime.png",
+          "title": "Ed Ter27 Deep Val Error Vs Operating Regime",
+          "size_kb": 791.15,
+          "width_px": 4974,
+          "height_px": 2860
+        },
+        {
+          "filename": "ed_ter27_deep_val_parameter_identifiability_fim.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/ed_ter27_deep_val_parameter_identifiability_fim.png",
+          "title": "Ed Ter27 Deep Val Parameter Identifiability Fim",
+          "size_kb": 770.57,
+          "width_px": 4822,
+          "height_px": 2871
+        },
+        {
+          "filename": "ed_ter27_deep_val_telemetry_corner_by_corner.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/ed_ter27_deep_val_telemetry_corner_by_corner.png",
+          "title": "Ed Ter27 Deep Val Telemetry Corner By Corner",
+          "size_kb": 1022.15,
+          "width_px": 4810,
+          "height_px": 2967
+        },
+        {
+          "filename": "ed_ter27_hygiene_blind_model_accuracy_jump.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/ed_ter27_hygiene_blind_model_accuracy_jump.png",
+          "title": "Ed Ter27 Hygiene Blind Model Accuracy Jump",
+          "size_kb": 134.62,
+          "width_px": 4050,
+          "height_px": 1260
+        },
+        {
+          "filename": "ed_ter27_hygiene_can_lag_and_steering_map.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/ed_ter27_hygiene_can_lag_and_steering_map.png",
+          "title": "Ed Ter27 Hygiene Can Lag And Steering Map",
+          "size_kb": 454.67,
+          "width_px": 3300,
+          "height_px": 1290
+        },
+        {
+          "filename": "ed_ter27_hygiene_imu_kinematic_closure.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/ed_ter27_hygiene_imu_kinematic_closure.png",
+          "title": "Ed Ter27 Hygiene Imu Kinematic Closure",
+          "size_kb": 113.12,
+          "width_px": 3300,
+          "height_px": 1290
+        },
+        {
+          "filename": "ed_ter27_hygiene_longitudinal_torque_brake_recon.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/ed_ter27_hygiene_longitudinal_torque_brake_recon.png",
+          "title": "Ed Ter27 Hygiene Longitudinal Torque Brake Recon",
+          "size_kb": 420.34,
+          "width_px": 3150,
+          "height_px": 1560
+        },
+        {
+          "filename": "ed_ter27_hygiene_openloop_horizon_05s.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/ed_ter27_hygiene_openloop_horizon_05s.png",
+          "title": "Ed Ter27 Hygiene Openloop Horizon 05S",
+          "size_kb": 485.86,
+          "width_px": 3450,
+          "height_px": 2160
+        },
+        {
+          "filename": "ed_ter27_ir_sensor_channel_swap_proof.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/ed_ter27_ir_sensor_channel_swap_proof.png",
+          "title": "Ed Ter27 Ir Sensor Channel Swap Proof",
+          "size_kb": 2006.23,
+          "width_px": 4606,
+          "height_px": 2859
+        },
+        {
+          "filename": "ed_ter27_model_tier_validation_summary.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/ed_ter27_model_tier_validation_summary.png",
+          "title": "Ed Ter27 Model Tier Validation Summary",
+          "size_kb": 1009.2,
+          "width_px": 4940,
+          "height_px": 3216
+        },
+        {
+          "filename": "ed_ter27_spectral_psd_phase_coherence.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/ed_ter27_spectral_psd_phase_coherence.png",
+          "title": "Ed Ter27 Spectral Psd Phase Coherence",
+          "size_kb": 1677.18,
+          "width_px": 4797,
+          "height_px": 3325
+        },
+        {
+          "filename": "fig01_all_signals_time_overlay_blind_validation.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/fig01_all_signals_time_overlay_blind_validation.png",
+          "title": "Fig01 All Signals Time Overlay Blind Validation",
+          "size_kb": 1436.53,
+          "width_px": 4050,
+          "height_px": 3300
+        },
+        {
+          "filename": "fig02_all_signals_time_overlay_calib_runs.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/fig02_all_signals_time_overlay_calib_runs.png",
+          "title": "Fig02 All Signals Time Overlay Calib Runs",
+          "size_kb": 1133.06,
+          "width_px": 4050,
+          "height_px": 3150
+        },
+        {
+          "filename": "fig03_parity_scatter_and_residuals_every_channel.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/fig03_parity_scatter_and_residuals_every_channel.png",
+          "title": "Fig03 Parity Scatter And Residuals Every Channel",
+          "size_kb": 1371.98,
+          "width_px": 4350,
+          "height_px": 3000
+        },
+        {
+          "filename": "fig04_gg_diagram_understeer_and_tire_force_saturation.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/fig04_gg_diagram_understeer_and_tire_force_saturation.png",
+          "title": "Fig04 Gg Diagram Understeer And Tire Force Saturation",
+          "size_kb": 1126.06,
+          "width_px": 4200,
+          "height_px": 1380
+        },
+        {
+          "filename": "fig05_spectral_psd_0_to_30hz_all_imu_and_wheel_channels.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/fig05_spectral_psd_0_to_30hz_all_imu_and_wheel_channels.png",
+          "title": "Fig05 Spectral Psd 0 To 30Hz All Imu And Wheel Channels",
+          "size_kb": 502.04,
+          "width_px": 4050,
+          "height_px": 2280
+        },
+        {
+          "filename": "fig06_unmeasured_latent_channels_fz_alpha_kappa_thermal_rh.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/fig06_unmeasured_latent_channels_fz_alpha_kappa_thermal_rh.png",
+          "title": "Fig06 Unmeasured Latent Channels Fz Alpha Kappa Thermal Rh",
+          "size_kb": 987.02,
+          "width_px": 4140,
+          "height_px": 2280
+        },
+        {
+          "filename": "fig07_before_vs_after_44dof_physics_upgrade.png",
+          "rel_path": "05_all_telemetry_signals_vs_model/figures/fig07_before_vs_after_44dof_physics_upgrade.png",
+          "title": "Fig07 Before Vs After 44Dof Physics Upgrade",
+          "size_kb": 1214.33,
+          "width_px": 4140,
+          "height_px": 3060
+        }
+      ]
+    },
+    {
+      "code": "06",
+      "folder": "06_master_vehicle_closure",
+      "title": "Master 44-State Vehicle Closure",
+      "subtitle": "End-to-End Integration, Latency & Parity Scorecard",
+      "tag": "CLOSURE",
+      "primary_metrics_json": "MASTER_VEHICLE_CLOSURE_REPORT.json",
+      "json_files": [
+        "AERO_VALIDATION_AND_PLATFORM_TER27.json",
+        "BRAKE_SYSTEM_BLENDING_AUDIT_TER27.json",
+        "MASTER_VEHICLE_CLOSURE_REPORT.json",
+        "PARAMETRIC_AUDIT_AND_CLOSURE_TER27.json"
+      ],
+      "csv_files": [
+        "aero_rh_map_2d.csv"
+      ],
+      "n_figures": 16,
+      "kpis": [
+        {
+          "label": "Full State Vector",
+          "value": "44 States",
+          "status": "pass"
+        },
+        {
+          "label": "Speed Governor",
+          "value": "<= 105 km/h",
+          "status": "pass"
+        }
+      ],
+      "figures": [
+        {
+          "filename": "ed_ter27_aero_platform_map.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_aero_platform_map.png",
+          "title": "Ed Ter27 Aero Platform Map",
+          "size_kb": 1063.33,
+          "width_px": 4315,
+          "height_px": 2696
+        },
+        {
+          "filename": "ed_ter27_deep_aero_coastdown_validation_model.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_deep_aero_coastdown_validation_model.png",
+          "title": "Ed Ter27 Deep Aero Coastdown Validation Model",
+          "size_kb": 983.42,
+          "width_px": 4094,
+          "height_px": 2683
+        },
+        {
+          "filename": "ed_ter27_deep_aero_ground_clearance_margin.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_deep_aero_ground_clearance_margin.png",
+          "title": "Ed Ter27 Deep Aero Ground Clearance Margin",
+          "size_kb": 791.8,
+          "width_px": 4095,
+          "height_px": 2683
+        },
+        {
+          "filename": "ed_ter27_deep_aero_pitch_roll_yaw_sensitivity.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_deep_aero_pitch_roll_yaw_sensitivity.png",
+          "title": "Ed Ter27 Deep Aero Pitch Roll Yaw Sensitivity",
+          "size_kb": 1007.22,
+          "width_px": 4092,
+          "height_px": 2682
+        },
+        {
+          "filename": "ed_ter27_deep_aero_potentiometer_cla_validation.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_deep_aero_potentiometer_cla_validation.png",
+          "title": "Ed Ter27 Deep Aero Potentiometer Cla Validation",
+          "size_kb": 1343.64,
+          "width_px": 4094,
+          "height_px": 2683
+        },
+        {
+          "filename": "ed_ter27_deep_aero_ride_height_map_2d.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_deep_aero_ride_height_map_2d.png",
+          "title": "Ed Ter27 Deep Aero Ride Height Map 2D",
+          "size_kb": 1110.51,
+          "width_px": 4072,
+          "height_px": 2741
+        },
+        {
+          "filename": "ed_ter27_deep_aero_suspension_coupled_equilibrium.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_deep_aero_suspension_coupled_equilibrium.png",
+          "title": "Ed Ter27 Deep Aero Suspension Coupled Equilibrium",
+          "size_kb": 892.77,
+          "width_px": 4092,
+          "height_px": 2683
+        },
+        {
+          "filename": "ed_ter27_deep_brake_parabolic_bias_curve.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_deep_brake_parabolic_bias_curve.png",
+          "title": "Ed Ter27 Deep Brake Parabolic Bias Curve",
+          "size_kb": 890.2,
+          "width_px": 4577,
+          "height_px": 2174
+        },
+        {
+          "filename": "ed_ter27_deep_brake_pedal_pressure_balancebar.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_deep_brake_pedal_pressure_balancebar.png",
+          "title": "Ed Ter27 Deep Brake Pedal Pressure Balancebar",
+          "size_kb": 1120.62,
+          "width_px": 4519,
+          "height_px": 2743
+        },
+        {
+          "filename": "ed_ter27_deep_brake_rotor_thermal_endurance.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_deep_brake_rotor_thermal_endurance.png",
+          "title": "Ed Ter27 Deep Brake Rotor Thermal Endurance",
+          "size_kb": 1177.61,
+          "width_px": 4577,
+          "height_px": 2742
+        },
+        {
+          "filename": "ed_ter27_deep_val_shakedown_vmodel_protocol.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_deep_val_shakedown_vmodel_protocol.png",
+          "title": "Ed Ter27 Deep Val Shakedown Vmodel Protocol",
+          "size_kb": 1032.71,
+          "width_px": 4926,
+          "height_px": 3109
+        },
+        {
+          "filename": "ed_ter27_deep_val_uncertainty_propagation_fsg.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_deep_val_uncertainty_propagation_fsg.png",
+          "title": "Ed Ter27 Deep Val Uncertainty Propagation Fsg",
+          "size_kb": 678.06,
+          "width_px": 4693,
+          "height_px": 2767
+        },
+        {
+          "filename": "ed_ter27_design_targets_radar.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_design_targets_radar.png",
+          "title": "Ed Ter27 Design Targets Radar",
+          "size_kb": 789.03,
+          "width_px": 4720,
+          "height_px": 2528
+        },
+        {
+          "filename": "ed_ter27_load_transfer_budget.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_load_transfer_budget.png",
+          "title": "Ed Ter27 Load Transfer Budget",
+          "size_kb": 968.86,
+          "width_px": 4320,
+          "height_px": 2675
+        },
+        {
+          "filename": "ed_ter27_mass_inertia_breakdown.png",
+          "rel_path": "06_master_vehicle_closure/figures/ed_ter27_mass_inertia_breakdown.png",
+          "title": "Ed Ter27 Mass Inertia Breakdown",
+          "size_kb": 769.51,
+          "width_px": 4315,
+          "height_px": 2708
+        },
+        {
+          "filename": "fig01_44state_vehicle_closure_scorecard.png",
+          "rel_path": "06_master_vehicle_closure/figures/fig01_44state_vehicle_closure_scorecard.png",
+          "title": "Fig01 44State Vehicle Closure Scorecard",
+          "size_kb": 364.78,
+          "width_px": 3960,
+          "height_px": 2640
+        }
+      ]
+    },
+    {
+      "code": "07",
+      "folder": "07_online_self_calibration",
+      "title": "TeR_OnlineSysID Self-Calibration",
+      "subtitle": "Zero-Heap C99 PE-Gated VFF-RLS + MCAP/Parquet + Adaptive TV",
+      "tag": "ONLINE SYSID",
+      "primary_metrics_json": "ONLINE_SELF_CALIBRATION_REPORT.json",
+      "json_files": [
+        "ONLINE_SELF_CALIBRATION_REPORT.json"
+      ],
+      "csv_files": [],
+      "n_figures": 6,
+      "kpis": [
+        {
+          "label": "STM32F405 WCET",
+          "value": "0.0452 ms",
+          "status": "pass"
+        },
+        {
+          "label": "Slow Cruise Drift",
+          "value": "0.0000%",
+          "status": "pass"
+        }
+      ],
+      "figures": [
+        {
+          "filename": "fig01_ter26_real_telemetry_online_convergence_and_blind_eval.png",
+          "rel_path": "07_online_self_calibration/figures/fig01_ter26_real_telemetry_online_convergence_and_blind_eval.png",
+          "title": "Fig01 Ter26 Real Telemetry Online Convergence And Blind Eval",
+          "size_kb": 780.63,
+          "width_px": 3960,
+          "height_px": 2580
+        },
+        {
+          "filename": "fig02_ter26_pe_gates_saturation_masking_and_observability.png",
+          "rel_path": "07_online_self_calibration/figures/fig02_ter26_pe_gates_saturation_masking_and_observability.png",
+          "title": "Fig02 Ter26 Pe Gates Saturation Masking And Observability",
+          "size_kb": 365.82,
+          "width_px": 3960,
+          "height_px": 2580
+        },
+        {
+          "filename": "fig03_ter27_blind_start_25pct_error_convergence_under_15s.png",
+          "rel_path": "07_online_self_calibration/figures/fig03_ter27_blind_start_25pct_error_convergence_under_15s.png",
+          "title": "Fig03 Ter27 Blind Start 25Pct Error Convergence Under 15S",
+          "size_kb": 430.47,
+          "width_px": 4140,
+          "height_px": 2520
+        },
+        {
+          "filename": "fig04_dry_to_wet_to_dry_adaptive_torque_vectoring_closed_loop.png",
+          "rel_path": "07_online_self_calibration/figures/fig04_dry_to_wet_to_dry_adaptive_torque_vectoring_closed_loop.png",
+          "title": "Fig04 Dry To Wet To Dry Adaptive Torque Vectoring Closed Loop",
+          "size_kb": 635.27,
+          "width_px": 3960,
+          "height_px": 2580
+        },
+        {
+          "filename": "fig05_sensor_dropout_and_low_excitation_zero_drift_audit.png",
+          "rel_path": "07_online_self_calibration/figures/fig05_sensor_dropout_and_low_excitation_zero_drift_audit.png",
+          "title": "Fig05 Sensor Dropout And Low Excitation Zero Drift Audit",
+          "size_kb": 212.35,
+          "width_px": 3900,
+          "height_px": 1440
+        },
+        {
+          "filename": "fig06_c99_parity_and_stm32f405_200hz_wcet_budget.png",
+          "rel_path": "07_online_self_calibration/figures/fig06_c99_parity_and_stm32f405_200hz_wcet_budget.png",
+          "title": "Fig06 C99 Parity And Stm32F405 200Hz Wcet Budget",
+          "size_kb": 247.06,
+          "width_px": 3900,
+          "height_px": 1440
+        }
+      ]
+    },
+    {
+      "code": "08",
+      "folder": "08_model_complexity_comparison",
+      "title": "Multi-Fidelity Tier 1..5 Benchmark",
+      "subtitle": "Linear Bicycle to 44-State Twin vs. Real TeR26 Telemetry",
+      "tag": "HIERARCHY",
+      "primary_metrics_json": "MODEL_COMPLEXITY_COMPARISON_REPORT.json",
+      "json_files": [
+        "DEEP_VD_YMD_HANDLING_AUDIT_TER27.json",
+        "MODEL_COMPLEXITY_COMPARISON_REPORT.json",
+        "MULTIFIDELITY_DYNAMICS_AUDIT_TER27.json"
+      ],
+      "csv_files": [
+        "gg_envelope_ter27.csv",
+        "milliken_ymd_ter27.csv",
+        "phase_plane_ter27.csv"
+      ],
+      "n_figures": 20,
+      "kpis": [
+        {
+          "label": "Tier 1 -> 5 ay RMSE",
+          "value": "5.63->2.80",
+          "status": "pass"
+        },
+        {
+          "label": "Tier 5 Rel RMSE",
+          "value": "0.57x",
+          "status": "pass"
+        }
+      ],
+      "figures": [
+        {
+          "filename": "ed_ter27_compute_vs_fidelity_pareto.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_compute_vs_fidelity_pareto.png",
+          "title": "Ed Ter27 Compute Vs Fidelity Pareto",
+          "size_kb": 728.55,
+          "width_px": 4752,
+          "height_px": 2658
+        },
+        {
+          "filename": "ed_ter27_deep_vd_damper_velocity_histograms.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_deep_vd_damper_velocity_histograms.png",
+          "title": "Ed Ter27 Deep Vd Damper Velocity Histograms",
+          "size_kb": 581.9,
+          "width_px": 4897,
+          "height_px": 1836
+        },
+        {
+          "filename": "ed_ter27_deep_vd_load_transfer_4corner_decomposition.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_deep_vd_load_transfer_4corner_decomposition.png",
+          "title": "Ed Ter27 Deep Vd Load Transfer 4Corner Decomposition",
+          "size_kb": 1011.72,
+          "width_px": 4897,
+          "height_px": 2710
+        },
+        {
+          "filename": "ed_ter27_deep_vd_milliken_ymd_speeds.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_deep_vd_milliken_ymd_speeds.png",
+          "title": "Ed Ter27 Deep Vd Milliken Ymd Speeds",
+          "size_kb": 1187.26,
+          "width_px": 4897,
+          "height_px": 2792
+        },
+        {
+          "filename": "ed_ter27_deep_vd_milliken_ymd_tv_vs_passive.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_deep_vd_milliken_ymd_tv_vs_passive.png",
+          "title": "Ed Ter27 Deep Vd Milliken Ymd Tv Vs Passive",
+          "size_kb": 1099.57,
+          "width_px": 4897,
+          "height_px": 1854
+        },
+        {
+          "filename": "ed_ter27_deep_vd_step_steer_metrics_iso7401.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_deep_vd_step_steer_metrics_iso7401.png",
+          "title": "Ed Ter27 Deep Vd Step Steer Metrics Iso7401",
+          "size_kb": 876.12,
+          "width_px": 4897,
+          "height_px": 2710
+        },
+        {
+          "filename": "ed_ter27_deep_vd_understeer_handling_diagram.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_deep_vd_understeer_handling_diagram.png",
+          "title": "Ed Ter27 Deep Vd Understeer Handling Diagram",
+          "size_kb": 635.49,
+          "width_px": 4897,
+          "height_px": 1836
+        },
+        {
+          "filename": "ed_ter27_deep_vd_yaw_damping_eigenvalues.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_deep_vd_yaw_damping_eigenvalues.png",
+          "title": "Ed Ter27 Deep Vd Yaw Damping Eigenvalues",
+          "size_kb": 691.06,
+          "width_px": 4897,
+          "height_px": 1784
+        },
+        {
+          "filename": "ed_ter27_frequency_response_bode.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_frequency_response_bode.png",
+          "title": "Ed Ter27 Frequency Response Bode",
+          "size_kb": 854.36,
+          "width_px": 4606,
+          "height_px": 2712
+        },
+        {
+          "filename": "ed_ter27_gg_envelope_aero_speeds.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_gg_envelope_aero_speeds.png",
+          "title": "Ed Ter27 Gg Envelope Aero Speeds",
+          "size_kb": 972.69,
+          "width_px": 4692,
+          "height_px": 2710
+        },
+        {
+          "filename": "ed_ter27_multifidelity_step_steer.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_multifidelity_step_steer.png",
+          "title": "Ed Ter27 Multifidelity Step Steer",
+          "size_kb": 959.32,
+          "width_px": 4897,
+          "height_px": 2710
+        },
+        {
+          "filename": "ed_ter27_phase_plane_stability_mu.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_phase_plane_stability_mu.png",
+          "title": "Ed Ter27 Phase Plane Stability Mu",
+          "size_kb": 1174.76,
+          "width_px": 4897,
+          "height_px": 2819
+        },
+        {
+          "filename": "ed_ter27_sine_with_dwell_slalom.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_sine_with_dwell_slalom.png",
+          "title": "Ed Ter27 Sine With Dwell Slalom",
+          "size_kb": 1146.86,
+          "width_px": 4606,
+          "height_px": 2710
+        },
+        {
+          "filename": "ed_ter27_trail_braking_weight_transfer.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_trail_braking_weight_transfer.png",
+          "title": "Ed Ter27 Trail Braking Weight Transfer",
+          "size_kb": 1124.79,
+          "width_px": 4606,
+          "height_px": 2710
+        },
+        {
+          "filename": "ed_ter27_zero_speed_wheel_lift_stability.png",
+          "rel_path": "08_model_complexity_comparison/figures/ed_ter27_zero_speed_wheel_lift_stability.png",
+          "title": "Ed Ter27 Zero Speed Wheel Lift Stability",
+          "size_kb": 987.08,
+          "width_px": 4701,
+          "height_px": 2710
+        },
+        {
+          "filename": "fig01_blind_validation_all_5_tiers_time_overlay.png",
+          "rel_path": "08_model_complexity_comparison/figures/fig01_blind_validation_all_5_tiers_time_overlay.png",
+          "title": "Fig01 Blind Validation All 5 Tiers Time Overlay",
+          "size_kb": 1367.62,
+          "width_px": 4080,
+          "height_px": 3360
+        },
+        {
+          "filename": "fig02_zoomed_maneuvers_linear_vs_limit_cornering_vs_braking.png",
+          "rel_path": "08_model_complexity_comparison/figures/fig02_zoomed_maneuvers_linear_vs_limit_cornering_vs_braking.png",
+          "title": "Fig02 Zoomed Maneuvers Linear Vs Limit Cornering Vs Braking",
+          "size_kb": 856.04,
+          "width_px": 4200,
+          "height_px": 2280
+        },
+        {
+          "filename": "fig03_correlation_and_rmse_progression_by_regime.png",
+          "rel_path": "08_model_complexity_comparison/figures/fig03_correlation_and_rmse_progression_by_regime.png",
+          "title": "Fig03 Correlation And Rmse Progression By Regime",
+          "size_kb": 347.93,
+          "width_px": 4050,
+          "height_px": 1530
+        },
+        {
+          "filename": "fig04_gg_envelope_and_understeer_curve_tier1_to_tier5.png",
+          "rel_path": "08_model_complexity_comparison/figures/fig04_gg_envelope_and_understeer_curve_tier1_to_tier5.png",
+          "title": "Fig04 Gg Envelope And Understeer Curve Tier1 To Tier5",
+          "size_kb": 943.09,
+          "width_px": 4050,
+          "height_px": 1620
+        },
+        {
+          "filename": "fig05_pareto_frontier_accuracy_vs_compute_cost_and_psd.png",
+          "rel_path": "08_model_complexity_comparison/figures/fig05_pareto_frontier_accuracy_vs_compute_cost_and_psd.png",
+          "title": "Fig05 Pareto Frontier Accuracy Vs Compute Cost And Psd",
+          "size_kb": 507.97,
+          "width_px": 4080,
+          "height_px": 1560
+        }
+      ]
+    },
+    {
+      "code": "09",
+      "folder": "09_port_hamiltonian_pinn",
+      "title": "TeR_PH_PINN Lyapunov & Passivity",
+      "subtitle": "44-State Exact Skew J + PSD R + 2x64 Neural Residual",
+      "tag": "PH-PINN",
+      "primary_metrics_json": "PORT_HAMILTONIAN_PINN_REPORT.json",
+      "json_files": [
+        "PORT_HAMILTONIAN_PINN_REPORT.json"
+      ],
+      "csv_files": [],
+      "n_figures": 4,
+      "kpis": [
+        {
+          "label": "OOD Spurious Energy",
+          "value": "0.0 J",
+          "status": "pass"
+        },
+        {
+          "label": "Blind wz R",
+          "value": "0.9620",
+          "status": "pass"
+        }
+      ],
+      "figures": [
+        {
+          "filename": "fig01_hamiltonian_energy_decomposition_and_power_balance.png",
+          "rel_path": "09_port_hamiltonian_pinn/figures/fig01_hamiltonian_energy_decomposition_and_power_balance.png",
+          "title": "Fig01 Hamiltonian Energy Decomposition And Power Balance",
+          "size_kb": 778.01,
+          "width_px": 4080,
+          "height_px": 2460
+        },
+        {
+          "filename": "fig02_lyapunov_lasalle_autonomous_decay_ph_pinn_vs_blackbox.png",
+          "rel_path": "09_port_hamiltonian_pinn/figures/fig02_lyapunov_lasalle_autonomous_decay_ph_pinn_vs_blackbox.png",
+          "title": "Fig02 Lyapunov Lasalle Autonomous Decay Ph Pinn Vs Blackbox",
+          "size_kb": 648.42,
+          "width_px": 4080,
+          "height_px": 2460
+        },
+        {
+          "filename": "fig03_out_of_distribution_fishhook_passivity_violation_audit.png",
+          "rel_path": "09_port_hamiltonian_pinn/figures/fig03_out_of_distribution_fishhook_passivity_violation_audit.png",
+          "title": "Fig03 Out Of Distribution Fishhook Passivity Violation Audit",
+          "size_kb": 606.53,
+          "width_px": 4080,
+          "height_px": 2460
+        },
+        {
+          "filename": "fig04_spectral_eigenvalues_R_dissipation_and_ter26_blind_parity.png",
+          "rel_path": "09_port_hamiltonian_pinn/figures/fig04_spectral_eigenvalues_R_dissipation_and_ter26_blind_parity.png",
+          "title": "Fig04 Spectral Eigenvalues R Dissipation And Ter26 Blind Parity",
+          "size_kb": 447.2,
+          "width_px": 4080,
+          "height_px": 1530
+        }
+      ]
+    }
+  ]
+}

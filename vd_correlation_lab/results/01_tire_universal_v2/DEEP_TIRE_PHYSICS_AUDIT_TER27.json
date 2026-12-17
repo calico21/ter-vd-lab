@@ -1,0 +1,303 @@
+{
+  "schema_version": "ter27_deep_tire_physics_audit_v1",
+  "tire_spec": "Hoosier 16.0x7.5-10 R20 (UniversalHybridTire v2: MF 6.2 + 2x64 tanh PINN + TwoStateThermodynamics)",
+  "r_eff_m": 0.2032,
+  "force_surfaces_summary": {
+    "max_fy_1600n_n": 3865.95,
+    "max_fx_1600n_n": 3360.52,
+    "max_mz_1600n_nm": 100.06,
+    "mu_y_lab_at_400n": 2.5479,
+    "mu_y_lab_at_800n": 2.428,
+    "mu_y_lab_at_1400n": 2.3787
+  },
+  "camber_thrust_and_setup": {
+    "camber_thrust_slope_800n_n_per_deg": 44.69,
+    "optimal_static_camber_skidpad_deg": {
+      "front": 0.0,
+      "rear": 0.0
+    },
+    "optimal_static_camber_autocross_deg": {
+      "front": -0.4,
+      "rear": -0.8
+    }
+  },
+  "thermal_stint_evolution": {
+    "autocross_1lap_cold28c": {
+      "peak_T_s_f_c": 36.33,
+      "end_T_b_f_c": 36.89,
+      "peak_mu_therm_f": 0.9281,
+      "end_P_hot_f_kpa": 80.38
+    },
+    "autocross_1lap_warm40c": {
+      "peak_T_s_f_c": 45.02,
+      "peak_mu_therm_f": 0.9764
+    },
+    "endurance_22km_pcold76": {
+      "peak_T_s_f_c": 39.78,
+      "end_T_b_f_c": 42.16,
+      "peak_P_hot_f_kpa": 81.82,
+      "peak_mu_therm_f": 0.9489,
+      "steady_k_stiff_f": 1.019
+    }
+  },
+  "relaxation_transient_lag": {
+    "sigma_alpha_800n_83kpa_m": 0.2799,
+    "sigma_kappa_800n_83kpa_m": 0.1799,
+    "speed_sweep_bode": {
+      "20_kmh": {
+        "tau_alpha_ms": 49.24,
+        "gain_db_at_2hz": 0.1,
+        "phase_lag_deg_at_2hz": -31.87,
+        "bandwidth_minus3db_hz": 3.23
+      },
+      "50_kmh": {
+        "tau_alpha_ms": 20.08,
+        "gain_db_at_2hz": 0.79,
+        "phase_lag_deg_at_2hz": -14.22,
+        "bandwidth_minus3db_hz": 7.93
+      },
+      "90_kmh": {
+        "tau_alpha_ms": 11.18,
+        "gain_db_at_2hz": 0.9,
+        "phase_lag_deg_at_2hz": -8.03,
+        "bandwidth_minus3db_hz": 14.23
+      }
+    }
+  },
+  "calspan_stratified_residuals": {
+    "n_total_samples": 112978,
+    "global_fy_rmse_mf62_n": 109.711,
+    "global_fy_rmse_pinn_n": 52.396,
+    "global_mz_rmse_mf62_nm": 9.736,
+    "global_mz_rmse_pinn_nm": 6.682,
+    "p95_abs_err_fy_mf62_n": 233.87,
+    "p95_abs_err_fy_pinn_n": 119.36,
+    "by_fz_bin": {
+      "<400 N": {
+        "n": 21143,
+        "fy_rmse_mf62_n": 41.25,
+        "fy_rmse_pinn_n": 23.95,
+        "fy_bias_pinn_n": -2.03,
+        "mz_rmse_mf62_nm": 10.365,
+        "mz_rmse_pinn_nm": 8.083
+      },
+      "400-650 N": {
+        "n": 24258,
+        "fy_rmse_mf62_n": 71.97,
+        "fy_rmse_pinn_n": 35.87,
+        "fy_bias_pinn_n": -2.16,
+        "mz_rmse_mf62_nm": 7.993,
+        "mz_rmse_pinn_nm": 5.727
+      },
+      "650-950 N": {
+        "n": 38990,
+        "fy_rmse_mf62_n": 105.04,
+        "fy_rmse_pinn_n": 54.52,
+        "fy_bias_pinn_n": -4.59,
+        "mz_rmse_mf62_nm": 8.165,
+        "mz_rmse_pinn_nm": 5.961
+      },
+      ">950 N": {
+        "n": 28587,
+        "fy_rmse_mf62_n": 163.91,
+        "fy_rmse_pinn_n": 72.66,
+        "fy_bias_pinn_n": -16.47,
+        "mz_rmse_mf62_nm": 12.246,
+        "mz_rmse_pinn_nm": 7.199
+      }
+    },
+    "by_pressure_bin": {
+      "<62 kPa (Val Low-P)": {
+        "n": 19867,
+        "fy_rmse_mf62_n": 126.11,
+        "fy_rmse_pinn_n": 76.45,
+        "fy_bias_pinn_n": -7.12,
+        "mz_rmse_mf62_nm": 14.744,
+        "mz_rmse_pinn_nm": 8.802
+      },
+      "62-75 kPa": {
+        "n": 19864,
+        "fy_rmse_mf62_n": 127.75,
+        "fy_rmse_pinn_n": 36.3,
+        "fy_bias_pinn_n": 5.2,
+        "mz_rmse_mf62_nm": 9.599,
+        "mz_rmse_pinn_nm": 5.984
+      },
+      "75-88 kPa (Nominal)": {
+        "n": 53387,
+        "fy_rmse_mf62_n": 102.26,
+        "fy_rmse_pinn_n": 54.41,
+        "fy_bias_pinn_n": -12.4,
+        "mz_rmse_mf62_nm": 7.798,
+        "mz_rmse_pinn_nm": 6.204
+      },
+      ">88 kPa": {
+        "n": 19860,
+        "fy_rmse_mf62_n": 90.16,
+        "fy_rmse_pinn_n": 22.2,
+        "fy_bias_pinn_n": -2.27,
+        "mz_rmse_mf62_nm": 8.13,
+        "mz_rmse_pinn_nm": 6.099
+      }
+    },
+    "by_camber_deg": {
+      "0 deg": {
+        "n": 50911,
+        "fy_rmse_mf62_n": 108.1,
+        "fy_rmse_pinn_n": 53.28,
+        "fy_bias_pinn_n": -9.15,
+        "mz_rmse_mf62_nm": 8.295,
+        "mz_rmse_pinn_nm": 6.226
+      },
+      "2 deg": {
+        "n": 31032,
+        "fy_rmse_mf62_n": 111.13,
+        "fy_rmse_pinn_n": 46.87,
+        "fy_bias_pinn_n": -5.62,
+        "mz_rmse_mf62_nm": 9.667,
+        "mz_rmse_pinn_nm": 6.365
+      },
+      "4 deg": {
+        "n": 31035,
+        "fy_rmse_mf62_n": 110.9,
+        "fy_rmse_pinn_n": 56.04,
+        "fy_bias_pinn_n": -3.38,
+        "mz_rmse_mf62_nm": 11.778,
+        "mz_rmse_pinn_nm": 7.644
+      }
+    },
+    "by_slip_regime": {
+      "Linear (|a|<3 deg)": {
+        "n": 27143,
+        "fy_rmse_mf62_n": 127.06,
+        "fy_rmse_pinn_n": 43.93,
+        "fy_bias_pinn_n": 5.37,
+        "mz_rmse_mf62_nm": 9.187,
+        "mz_rmse_pinn_nm": 4.965
+      },
+      "Transition (3-7 deg)": {
+        "n": 36388,
+        "fy_rmse_mf62_n": 125.29,
+        "fy_rmse_pinn_n": 48.15,
+        "fy_bias_pinn_n": -10.24,
+        "mz_rmse_mf62_nm": 9.677,
+        "mz_rmse_pinn_nm": 4.958
+      },
+      "Saturated (>7 deg)": {
+        "n": 49447,
+        "fy_rmse_mf62_n": 84.19,
+        "fy_rmse_pinn_n": 59.22,
+        "fy_bias_pinn_n": -10.48,
+        "mz_rmse_mf62_nm": 10.066,
+        "mz_rmse_pinn_nm": 8.389
+      }
+    }
+  },
+  "casadi_ad_jacobian_hessian": {
+    "cornering_stiffness_0deg_n_per_deg": {
+      "400": 269.8192498903968,
+      "800": 458.6365315603102,
+      "1200": 550.287052611104
+    },
+    "longitudinal_stiffness_0slip_kn": {
+      "400": 19.279262535327018,
+      "800": 35.24389562919688,
+      "1200": 48.328573126172245
+    },
+    "max_abs_d2fy_dalpha2_800n_n_per_deg2": 572.655,
+    "max_abs_d2fx_dkappa2_800n_n": 2472066.4,
+    "c_inf_finite_verified": true
+  },
+  "combined_slip_polar_anisotropy": {
+    "polar_anisotropy_by_fz": {
+      "400": {
+        "max_mu_res": 2.6358,
+        "min_mu_res": 2.0037,
+        "max_misalign_deg": 14.77
+      },
+      "800": {
+        "max_mu_res": 2.5609,
+        "min_mu_res": 1.9371,
+        "max_misalign_deg": 14.41
+      },
+      "1200": {
+        "max_mu_res": 2.4182,
+        "min_mu_res": 1.8616,
+        "max_misalign_deg": 12.45
+      }
+    }
+  },
+  "figures": [
+    {
+      "path": "vd_correlation_lab/results/01_tire_universal_v2/figures/ed_ter27_deep_tire_3d_force_surfaces.png",
+      "width_px": 4635,
+      "height_px": 2894,
+      "dpi": [
+        300.0,
+        300.0
+      ],
+      "size_kb": 1661.7
+    },
+    {
+      "path": "vd_correlation_lab/results/01_tire_universal_v2/figures/ed_ter27_deep_tire_camber_thrust_decomposition.png",
+      "width_px": 4577,
+      "height_px": 2743,
+      "dpi": [
+        300.0,
+        300.0
+      ],
+      "size_kb": 1138.7
+    },
+    {
+      "path": "vd_correlation_lab/results/01_tire_universal_v2/figures/ed_ter27_deep_tire_thermal_stint_evolution.png",
+      "width_px": 4577,
+      "height_px": 2742,
+      "dpi": [
+        300.0,
+        300.0
+      ],
+      "size_kb": 1025.9
+    },
+    {
+      "path": "vd_correlation_lab/results/01_tire_universal_v2/figures/ed_ter27_deep_tire_relaxation_transient_lag.png",
+      "width_px": 4577,
+      "height_px": 2744,
+      "dpi": [
+        300.0,
+        300.0
+      ],
+      "size_kb": 872.1
+    },
+    {
+      "path": "vd_correlation_lab/results/01_tire_universal_v2/figures/ed_ter27_deep_tire_calspan_residual_decomposition.png",
+      "width_px": 4577,
+      "height_px": 2756,
+      "dpi": [
+        300.0,
+        300.0
+      ],
+      "size_kb": 609.8
+    },
+    {
+      "path": "vd_correlation_lab/results/01_tire_universal_v2/figures/ed_ter27_deep_tire_pinn_jacobian_hessian_maps.png",
+      "width_px": 4593,
+      "height_px": 2742,
+      "dpi": [
+        300.0,
+        300.0
+      ],
+      "size_kb": 938.6
+    },
+    {
+      "path": "vd_correlation_lab/results/01_tire_universal_v2/figures/ed_ter27_deep_tire_combined_slip_polar_grid.png",
+      "width_px": 4577,
+      "height_px": 2770,
+      "dpi": [
+        300.0,
+        300.0
+      ],
+      "size_kb": 1301.9
+    }
+  ],
+  "wall_time_s": 15.53
+}

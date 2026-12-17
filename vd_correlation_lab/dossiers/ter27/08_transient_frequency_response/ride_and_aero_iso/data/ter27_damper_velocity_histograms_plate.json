@@ -1,0 +1,330 @@
+{
+  "chart_id": "ter27_damper_velocity_histograms_plate",
+  "vehicle_id": "ter27",
+  "domain": "08_transient_frequency_response",
+  "plot_type": "panel_grid_2x2",
+  "title": "TeR27 (4WD): 4-Way Damper Velocity Distributions (Autocross vs ISO-B)",
+  "subtitle": "Low-speed vs high-speed damper velocity regimes, bump/rebound symmetry & P95 velocity gates",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "14-DOF Suspension Damper Audit",
+  "model_correlation_ref": "DEEP_VD_YMD_HANDLING_AUDIT_TER27.json (damper_velocity_histograms)",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/suspension.yaml",
+  "figsize": [
+    15.4,
+    9.8
+  ],
+  "axes": {
+    "x_label": "Damper Velocity Regime",
+    "x_unit": "-",
+    "y_label": "Share",
+    "y_unit": "%"
+  },
+  "kpis": {
+    "autocross_p95_mms": 175.8,
+    "iso_b_p95_mms": 211.6
+  },
+  "limits_and_thresholds": [],
+  "series": [],
+  "notes": "Autocross damper velocities concentrate in the low-speed bleed regime (ls_total_pct), while ISO-B bumps excite the high-speed digressive knee.",
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  },
+  "panels": [
+    {
+      "title": "A. 4-Quadrant Damper Velocity Share (Autocross vs ISO-B)",
+      "axes": {
+        "x_label": "Time Share",
+        "x_unit": "%",
+        "y_label": "Damper Quadrant",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "ISO-B [%]",
+          "kind": "hbar",
+          "x": [
+            "HS Rebound",
+            "LS Rebound",
+            "LS Comp",
+            "HS Comp"
+          ],
+          "y": [
+            29.7031,
+            29.5781,
+            23.2812,
+            17.4375
+          ],
+          "color": "#8C6200",
+          "alpha": 0.55
+        },
+        {
+          "name": "Autocross [%]",
+          "kind": "hbar",
+          "x": [
+            "HS Rebound",
+            "LS Rebound",
+            "LS Comp",
+            "HS Comp"
+          ],
+          "y": [
+            32.25,
+            20.8906,
+            23.2656,
+            23.5938
+          ],
+          "color": "#111111",
+          "alpha": 0.85
+        },
+        {
+          "name": "Autocross [%] (Marker)",
+          "kind": "scatter",
+          "x": [
+            32.25,
+            20.8906,
+            23.2656,
+            23.5938
+          ],
+          "y": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "markersize": 7.0,
+          "alpha": 0.95
+        }
+      ],
+      "legend_loc": "lower right"
+    },
+    {
+      "title": "B. Low-Speed vs High-Speed Total Share [%]",
+      "axes": {
+        "x_label": "Time Share",
+        "x_unit": "%",
+        "y_label": "Speed Band",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "ISO-B [%]",
+          "kind": "hbar",
+          "x": [
+            "LS Total (<50 mm/s)",
+            "HS Total (>=50 mm/s)"
+          ],
+          "y": [
+            52.8594,
+            47.1406
+          ],
+          "color": "#B22222",
+          "alpha": 0.55
+        },
+        {
+          "name": "Autocross [%]",
+          "kind": "hbar",
+          "x": [
+            "LS Total (<50 mm/s)",
+            "HS Total (>=50 mm/s)"
+          ],
+          "y": [
+            44.1562,
+            55.8438
+          ],
+          "color": "#1E6B52",
+          "alpha": 0.85
+        },
+        {
+          "name": "Autocross [%] (Marker)",
+          "kind": "scatter",
+          "x": [
+            44.1562,
+            55.8438
+          ],
+          "y": [
+            0,
+            1
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "markersize": 7.0,
+          "alpha": 0.95
+        }
+      ],
+      "legend_loc": "lower right"
+    },
+    {
+      "title": "C. Autocross vs ISO-B RMS & P95 Velocities",
+      "axes": {
+        "x_label": "Velocity",
+        "x_unit": "mm/s",
+        "y_label": "Percentile Metric",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "ISO-B",
+          "kind": "hbar",
+          "x": [
+            "RMS (mm/s)",
+            "P95 |v| (mm/s)"
+          ],
+          "y": [
+            95.3144,
+            211.599
+          ],
+          "color": "#8C6200",
+          "alpha": 0.55
+        },
+        {
+          "name": "Autocross",
+          "kind": "hbar",
+          "x": [
+            "RMS (mm/s)",
+            "P95 |v| (mm/s)"
+          ],
+          "y": [
+            89.4696,
+            175.8104
+          ],
+          "color": "#111111",
+          "alpha": 0.85
+        },
+        {
+          "name": "Autocross (Marker)",
+          "kind": "scatter",
+          "x": [
+            89.4696,
+            175.8104
+          ],
+          "y": [
+            0,
+            1
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "markersize": 7.0,
+          "alpha": 0.95
+        }
+      ],
+      "legend_loc": "lower right"
+    },
+    {
+      "title": "D. Digressive Damper Force-Velocity Characteristic",
+      "axes": {
+        "x_label": "Velocity",
+        "x_unit": "mm/s",
+        "y_label": "Damper Force",
+        "y_unit": "N"
+      },
+      "series": [
+        {
+          "name": "4-Way Nominal",
+          "kind": "line",
+          "x": [
+            -200.0,
+            -190.0,
+            -180.0,
+            -170.0,
+            -160.0,
+            -150.0,
+            -140.0,
+            -130.0,
+            -120.0,
+            -110.0,
+            -100.0,
+            -90.0,
+            -80.0,
+            -70.0,
+            -60.0,
+            -50.0,
+            -40.0,
+            -30.0,
+            -20.0,
+            -10.0,
+            0.0,
+            10.0,
+            20.0,
+            30.0,
+            40.0,
+            50.0,
+            60.0,
+            70.0,
+            80.0,
+            90.0,
+            100.0,
+            110.0,
+            120.0,
+            130.0,
+            140.0,
+            150.0,
+            160.0,
+            170.0,
+            180.0,
+            190.0,
+            200.0
+          ],
+          "y": [
+            -460.5,
+            -459.8,
+            -458.9,
+            -457.6,
+            -455.8,
+            -453.4,
+            -450.2,
+            -445.9,
+            -440.0,
+            -432.2,
+            -421.7,
+            -407.9,
+            -389.8,
+            -366.3,
+            -336.4,
+            -299.0,
+            -253.4,
+            -199.5,
+            -138.0,
+            -70.6,
+            0.0,
+            70.6,
+            138.0,
+            199.5,
+            253.4,
+            299.0,
+            336.4,
+            366.3,
+            389.8,
+            407.9,
+            421.7,
+            432.2,
+            440.0,
+            445.9,
+            450.2,
+            453.4,
+            455.8,
+            457.6,
+            458.9,
+            459.8,
+            460.5
+          ],
+          "color": "#111111",
+          "linewidth": 2.2
+        }
+      ],
+      "legend_loc": "upper left",
+      "limits_and_thresholds": [
+        {
+          "label": "Knee 50 mm/s",
+          "axis": "x",
+          "value": 50.0,
+          "color": "#B22222",
+          "linestyle": ":"
+        }
+      ]
+    }
+  ],
+  "subtopic": "ride_and_aero_iso"
+}

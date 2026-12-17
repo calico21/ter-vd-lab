@@ -1,0 +1,66 @@
+{
+  "chart_id": "ter27_fsg_rubbered_vs_cold_oct_setup_lollipop",
+  "vehicle_id": "ter27",
+  "domain": "10_setup_sensitivity",
+  "plot_type": "lollipop_range",
+  "title": "TeR27 (4WD): Optimal Setup Shift (FSG_RUBBERED vs COLD_TEST_OCT)",
+  "subtitle": "Adjoint-optimized suspension & tire pressure shifts between high-grip summer FSG and cold October track",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "Joint Setup-Trajectory Optimizer",
+  "model_correlation_ref": "event_optimization_results.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/suspension.yaml",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Scaled Setup Value",
+    "x_unit": "-",
+    "y_label": "Setup Parameter",
+    "y_unit": "-",
+    "categories": [
+      "k_heave_F (kN/m)",
+      "k_heave_R (kN/m)",
+      "k_arb_F (kNm/rad)",
+      "k_arb_R (kNm/rad)",
+      "RH_F (mm)",
+      "P_cold_F (kPa)"
+    ]
+  },
+  "kpis": {
+    "fsg_rubbered_end_lap_s": 55.5,
+    "cold_oct_end_lap_s": 57.42
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "COLD_TEST_OCT",
+      "y": [
+        51.94,
+        50.49,
+        11.08,
+        10.28,
+        30.84,
+        75.55
+      ],
+      "color": "#7A7A7A",
+      "marker": "o"
+    },
+    {
+      "name": "FSG_RUBBERED",
+      "y": [
+        58.9,
+        50.34,
+        11.78,
+        10.26,
+        31.39,
+        76.69
+      ],
+      "color": "#8C6200",
+      "marker": "D"
+    }
+  ],
+  "notes": "Cold October conditions call for slightly softer heave/ARB balance and higher cold pressure to build tire carcass heat.",
+  "subtopic": "setup_pareto"
+}

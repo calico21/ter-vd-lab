@@ -1,0 +1,354 @@
+{
+  "chart_id": "ter27_programmed_kus_and_beta_plate",
+  "vehicle_id": "ter27",
+  "domain": "07_steady_state_handling",
+  "plot_type": "panel_grid_2x2",
+  "title": "TeR27 (4WD): Programmed Understeer K_us, Sideslip beta & Stability Margin",
+  "subtitle": "Active TV understeer gradient shaping, trim steer delta @ 1.2 g, limit stability index & sideslip containment",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "14-DOF YMD Handling Decomposition",
+  "model_correlation_ref": "DEEP_VD_YMD_HANDLING_AUDIT_TER27.json (handling_diagram_and_k_us_decomposition)",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/ecu_parameters.yaml",
+  "figsize": [
+    15.4,
+    9.8
+  ],
+  "axes": {
+    "x_label": "ay / Speed",
+    "x_unit": "-",
+    "y_label": "K_us / beta",
+    "y_unit": "-"
+  },
+  "kpis": {
+    "kus_passive_70": 0.054,
+    "kus_alqp_70": 0.346,
+    "delta_trim_1p2g_alqp_deg": 3.26
+  },
+  "limits_and_thresholds": [],
+  "series": [],
+  "notes": "AL-QP programs a mild progressive understeer gradient (K_us > 0) up to the friction limit, avoiding passive limit snap while cutting trim steer angle by 65%.",
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  },
+  "panels": [
+    {
+      "title": "A. Understeer Gradient K_us(ay) Shaping",
+      "axes": {
+        "x_label": "Lateral Acceleration ay",
+        "x_unit": "g",
+        "y_label": "Understeer Gradient K_us",
+        "y_unit": "deg/g"
+      },
+      "series": [
+        {
+          "name": "Passive 70 km/h",
+          "kind": "line",
+          "x": [
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0,
+            1.1,
+            1.2,
+            1.3,
+            1.4,
+            1.5,
+            1.6,
+            1.7,
+            1.8,
+            1.9,
+            2.0,
+            2.1
+          ],
+          "y": [
+            0.054,
+            0.054,
+            0.054,
+            0.054,
+            0.054,
+            0.054,
+            0.054,
+            0.054,
+            0.054,
+            0.054,
+            0.054,
+            0.052,
+            0.046,
+            0.037,
+            0.023,
+            0.006,
+            -0.015,
+            -0.039,
+            -0.068,
+            -0.1,
+            -0.136
+          ],
+          "color": "#B22222",
+          "linestyle": "--",
+          "linewidth": 1.9
+        },
+        {
+          "name": "AL-QP 70 km/h",
+          "kind": "line",
+          "x": [
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0,
+            1.1,
+            1.2,
+            1.3,
+            1.4,
+            1.5,
+            1.6,
+            1.7,
+            1.8,
+            1.9,
+            2.0,
+            2.1
+          ],
+          "y": [
+            0.346,
+            0.346,
+            0.346,
+            0.346,
+            0.346,
+            0.346,
+            0.346,
+            0.346,
+            0.346,
+            0.35,
+            0.357,
+            0.366,
+            0.376,
+            0.387,
+            0.4,
+            0.412,
+            0.426,
+            0.441,
+            0.456,
+            0.471,
+            0.488
+          ],
+          "color": "#111111",
+          "linewidth": 2.2
+        },
+        {
+          "name": "AL-QP 105 km/h",
+          "kind": "line",
+          "x": [
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0,
+            1.1,
+            1.2,
+            1.3,
+            1.4,
+            1.5,
+            1.6,
+            1.7,
+            1.8,
+            1.9,
+            2.0,
+            2.1
+          ],
+          "y": [
+            0.626,
+            0.626,
+            0.626,
+            0.626,
+            0.626,
+            0.626,
+            0.626,
+            0.626,
+            0.626,
+            0.626,
+            0.629,
+            0.635,
+            0.642,
+            0.651,
+            0.66,
+            0.67,
+            0.68,
+            0.692,
+            0.703,
+            0.716,
+            0.729
+          ],
+          "color": "#1E6B52",
+          "linewidth": 2.0
+        }
+      ],
+      "legend_loc": "lower left",
+      "limits_and_thresholds": [
+        {
+          "label": "Neutral Steer K_us=0",
+          "axis": "y",
+          "value": 0.0,
+          "color": "#7A7A7A",
+          "linestyle": ":"
+        }
+      ]
+    },
+    {
+      "title": "B. Trim Steer Angle @ 1.2 g Across Speed",
+      "axes": {
+        "x_label": "Vehicle Speed",
+        "x_unit": "km/h",
+        "y_label": "Steer Angle delta_trim",
+        "y_unit": "deg"
+      },
+      "series": [
+        {
+          "name": "Passive 35/65",
+          "kind": "line",
+          "x": [
+            40.0,
+            70.0,
+            105.0
+          ],
+          "y": [
+            9.44,
+            3.03,
+            1.35
+          ],
+          "color": "#7A7A7A",
+          "linestyle": "--",
+          "marker": "s"
+        },
+        {
+          "name": "AL-QP Active TV",
+          "kind": "line",
+          "x": [
+            40.0,
+            70.0,
+            105.0
+          ],
+          "y": [
+            9.58,
+            3.26,
+            1.64
+          ],
+          "color": "#111111",
+          "linewidth": 2.2,
+          "marker": "o"
+        }
+      ],
+      "legend_loc": "upper right"
+    },
+    {
+      "title": "C. Limit Yaw Stability Index dCn/dbeta @ Peak ay",
+      "axes": {
+        "x_label": "Vehicle Speed",
+        "x_unit": "km/h",
+        "y_label": "Stability Index dCn/dbeta",
+        "y_unit": "1/deg"
+      },
+      "series": [
+        {
+          "name": "Passive Limit Stability",
+          "kind": "line",
+          "x": [
+            40.0,
+            70.0,
+            105.0
+          ],
+          "y": [
+            0.088,
+            0.1114,
+            0.1041
+          ],
+          "color": "#B22222",
+          "linestyle": "--",
+          "marker": "s"
+        },
+        {
+          "name": "AL-QP Limit Stability",
+          "kind": "line",
+          "x": [
+            40.0,
+            70.0,
+            105.0
+          ],
+          "y": [
+            0.1244,
+            0.1568,
+            0.1868
+          ],
+          "color": "#1E6B52",
+          "linewidth": 2.2,
+          "marker": "o"
+        }
+      ],
+      "legend_loc": "upper left"
+    },
+    {
+      "title": "D. Trim Sideslip Magnitude |beta_trim| at Limit",
+      "axes": {
+        "x_label": "Vehicle Speed",
+        "x_unit": "km/h",
+        "y_label": "Limit |beta_trim|",
+        "y_unit": "deg"
+      },
+      "series": [
+        {
+          "name": "Passive Limit |beta|",
+          "kind": "line",
+          "x": [
+            40.0,
+            70.0,
+            105.0
+          ],
+          "y": [
+            1.0,
+            4.0,
+            8.0
+          ],
+          "color": "#7A7A7A",
+          "linestyle": "--",
+          "marker": "s"
+        },
+        {
+          "name": "AL-QP Limit |beta|",
+          "kind": "line",
+          "x": [
+            40.0,
+            70.0,
+            105.0
+          ],
+          "y": [
+            1.0,
+            3.0,
+            4.0
+          ],
+          "color": "#8C6200",
+          "linewidth": 2.2,
+          "marker": "o"
+        }
+      ],
+      "legend_loc": "upper left"
+    }
+  ],
+  "subtopic": "handling_and_balance"
+}

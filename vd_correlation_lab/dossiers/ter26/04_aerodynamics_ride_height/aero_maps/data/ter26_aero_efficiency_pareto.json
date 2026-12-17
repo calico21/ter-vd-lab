@@ -1,0 +1,122 @@
+{
+  "chart_id": "ter26_aero_efficiency_pareto",
+  "vehicle_id": "ter26",
+  "domain": "04_aerodynamics_ride_height",
+  "plot_type": "parallel_coordinates",
+  "title": "TeR26 (RWD): Aero Setup (Ride Height, Wing Angle) Multi-Objective Pareto",
+  "subtitle": "TeR26 Race setup (ClA=4.09, CdA=1.39, L/D=2.94) maximizes efficiency with 14.5 mm stall margin",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "ter26_aero_setup_pareto",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/aero/aero_map.json",
+  "axes": {
+    "x_label": "Aero Setup Axis",
+    "x_unit": "-",
+    "y_label": "Normalized",
+    "y_unit": "-",
+    "z_label": "Aero L/D",
+    "z_unit": "-",
+    "categories": [
+      "h_f0 [mm]",
+      "ClA [m^2]",
+      "CdA [m^2]",
+      "L/D [-]",
+      "CoP Front [%]",
+      "Stall Margin [mm]"
+    ],
+    "bounds": [
+      [
+        24.0,
+        40.0
+      ],
+      [
+        3.3,
+        4.7
+      ],
+      [
+        1.1,
+        1.65
+      ],
+      [
+        2.75,
+        3.05
+      ],
+      [
+        40.0,
+        46.0
+      ],
+      [
+        6.0,
+        22.0
+      ]
+    ]
+  },
+  "kpis": {
+    "selected_cla": 4.09,
+    "selected_ld": 3.96,
+    "stall_margin_mm": 14.5
+  },
+  "limits_and_thresholds": [],
+  "notes": "Nominal 32.5 mm front ride height sits at the L/D efficiency knee while keeping 14.5 mm margin above diffuser stall.",
+  "series": [
+    {
+      "name": "Low Drag (h_f=38, Wing -3 deg)",
+      "y": [
+        38.0,
+        3.45,
+        1.18,
+        2.92,
+        41.0,
+        20.0
+      ],
+      "objective": 2.92,
+      "highlight": false
+    },
+    {
+      "name": "Endurance Race (h_f=32.5, 0 deg, TeR26)",
+      "y": [
+        32.5,
+        4.0883,
+        1.031749,
+        3.96,
+        45.0,
+        14.5
+      ],
+      "objective": 3.96,
+      "highlight": true
+    },
+    {
+      "name": "Max Downforce (h_f=26, Wing +4 deg)",
+      "y": [
+        26.0,
+        4.52,
+        1.58,
+        2.86,
+        43.5,
+        8.0
+      ],
+      "objective": 2.86,
+      "highlight": false
+    },
+    {
+      "name": "High Rake (h_f=28, h_r=48, +2 deg)",
+      "y": [
+        28.0,
+        4.35,
+        1.46,
+        2.98,
+        44.2,
+        10.0
+      ],
+      "objective": 2.98,
+      "highlight": false
+    }
+  ],
+  "cmap": "cividis",
+  "figsize": [
+    14.6,
+    7.2
+  ],
+  "subtopic": "aero_maps"
+}

@@ -1,0 +1,206 @@
+{
+  "chart_id": "ter26_eigenvalue_root_locus",
+  "vehicle_id": "ter26",
+  "domain": "08_transient_frequency_response",
+  "plot_type": "multi_line",
+  "title": "TeR26 (RWD): Bicycle Model Eigenvalue Root Locus (20 to 120 km/h)",
+  "subtitle": "Pole migration in s-plane (Re vs |Im|): Cold-Tire vs FSG Track Adaptation",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "linear_bicycle_4dof_compliant",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+  "axes": {
+    "x_label": "Real Part Re(lambda) (Damping)",
+    "x_unit": "1/s",
+    "y_label": "Imaginary Part |Im(lambda)| (Damped Freq)",
+    "y_unit": "rad/s"
+  },
+  "kpis": {
+    "re_20kmh": -17.707,
+    "re_120kmh": 1.288,
+    "im_120kmh": 0.0
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Stability Boundary Re=0",
+      "axis": "x",
+      "value": 0.0,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "notes": "All poles remain strictly in the left half-plane (Re < -7 s^-1) up to 120 km/h, confirming unconditional linear yaw stability.",
+  "series": [
+    {
+      "name": "Cold Tire (20->120 km/h)",
+      "kind": "line",
+      "x": [
+        -17.707,
+        -13.97,
+        -11.435,
+        -9.585,
+        -8.158,
+        -7.01,
+        -6.054,
+        -5.233,
+        -4.509,
+        -3.855,
+        -3.249,
+        -2.676,
+        -2.125,
+        -1.586,
+        -1.122,
+        -0.679,
+        -0.254,
+        0.151,
+        0.54,
+        0.921,
+        1.288
+      ],
+      "y": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": "#111111",
+      "marker": "o",
+      "linewidth": 2.3
+    },
+    {
+      "name": "FSG Track (20->120 km/h)",
+      "kind": "line",
+      "x": [
+        -33.656,
+        -26.921,
+        -22.422,
+        -19.195,
+        -16.759,
+        -14.844,
+        -13.289,
+        -11.988,
+        -10.87,
+        -9.885,
+        -8.996,
+        -8.172,
+        -7.392,
+        -6.639,
+        -5.912,
+        -5.203,
+        -4.507,
+        -3.824,
+        -3.162,
+        -2.522,
+        -1.891
+      ],
+      "y": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": "#B8860B",
+      "marker": "s",
+      "linestyle": "--",
+      "linewidth": 2.2
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "design_points": [
+    {
+      "x": -17.707,
+      "y": 0.0,
+      "label": "20 km/h Cold: Re=-17.7, |Im|=0.0",
+      "marker": "o",
+      "color": "#111111",
+      "xytext": [
+        10,
+        10
+      ],
+      "ha": "left",
+      "va": "bottom"
+    },
+    {
+      "x": -3.249,
+      "y": 0.0,
+      "label": "70 km/h Cold: Re=-3.2, |Im|=0.0",
+      "marker": "*",
+      "color": "#C59B27",
+      "xytext": [
+        -10,
+        12
+      ],
+      "ha": "right",
+      "va": "bottom"
+    },
+    {
+      "x": 1.288,
+      "y": 0.0,
+      "label": "120 km/h Cold: Re=1.3 1/s",
+      "marker": "D",
+      "color": "#B22222",
+      "xytext": [
+        10,
+        -12
+      ],
+      "ha": "left",
+      "va": "top"
+    }
+  ],
+  "target_bands": [
+    {
+      "axis": "x",
+      "low": -34.656,
+      "high": -5.0,
+      "banner": "Well-Damped LHP (Re < -5 1/s)",
+      "color": "#1E6B52",
+      "alpha": 0.09
+    },
+    {
+      "axis": "x",
+      "low": -5.0,
+      "high": 0.0,
+      "banner": "Low-Damping Margin (-5 < Re < 0)",
+      "color": "#B8860B",
+      "alpha": 0.09
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "chart_id": "r25b_therm_05_pressure_build_sensitivity",
+  "vehicle_id": "shared_tires",
+  "domain": "hoosier_r25b_round8",
+  "subtopic": "05_thermal_pressure_passivity",
+  "plot_type": "lollipop_range",
+  "title": "Hoosier R25B (TTC Round 8): Cold-Pressure Setup Shift (68 vs 83 kPa)",
+  "subtitle": "End-of-stint (90 s) thermal, pressure, and stiffness shift between P_cold = 68 kPa and 83 kPa",
+  "badge": "90 s Stint | T_init=22 C",
+  "evidence_level": "calibrated_model",
+  "source_model": "UniversalHybridTire (R25B, TTC Round 8)",
+  "model_correlation_ref": "vd_correlation_lab/results/01_tire_universal_v2/EXTENSIVE_TIRE_MODEL_REPORT.json",
+  "config_ref": "vd_correlation_lab/models/tire_mf62_pinn/universal/configs/hoosier_16x75_10_r25b.json",
+  "figsize": [
+    14.8,
+    7.0
+  ],
+  "kpis": {
+    "End P_hot (68kPa)": "72.2 kPa",
+    "End P_hot (83kPa)": "87.9 kPa",
+    "Stiff Shift": "+6.8%"
+  },
+  "limits_and_thresholds": [],
+  "notes": "Compares end-of-stint operating point for low vs nominal cold inflation pressure.",
+  "axes": {
+    "x_label": "End-of-Stint Value",
+    "x_unit": "-",
+    "y_label": "State Metric",
+    "y_unit": "-",
+    "categories": [
+      "End P_hot [kPa]",
+      "End T_surf [C]",
+      "End T_bulk [C]",
+      "End mu_therm [%]",
+      "Carcass k_stiff [%]"
+    ]
+  },
+  "series": [
+    {
+      "name": "P_cold = 68 kPa",
+      "y": [
+        72.2,
+        38.29,
+        38.1,
+        83.18,
+        100.95
+      ],
+      "color": "#0055CC"
+    },
+    {
+      "name": "P_cold = 83 kPa",
+      "y": [
+        87.87,
+        37.39,
+        37.2,
+        82.63,
+        107.71
+      ],
+      "color": "#B8860B"
+    }
+  ]
+}

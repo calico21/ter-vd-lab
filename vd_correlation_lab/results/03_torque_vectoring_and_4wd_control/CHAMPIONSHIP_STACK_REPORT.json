@@ -1,0 +1,279 @@
+{
+  "schema_version": "ter27_championship_control_stack_report_v1",
+  "vehicle_id": "ter27_4wd",
+  "mass_kg": 280.0,
+  "locked_grip_profiles": {
+    "COLD_TEST_OCT": 0.47,
+    "FSG_RUBBERED": 0.57
+  },
+  "runtime_s": 22.62,
+  "all_gates_passed": true,
+  "certification_gates": {
+    "c99_zero_warning_compile": true,
+    "c99_sram_le_68kb": true,
+    "c99_wcet_le_2p19ms": true,
+    "c99_parity_lt_1e_2_nm": true,
+    "c99_10k_zero_nans": true,
+    "kappa_h_lt_1e3": true,
+    "hard_brake_min_rh_f_ge_10mm": true,
+    "bspd_ev23_zero_violations": true,
+    "power_500ms_80kw_zero_violations": true,
+    "endurance_22km_le_3p50_kwh": true,
+    "split_mu_zero_cones_zero_spins": true,
+    "limp_home_3wd_zero_cones_zero_spins": true,
+    "guardrails_preserved": true
+  },
+  "fsg_events_comparison": {
+    "skidpad": {
+      "baseline_280kg_s": 4.838,
+      "championship_stack_s": 4.793,
+      "delta_ms": -45.0,
+      "min_clear_m": 0.686709,
+      "cones": 0,
+      "spun": false
+    },
+    "acceleration_75m": {
+      "baseline_280kg_s": 3.7079,
+      "championship_stack_s": 3.5929,
+      "delta_ms": -115.0,
+      "peak_wheel_slip_championship": 0.142011,
+      "peak_wheel_slip_baseline": 1.0,
+      "min_clear_m": 0.78,
+      "cones": 0,
+      "spun": false
+    },
+    "autocross_1184m": {
+      "baseline_280kg_s": 79.2302,
+      "championship_stack_s": 77.8916,
+      "delta_ms": -1338.6,
+      "min_clear_m": 0.191,
+      "cones": 0,
+      "spun": false
+    },
+    "endurance_22km": {
+      "baseline_280kg_s": 1577.952,
+      "championship_stack_s": 1491.74,
+      "delta_s": -86.212,
+      "baseline_e_net_kwh": 3.4541,
+      "championship_e_net_kwh": 3.3935,
+      "budget_kwh": 3.5,
+      "budget_pass": true,
+      "pmp_coast_pct": 17.074021,
+      "pmp_regen_pct": 10.903397,
+      "pmp_2wd_saving_kwh": 0.0107,
+      "axle_2wd_partial_load_saving_min_w": 65.787244,
+      "axle_2wd_partial_load_saving_max_w": 438.203956,
+      "min_clear_m": 0.21,
+      "cones": 0,
+      "spun": false
+    },
+    "fsg_dynamic_points": {
+      "baseline_280kg": {
+        "skidpad_pts": 61.16,
+        "accel_pts": 60.13,
+        "autocross_pts": 74.64,
+        "endurance_pts": 190.98,
+        "efficiency_pts": 86.89,
+        "total_dynamic_pts": 473.8
+      },
+      "championship_stack": {
+        "skidpad_pts": 64.37,
+        "accel_pts": 66.5,
+        "autocross_pts": 82.37,
+        "endurance_pts": 242.52,
+        "efficiency_pts": 93.56,
+        "total_dynamic_pts": 549.32
+      },
+      "total_points_gain": 75.52
+    },
+    "mirenasim_audit_reference": {
+      "source": "outputs/ter27_280kg_limit_study/mirenasim_audit_report.json",
+      "godot4_baseline_280kg_skidpad_s": 5.0775,
+      "godot4_baseline_280kg_accel_s": 3.775,
+      "godot4_baseline_280kg_autocross_sector_s": 13.1775,
+      "godot4_baseline_invariants_passed": true
+    }
+  },
+  "phase4_steering_profiles": {
+    "step_steer": {
+      "baseline_280kg": {
+        "yaw_rate_rmse_rads": 0.170857,
+        "max_beta_deg": 0.634579,
+        "max_ay_g": 1.378427,
+        "spun": false
+      },
+      "championship_stack": {
+        "yaw_rate_rmse_rads": 0.174008,
+        "max_beta_deg": 0.705905,
+        "max_ay_g": 1.389392,
+        "spun": false
+      },
+      "yaw_rmse_delta_pct": 1.84
+    },
+    "sine_sweep": {
+      "baseline_280kg": {
+        "yaw_rate_rmse_rads": 0.189222,
+        "max_beta_deg": 0.527572,
+        "max_ay_g": 1.199151,
+        "spun": false
+      },
+      "championship_stack": {
+        "yaw_rate_rmse_rads": 0.181316,
+        "max_beta_deg": 0.479093,
+        "max_ay_g": 1.209799,
+        "spun": false
+      },
+      "yaw_rmse_delta_pct": -4.18
+    },
+    "slalom_55kmh": {
+      "baseline_280kg": {
+        "yaw_rate_rmse_rads": 0.159094,
+        "max_beta_deg": 0.478022,
+        "max_ay_g": 1.29595,
+        "spun": false
+      },
+      "championship_stack": {
+        "yaw_rate_rmse_rads": 0.158428,
+        "max_beta_deg": 0.514889,
+        "max_ay_g": 1.308854,
+        "spun": false
+      },
+      "yaw_rmse_delta_pct": -0.42
+    },
+    "hairpin_180": {
+      "baseline_280kg": {
+        "yaw_rate_rmse_rads": 0.118059,
+        "max_beta_deg": 1.19593,
+        "max_ay_g": 1.496152,
+        "spun": false
+      },
+      "championship_stack": {
+        "yaw_rate_rmse_rads": 0.12694,
+        "max_beta_deg": 0.840348,
+        "max_ay_g": 1.477439,
+        "spun": false
+      },
+      "yaw_rmse_delta_pct": 7.52
+    }
+  },
+  "extreme_stress_battery": {
+    "estimator_and_can_125ms": {
+      "can_phase_margin": {
+        "2.0Hz": {
+          "uncompensated_lag_deg": 90.05,
+          "compensated_lag_deg": -0.13,
+          "phase_margin_restored_deg": 90.18,
+          "theoretical_delay_lag_deg": 90.0
+        },
+        "2.5Hz": {
+          "uncompensated_lag_deg": 112.51,
+          "compensated_lag_deg": -0.0,
+          "phase_margin_restored_deg": 112.52,
+          "theoretical_delay_lag_deg": 112.5
+        },
+        "3.0Hz": {
+          "uncompensated_lag_deg": 135.0,
+          "compensated_lag_deg": 0.01,
+          "phase_margin_restored_deg": 135.0,
+          "theoretical_delay_lag_deg": 135.0
+        }
+      },
+      "four_wheel_slip_no_optical": {
+        "vx_rmse_ms": 0.575955,
+        "vx_naive_wheel_rmse_ms": 2.419224,
+        "vx_error_reduction_pct": 76.19,
+        "beta_rmse_deg": 0.513813,
+        "slip_detected_ticks": 786,
+        "bias_ax_frozen_ticks": 1485,
+        "zupt_ticks": 106
+      },
+      "vff_rls_cramer_rao": {
+        "low_u_fric_mu_frozen": true,
+        "sigma_mu_inflated_low_excitation": true,
+        "sudden_drop_0p57_to_0p40_final_mu": 0.4012,
+        "sudden_drop_abs_err": 0.0012,
+        "sudden_drop_convergence_s": 0.09
+      }
+    },
+    "hard_braking_30ms_minus_2p2g": {
+      "baseline_min_rh_f_mm": 6.128694,
+      "championship_min_rh_f_mm": 10.0,
+      "diffuser_stall_floor_mm": 10.0,
+      "no_diffuser_stall_pass": true,
+      "bspd_trips": 0
+    },
+    "thermal_imbalance_75c_125c": {
+      "front_torque_share_balanced_75_75": 0.389377,
+      "front_torque_share_imbalanced_75_125": 0.397656,
+      "front_load_shift_pct": 0.83,
+      "p_loss_naive_equal_split_kw": 8.821147,
+      "p_loss_championship_alloc_kw": 6.253359,
+      "kappa_H": 50.331218
+    },
+    "bspd_and_power_500ms_compliance": {
+      "bspd_ev23_trips": 0,
+      "max_light_trail_p_dc_kw": 2.499981,
+      "power_500ms_d104_violations": 0,
+      "peak_500ms_avg_kw": 79.919999,
+      "peak_500ms_utilization_pct": 99.9,
+      "max_kappa_H": 51.996408
+    },
+    "split_mu_and_grip_drop": {
+      "baseline_max_beta_deg": 0.49202,
+      "baseline_min_clear_m": 0.553622,
+      "championship_max_beta_deg": 0.421307,
+      "championship_min_clear_m": 0.555724,
+      "championship_cones": 0,
+      "championship_spun": false,
+      "cbf_active_ticks": 8
+    },
+    "limp_home_3wd": {
+      "championship_max_beta_deg": 0.334689,
+      "championship_min_clear_m": 0.565456,
+      "championship_cones": 0,
+      "championship_spun": false,
+      "max_disabled_wheel_nm": 0.0
+    },
+    "can_125ms_closed_loop_slalom": {
+      "uncompensated_max_beta_deg": 0.843717,
+      "uncompensated_min_clear_m": 0.571588,
+      "compensated_max_beta_deg": 0.360726,
+      "compensated_min_clear_m": 0.565031
+    }
+  },
+  "c99_stm32f405_certification": {
+    "compile_bench_zero_warnings": true,
+    "compile_so_zero_warnings": true,
+    "bench_status_pass": true,
+    "sram_total_bytes": 1564,
+    "sram_total_kb": 1.527,
+    "sram_limit_kb": 68.0,
+    "avg_flops_per_cycle": 2893.2,
+    "worst_case_flops": 6583,
+    "wcet_stm32f405_ms": 0.2194,
+    "wcet_limit_ms": 2.19,
+    "cpu_load_pct_at_200hz": 4.388,
+    "kkt_isolated_us": 16.93,
+    "kkt_fast_path_hit_rate_stress_pct": 69.59,
+    "kkt_fast_path_hit_rate_parity_pct": 95.15,
+    "host_x86_64_us_per_cycle": 1.07,
+    "stress_10k_nans": 0,
+    "stress_10k_bspd_trips": 0,
+    "stress_10k_pwr_500ms_violations": 0,
+    "stress_10k_peak_500ms_avg_kw": 79.92,
+    "stress_10k_regen_violations": 0,
+    "stress_10k_min_regen_kw": -23.885,
+    "stress_10k_max_kappa_H": 50.91,
+    "parity_c99_f32_vs_python_f64_rmse_nm": 0.000132,
+    "parity_c99_f32_vs_python_f64_max_err_nm": 0.002605,
+    "parity_pass_lt_1e_2_nm": true,
+    "parity_bspd_trips": 0,
+    "parity_pwr_violations": 0
+  },
+  "figures": [
+    "vd_correlation_lab/results/03_torque_vectoring_and_4wd_control/figures/fig01_can_delay_phase_and_estimator_parity.png",
+    "vd_correlation_lab/results/03_torque_vectoring_and_4wd_control/figures/fig02_unified_conic_allocator_pitch_and_cbf.png",
+    "vd_correlation_lab/results/03_torque_vectoring_and_4wd_control/figures/fig03_trilayer_mtte_ism_acceleration_and_thermal.png",
+    "vd_correlation_lab/results/03_torque_vectoring_and_4wd_control/figures/fig04_endurance_22km_pmp_aecms_and_2wd_deactivation.png"
+  ]
+}

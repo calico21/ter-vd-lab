@@ -1,0 +1,114 @@
+{
+  "chart_id": "ter26_bias_bar_pareto_parallel",
+  "vehicle_id": "ter26",
+  "domain": "05_braking_hydraulics_regen",
+  "plot_type": "parallel_coordinates",
+  "title": "TeR26 (RWD): Brake Bias Bar (64-76% Front) Multi-Objective Pareto",
+  "subtitle": "70/30% front bias minimizes 100->0 km/h stopping distance while keeping rear-lockup crossover at mu=1.77",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "ter26_bias_bar_pareto",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/brakes/brakes.json",
+  "axes": {
+    "x_label": "Bias Metric",
+    "x_unit": "-",
+    "y_label": "Normalized",
+    "y_unit": "-",
+    "z_label": "100->0 m Dist",
+    "z_unit": "m",
+    "categories": [
+      "Front Bias [%]",
+      "Crossover mu",
+      "100->0 Dist [m]",
+      "Efficiency [%]"
+    ],
+    "bounds": [
+      [
+        63.0,
+        77.0
+      ],
+      [
+        1.2,
+        2.3
+      ],
+      [
+        22.0,
+        29.0
+      ],
+      [
+        84.0,
+        100.0
+      ]
+    ]
+  },
+  "kpis": {
+    "selected_bias_pct": 70.0,
+    "crossover_mu": 1.77
+  },
+  "limits_and_thresholds": [],
+  "notes": "Moving bias rearward (<67%) risks premature rear lockup under trail braking; 70/30% sits at the stability-distance knee.",
+  "series": [
+    {
+      "name": "Bias 64/36%",
+      "y": [
+        64.0,
+        1.33,
+        20.1,
+        89.2
+      ],
+      "objective": 20.1,
+      "highlight": false
+    },
+    {
+      "name": "Bias 67/33%",
+      "y": [
+        67.0,
+        1.55,
+        20.5,
+        94.6
+      ],
+      "objective": 20.5,
+      "highlight": false
+    },
+    {
+      "name": "Bias 70/30% (TeR26)",
+      "y": [
+        70.0,
+        1.77,
+        21.39,
+        100.0
+      ],
+      "objective": 21.39,
+      "highlight": true
+    },
+    {
+      "name": "Bias 73/27%",
+      "y": [
+        73.0,
+        1.99,
+        22.28,
+        94.6
+      ],
+      "objective": 22.28,
+      "highlight": false
+    },
+    {
+      "name": "Bias 76/24%",
+      "y": [
+        76.0,
+        2.21,
+        23.17,
+        89.2
+      ],
+      "objective": 23.17,
+      "highlight": false
+    }
+  ],
+  "cmap": "cividis",
+  "figsize": [
+    14.6,
+    7.2
+  ],
+  "subtopic": "hydraulics_and_bias"
+}

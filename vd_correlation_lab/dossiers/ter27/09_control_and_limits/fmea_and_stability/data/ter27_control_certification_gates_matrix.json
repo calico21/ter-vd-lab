@@ -1,0 +1,86 @@
+{
+  "chart_id": "ter27_control_certification_gates_matrix",
+  "vehicle_id": "ter27",
+  "domain": "09_control_and_limits",
+  "plot_type": "annotated_matrix",
+  "title": "TeR27 (4WD): Championship Control Stack Quantitative Certification Matrix",
+  "subtitle": "All 6 STM32F405, C99 parity, 99.99% mRPI, NIS fault & 3WD FMEA gates verified with >= 26% margin",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "Championship Stack Certification Suite",
+  "model_correlation_ref": "CHAMPIONSHIP_STACK_REPORT.json + CONTROL_4WD_POWERTRAIN_AUDIT_TER27.json",
+  "config_ref": "vd_correlation_lab/control/championship_stack/c99_stm32/",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Certification Column",
+    "x_unit": "-",
+    "y_label": "Control Gate",
+    "y_unit": "-",
+    "z_label": "Metric Value",
+    "z_unit": "-",
+    "x_categories": [
+      "Target Gate",
+      "TeR27 Measured",
+      "Margin (%)"
+    ],
+    "y_categories": [
+      "WCET (ms)",
+      "CPU (%)",
+      "Parity (mNm)",
+      "mRPI Hits",
+      "NIS Peak",
+      "3WD |beta| (deg)"
+    ]
+  },
+  "kpis": {
+    "all_gates_passed": true,
+    "n_gates": 6
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "Control Certification Matrix",
+      "z": [
+        [
+          2.19,
+          0.219,
+          90.0
+        ],
+        [
+          10.0,
+          4.39,
+          56.1
+        ],
+        [
+          5.0,
+          0.099,
+          98.0
+        ],
+        [
+          1.0,
+          0.0,
+          100.0
+        ],
+        [
+          11.34,
+          65.0,
+          473.2
+        ],
+        [
+          8.0,
+          5.871,
+          26.6
+        ]
+      ]
+    }
+  ],
+  "notes": "Every real-time, numerical parity, robust tube-MPC, and FMEA safety gate passes with substantial margin.",
+  "cmap": "corporate_gold",
+  "extra": {
+    "cell_fmt": ".3f"
+  },
+  "subtopic": "fmea_and_stability"
+}

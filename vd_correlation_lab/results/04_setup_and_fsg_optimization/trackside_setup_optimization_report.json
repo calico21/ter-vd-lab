@@ -1,0 +1,206 @@
+{
+  "vehicle": "ter27_4wd",
+  "solver": "CasADi 3.7.2 + IPOPT",
+  "grip_profile": "FSG_RUBBERED",
+  "compound": "R25B",
+  "fsg_rubbered_lambda_muy": 0.57,
+  "cold_test_oct_lambda_muy": 0.47,
+  "env_mu_scale": 1.212766,
+  "setup_bounds": {
+    "lltd": [
+      0.35,
+      0.62
+    ],
+    "camber_f_deg": [
+      -2.5,
+      -0.2
+    ],
+    "camber_r_deg": [
+      -2.2,
+      -0.2
+    ],
+    "toe_f_deg": [
+      -0.5,
+      0.5
+    ],
+    "toe_r_deg": [
+      0.0,
+      0.6
+    ],
+    "brake_bias": [
+      0.55,
+      0.78
+    ],
+    "rake_mm": [
+      -8.0,
+      8.0
+    ],
+    "ackermann_pct": [
+      0.0,
+      100.0
+    ],
+    "damp_ratio_f": [
+      0.55,
+      1.35
+    ],
+    "damp_ratio_r": [
+      0.55,
+      1.35
+    ]
+  },
+  "base_setup": {
+    "lltd": 0.4474,
+    "camber_f_deg": -2.0,
+    "camber_r_deg": -1.5,
+    "toe_f_deg": 0.0,
+    "toe_r_deg": 0.0,
+    "brake_bias": 0.58,
+    "rake_mm": 0.0,
+    "ackermann_pct": -11.0,
+    "damp_ratio_f": 0.6667,
+    "damp_ratio_r": 0.6667
+  },
+  "events": {
+    "skidpad": {
+      "event_name": "Skidpad",
+      "metric_label": "Periodic Circle Time (s)",
+      "base_time_s": 4.6241,
+      "optimal_time_s": 4.6072,
+      "delta_time_s": -0.0169,
+      "delta_pct": -0.365,
+      "base_stat_s": 4.6245,
+      "optimal_stat_s": 4.6075,
+      "base_fig8_timed_s": 4.5119,
+      "optimal_fig8_timed_s": 4.4956,
+      "r_eff_star_m": 8.4012,
+      "ay_max_g": 1.589,
+      "min_cone_clear_m": 0.15,
+      "hv_violations": 0,
+      "optimal_setup": {
+        "lltd": 0.4999,
+        "camber_f_deg": -0.823,
+        "camber_r_deg": -1.316,
+        "toe_f_deg": 0.5,
+        "toe_r_deg": 0.6,
+        "brake_bias": 0.6159,
+        "rake_mm": 7.276,
+        "ackermann_pct": 0.0,
+        "damp_ratio_f": 0.6667,
+        "damp_ratio_r": 0.6667
+      },
+      "preset_file": "src/mirena_sim/Scenes/Vehicle/Config/vehicles/ter27_4wd/setups/optimal_skidpad.json"
+    },
+    "accel": {
+      "event_name": "Acceleration 75 m",
+      "metric_label": "0-75 m Time (s)",
+      "base_time_s": 3.5695,
+      "optimal_time_s": 3.4545,
+      "delta_time_s": -0.115,
+      "delta_pct": -3.221,
+      "v_exit_kmh": 109.72,
+      "peak_ax_g": 1.514,
+      "max_hv_power_kw": 79.98,
+      "hv_violations": 0,
+      "staging_rollout_m": 0.3,
+      "real_electrical_loss_map": true,
+      "optimal_setup": {
+        "lltd": 0.4493,
+        "camber_f_deg": -0.2,
+        "camber_r_deg": -0.201,
+        "toe_f_deg": 0.01,
+        "toe_r_deg": 0.021,
+        "brake_bias": 0.5893,
+        "rake_mm": 0.539,
+        "ackermann_pct": 0.0,
+        "damp_ratio_f": 0.6667,
+        "damp_ratio_r": 0.6667
+      },
+      "preset_file": "src/mirena_sim/Scenes/Vehicle/Config/vehicles/ter27_4wd/setups/optimal_accel.json"
+    },
+    "autocross": {
+      "event_name": "Autocross",
+      "metric_label": "FSG 2023 Lap Time (s)",
+      "base_time_s": 67.5635,
+      "optimal_time_s": 67.0503,
+      "delta_time_s": -0.5132,
+      "delta_pct": -0.76,
+      "transient_damping_ackermann_delta_s": -0.007,
+      "transient_max_abs_ay_dot_ms3": 92.72,
+      "transient_max_abs_wz_dot_rads2": 4.63,
+      "steady_state_dmz_dbeta_iso_nm_deg": 13.85,
+      "v_max_kmh": 109.51,
+      "ay_max_g": 1.758,
+      "tire_temp_mean_c": 65.32,
+      "tire_temp_max_c": 69.33,
+      "e_22km_kwh": 8.655,
+      "drivability_score": 61.85,
+      "min_cone_clear_m": 0.3903,
+      "hv_violations": 0,
+      "bspd_violations": 6,
+      "optimal_setup": {
+        "lltd": 0.4431,
+        "camber_f_deg": -0.646,
+        "camber_r_deg": -1.094,
+        "toe_f_deg": 0.5,
+        "toe_r_deg": 0.6,
+        "brake_bias": 0.78,
+        "rake_mm": 6.213,
+        "ackermann_pct": 29.95,
+        "damp_ratio_f": 0.738,
+        "damp_ratio_r": 0.8168
+      },
+      "preset_file": "src/mirena_sim/Scenes/Vehicle/Config/vehicles/ter27_4wd/setups/optimal_autocross.json"
+    },
+    "endurance": {
+      "event_name": "Endurance 22 km",
+      "metric_label": "22 km Total Time (s)",
+      "base_time_s": 1359.96,
+      "optimal_time_s": 1359.0,
+      "delta_time_s": -0.96,
+      "delta_pct": -0.071,
+      "base_lap_time_s": 73.1666,
+      "optimal_lap_time_s": 73.115,
+      "delta_lap_time_s": -0.0516,
+      "n_laps_22km": 18.587,
+      "energy_budget_kwh": 3.5,
+      "e_22km_kwh": 3.391,
+      "tire_temp_mean_c": 53.02,
+      "tire_temp_max_c": 54.83,
+      "drivability_score": 99.0,
+      "min_cone_clear_m": 0.3903,
+      "hv_violations": 0,
+      "bspd_violations": 0,
+      "optimal_setup": {
+        "lltd": 0.4857,
+        "camber_f_deg": -1.148,
+        "camber_r_deg": -1.355,
+        "toe_f_deg": -0.015,
+        "toe_r_deg": 0.177,
+        "brake_bias": 0.6332,
+        "rake_mm": -1.096,
+        "ackermann_pct": 14.97,
+        "damp_ratio_f": 0.738,
+        "damp_ratio_r": 0.8168
+      },
+      "preset_file": "src/mirena_sim/Scenes/Vehicle/Config/vehicles/ter27_4wd/setups/optimal_endurance.json"
+    }
+  },
+  "fs_points": {
+    "base": {
+      "skidpad": 75.0,
+      "accel": 55.8,
+      "autocross": 18.28,
+      "endurance": 110.95,
+      "total_dynamic_pts": 260.03
+    },
+    "optimal": {
+      "skidpad": 75.0,
+      "accel": 62.3,
+      "autocross": 21.31,
+      "endurance": 111.49,
+      "total_dynamic_pts": 270.1
+    },
+    "delta_total_pts": 10.07
+  },
+  "runtime_s": 892.47
+}

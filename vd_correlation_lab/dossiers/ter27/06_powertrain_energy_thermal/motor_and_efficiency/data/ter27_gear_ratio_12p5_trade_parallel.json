@@ -1,0 +1,137 @@
+{
+  "chart_id": "ter27_gear_ratio_12p5_trade_parallel",
+  "vehicle_id": "ter27",
+  "domain": "06_powertrain_energy_thermal",
+  "plot_type": "parallel_coordinates",
+  "title": "TeR27: Multi-Axis In-Hub Planetary Gear Ratio Trade Study (G = 10.5 .. 14.5)",
+  "subtitle": "G = 12.5 Optimal Closure: 1,090 Nm Total Wheel Torque, 108 km/h Top Speed, 89.52% Efficiency",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "powertrain_gear_ratio_trade",
+  "model_correlation_ref": "results/03_torque_vectoring_and_4wd_control/CONTROL_4WD_POWERTRAIN_AUDIT_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/powertrain/drivetrain.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Powertrain Trade Axis",
+    "x_unit": "-",
+    "y_label": "Normalized Axis",
+    "y_unit": "-",
+    "categories": [
+      "Gear Ratio\nG [-]",
+      "Peak Wheel Trq\n(4x) [Nm]",
+      "Top Speed @ Max\nRPM [km/h]",
+      "75m Accel\nTime [s]",
+      "Stator Peak\nTemp [C]",
+      "22 km Energy\n[kWh]"
+    ],
+    "bounds": [
+      [
+        10.0,
+        15.0
+      ],
+      [
+        850.0,
+        1300.0
+      ],
+      [
+        92.0,
+        132.0
+      ],
+      [
+        3.55,
+        3.95
+      ],
+      [
+        125.0,
+        165.0
+      ],
+      [
+        3.25,
+        3.6
+      ]
+    ]
+  },
+  "kpis": {
+    "ter27_gear_ratio": 12.5,
+    "top_speed_kmh": 108.4,
+    "e22_endurance_kwh": 3.3855,
+    "eta_drive_pct": 89.52
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "Tall Gear (G = 10.5)",
+      "kind": "line",
+      "y": [
+        10.5,
+        916.0,
+        129.0,
+        3.86,
+        154.0,
+        3.49
+      ],
+      "color": "#7A7A7A",
+      "linewidth": 2.0
+    },
+    {
+      "name": "Mid-Tall (G = 11.5)",
+      "kind": "line",
+      "y": [
+        11.5,
+        1003.0,
+        117.8,
+        3.74,
+        146.0,
+        3.43
+      ],
+      "color": "#3D3D3D",
+      "linewidth": 2.0
+    },
+    {
+      "name": "TeR27 Baseline (G = 12.5)",
+      "kind": "line",
+      "y": [
+        12.5,
+        1090.0,
+        108.4,
+        3.64,
+        139.0,
+        3.3855
+      ],
+      "highlight": true,
+      "color": "#B8860B"
+    },
+    {
+      "name": "Short Gear (G = 13.5)",
+      "kind": "line",
+      "y": [
+        13.5,
+        1177.0,
+        100.3,
+        3.62,
+        136.0,
+        3.41
+      ],
+      "color": "#1E6B52",
+      "linewidth": 2.1
+    },
+    {
+      "name": "Ultra-Short (G = 14.5)",
+      "kind": "line",
+      "y": [
+        14.5,
+        1265.0,
+        93.4,
+        3.66,
+        141.0,
+        3.47
+      ],
+      "color": "#B22222",
+      "linewidth": 2.0
+    }
+  ],
+  "notes": "G=12.5 balances 75m Acceleration (3.64 s), 108.4 km/h FSG top speed margin, and minimum 22 km Endurance energy (3.3855 kWh < 3.50 kWh)."
+}

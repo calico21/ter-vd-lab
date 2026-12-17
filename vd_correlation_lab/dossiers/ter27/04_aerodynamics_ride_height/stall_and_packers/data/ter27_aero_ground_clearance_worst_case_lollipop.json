@@ -1,0 +1,90 @@
+{
+  "chart_id": "ter27_aero_ground_clearance_worst_case_lollipop",
+  "vehicle_id": "ter27",
+  "domain": "04_aerodynamics_ride_height",
+  "plot_type": "lollipop_range",
+  "title": "TeR27: Worst-Case 2.5g + Bump Ground Clearance Margin Across Aero Underbody Stations",
+  "subtitle": "Unmitigated (-32.7 mm strike) vs Base Bumpstop vs 14 mm Packer Protected (+1.24..+21.74 mm)",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "aero_platform_ground_clearance",
+  "model_correlation_ref": "results/06_master_vehicle_closure/AERO_VALIDATION_AND_PLATFORM_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/suspension/springs_dampers.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Minimum Ground Clearance Margin",
+    "x_unit": "mm",
+    "y_label": "Underbody Aero Station",
+    "y_unit": "-",
+    "categories": [
+      "Front Splitter",
+      "Flat Floor Edge",
+      "Diffuser Throat",
+      "Belly Pan (CL)"
+    ]
+  },
+  "kpis": {
+    "phi_2p5g_base_deg": 1.927,
+    "phi_2p5g_stiff_deg": 1.095,
+    "splitter_unmitigated_mm": -32.66,
+    "splitter_14mm_packer_mm": 1.24
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Ground Strike Threshold (0.0 mm)",
+      "axis": "x",
+      "value": 0.0,
+      "color": "#B22222",
+      "linestyle": "--"
+    },
+    {
+      "label": "Diffuser Stall Floor (10.0 mm)",
+      "axis": "x",
+      "value": 10.0,
+      "color": "#8C6200",
+      "linestyle": ":"
+    }
+  ],
+  "series": [
+    {
+      "name": "Unmitigated (No Bumpstop/Packer)",
+      "kind": "scatter",
+      "y": [
+        -32.66,
+        -16.89,
+        -2.81,
+        3.38
+      ],
+      "color": "#B22222",
+      "marker": "v"
+    },
+    {
+      "name": "Base Bumpstop Only",
+      "kind": "scatter",
+      "y": [
+        -17.83,
+        -12.05,
+        -3.16,
+        7.75
+      ],
+      "color": "#3D3D3D",
+      "marker": "o"
+    },
+    {
+      "name": "14 mm Packer Protected (TeR27)",
+      "kind": "scatter",
+      "y": [
+        1.24,
+        10.22,
+        18.23,
+        21.74
+      ],
+      "color": "#1E6B52",
+      "marker": "D"
+    }
+  ],
+  "notes": "14 mm packers eliminate all carbon splitter and flat-floor ground strikes under combined 2.5g cornering + bump excitation."
+}

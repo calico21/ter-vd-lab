@@ -1,0 +1,49 @@
+{
+  "chart_id": "ter26_tire_grip_sensitivity_tornado",
+  "vehicle_id": "ter26",
+  "domain": "03_tire_operating_envelope",
+  "plot_type": "tornado_sensitivity",
+  "title": "TeR26 (RWD): Peak Lateral Grip mu_y Sensitivity Tornado (+/-1 Sigma Perturbation)",
+  "subtitle": "Track adaptation scale (mu_scale=0.570 on damp/green asphalt) dominates over camber and pressure",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "ter26_tire_grip_sensitivity",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/chassis/vehicle.json",
+  "axes": {
+    "x_label": "Change in Peak mu_y",
+    "x_unit": "%",
+    "y_label": "Operating Factor",
+    "y_unit": "-",
+    "categories": [
+      "Track Surface mu_scale",
+      "Surface Temp (-20 C)",
+      "Normal Load (+300 N)",
+      "Hot Pressure (+15 kPa)",
+      "Camber (+1.0 deg)"
+    ]
+  },
+  "kpis": {
+    "top_driver": "Track Surface mu_scale",
+    "t_surf_sens_pct": -9.4
+  },
+  "limits_and_thresholds": [],
+  "notes": "Asphalt surface condition and cold-tire surface temperature drive 2-5x larger grip swings than static alignment tweaks.",
+  "series": [
+    {
+      "name": "d_mu_y [%]",
+      "y": [
+        -18.5,
+        -9.4,
+        -5.8,
+        -3.9,
+        -2.1
+      ]
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.2
+  ],
+  "subtopic": "thermal_and_pressure"
+}

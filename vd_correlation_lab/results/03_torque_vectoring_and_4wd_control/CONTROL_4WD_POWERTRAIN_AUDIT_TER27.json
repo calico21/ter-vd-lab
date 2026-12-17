@@ -1,0 +1,924 @@
+{
+  "schema_version": "control_4wd_powertrain_audit_ter27_v1",
+  "canonical_vehicle": {
+    "vehicle_id": "ter27_4wd",
+    "mass_kg": 280.0,
+    "izz_kgm2": 79.58,
+    "gear_ratio": 12.5,
+    "cl_a_m2": 4.68,
+    "cd_a_m2": 1.5,
+    "anti_dive_front_pct": 56.9,
+    "anti_squat_rear_pct": 41.2,
+    "hv_drive_limit_kw": 80.0,
+    "hv_regen_limit_kw": -25.0,
+    "plant_model": "14-DOF DifferentiableVehicle14Dof (libter_diff_14dof.so, dt=0.005s)",
+    "ecu_model": "C99 TeR_ECU 200Hz (libter27_championship_ctrl.so, STM32F405 float32)"
+  },
+  "global_gates": {
+    "wcet_200hz_lt_5ms": true,
+    "c99_parity_lt_1e_2_nm": true,
+    "kappa_h_lt_1000": true,
+    "zero_bspd_trips": true,
+    "zero_hv_power_violations": true,
+    "min_rh_f_ge_10mm": true,
+    "endurance_22km_le_3p50_kwh": true,
+    "thermal_derating_verified": true,
+    "pure_ascii_outputs": true
+  },
+  "c99_deterministic_execution_and_parity": {
+    "stm32f405_sram_bytes": 1564,
+    "stm32f405_sram_kb": 1.527,
+    "avg_flops_per_cycle": 2893.2,
+    "max_fast_path_flops": 4008,
+    "max_alqp_16iter_flops": 6583,
+    "worst_case_flops": 6583,
+    "stm32f405_wcet_ms": 0.2194,
+    "wcet_budget_ms": 5.0,
+    "cpu_load_pct_at_200hz": 4.388,
+    "kkt_isolated_us": 16.93,
+    "stress_10k_kkt_fast_path_hit_pct": 69.59,
+    "c99_f32_vs_python_f64_rmse_nm": 9.9e-05,
+    "c99_f32_vs_python_f64_max_err_nm": 0.000331,
+    "bench_status_pass": true
+  },
+  "can_125ms_phase_margin": {
+    "2.0Hz": {
+      "uncompensated_lag_deg": 90.05,
+      "compensated_lag_deg": -0.13,
+      "phase_margin_restored_deg": 90.18,
+      "theoretical_delay_lag_deg": 90.0
+    },
+    "2.5Hz": {
+      "uncompensated_lag_deg": 112.51,
+      "compensated_lag_deg": -0.0,
+      "phase_margin_restored_deg": 112.52,
+      "theoretical_delay_lag_deg": 112.5
+    },
+    "3.0Hz": {
+      "uncompensated_lag_deg": 135.0,
+      "compensated_lag_deg": 0.01,
+      "phase_margin_restored_deg": 135.0,
+      "theoretical_delay_lag_deg": 135.0
+    }
+  },
+  "closed_loop_200hz_sil_maneuvers": {
+    "hairpin_trail_brake": {
+      "n_steps": 400,
+      "duration_s": 2.0,
+      "c99_execution": {
+        "avg_flops": 674.1,
+        "max_flops": 3368,
+        "stm32f405_avg_us": 22.47,
+        "stm32f405_wcet_us": 112.27,
+        "stm32f405_wcet_ms": 0.1123,
+        "within_5ms_budget": true,
+        "host_x86_p50_us": 3.971,
+        "host_x86_p99_us": 7.678
+      },
+      "alqp_solver": {
+        "fast_path_hits": 392,
+        "alqp_16iter_fallbacks": 8,
+        "fast_path_hit_pct": 98.0,
+        "box_saturation_ticks": 219,
+        "ineq_saturation_ticks": 120,
+        "cbf_active_ticks": 0,
+        "max_kappa_H": 52.25,
+        "mean_kappa_H": 51.95
+      },
+      "observer_iekf_pinn": {
+        "vx_rmse_ms": 0.5412,
+        "beta_rmse_deg": 0.4656,
+        "mu_rmse": 0.0266,
+        "mu_hat_final": 0.5714,
+        "mu_true_final": 0.57,
+        "sigma_mu_final": 0.0127,
+        "mu_convergence_time_s": null
+      },
+      "vehicle_and_platform": {
+        "vx_start_ms": 26.5,
+        "vx_end_ms": 7.69,
+        "max_abs_beta_deg": 2.681,
+        "min_rh_f_ecu_mm": 13.083,
+        "min_rh_f_plant_mm": 6.703,
+        "max_abs_pitch_deg": 0.416,
+        "p_dc_max_kw": -11.451,
+        "p_dc_min_kw": -22.913,
+        "p_dc_avg_500ms_max_kw": -0.224,
+        "bspd_trips": 0,
+        "hv_power_violations": 0
+      },
+      "friction_circle_eta_mu": {
+        "FL": {
+          "mean": 0.7206,
+          "p95": 0.7759,
+          "max": 0.7783
+        },
+        "FR": {
+          "mean": 0.7926,
+          "p95": 0.888,
+          "max": 0.8963
+        },
+        "RL": {
+          "mean": 0.7822,
+          "p95": 1.1828,
+          "max": 1.2109
+        },
+        "RR": {
+          "mean": 0.4654,
+          "p95": 0.6578,
+          "max": 0.6613
+        }
+      }
+    },
+    "slalom_18m_can125ms": {
+      "n_steps": 700,
+      "duration_s": 3.5,
+      "c99_execution": {
+        "avg_flops": 1569.4,
+        "max_flops": 4280,
+        "stm32f405_avg_us": 52.31,
+        "stm32f405_wcet_us": 142.67,
+        "stm32f405_wcet_ms": 0.1427,
+        "within_5ms_budget": true,
+        "host_x86_p50_us": 7.224,
+        "host_x86_p99_us": 19.13
+      },
+      "alqp_solver": {
+        "fast_path_hits": 688,
+        "alqp_16iter_fallbacks": 12,
+        "fast_path_hit_pct": 98.29,
+        "box_saturation_ticks": 95,
+        "ineq_saturation_ticks": 116,
+        "cbf_active_ticks": 116,
+        "max_kappa_H": 52.21,
+        "mean_kappa_H": 51.72
+      },
+      "observer_iekf_pinn": {
+        "vx_rmse_ms": 0.3352,
+        "beta_rmse_deg": 0.2295,
+        "mu_rmse": 0.0244,
+        "mu_hat_final": 0.5791,
+        "mu_true_final": 0.57,
+        "sigma_mu_final": 0.0272,
+        "mu_convergence_time_s": null
+      },
+      "vehicle_and_platform": {
+        "vx_start_ms": 17.5,
+        "vx_end_ms": 17.947,
+        "max_abs_beta_deg": 0.811,
+        "min_rh_f_ecu_mm": 27.323,
+        "min_rh_f_plant_mm": 24.154,
+        "max_abs_pitch_deg": 0.079,
+        "p_dc_max_kw": 15.028,
+        "p_dc_min_kw": 1.701,
+        "p_dc_avg_500ms_max_kw": 13.221,
+        "bspd_trips": 0,
+        "hv_power_violations": 0
+      },
+      "friction_circle_eta_mu": {
+        "FL": {
+          "mean": 0.517,
+          "p95": 0.893,
+          "max": 1.0452
+        },
+        "FR": {
+          "mean": 0.512,
+          "p95": 1.0022,
+          "max": 1.0277
+        },
+        "RL": {
+          "mean": 0.4414,
+          "p95": 0.7919,
+          "max": 0.9415
+        },
+        "RR": {
+          "mean": 0.4411,
+          "p95": 0.9534,
+          "max": 1.0283
+        }
+      },
+      "asymmetric_tube_mpc": {
+        "max_sigma_mz_asym_nm": 673.03,
+        "mean_b_cone_m": 0.0637,
+        "max_b_friction": 0.32,
+        "max_dmz_dbeta_nm_rad": -680.0,
+        "directional_stability_ok": true
+      }
+    },
+    "split_mu_exit": {
+      "n_steps": 600,
+      "duration_s": 3.0,
+      "c99_execution": {
+        "avg_flops": 645.4,
+        "max_flops": 3269,
+        "stm32f405_avg_us": 21.51,
+        "stm32f405_wcet_us": 108.97,
+        "stm32f405_wcet_ms": 0.109,
+        "within_5ms_budget": true,
+        "host_x86_p50_us": 4.757,
+        "host_x86_p99_us": 11.732
+      },
+      "alqp_solver": {
+        "fast_path_hits": 585,
+        "alqp_16iter_fallbacks": 15,
+        "fast_path_hit_pct": 97.5,
+        "box_saturation_ticks": 600,
+        "ineq_saturation_ticks": 263,
+        "cbf_active_ticks": 263,
+        "max_kappa_H": 52.09,
+        "mean_kappa_H": 51.76
+      },
+      "observer_iekf_pinn": {
+        "vx_rmse_ms": 0.1873,
+        "beta_rmse_deg": 0.3493,
+        "mu_rmse": 0.1957,
+        "mu_hat_final": 0.6031,
+        "mu_true_final": 0.4104,
+        "sigma_mu_final": 0.14,
+        "mu_convergence_time_s": null
+      },
+      "vehicle_and_platform": {
+        "vx_start_ms": 10.5,
+        "vx_end_ms": 14.174,
+        "max_abs_beta_deg": 0.522,
+        "min_rh_f_ecu_mm": 31.812,
+        "min_rh_f_plant_mm": 31.319,
+        "max_abs_pitch_deg": 0.125,
+        "p_dc_max_kw": 19.63,
+        "p_dc_min_kw": 1.397,
+        "p_dc_avg_500ms_max_kw": 15.332,
+        "bspd_trips": 0,
+        "hv_power_violations": 0
+      },
+      "friction_circle_eta_mu": {
+        "FL": {
+          "mean": 1.0075,
+          "p95": 1.296,
+          "max": 1.8864
+        },
+        "FR": {
+          "mean": 0.4497,
+          "p95": 0.7098,
+          "max": 0.745
+        },
+        "RL": {
+          "mean": 1.3536,
+          "p95": 1.7591,
+          "max": 1.8773
+        },
+        "RR": {
+          "mean": 0.5844,
+          "p95": 0.7161,
+          "max": 0.7294
+        }
+      },
+      "asymmetric_tube_mpc": {
+        "max_sigma_mz_asym_nm": 567.4,
+        "mean_b_cone_m": 0.0922,
+        "max_b_friction": 0.32,
+        "max_dmz_dbeta_nm_rad": -681.8,
+        "directional_stability_ok": true
+      }
+    },
+    "step_high_to_low_mu_jump": {
+      "n_steps": 800,
+      "duration_s": 4.0,
+      "c99_execution": {
+        "avg_flops": 661.4,
+        "max_flops": 3368,
+        "stm32f405_avg_us": 22.05,
+        "stm32f405_wcet_us": 112.27,
+        "stm32f405_wcet_ms": 0.1123,
+        "within_5ms_budget": true,
+        "host_x86_p50_us": 4.666,
+        "host_x86_p99_us": 12.109
+      },
+      "alqp_solver": {
+        "fast_path_hits": 792,
+        "alqp_16iter_fallbacks": 8,
+        "fast_path_hit_pct": 99.0,
+        "box_saturation_ticks": 0,
+        "ineq_saturation_ticks": 93,
+        "cbf_active_ticks": 93,
+        "max_kappa_H": 51.83,
+        "mean_kappa_H": 51.72
+      },
+      "observer_iekf_pinn": {
+        "vx_rmse_ms": 0.2873,
+        "beta_rmse_deg": 0.5237,
+        "mu_rmse": 0.1132,
+        "mu_hat_final": 0.5085,
+        "mu_true_final": 0.4,
+        "sigma_mu_final": 0.0084,
+        "mu_convergence_time_s": null
+      },
+      "vehicle_and_platform": {
+        "vx_start_ms": 17.0,
+        "vx_end_ms": 17.186,
+        "max_abs_beta_deg": 2.078,
+        "min_rh_f_ecu_mm": 29.062,
+        "min_rh_f_plant_mm": 25.465,
+        "max_abs_pitch_deg": 0.085,
+        "p_dc_max_kw": 12.909,
+        "p_dc_min_kw": 9.156,
+        "p_dc_avg_500ms_max_kw": 12.139,
+        "bspd_trips": 0,
+        "hv_power_violations": 0
+      },
+      "friction_circle_eta_mu": {
+        "FL": {
+          "mean": 0.7309,
+          "p95": 1.0343,
+          "max": 1.0391
+        },
+        "FR": {
+          "mean": 0.7208,
+          "p95": 1.0371,
+          "max": 1.0407
+        },
+        "RL": {
+          "mean": 0.6737,
+          "p95": 1.02,
+          "max": 1.0306
+        },
+        "RR": {
+          "mean": 0.654,
+          "p95": 1.0267,
+          "max": 1.0314
+        }
+      },
+      "asymmetric_tube_mpc": {
+        "max_sigma_mz_asym_nm": 459.6,
+        "mean_b_cone_m": 0.0597,
+        "max_b_friction": 0.2489,
+        "max_dmz_dbeta_nm_rad": -680.0,
+        "directional_stability_ok": true
+      }
+    },
+    "hard_brake_30ms_anti_dive": {
+      "n_steps": 260,
+      "duration_s": 1.3,
+      "c99_execution": {
+        "avg_flops": 677.8,
+        "max_flops": 3368,
+        "stm32f405_avg_us": 22.59,
+        "stm32f405_wcet_us": 112.27,
+        "stm32f405_wcet_ms": 0.1123,
+        "within_5ms_budget": true,
+        "host_x86_p50_us": 3.776,
+        "host_x86_p99_us": 7.511
+      },
+      "alqp_solver": {
+        "fast_path_hits": 254,
+        "alqp_16iter_fallbacks": 6,
+        "fast_path_hit_pct": 97.69,
+        "box_saturation_ticks": 94,
+        "ineq_saturation_ticks": 97,
+        "cbf_active_ticks": 0,
+        "max_kappa_H": 51.6,
+        "mean_kappa_H": 51.6
+      },
+      "observer_iekf_pinn": {
+        "vx_rmse_ms": 0.2311,
+        "beta_rmse_deg": 0.0149,
+        "mu_rmse": 0.0,
+        "mu_hat_final": 0.57,
+        "mu_true_final": 0.57,
+        "sigma_mu_final": 0.14,
+        "mu_convergence_time_s": null
+      },
+      "vehicle_and_platform": {
+        "vx_start_ms": 30.0,
+        "vx_end_ms": 18.304,
+        "max_abs_beta_deg": 0.0,
+        "min_rh_f_ecu_mm": 10.0,
+        "min_rh_f_plant_mm": 3.831,
+        "max_abs_pitch_deg": 0.366,
+        "p_dc_max_kw": -0.592,
+        "p_dc_min_kw": -22.573,
+        "p_dc_avg_500ms_max_kw": -0.168,
+        "bspd_trips": 0,
+        "hv_power_violations": 0
+      },
+      "friction_circle_eta_mu": {
+        "FL": {
+          "mean": 0.5691,
+          "p95": 0.7036,
+          "max": 0.7176
+        },
+        "FR": {
+          "mean": 0.5691,
+          "p95": 0.7036,
+          "max": 0.7176
+        },
+        "RL": {
+          "mean": 0.164,
+          "p95": 0.2332,
+          "max": 0.2484
+        },
+        "RR": {
+          "mean": 0.164,
+          "p95": 0.2332,
+          "max": 0.2484
+        }
+      }
+    }
+  },
+  "active_pitch_and_aero_platform": {
+    "anti_dive_front_pct": 56.9,
+    "anti_squat_rear_pct": 41.2,
+    "cla_m2": 4.68,
+    "braking_95kmh_minus3600N": {
+      "base_front_share": 0.45,
+      "ctrl_front_share": 0.71,
+      "theta_base_deg": -0.5946,
+      "theta_ctrl_deg": -0.5082,
+      "pitch_reduction_pct": 14.53,
+      "front_rh_base_mm": 10.855,
+      "front_rh_ctrl_mm": 12.132,
+      "diffuser_stall_margin_base_mm": -7.145,
+      "diffuser_stall_margin_ctrl_mm": -5.868,
+      "cop_front_base": 0.5439,
+      "cop_front_ctrl": 0.5346
+    },
+    "braking_108kmh_minus6040N": {
+      "ctrl_front_share": 0.71,
+      "theta_base_deg": -0.9705,
+      "theta_ctrl_deg": -0.8256,
+      "front_rh_base_mm": 0.808,
+      "front_rh_ctrl_mm": 2.951
+    },
+    "accel_85kmh_plus2800N": {
+      "base_front_share": 0.45,
+      "ctrl_front_share": 0.29,
+      "theta_base_deg": 0.3987,
+      "theta_ctrl_deg": 0.366,
+      "pitch_reduction_pct": 8.22,
+      "cop_front_base": 0.4371,
+      "cop_front_ctrl": 0.4407
+    }
+  },
+  "electrothermal_powertrain_analysis": {
+    "efficiency_map": {
+      "peak_drive_efficiency": 0.8952,
+      "peak_regen_efficiency": 0.8829,
+      "peak_phase_current_arms": 96.15,
+      "base_speed_rpm": 9500.0,
+      "max_speed_rpm": 18600.0,
+      "derate_onset_c": 135.0,
+      "derate_end_c": 155.0
+    },
+    "autocross_1184m_lap": {
+      "t_lap_s": 89.37,
+      "distance_m": 1183.68,
+      "n_steps": 17874,
+      "e_net_kwh": 0.2244,
+      "e_pos_kwh": 0.31285,
+      "e_regen_kwh": 0.08846,
+      "e_cu_joule_kj": 89.384,
+      "e_inv_loss_kj": 42.491,
+      "e_iron_gear_kj": 78.392,
+      "e_loss_total_kj": 210.266,
+      "mean_powertrain_eff": 0.7397,
+      "e_saved_2wd_wh": 0.0,
+      "two_wd_time_pct": 0.0,
+      "p_dc_max_kw": 79.95,
+      "p_dc_min_kw": -23.918,
+      "p_dc_avg_500ms_max_kw": 79.92,
+      "hv_drive_violations": 0,
+      "hv_regen_violations": 0,
+      "derate_active_ticks": 0,
+      "min_clear_m": -1.4523,
+      "max_eta_mu": 1.3327,
+      "t_mot_end_4_c": [
+        46.991,
+        47.543,
+        48.57,
+        48.879
+      ],
+      "t_inv_end_4_c": [
+        42.422,
+        42.555,
+        42.645,
+        42.743
+      ]
+    },
+    "endurance_22km_stint": {
+      "distance_m": 22000.0,
+      "laps_equivalent": 18.5871,
+      "time_22km_s": 1672.84,
+      "e_net_22km_kwh": 3.3855,
+      "e_budget_kwh": 3.5,
+      "within_budget": true,
+      "e_pos_22km_kwh": 4.9024,
+      "e_regen_22km_kwh": 1.5168,
+      "regen_recovery_pct": 30.94,
+      "e_cu_joule_22km_kj": 1236.88,
+      "e_inv_loss_22km_kj": 669.78,
+      "e_iron_gear_22km_kj": 1318.8,
+      "e_saved_2wd_wh": 17.59,
+      "p_dc_max_kw": 78.136,
+      "p_dc_min_kw": -23.933,
+      "p_dc_avg_500ms_max_kw": 69.736,
+      "hv_drive_violations": 0,
+      "hv_regen_violations": 0,
+      "derate_active_ticks": 0,
+      "max_t_mot_4_c": [
+        46.21,
+        46.49,
+        47.73,
+        48.04
+      ],
+      "max_t_inv_4_c": [
+        42.1,
+        42.18,
+        42.34,
+        42.42
+      ],
+      "final_t_mot_4_c": [
+        46.21,
+        46.49,
+        47.72,
+        48.04
+      ],
+      "final_t_inv_4_c": [
+        42.1,
+        42.18,
+        42.33,
+        42.42
+      ],
+      "lap_progression": [
+        {
+          "lap": 1,
+          "lap_fraction": 1.0,
+          "t_cum_s": 90.0,
+          "e_net_cum_kwh": 0.1824,
+          "t_mot_4_c": [
+            45.95,
+            46.16,
+            47.13,
+            47.38
+          ],
+          "t_inv_4_c": [
+            42.09,
+            42.16,
+            42.31,
+            42.39
+          ]
+        },
+        {
+          "lap": 2,
+          "lap_fraction": 1.0,
+          "t_cum_s": 180.0,
+          "e_net_cum_kwh": 0.3644,
+          "t_mot_4_c": [
+            46.14,
+            46.41,
+            47.58,
+            47.88
+          ],
+          "t_inv_4_c": [
+            42.1,
+            42.17,
+            42.33,
+            42.42
+          ]
+        },
+        {
+          "lap": 3,
+          "lap_fraction": 1.0,
+          "t_cum_s": 270.0,
+          "e_net_cum_kwh": 0.5462,
+          "t_mot_4_c": [
+            46.18,
+            46.46,
+            47.67,
+            47.98
+          ],
+          "t_inv_4_c": [
+            42.1,
+            42.17,
+            42.33,
+            42.42
+          ]
+        },
+        {
+          "lap": 4,
+          "lap_fraction": 1.0,
+          "t_cum_s": 360.0,
+          "e_net_cum_kwh": 0.7284,
+          "t_mot_4_c": [
+            46.19,
+            46.47,
+            47.71,
+            48.03
+          ],
+          "t_inv_4_c": [
+            42.1,
+            42.17,
+            42.33,
+            42.42
+          ]
+        },
+        {
+          "lap": 5,
+          "lap_fraction": 1.0,
+          "t_cum_s": 450.0,
+          "e_net_cum_kwh": 0.9107,
+          "t_mot_4_c": [
+            46.2,
+            46.48,
+            47.72,
+            48.04
+          ],
+          "t_inv_4_c": [
+            42.1,
+            42.18,
+            42.33,
+            42.42
+          ]
+        },
+        {
+          "lap": 6,
+          "lap_fraction": 1.0,
+          "t_cum_s": 540.0,
+          "e_net_cum_kwh": 1.0926,
+          "t_mot_4_c": [
+            46.19,
+            46.47,
+            47.7,
+            48.02
+          ],
+          "t_inv_4_c": [
+            42.1,
+            42.17,
+            42.33,
+            42.42
+          ]
+        },
+        {
+          "lap": 7,
+          "lap_fraction": 1.0,
+          "t_cum_s": 630.0,
+          "e_net_cum_kwh": 1.2744,
+          "t_mot_4_c": [
+            46.19,
+            46.47,
+            47.7,
+            48.01
+          ],
+          "t_inv_4_c": [
+            42.09,
+            42.17,
+            42.33,
+            42.42
+          ]
+        },
+        {
+          "lap": 8,
+          "lap_fraction": 1.0,
+          "t_cum_s": 720.0,
+          "e_net_cum_kwh": 1.4569,
+          "t_mot_4_c": [
+            46.2,
+            46.48,
+            47.72,
+            48.04
+          ],
+          "t_inv_4_c": [
+            42.1,
+            42.18,
+            42.34,
+            42.42
+          ]
+        },
+        {
+          "lap": 9,
+          "lap_fraction": 1.0,
+          "t_cum_s": 810.0,
+          "e_net_cum_kwh": 1.6391,
+          "t_mot_4_c": [
+            46.2,
+            46.48,
+            47.71,
+            48.02
+          ],
+          "t_inv_4_c": [
+            42.1,
+            42.17,
+            42.33,
+            42.42
+          ]
+        },
+        {
+          "lap": 10,
+          "lap_fraction": 1.0,
+          "t_cum_s": 900.0,
+          "e_net_cum_kwh": 1.8209,
+          "t_mot_4_c": [
+            46.19,
+            46.47,
+            47.7,
+            48.01
+          ],
+          "t_inv_4_c": [
+            42.09,
+            42.17,
+            42.33,
+            42.42
+          ]
+        },
+        {
+          "lap": 11,
+          "lap_fraction": 1.0,
+          "t_cum_s": 990.0,
+          "e_net_cum_kwh": 2.0034,
+          "t_mot_4_c": [
+            46.2,
+            46.48,
+            47.72,
+            48.04
+          ],
+          "t_inv_4_c": [
+            42.1,
+            42.18,
+            42.33,
+            42.42
+          ]
+        },
+        {
+          "lap": 12,
+          "lap_fraction": 1.0,
+          "t_cum_s": 1080.0,
+          "e_net_cum_kwh": 2.1856,
+          "t_mot_4_c": [
+            46.2,
+            46.48,
+            47.72,
+            48.04
+          ],
+          "t_inv_4_c": [
+            42.1,
+            42.18,
+            42.33,
+            42.42
+          ]
+        },
+        {
+          "lap": 13,
+          "lap_fraction": 1.0,
+          "t_cum_s": 1170.0,
+          "e_net_cum_kwh": 2.3675,
+          "t_mot_4_c": [
+            46.19,
+            46.47,
+            47.7,
+            48.02
+          ],
+          "t_inv_4_c": [
+            42.1,
+            42.17,
+            42.33,
+            42.42
+          ]
+        },
+        {
+          "lap": 14,
+          "lap_fraction": 1.0,
+          "t_cum_s": 1260.0,
+          "e_net_cum_kwh": 2.5494,
+          "t_mot_4_c": [
+            46.19,
+            46.47,
+            47.7,
+            48.01
+          ],
+          "t_inv_4_c": [
+            42.09,
+            42.17,
+            42.33,
+            42.42
+          ]
+        },
+        {
+          "lap": 15,
+          "lap_fraction": 1.0,
+          "t_cum_s": 1350.0,
+          "e_net_cum_kwh": 2.7319,
+          "t_mot_4_c": [
+            46.2,
+            46.48,
+            47.73,
+            48.04
+          ],
+          "t_inv_4_c": [
+            42.1,
+            42.18,
+            42.34,
+            42.42
+          ]
+        },
+        {
+          "lap": 16,
+          "lap_fraction": 1.0,
+          "t_cum_s": 1440.0,
+          "e_net_cum_kwh": 2.914,
+          "t_mot_4_c": [
+            46.2,
+            46.48,
+            47.71,
+            48.02
+          ],
+          "t_inv_4_c": [
+            42.1,
+            42.17,
+            42.33,
+            42.42
+          ]
+        },
+        {
+          "lap": 17,
+          "lap_fraction": 1.0,
+          "t_cum_s": 1530.0,
+          "e_net_cum_kwh": 3.0958,
+          "t_mot_4_c": [
+            46.19,
+            46.47,
+            47.69,
+            48.0
+          ],
+          "t_inv_4_c": [
+            42.09,
+            42.17,
+            42.33,
+            42.41
+          ]
+        },
+        {
+          "lap": 18,
+          "lap_fraction": 1.0,
+          "t_cum_s": 1620.0,
+          "e_net_cum_kwh": 3.2784,
+          "t_mot_4_c": [
+            46.2,
+            46.48,
+            47.73,
+            48.04
+          ],
+          "t_inv_4_c": [
+            42.1,
+            42.18,
+            42.33,
+            42.42
+          ]
+        },
+        {
+          "lap": 19,
+          "lap_fraction": 0.5871,
+          "t_cum_s": 1672.84,
+          "e_net_cum_kwh": 3.3855,
+          "t_mot_4_c": [
+            46.21,
+            46.49,
+            47.72,
+            48.04
+          ],
+          "t_inv_4_c": [
+            42.1,
+            42.18,
+            42.33,
+            42.42
+          ]
+        }
+      ]
+    },
+    "thermal_derating_stress": {
+      "t_mot_init_4_c": [
+        128.0,
+        130.0,
+        134.0,
+        134.5
+      ],
+      "t_mot_end_4_c": [
+        126.644,
+        129.618,
+        134.785,
+        135.934
+      ],
+      "t_inv_end_4_c": [
+        77.108,
+        78.01,
+        80.375,
+        81.179
+      ],
+      "derate_active_ticks": 11132,
+      "derating_activated": true,
+      "t_lap_s": 89.245,
+      "p_dc_max_kw": 79.95,
+      "p_dc_min_kw": -23.524,
+      "hv_drive_violations": 0,
+      "hv_regen_violations": 0
+    }
+  },
+  "wall_time_s": 117.77
+}

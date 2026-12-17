@@ -1,0 +1,869 @@
+{
+  "schema_version": "ter26_44dof_physics_v2_calib_peak_deriv",
+  "method": "Direct 44-state CasADi Adjoint L-BFGS-B (Peak-Weighted + Temporal Derivative Loss + re_scale_f/r)",
+  "data_source": "data/telemetry_ter26_corrected/ter26_corrected_all.parquet",
+  "calib_run_ids": [
+    "20261003T172622.377Z",
+    "20261004T093600.310Z"
+  ],
+  "held_out_val_run_id": "20261004T095356.855Z",
+  "steering_saturation_mask_deg": 20.5,
+  "loss_config": {
+    "gamma_peak": 2.5,
+    "wz_deriv_weight": 0.021875,
+    "ay_deriv_weight": 0.00072
+  },
+  "observability_frozen_parameters": {
+    "lambda_kx": 1.0,
+    "lambda_mz": 1.0,
+    "lambda_therm": 1.0
+  },
+  "ad_vs_fd_max_rel_err": 1.112e-07,
+  "initial_loss": 4.723553,
+  "final_loss": 2.161869,
+  "loss_reduction_pct": 54.232,
+  "n_evaluations": 80,
+  "wall_time_s": 1041.96,
+  "phi_30_names": [
+    "cl_a",
+    "cd_a",
+    "i_zz",
+    "k_spring_f",
+    "k_spring_r",
+    "k_arb_f",
+    "k_arb_r",
+    "k_steer_comp",
+    "sigma_y",
+    "sigma_x",
+    "lambda_mux",
+    "lambda_muy",
+    "kya_scale",
+    "torque_scale_rwd",
+    "pedal_expo",
+    "drivetrain_drag_n",
+    "brake_gain_n",
+    "brake_bias_f",
+    "brake_expo",
+    "lsd_preload_nm",
+    "lsd_k_drive",
+    "lsd_k_coast",
+    "kappa_tc_onset",
+    "imu_yaw_rad",
+    "imu_pitch_rad",
+    "imu_roll_rad",
+    "ax_bias",
+    "ay_bias",
+    "re_scale_f",
+    "re_scale_r"
+  ],
+  "phi_calibrated_30": [
+    1.8,
+    0.95,
+    66.97396323587964,
+    47661.12658620926,
+    49649.45688241869,
+    8658.951656072599,
+    14940.531647605516,
+    11930.813526,
+    0.06,
+    0.030147027767236857,
+    0.8454930736504452,
+    0.74,
+    0.85,
+    0.8987927532314799,
+    0.5,
+    36.3475122857116,
+    2831.223841308774,
+    0.5509119184185148,
+    0.65,
+    10.750495227585652,
+    0.04999999999999999,
+    0.22243080790385392,
+    0.1391927494573672,
+    0.09776986062710537,
+    0.010317006966325972,
+    -0.013357046500584308,
+    0.10406414132561001,
+    0.1308791072117741,
+    1.0007467351405972,
+    1.042052917280605
+  ],
+  "phi_29_names": [
+    "cl_a",
+    "cd_a",
+    "i_zz",
+    "k_spring_f",
+    "k_spring_r",
+    "k_arb_f",
+    "k_arb_r",
+    "k_steer_comp",
+    "sigma_y",
+    "sigma_x",
+    "lambda_mux",
+    "lambda_muy",
+    "kya_scale",
+    "torque_scale_rwd",
+    "pedal_expo",
+    "drivetrain_drag_n",
+    "brake_gain_n",
+    "brake_bias_f",
+    "brake_expo",
+    "lsd_preload_nm",
+    "lsd_k_drive",
+    "lsd_k_coast",
+    "kappa_tc_onset",
+    "imu_yaw_rad",
+    "imu_pitch_rad",
+    "imu_roll_rad",
+    "ax_bias",
+    "ay_bias",
+    "re_scale_f"
+  ],
+  "phi_calibrated_29": [
+    1.8,
+    0.95,
+    66.97396323587964,
+    47661.12658620926,
+    49649.45688241869,
+    8658.951656072599,
+    14940.531647605516,
+    11930.813526,
+    0.06,
+    0.030147027767236857,
+    0.8454930736504452,
+    0.74,
+    0.85,
+    0.8987927532314799,
+    0.5,
+    36.3475122857116,
+    2831.223841308774,
+    0.5509119184185148,
+    0.65,
+    10.750495227585652,
+    0.04999999999999999,
+    0.22243080790385392,
+    0.1391927494573672,
+    0.09776986062710537,
+    0.010317006966325972,
+    -0.013357046500584308,
+    0.10406414132561001,
+    0.1308791072117741,
+    1.0007467351405972
+  ],
+  "phi_28_names": [
+    "cl_a",
+    "cd_a",
+    "i_zz",
+    "k_spring_f",
+    "k_spring_r",
+    "k_arb_f",
+    "k_arb_r",
+    "k_steer_comp",
+    "sigma_y",
+    "sigma_x",
+    "lambda_mux",
+    "lambda_muy",
+    "kya_scale",
+    "torque_scale_rwd",
+    "pedal_expo",
+    "drivetrain_drag_n",
+    "brake_gain_n",
+    "brake_bias_f",
+    "brake_expo",
+    "lsd_preload_nm",
+    "lsd_k_drive",
+    "lsd_k_coast",
+    "kappa_tc_onset",
+    "imu_yaw_rad",
+    "imu_pitch_rad",
+    "imu_roll_rad",
+    "ax_bias",
+    "ay_bias"
+  ],
+  "phi_calibrated_28": [
+    1.8,
+    0.95,
+    66.97396323587964,
+    47661.12658620926,
+    49649.45688241869,
+    8658.951656072599,
+    14940.531647605516,
+    11930.813526,
+    0.06,
+    0.030147027767236857,
+    0.8454930736504452,
+    0.74,
+    0.85,
+    0.8987927532314799,
+    0.5,
+    36.3475122857116,
+    2831.223841308774,
+    0.5509119184185148,
+    0.65,
+    10.750495227585652,
+    0.04999999999999999,
+    0.22243080790385392,
+    0.1391927494573672,
+    0.09776986062710537,
+    0.010317006966325972,
+    -0.013357046500584308,
+    0.10406414132561001,
+    0.1308791072117741
+  ],
+  "theta_opt_13": [
+    1.8,
+    0.95,
+    66.97396323587964,
+    47661.12658620926,
+    49649.45688241869,
+    8658.951656072599,
+    14940.531647605516,
+    11930.813526,
+    0.06,
+    0.030147027767236857,
+    0.8454930736504452,
+    0.74,
+    0.85
+  ],
+  "act_v2_10": [
+    0.8987927532314799,
+    0.5,
+    36.3475122857116,
+    2831.223841308774,
+    0.5509119184185148,
+    0.65,
+    10.750495227585652,
+    0.04999999999999999,
+    0.22243080790385392,
+    0.1391927494573672
+  ],
+  "imu_7": [
+    0.09776986062710537,
+    0.010317006966325972,
+    -0.013357046500584308,
+    0.10406414132561001,
+    0.1308791072117741,
+    1.0007467351405972,
+    1.042052917280605
+  ],
+  "imu_6": [
+    0.09776986062710537,
+    0.010317006966325972,
+    -0.013357046500584308,
+    0.10406414132561001,
+    0.1308791072117741,
+    1.0007467351405972
+  ],
+  "imu_5": [
+    0.09776986062710537,
+    0.010317006966325972,
+    -0.013357046500584308,
+    0.10406414132561001,
+    0.1308791072117741
+  ],
+  "re_scale": 1.0007467351405972,
+  "re_scale_f": 1.0007467351405972,
+  "re_scale_r": 1.042052917280605,
+  "identified_lambda_track_14dof": {
+    "lambda_mux": 0.8454930736504452,
+    "lambda_muy": 0.74,
+    "lambda_kx": 1.0,
+    "lambda_ky": 0.85,
+    "lambda_mz": 1.0,
+    "lambda_therm": 1.0
+  },
+  "parameters": {
+    "cl_a": {
+      "seed": 2.2,
+      "calibrated": 1.8,
+      "bounds": [
+        1.8,
+        5.5
+      ],
+      "at_bound": true
+    },
+    "cd_a": {
+      "seed": 1.35,
+      "calibrated": 0.95,
+      "bounds": [
+        0.95,
+        1.85
+      ],
+      "at_bound": true
+    },
+    "i_zz": {
+      "seed": 56.0,
+      "calibrated": 66.973963,
+      "bounds": [
+        50.0,
+        72.0
+      ],
+      "at_bound": false
+    },
+    "k_spring_f": {
+      "seed": 42695.371156,
+      "calibrated": 47661.126586,
+      "bounds": [
+        26400.0,
+        68200.0
+      ],
+      "at_bound": false
+    },
+    "k_spring_r": {
+      "seed": 55079.071541,
+      "calibrated": 49649.456882,
+      "bounds": [
+        31800.0,
+        82150.0
+      ],
+      "at_bound": false
+    },
+    "k_arb_f": {
+      "seed": 7792.094958,
+      "calibrated": 8658.951656,
+      "bounds": [
+        3231.712,
+        17774.4162
+      ],
+      "at_bound": false
+    },
+    "k_arb_r": {
+      "seed": 17388.471802,
+      "calibrated": 14940.531648,
+      "bounds": [
+        6490.7653,
+        35699.209
+      ],
+      "at_bound": false
+    },
+    "k_steer_comp": {
+      "seed": 11930.813526,
+      "calibrated": 11930.813526,
+      "bounds": [
+        1800.0,
+        35000.0
+      ],
+      "at_bound": false
+    },
+    "sigma_y": {
+      "seed": 0.1,
+      "calibrated": 0.06,
+      "bounds": [
+        0.06,
+        0.22
+      ],
+      "at_bound": true
+    },
+    "sigma_x": {
+      "seed": 0.08,
+      "calibrated": 0.030147,
+      "bounds": [
+        0.03,
+        0.35
+      ],
+      "at_bound": false
+    },
+    "lambda_mux": {
+      "seed": 0.75,
+      "calibrated": 0.845493,
+      "bounds": [
+        0.45,
+        1.45
+      ],
+      "at_bound": false
+    },
+    "lambda_muy": {
+      "seed": 0.86,
+      "calibrated": 0.74,
+      "bounds": [
+        0.74,
+        1.08
+      ],
+      "at_bound": true
+    },
+    "kya_scale": {
+      "seed": 1.02,
+      "calibrated": 0.85,
+      "bounds": [
+        0.85,
+        1.3
+      ],
+      "at_bound": true
+    },
+    "torque_scale_rwd": {
+      "seed": 1.12,
+      "calibrated": 0.898793,
+      "bounds": [
+        0.75,
+        1.85
+      ],
+      "at_bound": false
+    },
+    "pedal_expo": {
+      "seed": 0.62,
+      "calibrated": 0.5,
+      "bounds": [
+        0.5,
+        1.25
+      ],
+      "at_bound": true
+    },
+    "drivetrain_drag_n": {
+      "seed": 40.0,
+      "calibrated": 36.347512,
+      "bounds": [
+        0.0,
+        140.0
+      ],
+      "at_bound": false
+    },
+    "brake_gain_n": {
+      "seed": 2400.0,
+      "calibrated": 2831.223841,
+      "bounds": [
+        1400.0,
+        4000.0
+      ],
+      "at_bound": false
+    },
+    "brake_bias_f": {
+      "seed": 0.56,
+      "calibrated": 0.550912,
+      "bounds": [
+        0.48,
+        0.64
+      ],
+      "at_bound": false
+    },
+    "brake_expo": {
+      "seed": 0.95,
+      "calibrated": 0.65,
+      "bounds": [
+        0.65,
+        1.35
+      ],
+      "at_bound": true
+    },
+    "lsd_preload_nm": {
+      "seed": 28.0,
+      "calibrated": 10.750495,
+      "bounds": [
+        5.0,
+        85.0
+      ],
+      "at_bound": false
+    },
+    "lsd_k_drive": {
+      "seed": 0.35,
+      "calibrated": 0.05,
+      "bounds": [
+        0.05,
+        0.7
+      ],
+      "at_bound": true
+    },
+    "lsd_k_coast": {
+      "seed": 0.22,
+      "calibrated": 0.222431,
+      "bounds": [
+        0.02,
+        0.55
+      ],
+      "at_bound": false
+    },
+    "kappa_tc_onset": {
+      "seed": 0.1,
+      "calibrated": 0.139193,
+      "bounds": [
+        0.07,
+        0.16
+      ],
+      "at_bound": false
+    },
+    "imu_yaw_rad": {
+      "seed": 0.02919,
+      "calibrated": 0.09777,
+      "bounds": [
+        -0.1,
+        0.1
+      ],
+      "at_bound": false
+    },
+    "imu_pitch_rad": {
+      "seed": 0.021715,
+      "calibrated": 0.010317,
+      "bounds": [
+        -0.05,
+        0.05
+      ],
+      "at_bound": false
+    },
+    "imu_roll_rad": {
+      "seed": -0.005739,
+      "calibrated": -0.013357,
+      "bounds": [
+        -0.05,
+        0.05
+      ],
+      "at_bound": false
+    },
+    "ax_bias": {
+      "seed": 0.221131,
+      "calibrated": 0.104064,
+      "bounds": [
+        -0.45,
+        0.45
+      ],
+      "at_bound": false
+    },
+    "ay_bias": {
+      "seed": 0.065525,
+      "calibrated": 0.130879,
+      "bounds": [
+        -0.45,
+        0.45
+      ],
+      "at_bound": false
+    },
+    "re_scale_f": {
+      "seed": 1.0115,
+      "calibrated": 1.000747,
+      "bounds": [
+        0.96,
+        1.03
+      ],
+      "at_bound": false
+    },
+    "re_scale_r": {
+      "seed": 1.051,
+      "calibrated": 1.042053,
+      "bounds": [
+        0.96,
+        1.06
+      ],
+      "at_bound": false
+    }
+  },
+  "history": [
+    {
+      "eval": 1,
+      "loss": 4.723553
+    },
+    {
+      "eval": 2,
+      "loss": 3.724691
+    },
+    {
+      "eval": 3,
+      "loss": 3.102614
+    },
+    {
+      "eval": 4,
+      "loss": 2.93921
+    },
+    {
+      "eval": 5,
+      "loss": 2.687649
+    },
+    {
+      "eval": 6,
+      "loss": 2.631492
+    },
+    {
+      "eval": 7,
+      "loss": 2.500309
+    },
+    {
+      "eval": 8,
+      "loss": 2.451062
+    },
+    {
+      "eval": 9,
+      "loss": 2.386697
+    },
+    {
+      "eval": 10,
+      "loss": 2.353497
+    },
+    {
+      "eval": 11,
+      "loss": 2.316554
+    },
+    {
+      "eval": 12,
+      "loss": 2.271695
+    },
+    {
+      "eval": 13,
+      "loss": 33.77561
+    },
+    {
+      "eval": 14,
+      "loss": 2.246543
+    },
+    {
+      "eval": 15,
+      "loss": 2.228283
+    },
+    {
+      "eval": 16,
+      "loss": 51.566295
+    },
+    {
+      "eval": 17,
+      "loss": 2.231167
+    },
+    {
+      "eval": 18,
+      "loss": 2.227976
+    },
+    {
+      "eval": 19,
+      "loss": 33.863144
+    },
+    {
+      "eval": 20,
+      "loss": 2.222265
+    },
+    {
+      "eval": 21,
+      "loss": 2.21488
+    },
+    {
+      "eval": 22,
+      "loss": 2.214878
+    },
+    {
+      "eval": 23,
+      "loss": 2.214877
+    },
+    {
+      "eval": 24,
+      "loss": 2.209914
+    },
+    {
+      "eval": 25,
+      "loss": 2.209913
+    },
+    {
+      "eval": 26,
+      "loss": 2.209913
+    },
+    {
+      "eval": 27,
+      "loss": 2.205946
+    },
+    {
+      "eval": 28,
+      "loss": 33.568848
+    },
+    {
+      "eval": 29,
+      "loss": 2.205937
+    },
+    {
+      "eval": 30,
+      "loss": 2.19113
+    },
+    {
+      "eval": 31,
+      "loss": 13.295025
+    },
+    {
+      "eval": 32,
+      "loss": 2.187792
+    },
+    {
+      "eval": 33,
+      "loss": 2.181005
+    },
+    {
+      "eval": 34,
+      "loss": 34.368355
+    },
+    {
+      "eval": 35,
+      "loss": 2.181002
+    },
+    {
+      "eval": 36,
+      "loss": 30.233133
+    },
+    {
+      "eval": 37,
+      "loss": 2.181001
+    },
+    {
+      "eval": 38,
+      "loss": 2.181
+    },
+    {
+      "eval": 39,
+      "loss": 21.318729
+    },
+    {
+      "eval": 40,
+      "loss": 2.180999
+    },
+    {
+      "eval": 41,
+      "loss": 2.180998
+    },
+    {
+      "eval": 42,
+      "loss": 2.178271
+    },
+    {
+      "eval": 43,
+      "loss": 2.170425
+    },
+    {
+      "eval": 44,
+      "loss": 53.32224
+    },
+    {
+      "eval": 45,
+      "loss": 2.170424
+    },
+    {
+      "eval": 46,
+      "loss": 31.897728
+    },
+    {
+      "eval": 47,
+      "loss": 2.170423
+    },
+    {
+      "eval": 48,
+      "loss": 2.170423
+    },
+    {
+      "eval": 49,
+      "loss": 28.292345
+    },
+    {
+      "eval": 50,
+      "loss": 2.170423
+    },
+    {
+      "eval": 51,
+      "loss": 2.170422
+    },
+    {
+      "eval": 52,
+      "loss": 23.504596
+    },
+    {
+      "eval": 53,
+      "loss": 2.170422
+    },
+    {
+      "eval": 54,
+      "loss": 2.170422
+    },
+    {
+      "eval": 55,
+      "loss": 2.200699
+    },
+    {
+      "eval": 56,
+      "loss": 2.170144
+    },
+    {
+      "eval": 57,
+      "loss": 2.167004
+    },
+    {
+      "eval": 58,
+      "loss": 2.366384
+    },
+    {
+      "eval": 59,
+      "loss": 2.173388
+    },
+    {
+      "eval": 60,
+      "loss": 2.166886
+    },
+    {
+      "eval": 61,
+      "loss": 2.175938
+    },
+    {
+      "eval": 62,
+      "loss": 2.167438
+    },
+    {
+      "eval": 63,
+      "loss": 2.16659
+    },
+    {
+      "eval": 64,
+      "loss": 33.707663
+    },
+    {
+      "eval": 65,
+      "loss": 2.166589
+    },
+    {
+      "eval": 66,
+      "loss": 29.391364
+    },
+    {
+      "eval": 67,
+      "loss": 2.166589
+    },
+    {
+      "eval": 68,
+      "loss": 24.142265
+    },
+    {
+      "eval": 69,
+      "loss": 2.166588
+    },
+    {
+      "eval": 70,
+      "loss": 2.166031
+    },
+    {
+      "eval": 71,
+      "loss": 2.165505
+    },
+    {
+      "eval": 72,
+      "loss": 2.165707
+    },
+    {
+      "eval": 73,
+      "loss": 2.164633
+    },
+    {
+      "eval": 74,
+      "loss": 33.815721
+    },
+    {
+      "eval": 75,
+      "loss": 2.164632
+    },
+    {
+      "eval": 76,
+      "loss": 30.214279
+    },
+    {
+      "eval": 77,
+      "loss": 2.164631
+    },
+    {
+      "eval": 78,
+      "loss": 2.164548
+    },
+    {
+      "eval": 79,
+      "loss": 2.163338
+    },
+    {
+      "eval": 80,
+      "loss": 2.161869
+    }
+  ]
+}

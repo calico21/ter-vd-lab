@@ -1,0 +1,78 @@
+{
+  "chart_id": "ter26_openloop_pos_drift_lollipop",
+  "vehicle_id": "ter26",
+  "domain": "12_telemetry_correlation",
+  "plot_type": "lollipop_range",
+  "title": "TeR26 (RWD): Open-Loop Position Drift Across 0.10 s, 0.25 s & 0.50 s Horizons",
+  "subtitle": "M=48 blind telemetry windows across 4 vehicle model tiers",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "measured_telemetry",
+  "source_model": "openloop_horizon_05s",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "vd_correlation_lab/results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "axes": {
+    "x_label": "Open-Loop Position Drift RMSE",
+    "x_unit": "m",
+    "y_label": "Vehicle Model Tier",
+    "y_unit": "-",
+    "categories": [
+      "7-DOF Planar",
+      "RigidBody",
+      "14-DOF Native",
+      "44-DOF CasADi"
+    ]
+  },
+  "kpis": {
+    "best_050s_m": 0.11163,
+    "n_windows": 48
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "0.20 m MPC Gate",
+      "axis": "x",
+      "value": 0.2,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "notes": "44-DOF CasADi cuts 0.50 s open-loop drift by 27% relative to 14-DOF Native (0.112 m vs 0.153 m).",
+  "series": [
+    {
+      "name": "0.10 s Horizon",
+      "y": [
+        0.01068,
+        0.01126,
+        0.01135,
+        0.00919
+      ],
+      "color": "#1E6B52",
+      "marker": "o"
+    },
+    {
+      "name": "0.25 s Horizon",
+      "y": [
+        0.0445,
+        0.04587,
+        0.04647,
+        0.03832
+      ],
+      "color": "#B8860B",
+      "marker": "s"
+    },
+    {
+      "name": "0.50 s Horizon",
+      "y": [
+        0.14493,
+        0.14777,
+        0.15252,
+        0.11163
+      ],
+      "color": "#111111",
+      "marker": "D"
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ]
+}

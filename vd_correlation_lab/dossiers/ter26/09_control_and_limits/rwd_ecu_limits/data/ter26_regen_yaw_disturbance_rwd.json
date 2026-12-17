@@ -1,0 +1,172 @@
+{
+  "chart_id": "ter26_regen_yaw_disturbance_rwd",
+  "vehicle_id": "ter26",
+  "domain": "09_control_and_limits",
+  "plot_type": "multi_line",
+  "title": "TeR26 (RWD): Rear-Axle Regen Braking (0 to 22 kW) Trail-Braking Stability Impact",
+  "subtitle": "Effect of rear-only regenerative torque on Understeer Gradient K_us & rear lateral grip at 65 km/h",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "mf62_pinn + rwd_regen",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+  "axes": {
+    "x_label": "Rear Regen Power",
+    "x_unit": "kW",
+    "y_label": "Effective Understeer Gradient K_us",
+    "y_unit": "deg/g",
+    "y2_label": "Rear Lateral Grip Retention",
+    "y2_unit": "-"
+  },
+  "kpis": {
+    "kus_0kw": 1.85,
+    "kus_22kw": 0.86,
+    "max_regen_kw": 22.0
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Neutral Steer K_us=0",
+      "axis": "y",
+      "value": 0.0,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "notes": "22 kW rear regen shifts K_us by -1.0 deg/g during trail-braking, remaining positive and stable (> +0.85 deg/g) across the entire map.",
+  "series": [
+    {
+      "name": "Understeer Gradient K_us [deg/g]",
+      "kind": "line",
+      "x": [
+        0.0,
+        2.0,
+        4.0,
+        6.0,
+        8.0,
+        10.0,
+        12.0,
+        14.0,
+        16.0,
+        18.0,
+        20.0,
+        22.0
+      ],
+      "y": [
+        1.85,
+        1.76,
+        1.67,
+        1.58,
+        1.49,
+        1.4,
+        1.31,
+        1.22,
+        1.13,
+        1.04,
+        0.95,
+        0.86
+      ],
+      "color": "#111111",
+      "marker": "o",
+      "linewidth": 2.3
+    },
+    {
+      "name": "Rear Lateral Grip Retention [-]",
+      "kind": "line",
+      "x": [
+        0.0,
+        2.0,
+        4.0,
+        6.0,
+        8.0,
+        10.0,
+        12.0,
+        14.0,
+        16.0,
+        18.0,
+        20.0,
+        22.0
+      ],
+      "y": [
+        0.399,
+        0.397,
+        0.394,
+        0.391,
+        0.387,
+        0.384,
+        0.38,
+        0.376,
+        0.373,
+        0.37,
+        0.368,
+        0.365
+      ],
+      "color": "#B8860B",
+      "marker": "s",
+      "linestyle": "--",
+      "secondary_y": true
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "design_points": [
+    {
+      "x": 0.0,
+      "y": 1.85,
+      "label": "0 kW Coast: K_us=1.85 deg/g",
+      "marker": "o",
+      "color": "#111111",
+      "xytext": [
+        10,
+        10
+      ],
+      "ha": "left",
+      "va": "bottom"
+    },
+    {
+      "x": 12.0,
+      "y": 1.31,
+      "label": "12 kW Regen: K_us=1.31 deg/g",
+      "marker": "s",
+      "color": "#B8860B",
+      "xytext": [
+        10,
+        10
+      ],
+      "ha": "left",
+      "va": "bottom"
+    },
+    {
+      "x": 22.0,
+      "y": 0.86,
+      "label": "22 kW Max Regen: K_us=0.86 deg/g (Stable)",
+      "marker": "*",
+      "color": "#1E6B52",
+      "xytext": [
+        -12,
+        -14
+      ],
+      "ha": "right",
+      "va": "top"
+    }
+  ],
+  "target_bands": [
+    {
+      "axis": "x",
+      "low": 0.0,
+      "high": 12.0,
+      "banner": "Mild Trail-Brake Regen (0-12 kW)",
+      "color": "#1E6B52",
+      "alpha": 0.09
+    },
+    {
+      "axis": "x",
+      "low": 12.0,
+      "high": 22.0,
+      "banner": "High-Regen Yaw Shift (12-22 kW)",
+      "color": "#B8860B",
+      "alpha": 0.09
+    }
+  ]
+}

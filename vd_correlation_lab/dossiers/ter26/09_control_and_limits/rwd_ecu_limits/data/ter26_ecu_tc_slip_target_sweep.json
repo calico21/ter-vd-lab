@@ -1,0 +1,200 @@
+{
+  "chart_id": "ter26_ecu_tc_slip_target_sweep",
+  "vehicle_id": "ter26",
+  "domain": "09_control_and_limits",
+  "plot_type": "multi_line",
+  "title": "TeR26 (RWD): ECU Traction Control Target Slip (kappa_target) vs Exit ax & Thermal Loss",
+  "subtitle": "Sweep of TC slip target from 0.04 to 0.20 at 55 km/h corner exit (alpha_R = 3.2 deg)",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "mf62_pinn + rwd_tc",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+  "axes": {
+    "x_label": "TC Target Slip Ratio kappa_target",
+    "x_unit": "-",
+    "y_label": "Corner-Exit Accel ax",
+    "y_unit": "g",
+    "y2_label": "Tire Slip Power Loss",
+    "y2_unit": "kW"
+  },
+  "kpis": {
+    "opt_kappa_target": 0.1,
+    "ax_at_010_g": 0.71,
+    "slip_loss_010_kw": 3.19
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "TC Target kappa=0.10",
+      "axis": "x",
+      "value": 0.1,
+      "color": "#1E6B52",
+      "linestyle": "--"
+    }
+  ],
+  "notes": "Target slip kappa=0.10 sits at the peak of the combined-slip Fx curve while keeping rear tire thermal dissipation under 4 kW.",
+  "series": [
+    {
+      "name": "Exit Acceleration ax [g]",
+      "kind": "line",
+      "x": [
+        0.04,
+        0.05,
+        0.06,
+        0.07,
+        0.08,
+        0.09,
+        0.1,
+        0.11,
+        0.12,
+        0.13,
+        0.14,
+        0.15,
+        0.16,
+        0.17,
+        0.18,
+        0.19,
+        0.2
+      ],
+      "y": [
+        0.472,
+        0.541,
+        0.593,
+        0.632,
+        0.663,
+        0.688,
+        0.71,
+        0.73,
+        0.748,
+        0.765,
+        0.78,
+        0.792,
+        0.8,
+        0.804,
+        0.806,
+        0.806,
+        0.804
+      ],
+      "color": "#111111",
+      "marker": "o",
+      "linewidth": 2.3
+    },
+    {
+      "name": "Rear Tire Slip Power [kW]",
+      "kind": "line",
+      "x": [
+        0.04,
+        0.05,
+        0.06,
+        0.07,
+        0.08,
+        0.09,
+        0.1,
+        0.11,
+        0.12,
+        0.13,
+        0.14,
+        0.15,
+        0.16,
+        0.17,
+        0.18,
+        0.19,
+        0.2
+      ],
+      "y": [
+        0.85,
+        1.22,
+        1.6,
+        1.99,
+        2.38,
+        2.78,
+        3.19,
+        3.61,
+        4.04,
+        4.47,
+        4.91,
+        5.34,
+        5.76,
+        6.15,
+        6.52,
+        6.88,
+        7.23
+      ],
+      "color": "#B8860B",
+      "marker": "s",
+      "linestyle": "--",
+      "secondary_y": true
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "design_points": [
+    {
+      "x": 0.04,
+      "y": 0.472,
+      "label": "kappa=0.04: ax=0.47 g",
+      "marker": "o",
+      "color": "#7A7A7A",
+      "xytext": [
+        10,
+        10
+      ],
+      "ha": "left",
+      "va": "bottom"
+    },
+    {
+      "x": 0.1,
+      "y": 0.71,
+      "label": "TC Target 0.10: ax=0.71 g (3.2 kW)",
+      "marker": "*",
+      "color": "#1E6B52",
+      "xytext": [
+        10,
+        -14
+      ],
+      "ha": "left",
+      "va": "top"
+    },
+    {
+      "x": 0.2,
+      "y": 0.804,
+      "label": "kappa=0.20: ax=0.80 g (7.2 kW loss)",
+      "marker": "s",
+      "color": "#B22222",
+      "xytext": [
+        -12,
+        -14
+      ],
+      "ha": "right",
+      "va": "top"
+    }
+  ],
+  "target_bands": [
+    {
+      "axis": "x",
+      "low": 0.04,
+      "high": 0.08,
+      "banner": "Under-Driven (<8% Slip)",
+      "color": "#7A7A7A",
+      "alpha": 0.1
+    },
+    {
+      "axis": "x",
+      "low": 0.08,
+      "high": 0.12,
+      "banner": "TC Optimal Slip (8-12%)",
+      "color": "#1E6B52",
+      "alpha": 0.11
+    },
+    {
+      "axis": "x",
+      "low": 0.12,
+      "high": 0.2,
+      "banner": "Wheelspin & Thermal Loss (>12%)",
+      "color": "#B22222",
+      "alpha": 0.08
+    }
+  ]
+}

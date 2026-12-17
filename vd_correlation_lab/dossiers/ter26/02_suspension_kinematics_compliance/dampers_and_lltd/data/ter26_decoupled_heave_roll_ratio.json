@@ -1,0 +1,202 @@
+{
+  "chart_id": "ter26_decoupled_heave_roll_ratio",
+  "vehicle_id": "ter26",
+  "domain": "02_suspension_kinematics_compliance",
+  "plot_type": "multi_line",
+  "title": "TeR26 (RWD): Front ARB Click Sweep on Roll Stiffness vs Heave Decoupling",
+  "subtitle": "Heave stiffness stays invariant at 66.7 N/mm while ARB clicks 0-10 scale roll stiffness +44%",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "ter26_arb_heave_roll_decouple",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/suspension/springs_dampers.json",
+  "axes": {
+    "x_label": "Front ARB Click Setting",
+    "x_unit": "clicks",
+    "y_label": "Effective Roll Stiffness",
+    "y_unit": "kNm/rad",
+    "y2_label": "Heave Stiffness",
+    "y2_unit": "N/mm"
+  },
+  "kpis": {
+    "k_heave_f_N_mm": 66.66,
+    "k_roll_nom_kNm_rad": 18.43
+  },
+  "limits_and_thresholds": [],
+  "notes": "ARB click adjustment decouples roll control from straight-line aero ride-height stiffness.",
+  "series": [
+    {
+      "name": "Front Roll Stiffness [kNm/rad]",
+      "kind": "line",
+      "x": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0
+      ],
+      "y": [
+        15.11,
+        15.77,
+        16.44,
+        17.1,
+        17.76,
+        18.43,
+        19.09,
+        19.75,
+        20.42,
+        21.08,
+        21.74
+      ],
+      "color": "#111111",
+      "marker": "o"
+    },
+    {
+      "name": "Roll/Heave Decoupling Index",
+      "kind": "line",
+      "x": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0
+      ],
+      "y": [
+        22.67,
+        23.67,
+        24.66,
+        25.66,
+        26.65,
+        27.65,
+        28.64,
+        29.64,
+        30.63,
+        31.63,
+        32.62
+      ],
+      "color": "#B8860B",
+      "linestyle": "--"
+    },
+    {
+      "name": "Front Heave Stiffness [N/mm]",
+      "kind": "line",
+      "x": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0
+      ],
+      "y": [
+        66.7,
+        66.7,
+        66.7,
+        66.7,
+        66.7,
+        66.7,
+        66.7,
+        66.7,
+        66.7,
+        66.7,
+        66.7
+      ],
+      "color": "#1E6B52",
+      "linestyle": ":",
+      "secondary_y": true
+    }
+  ],
+  "target_bands": [
+    {
+      "axis": "x",
+      "low": 0.0,
+      "high": 3.0,
+      "banner": "Soft / Wet (0-3 Clicks)",
+      "color": "#1E6B52",
+      "alpha": 0.09,
+      "text_color": "#1E6B52"
+    },
+    {
+      "axis": "x",
+      "low": 3.0,
+      "high": 7.0,
+      "banner": "Balanced Endurance (3-7)",
+      "color": "#B8860B",
+      "alpha": 0.1,
+      "text_color": "#8C6200"
+    },
+    {
+      "axis": "x",
+      "low": 7.0,
+      "high": 10.0,
+      "banner": "Stiff AutoX / Quali (7-10)",
+      "color": "#B22222",
+      "alpha": 0.09,
+      "text_color": "#B22222"
+    }
+  ],
+  "design_points": [
+    {
+      "x": 0.0,
+      "y": 15.11,
+      "label": "0 Clicks: 15.1 kNm/rad\nMax mechanical compliance",
+      "marker": "o",
+      "color": "#1E6B52",
+      "xytext": [
+        10,
+        -14
+      ],
+      "ha": "left",
+      "va": "top"
+    },
+    {
+      "x": 5.0,
+      "y": 18.43,
+      "label": "Nominal (5 Clicks): 18.4 kNm/rad\nHeave invariant at 66.7 N/mm",
+      "marker": "*",
+      "color": "#C59B27",
+      "xytext": [
+        0,
+        -18
+      ],
+      "ha": "center",
+      "va": "top"
+    },
+    {
+      "x": 10.0,
+      "y": 32.62,
+      "label": "10 Clicks: Index=32.6\n+44% roll stiffness, 0% heave loss",
+      "marker": "D",
+      "color": "#111111",
+      "xytext": [
+        -10,
+        -14
+      ],
+      "ha": "right",
+      "va": "top"
+    }
+  ],
+  "kpi_loc": "lower right",
+  "figsize": [
+    14.6,
+    7.2
+  ],
+  "subtopic": "dampers_and_lltd"
+}

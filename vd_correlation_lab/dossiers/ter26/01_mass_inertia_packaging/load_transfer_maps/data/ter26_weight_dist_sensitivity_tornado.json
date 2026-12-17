@@ -1,0 +1,52 @@
+{
+  "chart_id": "ter26_weight_dist_sensitivity_tornado",
+  "vehicle_id": "ter26",
+  "domain": "01_mass_inertia_packaging",
+  "plot_type": "tornado_sensitivity",
+  "title": "TeR26 (RWD): Lateral Load Transfer & Inside Fz Sensitivity Tornado (+5% Perturbation)",
+  "subtitle": "Normalized % change in Rear-Inside Fz at 1.8 g (0 km/h) from +5% parameter perturbations",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "ter26_load_transfer_oat_sensitivity",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/chassis/vehicle.json",
+  "axes": {
+    "x_label": "Change in Rear-Inside Fz at 1.8 g",
+    "x_unit": "%",
+    "y_label": "Parameter (+5%)",
+    "y_unit": "-",
+    "categories": [
+      "CG Height h_CG",
+      "Rear Track T_r",
+      "Front Weight WF%",
+      "Front LLTD%",
+      "Total Mass m",
+      "Rear RC Height"
+    ]
+  },
+  "kpis": {
+    "top_driver": "CG Height h_CG",
+    "hcg_sens_pct": -14.8,
+    "wf_sens_pct": -11.2
+  },
+  "limits_and_thresholds": [],
+  "notes": "Lowering h_CG and widening rear track T_r are the highest-leverage mechanical levers to preserve rear-inside tire load.",
+  "series": [
+    {
+      "name": "dFz_RL_min [%]",
+      "y": [
+        -14.8,
+        12.6,
+        -11.2,
+        8.9,
+        -4.5,
+        3.2
+      ]
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.2
+  ],
+  "subtopic": "load_transfer_maps"
+}

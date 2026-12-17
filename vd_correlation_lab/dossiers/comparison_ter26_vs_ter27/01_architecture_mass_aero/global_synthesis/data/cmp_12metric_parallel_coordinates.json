@@ -1,0 +1,142 @@
+{
+  "chart_id": "cmp_12metric_parallel_coordinates",
+  "vehicle_id": "comparison_ter26_vs_ter27",
+  "domain": "01_architecture_mass_aero",
+  "subtopic": "global_synthesis",
+  "plot_type": "parallel_coordinates",
+  "title": "12-Metric Architecture Synthesis: TeR26 (RWD 300 kg) vs TeR27 (4WD 280 kg)",
+  "subtitle": "Normalized multi-domain trade-offs across mass, inertia, aerodynamics, grip, braking & FSG points",
+  "badge": "TeR26 (RWD 300kg) vs TeR27 (4WD 280kg)",
+  "evidence_level": "predicted_sim",
+  "source_model": "SSOT Manifests + 14-DOF/44-DOF Vehicle Dynamics Dossiers",
+  "model_correlation_ref": "TeR26 Blind 44-DOF + TeR27 Pre-Track Digital Twin",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/manifest.json"
+  ],
+  "axes": {
+    "x_label": "Vehicle Architecture Metric",
+    "x_unit": "-",
+    "y_label": "Normalized Scale",
+    "y_unit": "-",
+    "categories": [
+      "Mass\n[kg]",
+      "Unsprung\n[%]",
+      "z_CG\n[mm]",
+      "Izz\n[kg*m^2]",
+      "ClA\n[m^2]",
+      "CdA\n[m^2]",
+      "L/D\n[-]",
+      "Peak ax\n[g]",
+      "Peak |ay|\n[g]",
+      "Brake |ax|\n[g]",
+      "Stop Dist\n[m]",
+      "FSG Dyn\n[pts]"
+    ],
+    "bounds": [
+      [
+        250.0,
+        320.0
+      ],
+      [
+        8.0,
+        22.0
+      ],
+      [
+        190.0,
+        310.0
+      ],
+      [
+        55.0,
+        85.0
+      ],
+      [
+        3.5,
+        5.2
+      ],
+      [
+        0.9,
+        1.7
+      ],
+      [
+        2.8,
+        4.3
+      ],
+      [
+        0.6,
+        1.6
+      ],
+      [
+        1.4,
+        2.7
+      ],
+      [
+        1.4,
+        3.0
+      ],
+      [
+        17.0,
+        26.0
+      ],
+      [
+        400.0,
+        600.0
+      ]
+    ]
+  },
+  "kpis": {
+    "mass_delta_kg": -20.0,
+    "unsprung_delta_pct": "+8.95%",
+    "cla_delta_m2": "+0.59",
+    "ay_105_delta_g": "+0.75",
+    "fsg_delta_pts": "+108.99"
+  },
+  "limits_and_thresholds": [],
+  "notes": "TeR27 reduces total mass (-20 kg) and boosts ClA (+14.5%), launch ax (+86%), peak |ay| (+43%), and FSG dynamic score (+108.99 pts) while absorbing +23 kg in-hub unsprung mass.",
+  "series": [
+    {
+      "name": "TeR26 (RWD 300 kg)",
+      "y": [
+        300.0,
+        10.33,
+        210.0,
+        63.14,
+        4.09,
+        1.03,
+        3.96,
+        0.767,
+        1.744,
+        2.306,
+        18.65,
+        440.33
+      ],
+      "color": "#3D3D3D",
+      "linewidth": 2.4,
+      "highlight": false
+    },
+    {
+      "name": "TeR27 (4WD 280 kg)",
+      "y": [
+        280.0,
+        19.29,
+        290.0,
+        79.58,
+        4.68,
+        1.5,
+        3.12,
+        1.398,
+        2.49,
+        2.855,
+        21.32,
+        549.32
+      ],
+      "color": "#B8860B",
+      "linewidth": 3.0,
+      "highlight": true
+    }
+  ],
+  "figsize": [
+    15.4,
+    7.6
+  ]
+}

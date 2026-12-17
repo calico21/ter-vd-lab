@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "frame": "iso_8855",
+  "origin_description": "front_axle_ground_centerline",
+  "units": "m",
+  "symmetry_rule": "mirror_y",
+  "wheelbase_m": 1.55,
+  "track_front_m": 1.2,
+  "track_rear_m": 1.2,
+  "nominal_wheel_radius_m": 0.2032,
+  "front_left": {
+    "defined": false,
+    "actuation_topology": "unspecified",
+    "pushrod_attachment": null
+  },
+  "rear_left": {
+    "defined": false,
+    "actuation_topology": "unspecified",
+    "pushrod_attachment": null
+  },
+  "notes": "Template: set defined=true and provide [x, y, z] in ISO 8855 meters when CAD hardpoints are available."
+}

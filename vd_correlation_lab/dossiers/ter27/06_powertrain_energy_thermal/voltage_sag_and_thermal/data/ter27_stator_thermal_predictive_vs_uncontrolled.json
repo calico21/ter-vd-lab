@@ -1,0 +1,366 @@
+{
+  "chart_id": "ter27_stator_thermal_predictive_vs_uncontrolled",
+  "vehicle_id": "ter27",
+  "domain": "06_powertrain_energy_thermal",
+  "plot_type": "multi_line",
+  "title": "TeR27: 22 km Endurance Stator/Inverter Thermal Soak vs Predictive Cooling (+90.8 s)",
+  "subtitle": "Uncontrolled hot-soak hits 141.46 C (derate=0.677, +90.81 s); predictive TV stays at 52.0 C",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "electrothermal_lumped_network + mpc_derate",
+  "model_correlation_ref": "results/03_torque_vectoring_and_4wd_control/FMEA_FAULT_INJECTION_AUDIT_TER27.json",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/powertrain/drivetrain.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/powertrain/ecu_control.json"
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Endurance Race Distance",
+    "x_unit": "km",
+    "y_label": "Motor Stator / Inverter Temperature",
+    "y_unit": "deg C",
+    "y2_label": "Torque Derate Scale Factor",
+    "y2_unit": "-",
+    "y_lim": [
+      30.0,
+      165.0
+    ]
+  },
+  "kpis": {
+    "hot_soak_peak_stator_c": 141.46,
+    "hot_soak_peak_inv_c": 75.02,
+    "hot_soak_min_derate": 0.6771,
+    "predictive_peak_stator_c": 52.0,
+    "predictive_time_saved_s": 90.81
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Stator Derate Onset (135 C)",
+      "axis": "y",
+      "value": 135.0,
+      "color": "#8C6200",
+      "linestyle": "--"
+    },
+    {
+      "label": "Zero-Torque Cutoff (155 C)",
+      "axis": "y",
+      "value": 155.0,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "series": [
+    {
+      "name": "Uncontrolled Hot-Soak Stator [deg C]",
+      "kind": "line",
+      "x": [
+        1.16,
+        2.32,
+        3.47,
+        4.63,
+        5.79,
+        6.95,
+        8.11,
+        9.26,
+        10.42,
+        11.58,
+        12.74,
+        13.89,
+        15.05,
+        16.21,
+        17.37,
+        18.53,
+        19.68,
+        20.84,
+        22.0
+      ],
+      "y": [
+        56.23,
+        68.42,
+        78.87,
+        87.82,
+        95.5,
+        102.07,
+        107.71,
+        112.54,
+        116.67,
+        120.22,
+        123.26,
+        125.86,
+        128.09,
+        130.01,
+        131.64,
+        133.05,
+        134.25,
+        135.28,
+        136.17
+      ],
+      "color": "#B22222",
+      "linewidth": 2.5
+    },
+    {
+      "name": "Predictive Thermal Mgmt Stator [deg C]",
+      "kind": "line",
+      "x": [
+        1.16,
+        2.32,
+        3.47,
+        4.63,
+        5.79,
+        6.95,
+        8.11,
+        9.26,
+        10.42,
+        11.58,
+        12.74,
+        13.89,
+        15.05,
+        16.21,
+        17.37,
+        18.53,
+        19.68,
+        20.84,
+        22.0
+      ],
+      "y": [
+        44.82,
+        46.84,
+        48.29,
+        49.34,
+        50.09,
+        50.63,
+        51.01,
+        51.29,
+        51.49,
+        51.63,
+        51.74,
+        51.81,
+        51.86,
+        51.9,
+        51.93,
+        51.95,
+        51.96,
+        51.97,
+        51.98
+      ],
+      "color": "#1E6B52",
+      "linewidth": 2.4
+    },
+    {
+      "name": "Uncontrolled Inverter IGBT [deg C]",
+      "kind": "line",
+      "x": [
+        1.16,
+        2.32,
+        3.47,
+        4.63,
+        5.79,
+        6.95,
+        8.11,
+        9.26,
+        10.42,
+        11.58,
+        12.74,
+        13.89,
+        15.05,
+        16.21,
+        17.37,
+        18.53,
+        19.68,
+        20.84,
+        22.0
+      ],
+      "y": [
+        43.64,
+        48.43,
+        52.48,
+        55.92,
+        58.83,
+        61.3,
+        63.39,
+        65.16,
+        66.67,
+        67.94,
+        69.02,
+        69.93,
+        70.71,
+        71.37,
+        71.92,
+        72.4,
+        72.8,
+        73.13,
+        73.42
+      ],
+      "color": "#B8860B",
+      "linestyle": "--",
+      "linewidth": 2.0
+    },
+    {
+      "name": "Predictive Inverter [deg C]",
+      "kind": "line",
+      "x": [
+        1.16,
+        2.32,
+        3.47,
+        4.63,
+        5.79,
+        6.95,
+        8.11,
+        9.26,
+        10.42,
+        11.58,
+        12.74,
+        13.89,
+        15.05,
+        16.21,
+        17.37,
+        18.53,
+        19.68,
+        20.84,
+        22.0
+      ],
+      "y": [
+        39.97,
+        41.39,
+        42.41,
+        43.14,
+        43.66,
+        44.04,
+        44.31,
+        44.5,
+        44.64,
+        44.74,
+        44.82,
+        44.87,
+        44.91,
+        44.93,
+        44.95,
+        44.96,
+        44.97,
+        44.98,
+        44.99
+      ],
+      "color": "#3D3D3D",
+      "linestyle": ":",
+      "linewidth": 1.9
+    },
+    {
+      "name": "Hot-Soak Torque Derate Scale [-] (Right Axis)",
+      "kind": "line",
+      "x": [
+        1.16,
+        2.32,
+        3.47,
+        4.63,
+        5.79,
+        6.95,
+        8.11,
+        9.26,
+        10.42,
+        11.58,
+        12.74,
+        13.89,
+        15.05,
+        16.21,
+        17.37,
+        18.53,
+        19.68,
+        20.84,
+        22.0
+      ],
+      "y": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9858,
+        0.6771
+      ],
+      "color": "#111111",
+      "linestyle": "-.",
+      "linewidth": 2.1,
+      "secondary_y": true
+    }
+  ],
+  "notes": "Predictive stator thermal management avoids the 135-155 C derate knee completely, saving +90.81 s over 22 km Endurance.",
+  "regime_zones": [
+    {
+      "axis": "y",
+      "low": 30.0,
+      "high": 135.0,
+      "banner": "Stator Safe Window (<135 C)",
+      "color": "#1E6B52",
+      "alpha": 0.09,
+      "banner_x": 0.02
+    },
+    {
+      "axis": "y",
+      "low": 135.0,
+      "high": 155.0,
+      "banner": "Linear Torque Derating (135-155 C)",
+      "color": "#C59B27",
+      "alpha": 0.13,
+      "banner_x": 0.02
+    },
+    {
+      "axis": "y",
+      "low": 155.0,
+      "high": 165.0,
+      "banner": "Zero-Torque Cutoff (>155 C)",
+      "color": "#B22222",
+      "alpha": 0.15,
+      "banner_x": 0.02
+    }
+  ],
+  "design_points": [
+    {
+      "x": 22.0,
+      "y": 136.17,
+      "label": "Hot-Soak Peak (141.5 C, +90.8 s)",
+      "marker": "X",
+      "color": "#B22222",
+      "xytext": [
+        -165,
+        -20
+      ]
+    },
+    {
+      "x": 22.0,
+      "y": 51.98,
+      "label": "Predictive TV (52.0 C, 0 s loss)",
+      "marker": "*",
+      "color": "#1E6B52",
+      "xytext": [
+        -165,
+        14
+      ]
+    },
+    {
+      "x": 20.84,
+      "y": 135.0,
+      "label": "135 C Derate Knee",
+      "marker": "o",
+      "color": "#8C6200",
+      "xytext": [
+        -120,
+        -18
+      ]
+    }
+  ]
+}

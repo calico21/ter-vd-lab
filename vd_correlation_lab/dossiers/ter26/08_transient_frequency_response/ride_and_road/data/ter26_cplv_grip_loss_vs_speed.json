@@ -1,0 +1,209 @@
+{
+  "chart_id": "ter26_cplv_grip_loss_vs_speed",
+  "vehicle_id": "ter26",
+  "domain": "08_transient_frequency_response",
+  "plot_type": "multi_line",
+  "title": "TeR26 (RWD): Contact Patch Load Variation (CPLV) Grip Loss vs Speed (ISO-A/B/C)",
+  "subtitle": "Effective tire grip degradation (%) from vertical load variance across 20-120 km/h",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "TeRSuspensionV2 + ISO8608RoadProfile",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+  "axes": {
+    "x_label": "Vehicle Speed",
+    "x_unit": "km/h",
+    "y_label": "Effective Tire Grip Loss",
+    "y_unit": "%"
+  },
+  "kpis": {
+    "iso_a_100kmh_pct": 0.399,
+    "iso_b_100kmh_pct": 2.328,
+    "iso_c_100kmh_pct": 8.152
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "5% Grip Loss Gate",
+      "axis": "y",
+      "value": 5.0,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "notes": "Smooth ISO-A/B tracks incur <2.5% CPLV grip loss up to 120 km/h, whereas rough ISO-C airfields exceed 5% above 90 km/h.",
+  "series": [
+    {
+      "name": "ISO-8608 Class A",
+      "kind": "line",
+      "x": [
+        20.0,
+        30.0,
+        40.0,
+        50.0,
+        60.0,
+        70.0,
+        80.0,
+        90.0,
+        100.0,
+        110.0,
+        120.0
+      ],
+      "y": [
+        0.079,
+        0.127,
+        0.18,
+        0.244,
+        0.265,
+        0.324,
+        0.375,
+        0.369,
+        0.399,
+        0.447,
+        0.469
+      ],
+      "color": "#1E6B52",
+      "linestyle": "-",
+      "marker": "o",
+      "linewidth": 2.3
+    },
+    {
+      "name": "ISO-8608 Class B",
+      "kind": "line",
+      "x": [
+        20.0,
+        30.0,
+        40.0,
+        50.0,
+        60.0,
+        70.0,
+        80.0,
+        90.0,
+        100.0,
+        110.0,
+        120.0
+      ],
+      "y": [
+        0.3,
+        0.488,
+        0.859,
+        1.308,
+        1.449,
+        1.809,
+        2.012,
+        2.019,
+        2.328,
+        2.611,
+        2.728
+      ],
+      "color": "#111111",
+      "linestyle": "--",
+      "marker": "o",
+      "linewidth": 2.3
+    },
+    {
+      "name": "ISO-8608 Class C",
+      "kind": "line",
+      "x": [
+        20.0,
+        30.0,
+        40.0,
+        50.0,
+        60.0,
+        70.0,
+        80.0,
+        90.0,
+        100.0,
+        110.0,
+        120.0
+      ],
+      "y": [
+        1.598,
+        2.81,
+        3.782,
+        4.89,
+        5.428,
+        6.267,
+        6.525,
+        6.928,
+        8.152,
+        8.524,
+        8.719
+      ],
+      "color": "#B8860B",
+      "linestyle": "-.",
+      "marker": "o",
+      "linewidth": 2.3
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "design_points": [
+    {
+      "x": 100.0,
+      "y": 0.399,
+      "label": "100 km/h ISO-A: 0.40%",
+      "marker": "o",
+      "color": "#1E6B52",
+      "xytext": [
+        -10,
+        12
+      ],
+      "ha": "right",
+      "va": "bottom"
+    },
+    {
+      "x": 100.0,
+      "y": 2.328,
+      "label": "100 km/h ISO-B: 2.33%",
+      "marker": "s",
+      "color": "#111111",
+      "xytext": [
+        -10,
+        12
+      ],
+      "ha": "right",
+      "va": "bottom"
+    },
+    {
+      "x": 120.0,
+      "y": 8.719,
+      "label": "120 km/h ISO-C: 8.72% loss",
+      "marker": "*",
+      "color": "#B22222",
+      "xytext": [
+        -12,
+        -14
+      ],
+      "ha": "right",
+      "va": "top"
+    }
+  ],
+  "target_bands": [
+    {
+      "axis": "y",
+      "low": 0.0,
+      "high": 2.5,
+      "banner": "Low Grip Loss (<2.5%)",
+      "color": "#1E6B52",
+      "alpha": 0.09
+    },
+    {
+      "axis": "y",
+      "low": 2.5,
+      "high": 5.0,
+      "banner": "Moderate CPLV (2.5-5.0%)",
+      "color": "#B8860B",
+      "alpha": 0.09
+    },
+    {
+      "axis": "y",
+      "low": 5.0,
+      "high": 10.026849999999998,
+      "banner": "Exceeds 5% Grip Loss Gate",
+      "color": "#B22222",
+      "alpha": 0.08
+    }
+  ]
+}

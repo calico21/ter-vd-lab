@@ -1,0 +1,6293 @@
+{
+  "schema_version": "ter27_kinematics_elastokinematics_sweep_v1",
+  "vehicle_id": "ter27_4wd",
+  "coordinate_system": "ISO 8855 / ROS REP-103 (+X forward, +Y left, +Z up; z_w > 0 bump/jounce; phi > 0 right-down roll; theta > 0 nose-down pitch)",
+  "canonical_vehicle_verification": {
+    "mass_kg": 280.0,
+    "sprung_mass_kg": 226.0,
+    "unsprung_mass_per_corner_kg": 13.5,
+    "unsprung_mass_total_kg": 54.0,
+    "wheelbase_m": 1.54,
+    "track_front_m": 1.23,
+    "track_rear_m": 1.23,
+    "h_cg_m": 0.29,
+    "front_weight_dist": 0.45,
+    "a_cog_m": 0.8470000000000001,
+    "b_cog_m": 0.6930000000000001,
+    "wheel_radius_m": 0.2032,
+    "nominal_anti_dive_pct": 56.9,
+    "nominal_anti_squat_pct": 41.2,
+    "nominal_rc_z_front_mm": 19.59,
+    "nominal_rc_z_rear_mm": 40.03,
+    "nominal_mr_front_0": 0.884956,
+    "nominal_mr_rear_0": 0.884956,
+    "decoupled_heave_roll_active_in_cfg": 0,
+    "decoupled_heave_roll_ratio_spec": 2.1,
+    "use_series_coilover_springs": 1
+  },
+  "solver_closure_and_surrogate_audit": {
+    "heave_sweep_n_pts": 71,
+    "heave_max_closure_err_mm": 5.6621374255882984e-11,
+    "roll_sweep_n_pts": 61,
+    "roll_max_closure_err_mm": 7.30526750203353e-11,
+    "combined_grid_n_pts": 75,
+    "combined_grid_max_closure_err_mm": 4.810041254188491e-11,
+    "steering_sweep_n_pts": 107,
+    "steering_max_closure_err_mm": 9.237055564881302e-11,
+    "surrogate_rmse_front_camber_deg": 0.007952029596477034,
+    "surrogate_rmse_front_steer_deg": 0.036387979148220374,
+    "surrogate_rmse_front_mr": 0.001579742384845831,
+    "surrogate_rmse_rear_camber_deg": 0.00011262393916309275,
+    "surrogate_rmse_rear_mr": 0.0016914958940652748,
+    "structural_max_upright_residual_n": 6.872923309706385e-13
+  },
+  "static_kinematics_summary": {
+    "front": {
+      "static_camber_deg": -2.0,
+      "camber_gain_deg_per_m": -18.1233,
+      "camber_gain_roll_dcamber_veh_dphi": -0.19453,
+      "camber_ground_retention_dgamma_dphi": -0.80547,
+      "static_toe_deg": -0.0,
+      "bump_steer_deg_per_m": -0.9048,
+      "caster_deg": 4.999877,
+      "kpi_deg": 9.999629,
+      "mechanical_trail_cal_mm": 18.02516,
+      "mechanical_trail_3d_raw_mm": 13.00022,
+      "scrub_radius_cal_mm": 12.00117,
+      "scrub_radius_3d_raw_mm": 10.00031,
+      "mr_spring_3d": 0.888959,
+      "mr_damper_cal": 0.884956,
+      "mr_arb_rad_per_m": 7.375508,
+      "rc_z_cal_mm": 19.59,
+      "rc_z_3d_raw_mm": 19.98919,
+      "anti_dive_pct": 56.9,
+      "svsa_slope_3d": 0.138964
+    },
+    "rear": {
+      "static_camber_deg": -1.5,
+      "camber_gain_deg_per_m": -28.735,
+      "camber_gain_roll_dcamber_veh_dphi": -0.30844,
+      "camber_ground_retention_dgamma_dphi": -0.69156,
+      "static_toe_deg": -0.0,
+      "bump_steer_deg_per_m": -0.4774,
+      "caster_deg": -0.0,
+      "kpi_deg": 18.741198,
+      "mr_spring_3d": 0.875034,
+      "mr_damper_cal": 0.884956,
+      "mr_arb_rad_per_m": 5.806533,
+      "rc_z_cal_mm": 40.03,
+      "rc_z_3d_raw_mm": 40.02899,
+      "anti_squat_pct": 41.2,
+      "svsa_slope_3d": 0.115417
+    },
+    "pitch_center": {
+      "x_pc_from_cg_mm": 148.2767,
+      "x_pc_from_rear_axle_mm": 841.2767,
+      "z_pc_mm": 97.0976
+    }
+  },
+  "steering_and_ackermann_summary": {
+    "rack_stop_mm": 32.0,
+    "vehicle_max_steer_rad": 0.38,
+    "vehicle_max_steer_deg": 21.772,
+    "steering_ratio": 4.2,
+    "d_rack_per_steer_cmd_m_per_rad": 0.070456,
+    "at_15deg_mean_steer": {
+      "d_rack_mm": 18.0,
+      "steering_wheel_deg": 62.2564,
+      "delta_fl_deg": 14.43043,
+      "delta_fr_deg": 15.21547,
+      "mean_steer_deg": 14.82295,
+      "delta_inner_deg": 14.43043,
+      "delta_outer_deg": 15.21547,
+      "delta_inner_ideal_ack_deg": 19.16055,
+      "ackermann_diff_real_deg": -0.78503,
+      "ackermann_diff_ideal_deg": 3.94509,
+      "ackermann_pct": -19.899,
+      "fl_camber_deg": -0.44624,
+      "fr_camber_deg": -2.93888,
+      "fl_caster_deg": 5.03546,
+      "fr_caster_deg": 4.97983,
+      "fl_kpi_deg": 10.01811,
+      "fr_kpi_deg": 9.98934,
+      "fl_mech_trail_mm": 26.5755,
+      "fr_mech_trail_mm": 7.9723,
+      "fl_scrub_radius_mm": 11.8543,
+      "fr_scrub_radius_mm": 12.0859,
+      "casadi_delta_fl_deg": 14.64022,
+      "casadi_delta_fr_deg": 14.97285,
+      "within_rack_stop_32mm": 1,
+      "within_veh_max_steer_21p77deg": 1,
+      "max_closure_err_mm": 5.551e-14
+    },
+    "at_32mm_rack_stop": {
+      "d_rack_mm": 32.0,
+      "steering_wheel_deg": 114.4575,
+      "delta_fl_deg": 25.78752,
+      "delta_fr_deg": 28.71605,
+      "mean_steer_deg": 27.25179,
+      "delta_inner_deg": 25.78752,
+      "delta_outer_deg": 28.71605,
+      "delta_inner_ideal_ack_deg": 44.24741,
+      "ackermann_diff_real_deg": -2.92853,
+      "ackermann_diff_ideal_deg": 15.53135,
+      "ackermann_pct": -18.856,
+      "fl_camber_deg": 1.18099,
+      "fr_camber_deg": -3.13917,
+      "fl_caster_deg": 5.06961,
+      "fr_caster_deg": 4.98127,
+      "fl_kpi_deg": 10.0361,
+      "fr_kpi_deg": 9.99007,
+      "fl_mech_trail_mm": 32.3054,
+      "fr_mech_trail_mm": -1.2768,
+      "fl_scrub_radius_mm": 11.7218,
+      "fr_scrub_radius_mm": 12.0822,
+      "casadi_delta_fl_deg": 26.6237,
+      "casadi_delta_fr_deg": 27.70494,
+      "within_rack_stop_32mm": 1,
+      "within_veh_max_steer_21p77deg": 0,
+      "max_closure_err_mm": 1.11e-13
+    },
+    "linkage_geometric_toggle_lock": {
+      "d_rack_lock_mm": 53.83,
+      "delta_inner_lock_deg": 45.102,
+      "delta_outer_lock_deg": 70.968,
+      "max_residual_at_lock_mm": 2.109e-11
+    },
+    "casadi_ackermann_factor_spec": -0.11
+  },
+  "ride_frequencies_and_wheel_rates": {
+    "sprung_corner_mass_front_kg": 50.85,
+    "sprung_corner_mass_rear_kg": 62.15,
+    "unsprung_corner_mass_kg": 13.5,
+    "tire_vertical_stiffness_n_m": 115000.0,
+    "front_main_spring_n_mm": 35.0,
+    "rear_main_spring_n_mm": 48.0,
+    "front_helper_spring_n_mm": 20.0,
+    "rear_helper_spring_n_mm": 20.0,
+    "front_wheel_rate_static_n_mm": 27.4101,
+    "rear_wheel_rate_static_n_mm": 37.5911,
+    "front_ride_rate_with_tire_n_mm": 22.1344,
+    "rear_ride_rate_with_tire_n_mm": 28.3304,
+    "front_wheel_rate_droop_helper_active_n_mm": 9.9673,
+    "rear_wheel_rate_droop_helper_active_n_mm": 11.0562,
+    "front_ride_freq_with_tire_hz": 3.3205,
+    "rear_ride_freq_with_tire_hz": 3.398,
+    "front_ride_freq_wheel_only_hz": 3.6951,
+    "rear_ride_freq_wheel_only_hz": 3.9142,
+    "front_wheel_hop_freq_hz": 16.3465,
+    "rear_wheel_hop_freq_hz": 16.9207
+  },
+  "lltd_4130_arb_parameterization": {
+    "presets": [
+      {
+        "label": "no_arb_springs_only",
+        "k_arb_front_n_m": 0.0,
+        "k_arb_rear_n_m": 0.0,
+        "k_bar_4130_front_nm_deg": 0.0,
+        "k_bar_4130_rear_nm_deg": 0.0,
+        "k_phi_front_wheel_nm_deg": 361.884,
+        "k_phi_rear_wheel_nm_deg": 496.298,
+        "k_phi_front_with_tire_nm_deg": 292.231,
+        "k_phi_rear_with_tire_nm_deg": 374.034,
+        "lltd_elastic_wheel_only_pct": 42.169,
+        "lltd_elastic_with_tire_pct": 43.861,
+        "lltd_total_with_rc_pct": 42.238
+      },
+      {
+        "label": "mirenasim_baseline_4500_5500",
+        "k_arb_front_n_m": 4500.0,
+        "k_arb_rear_n_m": 5500.0,
+        "k_bar_4130_front_nm_deg": 1.4438,
+        "k_bar_4130_rear_nm_deg": 2.8471,
+        "k_phi_front_wheel_nm_deg": 480.707,
+        "k_phi_rear_wheel_nm_deg": 641.526,
+        "k_phi_front_with_tire_nm_deg": 365.109,
+        "k_phi_rear_with_tire_nm_deg": 450.975,
+        "lltd_elastic_wheel_only_pct": 42.835,
+        "lltd_elastic_with_tire_pct": 44.739,
+        "lltd_total_with_rc_pct": 43.022
+      },
+      {
+        "label": "v2_nominal_8000_12000",
+        "k_arb_front_n_m": 8000.0,
+        "k_arb_rear_n_m": 12000.0,
+        "k_bar_4130_front_nm_deg": 2.5667,
+        "k_bar_4130_rear_nm_deg": 6.2119,
+        "k_phi_front_wheel_nm_deg": 573.124,
+        "k_phi_rear_wheel_nm_deg": 813.159,
+        "k_phi_front_with_tire_nm_deg": 416.067,
+        "k_phi_rear_with_tire_nm_deg": 529.547,
+        "lltd_elastic_wheel_only_pct": 41.343,
+        "lltd_elastic_with_tire_pct": 44.0,
+        "lltd_total_with_rc_pct": 42.362
+      },
+      {
+        "label": "iso_b_optimized_12124_14742",
+        "k_arb_front_n_m": 12124.06,
+        "k_arb_rear_n_m": 14742.18,
+        "k_bar_4130_front_nm_deg": 3.8899,
+        "k_bar_4130_rear_nm_deg": 7.6314,
+        "k_phi_front_wheel_nm_deg": 682.021,
+        "k_phi_rear_wheel_nm_deg": 885.566,
+        "k_phi_front_with_tire_nm_deg": 470.618,
+        "k_phi_rear_with_tire_nm_deg": 559.329,
+        "lltd_elastic_wheel_only_pct": 43.508,
+        "lltd_elastic_with_tire_pct": 45.693,
+        "lltd_total_with_rc_pct": 43.875
+      }
+    ],
+    "k_arb_front_grid_n_m": [
+      0.0,
+      4000.0,
+      8000.0,
+      12000.0,
+      16000.0,
+      22000.0
+    ],
+    "k_arb_rear_grid_n_m": [
+      0.0,
+      6000.0,
+      12000.0,
+      18000.0,
+      22000.0,
+      28000.0
+    ],
+    "grid": [
+      {
+        "label": "F0_R0",
+        "k_arb_front_n_m": 0.0,
+        "k_arb_rear_n_m": 0.0,
+        "k_bar_4130_front_nm_deg": 0.0,
+        "k_bar_4130_rear_nm_deg": 0.0,
+        "k_phi_front_wheel_nm_deg": 361.884,
+        "k_phi_rear_wheel_nm_deg": 496.298,
+        "k_phi_front_with_tire_nm_deg": 292.231,
+        "k_phi_rear_with_tire_nm_deg": 374.034,
+        "lltd_elastic_wheel_only_pct": 42.169,
+        "lltd_elastic_with_tire_pct": 43.861,
+        "lltd_total_with_rc_pct": 42.238
+      },
+      {
+        "label": "F0_R6000",
+        "k_arb_front_n_m": 0.0,
+        "k_arb_rear_n_m": 6000.0,
+        "k_bar_4130_front_nm_deg": 0.0,
+        "k_bar_4130_rear_nm_deg": 3.106,
+        "k_phi_front_wheel_nm_deg": 361.884,
+        "k_phi_rear_wheel_nm_deg": 654.728,
+        "k_phi_front_with_tire_nm_deg": 292.231,
+        "k_phi_rear_with_tire_nm_deg": 457.459,
+        "lltd_elastic_wheel_only_pct": 35.597,
+        "lltd_elastic_with_tire_pct": 38.98,
+        "lltd_total_with_rc_pct": 37.876
+      },
+      {
+        "label": "F0_R12000",
+        "k_arb_front_n_m": 0.0,
+        "k_arb_rear_n_m": 12000.0,
+        "k_bar_4130_front_nm_deg": 0.0,
+        "k_bar_4130_rear_nm_deg": 6.2119,
+        "k_phi_front_wheel_nm_deg": 361.884,
+        "k_phi_rear_wheel_nm_deg": 813.159,
+        "k_phi_front_with_tire_nm_deg": 292.231,
+        "k_phi_rear_with_tire_nm_deg": 529.547,
+        "lltd_elastic_wheel_only_pct": 30.798,
+        "lltd_elastic_with_tire_pct": 35.561,
+        "lltd_total_with_rc_pct": 34.82
+      },
+      {
+        "label": "F0_R18000",
+        "k_arb_front_n_m": 0.0,
+        "k_arb_rear_n_m": 18000.0,
+        "k_bar_4130_front_nm_deg": 0.0,
+        "k_bar_4130_rear_nm_deg": 9.3179,
+        "k_phi_front_wheel_nm_deg": 361.884,
+        "k_phi_rear_wheel_nm_deg": 971.589,
+        "k_phi_front_with_tire_nm_deg": 292.231,
+        "k_phi_rear_with_tire_nm_deg": 592.46,
+        "lltd_elastic_wheel_only_pct": 27.138,
+        "lltd_elastic_with_tire_pct": 33.032,
+        "lltd_total_with_rc_pct": 32.56
+      },
+      {
+        "label": "F0_R22000",
+        "k_arb_front_n_m": 0.0,
+        "k_arb_rear_n_m": 22000.0,
+        "k_bar_4130_front_nm_deg": 0.0,
+        "k_bar_4130_rear_nm_deg": 11.3885,
+        "k_phi_front_wheel_nm_deg": 361.884,
+        "k_phi_rear_wheel_nm_deg": 1077.21,
+        "k_phi_front_with_tire_nm_deg": 292.231,
+        "k_phi_rear_with_tire_nm_deg": 630.136,
+        "lltd_elastic_wheel_only_pct": 25.147,
+        "lltd_elastic_with_tire_pct": 31.683,
+        "lltd_total_with_rc_pct": 31.354
+      },
+      {
+        "label": "F0_R28000",
+        "k_arb_front_n_m": 0.0,
+        "k_arb_rear_n_m": 28000.0,
+        "k_bar_4130_front_nm_deg": 0.0,
+        "k_bar_4130_rear_nm_deg": 14.4944,
+        "k_phi_front_wheel_nm_deg": 361.884,
+        "k_phi_rear_wheel_nm_deg": 1235.64,
+        "k_phi_front_with_tire_nm_deg": 292.231,
+        "k_phi_rear_with_tire_nm_deg": 681.231,
+        "lltd_elastic_wheel_only_pct": 22.653,
+        "lltd_elastic_with_tire_pct": 30.02,
+        "lltd_total_with_rc_pct": 29.868
+      },
+      {
+        "label": "F4000_R0",
+        "k_arb_front_n_m": 4000.0,
+        "k_arb_rear_n_m": 0.0,
+        "k_bar_4130_front_nm_deg": 1.2834,
+        "k_bar_4130_rear_nm_deg": 0.0,
+        "k_phi_front_wheel_nm_deg": 467.504,
+        "k_phi_rear_wheel_nm_deg": 496.298,
+        "k_phi_front_with_tire_nm_deg": 357.442,
+        "k_phi_rear_with_tire_nm_deg": 374.034,
+        "lltd_elastic_wheel_only_pct": 48.506,
+        "lltd_elastic_with_tire_pct": 48.866,
+        "lltd_total_with_rc_pct": 46.71
+      },
+      {
+        "label": "F4000_R6000",
+        "k_arb_front_n_m": 4000.0,
+        "k_arb_rear_n_m": 6000.0,
+        "k_bar_4130_front_nm_deg": 1.2834,
+        "k_bar_4130_rear_nm_deg": 3.106,
+        "k_phi_front_wheel_nm_deg": 467.504,
+        "k_phi_rear_wheel_nm_deg": 654.728,
+        "k_phi_front_with_tire_nm_deg": 357.442,
+        "k_phi_rear_with_tire_nm_deg": 457.459,
+        "lltd_elastic_wheel_only_pct": 41.658,
+        "lltd_elastic_with_tire_pct": 43.863,
+        "lltd_total_with_rc_pct": 42.24
+      },
+      {
+        "label": "F4000_R12000",
+        "k_arb_front_n_m": 4000.0,
+        "k_arb_rear_n_m": 12000.0,
+        "k_bar_4130_front_nm_deg": 1.2834,
+        "k_bar_4130_rear_nm_deg": 6.2119,
+        "k_phi_front_wheel_nm_deg": 467.504,
+        "k_phi_rear_wheel_nm_deg": 813.159,
+        "k_phi_front_with_tire_nm_deg": 357.442,
+        "k_phi_rear_with_tire_nm_deg": 529.547,
+        "lltd_elastic_wheel_only_pct": 36.505,
+        "lltd_elastic_with_tire_pct": 40.298,
+        "lltd_total_with_rc_pct": 39.054
+      },
+      {
+        "label": "F4000_R18000",
+        "k_arb_front_n_m": 4000.0,
+        "k_arb_rear_n_m": 18000.0,
+        "k_bar_4130_front_nm_deg": 1.2834,
+        "k_bar_4130_rear_nm_deg": 9.3179,
+        "k_phi_front_wheel_nm_deg": 467.504,
+        "k_phi_rear_wheel_nm_deg": 971.589,
+        "k_phi_front_with_tire_nm_deg": 357.442,
+        "k_phi_rear_with_tire_nm_deg": 592.46,
+        "lltd_elastic_wheel_only_pct": 32.486,
+        "lltd_elastic_with_tire_pct": 37.629,
+        "lltd_total_with_rc_pct": 36.669
+      },
+      {
+        "label": "F4000_R22000",
+        "k_arb_front_n_m": 4000.0,
+        "k_arb_rear_n_m": 22000.0,
+        "k_bar_4130_front_nm_deg": 1.2834,
+        "k_bar_4130_rear_nm_deg": 11.3885,
+        "k_phi_front_wheel_nm_deg": 467.504,
+        "k_phi_rear_wheel_nm_deg": 1077.21,
+        "k_phi_front_with_tire_nm_deg": 357.442,
+        "k_phi_rear_with_tire_nm_deg": 630.136,
+        "lltd_elastic_wheel_only_pct": 30.265,
+        "lltd_elastic_with_tire_pct": 36.194,
+        "lltd_total_with_rc_pct": 35.386
+      },
+      {
+        "label": "F4000_R28000",
+        "k_arb_front_n_m": 4000.0,
+        "k_arb_rear_n_m": 28000.0,
+        "k_bar_4130_front_nm_deg": 1.2834,
+        "k_bar_4130_rear_nm_deg": 14.4944,
+        "k_phi_front_wheel_nm_deg": 467.504,
+        "k_phi_rear_wheel_nm_deg": 1235.64,
+        "k_phi_front_with_tire_nm_deg": 357.442,
+        "k_phi_rear_with_tire_nm_deg": 681.231,
+        "lltd_elastic_wheel_only_pct": 27.449,
+        "lltd_elastic_with_tire_pct": 34.413,
+        "lltd_total_with_rc_pct": 33.794
+      },
+      {
+        "label": "F8000_R0",
+        "k_arb_front_n_m": 8000.0,
+        "k_arb_rear_n_m": 0.0,
+        "k_bar_4130_front_nm_deg": 2.5667,
+        "k_bar_4130_rear_nm_deg": 0.0,
+        "k_phi_front_wheel_nm_deg": 573.124,
+        "k_phi_rear_wheel_nm_deg": 496.298,
+        "k_phi_front_with_tire_nm_deg": 416.067,
+        "k_phi_rear_with_tire_nm_deg": 374.034,
+        "lltd_elastic_wheel_only_pct": 53.592,
+        "lltd_elastic_with_tire_pct": 52.66,
+        "lltd_total_with_rc_pct": 50.101
+      },
+      {
+        "label": "F8000_R6000",
+        "k_arb_front_n_m": 8000.0,
+        "k_arb_rear_n_m": 6000.0,
+        "k_bar_4130_front_nm_deg": 2.5667,
+        "k_bar_4130_rear_nm_deg": 3.106,
+        "k_phi_front_wheel_nm_deg": 573.124,
+        "k_phi_rear_wheel_nm_deg": 654.728,
+        "k_phi_front_with_tire_nm_deg": 416.067,
+        "k_phi_rear_with_tire_nm_deg": 457.459,
+        "lltd_elastic_wheel_only_pct": 46.677,
+        "lltd_elastic_with_tire_pct": 47.631,
+        "lltd_total_with_rc_pct": 45.607
+      },
+      {
+        "label": "F8000_R12000",
+        "k_arb_front_n_m": 8000.0,
+        "k_arb_rear_n_m": 12000.0,
+        "k_bar_4130_front_nm_deg": 2.5667,
+        "k_bar_4130_rear_nm_deg": 6.2119,
+        "k_phi_front_wheel_nm_deg": 573.124,
+        "k_phi_rear_wheel_nm_deg": 813.159,
+        "k_phi_front_with_tire_nm_deg": 416.067,
+        "k_phi_rear_with_tire_nm_deg": 529.547,
+        "lltd_elastic_wheel_only_pct": 41.343,
+        "lltd_elastic_with_tire_pct": 44.0,
+        "lltd_total_with_rc_pct": 42.362
+      },
+      {
+        "label": "F8000_R18000",
+        "k_arb_front_n_m": 8000.0,
+        "k_arb_rear_n_m": 18000.0,
+        "k_bar_4130_front_nm_deg": 2.5667,
+        "k_bar_4130_rear_nm_deg": 9.3179,
+        "k_phi_front_wheel_nm_deg": 573.124,
+        "k_phi_rear_wheel_nm_deg": 971.589,
+        "k_phi_front_with_tire_nm_deg": 416.067,
+        "k_phi_rear_with_tire_nm_deg": 592.46,
+        "lltd_elastic_wheel_only_pct": 37.102,
+        "lltd_elastic_with_tire_pct": 41.255,
+        "lltd_total_with_rc_pct": 39.909
+      },
+      {
+        "label": "F8000_R22000",
+        "k_arb_front_n_m": 8000.0,
+        "k_arb_rear_n_m": 22000.0,
+        "k_bar_4130_front_nm_deg": 2.5667,
+        "k_bar_4130_rear_nm_deg": 11.3885,
+        "k_phi_front_wheel_nm_deg": 573.124,
+        "k_phi_rear_wheel_nm_deg": 1077.21,
+        "k_phi_front_with_tire_nm_deg": 416.067,
+        "k_phi_rear_with_tire_nm_deg": 630.136,
+        "lltd_elastic_wheel_only_pct": 34.728,
+        "lltd_elastic_with_tire_pct": 39.769,
+        "lltd_total_with_rc_pct": 38.581
+      },
+      {
+        "label": "F8000_R28000",
+        "k_arb_front_n_m": 8000.0,
+        "k_arb_rear_n_m": 28000.0,
+        "k_bar_4130_front_nm_deg": 2.5667,
+        "k_bar_4130_rear_nm_deg": 14.4944,
+        "k_phi_front_wheel_nm_deg": 573.124,
+        "k_phi_rear_wheel_nm_deg": 1235.64,
+        "k_phi_front_with_tire_nm_deg": 416.067,
+        "k_phi_rear_with_tire_nm_deg": 681.231,
+        "lltd_elastic_wheel_only_pct": 31.686,
+        "lltd_elastic_with_tire_pct": 37.917,
+        "lltd_total_with_rc_pct": 36.926
+      },
+      {
+        "label": "F12000_R0",
+        "k_arb_front_n_m": 12000.0,
+        "k_arb_rear_n_m": 0.0,
+        "k_bar_4130_front_nm_deg": 3.8501,
+        "k_bar_4130_rear_nm_deg": 0.0,
+        "k_phi_front_wheel_nm_deg": 678.745,
+        "k_phi_rear_wheel_nm_deg": 496.298,
+        "k_phi_front_with_tire_nm_deg": 469.056,
+        "k_phi_rear_with_tire_nm_deg": 374.034,
+        "lltd_elastic_wheel_only_pct": 57.763,
+        "lltd_elastic_with_tire_pct": 55.635,
+        "lltd_total_with_rc_pct": 52.76
+      },
+      {
+        "label": "F12000_R6000",
+        "k_arb_front_n_m": 12000.0,
+        "k_arb_rear_n_m": 6000.0,
+        "k_bar_4130_front_nm_deg": 3.8501,
+        "k_bar_4130_rear_nm_deg": 3.106,
+        "k_phi_front_wheel_nm_deg": 678.745,
+        "k_phi_rear_wheel_nm_deg": 654.728,
+        "k_phi_front_with_tire_nm_deg": 469.056,
+        "k_phi_rear_with_tire_nm_deg": 457.459,
+        "lltd_elastic_wheel_only_pct": 50.901,
+        "lltd_elastic_with_tire_pct": 50.626,
+        "lltd_total_with_rc_pct": 48.283
+      },
+      {
+        "label": "F12000_R12000",
+        "k_arb_front_n_m": 12000.0,
+        "k_arb_rear_n_m": 12000.0,
+        "k_bar_4130_front_nm_deg": 3.8501,
+        "k_bar_4130_rear_nm_deg": 6.2119,
+        "k_phi_front_wheel_nm_deg": 678.745,
+        "k_phi_rear_wheel_nm_deg": 813.159,
+        "k_phi_front_with_tire_nm_deg": 469.056,
+        "k_phi_rear_with_tire_nm_deg": 529.547,
+        "lltd_elastic_wheel_only_pct": 45.495,
+        "lltd_elastic_with_tire_pct": 46.971,
+        "lltd_total_with_rc_pct": 45.017
+      },
+      {
+        "label": "F12000_R18000",
+        "k_arb_front_n_m": 12000.0,
+        "k_arb_rear_n_m": 18000.0,
+        "k_bar_4130_front_nm_deg": 3.8501,
+        "k_bar_4130_rear_nm_deg": 9.3179,
+        "k_phi_front_wheel_nm_deg": 678.745,
+        "k_phi_rear_wheel_nm_deg": 971.589,
+        "k_phi_front_with_tire_nm_deg": 469.056,
+        "k_phi_rear_with_tire_nm_deg": 592.46,
+        "lltd_elastic_wheel_only_pct": 41.128,
+        "lltd_elastic_with_tire_pct": 44.187,
+        "lltd_total_with_rc_pct": 42.529
+      },
+      {
+        "label": "F12000_R22000",
+        "k_arb_front_n_m": 12000.0,
+        "k_arb_rear_n_m": 22000.0,
+        "k_bar_4130_front_nm_deg": 3.8501,
+        "k_bar_4130_rear_nm_deg": 11.3885,
+        "k_phi_front_wheel_nm_deg": 678.745,
+        "k_phi_rear_wheel_nm_deg": 1077.21,
+        "k_phi_front_with_tire_nm_deg": 469.056,
+        "k_phi_rear_with_tire_nm_deg": 630.136,
+        "lltd_elastic_wheel_only_pct": 38.654,
+        "lltd_elastic_with_tire_pct": 42.673,
+        "lltd_total_with_rc_pct": 41.176
+      },
+      {
+        "label": "F12000_R28000",
+        "k_arb_front_n_m": 12000.0,
+        "k_arb_rear_n_m": 28000.0,
+        "k_bar_4130_front_nm_deg": 3.8501,
+        "k_bar_4130_rear_nm_deg": 14.4944,
+        "k_phi_front_wheel_nm_deg": 678.745,
+        "k_phi_rear_wheel_nm_deg": 1235.64,
+        "k_phi_front_with_tire_nm_deg": 469.056,
+        "k_phi_rear_with_tire_nm_deg": 681.231,
+        "lltd_elastic_wheel_only_pct": 35.455,
+        "lltd_elastic_with_tire_pct": 40.777,
+        "lltd_total_with_rc_pct": 39.482
+      },
+      {
+        "label": "F16000_R0",
+        "k_arb_front_n_m": 16000.0,
+        "k_arb_rear_n_m": 0.0,
+        "k_bar_4130_front_nm_deg": 5.1335,
+        "k_bar_4130_rear_nm_deg": 0.0,
+        "k_phi_front_wheel_nm_deg": 784.365,
+        "k_phi_rear_wheel_nm_deg": 496.298,
+        "k_phi_front_with_tire_nm_deg": 517.183,
+        "k_phi_rear_with_tire_nm_deg": 374.034,
+        "lltd_elastic_wheel_only_pct": 61.247,
+        "lltd_elastic_with_tire_pct": 58.031,
+        "lltd_total_with_rc_pct": 54.901
+      },
+      {
+        "label": "F16000_R6000",
+        "k_arb_front_n_m": 16000.0,
+        "k_arb_rear_n_m": 6000.0,
+        "k_bar_4130_front_nm_deg": 5.1335,
+        "k_bar_4130_rear_nm_deg": 3.106,
+        "k_phi_front_wheel_nm_deg": 784.365,
+        "k_phi_rear_wheel_nm_deg": 654.728,
+        "k_phi_front_with_tire_nm_deg": 517.183,
+        "k_phi_rear_with_tire_nm_deg": 457.459,
+        "lltd_elastic_wheel_only_pct": 54.504,
+        "lltd_elastic_with_tire_pct": 53.064,
+        "lltd_total_with_rc_pct": 50.462
+      },
+      {
+        "label": "F16000_R12000",
+        "k_arb_front_n_m": 16000.0,
+        "k_arb_rear_n_m": 12000.0,
+        "k_bar_4130_front_nm_deg": 5.1335,
+        "k_bar_4130_rear_nm_deg": 6.2119,
+        "k_phi_front_wheel_nm_deg": 784.365,
+        "k_phi_rear_wheel_nm_deg": 813.159,
+        "k_phi_front_with_tire_nm_deg": 517.183,
+        "k_phi_rear_with_tire_nm_deg": 529.547,
+        "lltd_elastic_wheel_only_pct": 49.099,
+        "lltd_elastic_with_tire_pct": 49.409,
+        "lltd_total_with_rc_pct": 47.196
+      },
+      {
+        "label": "F16000_R18000",
+        "k_arb_front_n_m": 16000.0,
+        "k_arb_rear_n_m": 18000.0,
+        "k_bar_4130_front_nm_deg": 5.1335,
+        "k_bar_4130_rear_nm_deg": 9.3179,
+        "k_phi_front_wheel_nm_deg": 784.365,
+        "k_phi_rear_wheel_nm_deg": 971.589,
+        "k_phi_front_with_tire_nm_deg": 517.183,
+        "k_phi_rear_with_tire_nm_deg": 592.46,
+        "lltd_elastic_wheel_only_pct": 44.669,
+        "lltd_elastic_with_tire_pct": 46.608,
+        "lltd_total_with_rc_pct": 44.693
+      },
+      {
+        "label": "F16000_R22000",
+        "k_arb_front_n_m": 16000.0,
+        "k_arb_rear_n_m": 22000.0,
+        "k_bar_4130_front_nm_deg": 5.1335,
+        "k_bar_4130_rear_nm_deg": 11.3885,
+        "k_phi_front_wheel_nm_deg": 784.365,
+        "k_phi_rear_wheel_nm_deg": 1077.21,
+        "k_phi_front_with_tire_nm_deg": 517.183,
+        "k_phi_rear_with_tire_nm_deg": 630.136,
+        "lltd_elastic_wheel_only_pct": 42.134,
+        "lltd_elastic_with_tire_pct": 45.078,
+        "lltd_total_with_rc_pct": 43.325
+      },
+      {
+        "label": "F16000_R28000",
+        "k_arb_front_n_m": 16000.0,
+        "k_arb_rear_n_m": 28000.0,
+        "k_bar_4130_front_nm_deg": 5.1335,
+        "k_bar_4130_rear_nm_deg": 14.4944,
+        "k_phi_front_wheel_nm_deg": 784.365,
+        "k_phi_rear_wheel_nm_deg": 1235.64,
+        "k_phi_front_with_tire_nm_deg": 517.183,
+        "k_phi_rear_with_tire_nm_deg": 681.231,
+        "lltd_elastic_wheel_only_pct": 38.83,
+        "lltd_elastic_with_tire_pct": 43.156,
+        "lltd_total_with_rc_pct": 41.607
+      },
+      {
+        "label": "F22000_R0",
+        "k_arb_front_n_m": 22000.0,
+        "k_arb_rear_n_m": 0.0,
+        "k_bar_4130_front_nm_deg": 7.0586,
+        "k_bar_4130_rear_nm_deg": 0.0,
+        "k_phi_front_wheel_nm_deg": 942.796,
+        "k_phi_rear_wheel_nm_deg": 496.298,
+        "k_phi_front_with_tire_nm_deg": 581.629,
+        "k_phi_rear_with_tire_nm_deg": 374.034,
+        "lltd_elastic_wheel_only_pct": 65.513,
+        "lltd_elastic_with_tire_pct": 60.861,
+        "lltd_total_with_rc_pct": 57.431
+      },
+      {
+        "label": "F22000_R6000",
+        "k_arb_front_n_m": 22000.0,
+        "k_arb_rear_n_m": 6000.0,
+        "k_bar_4130_front_nm_deg": 7.0586,
+        "k_bar_4130_rear_nm_deg": 3.106,
+        "k_phi_front_wheel_nm_deg": 942.796,
+        "k_phi_rear_wheel_nm_deg": 654.728,
+        "k_phi_front_with_tire_nm_deg": 581.629,
+        "k_phi_rear_with_tire_nm_deg": 457.459,
+        "lltd_elastic_wheel_only_pct": 59.016,
+        "lltd_elastic_with_tire_pct": 55.975,
+        "lltd_total_with_rc_pct": 53.064
+      },
+      {
+        "label": "F22000_R12000",
+        "k_arb_front_n_m": 22000.0,
+        "k_arb_rear_n_m": 12000.0,
+        "k_bar_4130_front_nm_deg": 7.0586,
+        "k_bar_4130_rear_nm_deg": 6.2119,
+        "k_phi_front_wheel_nm_deg": 942.796,
+        "k_phi_rear_wheel_nm_deg": 813.159,
+        "k_phi_front_with_tire_nm_deg": 581.629,
+        "k_phi_rear_with_tire_nm_deg": 529.547,
+        "lltd_elastic_wheel_only_pct": 53.691,
+        "lltd_elastic_with_tire_pct": 52.344,
+        "lltd_total_with_rc_pct": 49.818
+      },
+      {
+        "label": "F22000_R18000",
+        "k_arb_front_n_m": 22000.0,
+        "k_arb_rear_n_m": 18000.0,
+        "k_bar_4130_front_nm_deg": 7.0586,
+        "k_bar_4130_rear_nm_deg": 9.3179,
+        "k_phi_front_wheel_nm_deg": 942.796,
+        "k_phi_rear_wheel_nm_deg": 971.589,
+        "k_phi_front_with_tire_nm_deg": 581.629,
+        "k_phi_rear_with_tire_nm_deg": 592.46,
+        "lltd_elastic_wheel_only_pct": 49.248,
+        "lltd_elastic_with_tire_pct": 49.539,
+        "lltd_total_with_rc_pct": 47.312
+      },
+      {
+        "label": "F22000_R22000",
+        "k_arb_front_n_m": 22000.0,
+        "k_arb_rear_n_m": 22000.0,
+        "k_bar_4130_front_nm_deg": 7.0586,
+        "k_bar_4130_rear_nm_deg": 11.3885,
+        "k_phi_front_wheel_nm_deg": 942.796,
+        "k_phi_rear_wheel_nm_deg": 1077.21,
+        "k_phi_front_with_tire_nm_deg": 581.629,
+        "k_phi_rear_with_tire_nm_deg": 630.136,
+        "lltd_elastic_wheel_only_pct": 46.673,
+        "lltd_elastic_with_tire_pct": 47.998,
+        "lltd_total_with_rc_pct": 45.935
+      },
+      {
+        "label": "F22000_R28000",
+        "k_arb_front_n_m": 22000.0,
+        "k_arb_rear_n_m": 28000.0,
+        "k_bar_4130_front_nm_deg": 7.0586,
+        "k_bar_4130_rear_nm_deg": 14.4944,
+        "k_phi_front_wheel_nm_deg": 942.796,
+        "k_phi_rear_wheel_nm_deg": 1235.64,
+        "k_phi_front_with_tire_nm_deg": 581.629,
+        "k_phi_rear_with_tire_nm_deg": 681.231,
+        "lltd_elastic_wheel_only_pct": 43.279,
+        "lltd_elastic_with_tire_pct": 46.056,
+        "lltd_total_with_rc_pct": 44.2
+      }
+    ]
+  },
+  "elastokinematics_6x6": {
+    "wrench_labels": [
+      "Fx_N",
+      "Fy_N",
+      "Fz_N",
+      "Mx_Nm",
+      "My_Nm",
+      "Mz_Nm"
+    ],
+    "deflection_labels": [
+      "dx_m",
+      "dy_m",
+      "dz_m",
+      "d_gamma_rad",
+      "d_caster_rad",
+      "d_delta_rad"
+    ],
+    "front_C0": [
+      [
+        2.0999999999999786e-07,
+        7.624625663047373e-23,
+        -1.500000000000009e-08,
+        8.139942290811225e-23,
+        -5.500000000000001e-07,
+        3.1999999999999964e-07
+      ],
+      [
+        8.732847717290764e-23,
+        3.3999999999999976e-07,
+        2.0000000000000566e-08,
+        1.3999999999999995e-06,
+        4.930598375615165e-21,
+        -5.500000000000054e-07
+      ],
+      [
+        -1.5000000000000095e-08,
+        2.0000000000000563e-08,
+        2.8000000000000817e-07,
+        1.5000000000000073e-07,
+        -1.7999999999999616e-07,
+        1.0385015341881475e-20
+      ],
+      [
+        8.171686240353512e-23,
+        1.3999999999999993e-06,
+        1.5000000000000073e-07,
+        1.2499999999999994e-05,
+        -6.564823266492258e-22,
+        -8.000000000000003e-07
+      ],
+      [
+        -5.500000000000001e-07,
+        4.933159175270759e-21,
+        -1.7999999999999616e-07,
+        -6.654498353210202e-22,
+        1.1499999999999998e-05,
+        -5.999999999999734e-07
+      ],
+      [
+        3.1999999999999964e-07,
+        -5.500000000000054e-07,
+        1.0384774866538332e-20,
+        -8.000000000000003e-07,
+        -5.999999999999734e-07,
+        4.199999999999999e-05
+      ]
+    ],
+    "rear_C0": [
+      [
+        1.9000000000000665e-07,
+        -2.1527360771571816e-22,
+        -1.1999999999998829e-08,
+        -2.775233455879239e-22,
+        -4.499999999999998e-07,
+        1.999999999999997e-07
+      ],
+      [
+        -2.1526370984937132e-22,
+        3.099999999999985e-07,
+        1.7999999999999926e-08,
+        1.2000000000000019e-06,
+        2.7717569664352623e-21,
+        -3.5000000000000274e-07
+      ],
+      [
+        -1.1999999999998832e-08,
+        1.7999999999999926e-08,
+        2.599999999999955e-07,
+        1.1999999999999626e-07,
+        -1.4999999999999997e-07,
+        -2.5100667487765977e-22
+      ],
+      [
+        -2.7799499374033427e-22,
+        1.2000000000000019e-06,
+        1.1999999999999628e-07,
+        1.1000000000000012e-05,
+        6.143146506444953e-22,
+        -5.999999999999998e-07
+      ],
+      [
+        -4.499999999999998e-07,
+        2.7752560913192894e-21,
+        -1.4999999999999997e-07,
+        6.394048588102615e-22,
+        1.0499999999999991e-05,
+        -4.999999999999922e-07
+      ],
+      [
+        1.999999999999997e-07,
+        -3.5000000000000274e-07,
+        -2.5050460801154222e-22,
+        -5.999999999999998e-07,
+        -4.999999999999921e-07,
+        2.7999999999999996e-05
+      ]
+    ],
+    "front_eigenvalues": [
+      1.7196548957370348e-07,
+      1.7950760128729804e-07,
+      2.809880986673938e-07,
+      1.1516848171781591e-05,
+      1.2636324705819724e-05,
+      4.2044365932870295e-05
+    ],
+    "rear_eigenvalues": [
+      1.646970641515552e-07,
+      1.7467774687788557e-07,
+      2.6044670411394397e-07,
+      1.0506350091359095e-05,
+      1.1111261980286236e-05,
+      2.804256641321129e-05
+    ],
+    "travel_modulation_per_m": 1.2,
+    "contraction_audit_cornering_1p8g": {
+      "contraction_rho": 0.005845729728200808,
+      "residual_rel_delta": 0.00021593924536194168,
+      "residual_rel_fy": 5.555431140193521e-06,
+      "d_delta_3it_deg": -0.35075322680915993,
+      "d_gamma_3it_deg": -0.6345810724483613,
+      "d_delta_20it_deg": -0.35067750177406143,
+      "d_gamma_20it_deg": -0.6345647858161357
+    },
+    "contraction_audit_braking_m2p2g": {
+      "contraction_rho": 0.019031524282919054,
+      "residual_rel_delta": 2.840863840601179e-05,
+      "residual_rel_fy": 3.8377604427328895e-06,
+      "d_delta_3it_deg": -0.33822513940614624,
+      "d_gamma_3it_deg": -0.09096931754754552,
+      "d_delta_20it_deg": -0.3382347481948041,
+      "d_gamma_20it_deg": -0.09093167670472349
+    },
+    "lateral_compliance_sweep": [
+      {
+        "alpha_0_deg": 0.0,
+        "front_outer": {
+          "fz_n": 687.0,
+          "fy_rigid_n": 46.87,
+          "fy_compliant_n": 55.67,
+          "mz_compliant_nm": 11.677,
+          "dx_mm": -0.0069,
+          "dy_mm": 0.0425,
+          "dz_mm": 0.1956,
+          "d_gamma_deg": -0.0179,
+          "d_caster_deg": -0.0075,
+          "d_delta_deg": 0.0235
+        },
+        "rear_outer": {
+          "fz_n": 840.0,
+          "fy_rigid_n": 40.29,
+          "fy_compliant_n": 45.97,
+          "mz_compliant_nm": 10.207,
+          "dx_mm": -0.0082,
+          "dy_mm": 0.0372,
+          "dz_mm": 0.2207,
+          "d_gamma_deg": -0.0144,
+          "d_caster_deg": -0.0075,
+          "d_delta_deg": 0.0138
+        }
+      },
+      {
+        "alpha_0_deg": 0.5,
+        "front_outer": {
+          "fz_n": 724.5,
+          "fy_rigid_n": 302.69,
+          "fy_compliant_n": 296.55,
+          "mz_compliant_nm": 7.548,
+          "dx_mm": -0.0128,
+          "dy_mm": 0.1975,
+          "dz_mm": 0.218,
+          "d_gamma_deg": -0.0725,
+          "d_caster_deg": -0.0062,
+          "d_delta_deg": -0.0067
+        },
+        "rear_outer": {
+          "fz_n": 881.0,
+          "fy_rigid_n": 327.46,
+          "fy_compliant_n": 315.6,
+          "mz_compliant_nm": 2.218,
+          "dx_mm": -0.011,
+          "dy_mm": 0.191,
+          "dz_mm": 0.2428,
+          "d_gamma_deg": -0.0678,
+          "d_caster_deg": -0.0076,
+          "d_delta_deg": -0.0141
+        }
+      },
+      {
+        "alpha_0_deg": 1.0,
+        "front_outer": {
+          "fz_n": 762.0,
+          "fy_rigid_n": 588.89,
+          "fy_compliant_n": 564.12,
+          "mz_compliant_nm": 1.41,
+          "dx_mm": -0.0157,
+          "dy_mm": 0.3705,
+          "dz_mm": 0.242,
+          "d_gamma_deg": -0.1333,
+          "d_caster_deg": -0.0068,
+          "d_delta_deg": -0.0441
+        },
+        "rear_outer": {
+          "fz_n": 922.0,
+          "fy_rigid_n": 653.79,
+          "fy_compliant_n": 621.45,
+          "mz_compliant_nm": -8.938,
+          "dx_mm": -0.0125,
+          "dy_mm": 0.3661,
+          "dz_mm": 0.2665,
+          "d_gamma_deg": -0.1283,
+          "d_caster_deg": -0.0087,
+          "d_delta_deg": -0.0491
+        }
+      },
+      {
+        "alpha_0_deg": 1.5,
+        "front_outer": {
+          "fz_n": 799.5,
+          "fy_rigid_n": 825.07,
+          "fy_compliant_n": 791.98,
+          "mz_compliant_nm": -4.672,
+          "dx_mm": -0.0139,
+          "dy_mm": 0.5185,
+          "dz_mm": 0.2643,
+          "d_gamma_deg": -0.1851,
+          "d_caster_deg": -0.0098,
+          "d_delta_deg": -0.078
+        },
+        "rear_outer": {
+          "fz_n": 963.0,
+          "fy_rigid_n": 926.07,
+          "fy_compliant_n": 886.11,
+          "mz_compliant_nm": -18.374,
+          "dx_mm": -0.0124,
+          "dy_mm": 0.5177,
+          "dz_mm": 0.2885,
+          "d_gamma_deg": -0.1807,
+          "d_caster_deg": -0.0105,
+          "d_delta_deg": -0.0791
+        }
+      },
+      {
+        "alpha_0_deg": 2.0,
+        "front_outer": {
+          "fz_n": 837.0,
+          "fy_rigid_n": 1029.41,
+          "fy_compliant_n": 991.65,
+          "mz_compliant_nm": -10.062,
+          "dx_mm": -0.011,
+          "dy_mm": 0.6484,
+          "dz_mm": 0.2852,
+          "d_gamma_deg": -0.2305,
+          "d_caster_deg": -0.0131,
+          "d_delta_deg": -0.1079
+        },
+        "rear_outer": {
+          "fz_n": 1004.0,
+          "fy_rigid_n": 1159.85,
+          "fy_compliant_n": 1116.51,
+          "mz_compliant_nm": -25.481,
+          "dx_mm": -0.0111,
+          "dy_mm": 0.6494,
+          "dz_mm": 0.3092,
+          "d_gamma_deg": -0.2264,
+          "d_caster_deg": -0.0126,
+          "d_delta_deg": -0.1035
+        }
+      },
+      {
+        "alpha_0_deg": 2.5,
+        "front_outer": {
+          "fz_n": 874.5,
+          "fy_rigid_n": 1215.42,
+          "fy_compliant_n": 1176.18,
+          "mz_compliant_nm": -14.91,
+          "dx_mm": -0.008,
+          "dy_mm": 0.7685,
+          "dz_mm": 0.3054,
+          "d_gamma_deg": -0.2726,
+          "d_caster_deg": -0.0164,
+          "d_delta_deg": -0.1352
+        },
+        "rear_outer": {
+          "fz_n": 1045.0,
+          "fy_rigid_n": 1374.8,
+          "fy_compliant_n": 1330.69,
+          "mz_compliant_nm": -31.106,
+          "dx_mm": -0.0089,
+          "dy_mm": 0.7716,
+          "dz_mm": 0.3292,
+          "d_gamma_deg": -0.2688,
+          "d_caster_deg": -0.0151,
+          "d_delta_deg": -0.1245
+        }
+      },
+      {
+        "alpha_0_deg": 3.0,
+        "front_outer": {
+          "fz_n": 912.0,
+          "fy_rigid_n": 1386.09,
+          "fy_compliant_n": 1348.32,
+          "mz_compliant_nm": -19.135,
+          "dx_mm": -0.0045,
+          "dy_mm": 0.8804,
+          "dz_mm": 0.325,
+          "d_gamma_deg": -0.3118,
+          "d_caster_deg": -0.0198,
+          "d_delta_deg": -0.1599
+        },
+        "rear_outer": {
+          "fz_n": 1086.0,
+          "fy_rigid_n": 1576.67,
+          "fy_compliant_n": 1534.49,
+          "mz_compliant_nm": -35.486,
+          "dx_mm": -0.0055,
+          "dy_mm": 0.8875,
+          "dz_mm": 0.3488,
+          "d_gamma_deg": -0.3092,
+          "d_caster_deg": -0.0182,
+          "d_delta_deg": -0.143
+        }
+      },
+      {
+        "alpha_0_deg": 3.5,
+        "front_outer": {
+          "fz_n": 949.5,
+          "fy_rigid_n": 1545.11,
+          "fy_compliant_n": 1510.5,
+          "mz_compliant_nm": -22.59,
+          "dx_mm": -0.0004,
+          "dy_mm": 0.9856,
+          "dz_mm": 0.3441,
+          "d_gamma_deg": -0.3488,
+          "d_caster_deg": -0.0235,
+          "d_delta_deg": -0.182
+        },
+        "rear_outer": {
+          "fz_n": 1127.0,
+          "fy_rigid_n": 1769.05,
+          "fy_compliant_n": 1730.69,
+          "mz_compliant_nm": -38.702,
+          "dx_mm": -0.001,
+          "dy_mm": 0.9988,
+          "dz_mm": 0.3681,
+          "d_gamma_deg": -0.348,
+          "d_caster_deg": -0.0216,
+          "d_delta_deg": -0.1592
+        }
+      },
+      {
+        "alpha_0_deg": 4.0,
+        "front_outer": {
+          "fz_n": 987.0,
+          "fy_rigid_n": 1696.92,
+          "fy_compliant_n": 1666.33,
+          "mz_compliant_nm": -25.193,
+          "dx_mm": 0.0046,
+          "dy_mm": 1.0863,
+          "dz_mm": 0.3629,
+          "d_gamma_deg": -0.3842,
+          "d_caster_deg": -0.0274,
+          "d_delta_deg": -0.2015
+        },
+        "rear_outer": {
+          "fz_n": 1168.0,
+          "fy_rigid_n": 1954.15,
+          "fy_compliant_n": 1920.81,
+          "mz_compliant_nm": -40.949,
+          "dx_mm": 0.0044,
+          "dy_mm": 1.1065,
+          "dz_mm": 0.3873,
+          "d_gamma_deg": -0.3856,
+          "d_caster_deg": -0.0255,
+          "d_delta_deg": -0.1735
+        }
+      },
+      {
+        "alpha_0_deg": 4.5,
+        "front_outer": {
+          "fz_n": 1024.5,
+          "fy_rigid_n": 1844.92,
+          "fy_compliant_n": 1819.09,
+          "mz_compliant_nm": -26.962,
+          "dx_mm": 0.0105,
+          "dy_mm": 1.1846,
+          "dz_mm": 0.3816,
+          "d_gamma_deg": -0.419,
+          "d_caster_deg": -0.0318,
+          "d_delta_deg": -0.2187
+        },
+        "rear_outer": {
+          "fz_n": 1209.0,
+          "fy_rigid_n": 2121.34,
+          "fy_compliant_n": 2094.75,
+          "mz_compliant_nm": -42.932,
+          "dx_mm": 0.0104,
+          "dy_mm": 1.205,
+          "dz_mm": 0.4057,
+          "d_gamma_deg": -0.42,
+          "d_caster_deg": -0.0297,
+          "d_delta_deg": -0.1864
+        }
+      },
+      {
+        "alpha_0_deg": 5.0,
+        "front_outer": {
+          "fz_n": 1062.0,
+          "fy_rigid_n": 1990.75,
+          "fy_compliant_n": 1970.76,
+          "mz_compliant_nm": -28.0,
+          "dx_mm": 0.0174,
+          "dy_mm": 1.2819,
+          "dz_mm": 0.4003,
+          "d_gamma_deg": -0.4535,
+          "d_caster_deg": -0.0364,
+          "d_delta_deg": -0.2341
+        },
+        "rear_outer": {
+          "fz_n": 1250.0,
+          "fy_rigid_n": 2280.48,
+          "fy_compliant_n": 2261.19,
+          "mz_compliant_nm": -44.281,
+          "dx_mm": 0.0166,
+          "dy_mm": 1.2991,
+          "dz_mm": 0.4239,
+          "d_gamma_deg": -0.4529,
+          "d_caster_deg": -0.0338,
+          "d_delta_deg": -0.198
+        }
+      },
+      {
+        "alpha_0_deg": 5.5,
+        "front_outer": {
+          "fz_n": 1099.5,
+          "fy_rigid_n": 2134.48,
+          "fy_compliant_n": 2121.67,
+          "mz_compliant_nm": -28.471,
+          "dx_mm": 0.0248,
+          "dy_mm": 1.3784,
+          "dz_mm": 0.419,
+          "d_gamma_deg": -0.4878,
+          "d_caster_deg": -0.0414,
+          "d_delta_deg": -0.248
+        },
+        "rear_outer": {
+          "fz_n": 1291.0,
+          "fy_rigid_n": 2432.74,
+          "fy_compliant_n": 2421.13,
+          "mz_compliant_nm": -45.06,
+          "dx_mm": 0.0229,
+          "dy_mm": 1.3894,
+          "dz_mm": 0.4418,
+          "d_gamma_deg": -0.4846,
+          "d_caster_deg": -0.0381,
+          "d_delta_deg": -0.2082
+        }
+      },
+      {
+        "alpha_0_deg": 6.0,
+        "front_outer": {
+          "fz_n": 1137.0,
+          "fy_rigid_n": 2275.04,
+          "fy_compliant_n": 2270.69,
+          "mz_compliant_nm": -28.562,
+          "dx_mm": 0.0325,
+          "dy_mm": 1.4735,
+          "dz_mm": 0.4376,
+          "d_gamma_deg": -0.5216,
+          "d_caster_deg": -0.0464,
+          "d_delta_deg": -0.2609
+        },
+        "rear_outer": {
+          "fz_n": 1332.0,
+          "fy_rigid_n": 2578.99,
+          "fy_compliant_n": 2575.33,
+          "mz_compliant_nm": -45.331,
+          "dx_mm": 0.0292,
+          "dy_mm": 1.4763,
+          "dz_mm": 0.4595,
+          "d_gamma_deg": -0.5151,
+          "d_caster_deg": -0.0422,
+          "d_delta_deg": -0.2173
+        }
+      },
+      {
+        "alpha_0_deg": 6.5,
+        "front_outer": {
+          "fz_n": 1174.5,
+          "fy_rigid_n": 2408.11,
+          "fy_compliant_n": 2412.65,
+          "mz_compliant_nm": -28.47,
+          "dx_mm": 0.0398,
+          "dy_mm": 1.564,
+          "dz_mm": 0.4558,
+          "d_gamma_deg": -0.5539,
+          "d_caster_deg": -0.0512,
+          "d_delta_deg": -0.2727
+        },
+        "rear_outer": {
+          "fz_n": 1373.0,
+          "fy_rigid_n": 2719.85,
+          "fy_compliant_n": 2724.34,
+          "mz_compliant_nm": -45.151,
+          "dx_mm": 0.0354,
+          "dy_mm": 1.5601,
+          "dz_mm": 0.4769,
+          "d_gamma_deg": -0.5445,
+          "d_caster_deg": -0.0463,
+          "d_delta_deg": -0.2254
+        }
+      },
+      {
+        "alpha_0_deg": 7.0,
+        "front_outer": {
+          "fz_n": 1212.0,
+          "fy_rigid_n": 2528.25,
+          "fy_compliant_n": 2540.74,
+          "mz_compliant_nm": -28.158,
+          "dx_mm": 0.0463,
+          "dy_mm": 1.6456,
+          "dz_mm": 0.4733,
+          "d_gamma_deg": -0.583,
+          "d_caster_deg": -0.0554,
+          "d_delta_deg": -0.2828
+        },
+        "rear_outer": {
+          "fz_n": 1414.0,
+          "fy_rigid_n": 2855.85,
+          "fy_compliant_n": 2868.6,
+          "mz_compliant_nm": -44.567,
+          "dx_mm": 0.0416,
+          "dy_mm": 1.6412,
+          "dz_mm": 0.4941,
+          "d_gamma_deg": -0.5731,
+          "d_caster_deg": -0.0503,
+          "d_delta_deg": -0.2326
+        }
+      },
+      {
+        "alpha_0_deg": 7.5,
+        "front_outer": {
+          "fz_n": 1249.5,
+          "fy_rigid_n": 2644.1,
+          "fy_compliant_n": 2664.59,
+          "mz_compliant_nm": -27.562,
+          "dx_mm": 0.0524,
+          "dy_mm": 1.7243,
+          "dz_mm": 0.4905,
+          "d_gamma_deg": -0.6111,
+          "d_caster_deg": -0.0595,
+          "d_delta_deg": -0.2919
+        },
+        "rear_outer": {
+          "fz_n": 1455.0,
+          "fy_rigid_n": 2987.4,
+          "fy_compliant_n": 3008.47,
+          "mz_compliant_nm": -43.622,
+          "dx_mm": 0.0475,
+          "dy_mm": 1.7196,
+          "dz_mm": 0.5111,
+          "d_gamma_deg": -0.6007,
+          "d_caster_deg": -0.0542,
+          "d_delta_deg": -0.239
+        }
+      },
+      {
+        "alpha_0_deg": 8.0,
+        "front_outer": {
+          "fz_n": 1287.0,
+          "fy_rigid_n": 2756.0,
+          "fy_compliant_n": 2784.46,
+          "mz_compliant_nm": -26.703,
+          "dx_mm": 0.0582,
+          "dy_mm": 1.8004,
+          "dz_mm": 0.5075,
+          "d_gamma_deg": -0.6384,
+          "d_caster_deg": -0.0633,
+          "d_delta_deg": -0.3
+        },
+        "rear_outer": {
+          "fz_n": 1496.0,
+          "fy_rigid_n": 3114.9,
+          "fy_compliant_n": 3144.25,
+          "mz_compliant_nm": -42.349,
+          "dx_mm": 0.0533,
+          "dy_mm": 1.7957,
+          "dz_mm": 0.5279,
+          "d_gamma_deg": -0.6275,
+          "d_caster_deg": -0.0579,
+          "d_delta_deg": -0.2446
+        }
+      },
+      {
+        "alpha_0_deg": 8.5,
+        "front_outer": {
+          "fz_n": 1324.5,
+          "fy_rigid_n": 2864.33,
+          "fy_compliant_n": 2900.61,
+          "mz_compliant_nm": -25.601,
+          "dx_mm": 0.0637,
+          "dy_mm": 1.874,
+          "dz_mm": 0.5242,
+          "d_gamma_deg": -0.6647,
+          "d_caster_deg": -0.0669,
+          "d_delta_deg": -0.3072
+        },
+        "rear_outer": {
+          "fz_n": 1537.0,
+          "fy_rigid_n": 3238.7,
+          "fy_compliant_n": 3276.25,
+          "mz_compliant_nm": -40.779,
+          "dx_mm": 0.0588,
+          "dy_mm": 1.8695,
+          "dz_mm": 0.5445,
+          "d_gamma_deg": -0.6536,
+          "d_caster_deg": -0.0615,
+          "d_delta_deg": -0.2495
+        }
+      },
+      {
+        "alpha_0_deg": 9.0,
+        "front_outer": {
+          "fz_n": 1362.0,
+          "fy_rigid_n": 2969.43,
+          "fy_compliant_n": 3013.33,
+          "mz_compliant_nm": -24.275,
+          "dx_mm": 0.0688,
+          "dy_mm": 1.9453,
+          "dz_mm": 0.5408,
+          "d_gamma_deg": -0.6904,
+          "d_caster_deg": -0.0704,
+          "d_delta_deg": -0.3135
+        },
+        "rear_outer": {
+          "fz_n": 1578.0,
+          "fy_rigid_n": 3359.15,
+          "fy_compliant_n": 3404.75,
+          "mz_compliant_nm": -38.935,
+          "dx_mm": 0.0641,
+          "dy_mm": 1.9414,
+          "dz_mm": 0.561,
+          "d_gamma_deg": -0.679,
+          "d_caster_deg": -0.0649,
+          "d_delta_deg": -0.2537
+        }
+      },
+      {
+        "alpha_0_deg": 9.5,
+        "front_outer": {
+          "fz_n": 1399.5,
+          "fy_rigid_n": 3071.64,
+          "fy_compliant_n": 3122.92,
+          "mz_compliant_nm": -22.74,
+          "dx_mm": 0.0737,
+          "dy_mm": 2.0145,
+          "dz_mm": 0.5572,
+          "d_gamma_deg": -0.7152,
+          "d_caster_deg": -0.0736,
+          "d_delta_deg": -0.3191
+        },
+        "rear_outer": {
+          "fz_n": 1619.0,
+          "fy_rigid_n": 3476.55,
+          "fy_compliant_n": 3530.06,
+          "mz_compliant_nm": -36.837,
+          "dx_mm": 0.0692,
+          "dy_mm": 2.0113,
+          "dz_mm": 0.5773,
+          "d_gamma_deg": -0.7038,
+          "d_caster_deg": -0.0682,
+          "d_delta_deg": -0.2574
+        }
+      },
+      {
+        "alpha_0_deg": 10.0,
+        "front_outer": {
+          "fz_n": 1437.0,
+          "fy_rigid_n": 3171.3,
+          "fy_compliant_n": 3229.68,
+          "mz_compliant_nm": -21.009,
+          "dx_mm": 0.0783,
+          "dy_mm": 2.0818,
+          "dz_mm": 0.5734,
+          "d_gamma_deg": -0.7395,
+          "d_caster_deg": -0.0767,
+          "d_delta_deg": -0.324
+        },
+        "rear_outer": {
+          "fz_n": 1660.0,
+          "fy_rigid_n": 3591.21,
+          "fy_compliant_n": 3652.43,
+          "mz_compliant_nm": -34.503,
+          "dx_mm": 0.0741,
+          "dy_mm": 2.0795,
+          "dz_mm": 0.5935,
+          "d_gamma_deg": -0.7279,
+          "d_caster_deg": -0.0714,
+          "d_delta_deg": -0.2605
+        }
+      }
+    ],
+    "braking_compliance_sweep": [
+      {
+        "kappa": 0.0,
+        "front_left": {
+          "fz_n": 687.0,
+          "fx_n": -0.06,
+          "dx_mm": -0.0152,
+          "dy_mm": -0.0287,
+          "d_gamma_deg": 0.0117,
+          "d_caster_deg": -0.0066,
+          "d_delta_deg": -0.0333
+        },
+        "rear_left": {
+          "fz_n": 840.0,
+          "fx_n": 0.01,
+          "dx_mm": -0.012,
+          "dy_mm": -0.0072,
+          "d_gamma_deg": 0.003,
+          "d_caster_deg": -0.007,
+          "d_delta_deg": -0.014
+        }
+      },
+      {
+        "kappa": -0.01,
+        "front_left": {
+          "fz_n": 782.8,
+          "fx_n": -324.09,
+          "dx_mm": -0.1243,
+          "dy_mm": -0.0196,
+          "d_gamma_deg": 0.01,
+          "d_caster_deg": 0.0459,
+          "d_delta_deg": -0.068
+        },
+        "rear_left": {
+          "fz_n": 802.5,
+          "fx_n": -330.05,
+          "dx_mm": -0.1062,
+          "dy_mm": 0.0174,
+          "d_gamma_deg": -0.0048,
+          "d_caster_deg": 0.042,
+          "d_delta_deg": -0.0367
+        }
+      },
+      {
+        "kappa": -0.02,
+        "front_left": {
+          "fz_n": 878.7,
+          "fx_n": -676.84,
+          "dx_mm": -0.2422,
+          "dy_mm": -0.0177,
+          "d_gamma_deg": 0.0106,
+          "d_caster_deg": 0.1031,
+          "d_delta_deg": -0.1001
+        },
+        "rear_left": {
+          "fz_n": 765.0,
+          "fx_n": -609.35,
+          "dx_mm": -0.1855,
+          "dy_mm": 0.0412,
+          "d_gamma_deg": -0.0126,
+          "d_caster_deg": 0.0834,
+          "d_delta_deg": -0.0539
+        }
+      },
+      {
+        "kappa": -0.03,
+        "front_left": {
+          "fz_n": 974.5,
+          "fx_n": -1061.0,
+          "dx_mm": -0.3693,
+          "dy_mm": -0.0095,
+          "d_gamma_deg": 0.0086,
+          "d_caster_deg": 0.1653,
+          "d_delta_deg": -0.1269
+        },
+        "rear_left": {
+          "fz_n": 727.5,
+          "fx_n": -812.85,
+          "dx_mm": -0.2429,
+          "dy_mm": 0.056,
+          "d_gamma_deg": -0.0175,
+          "d_caster_deg": 0.1136,
+          "d_delta_deg": -0.0641
+        }
+      },
+      {
+        "kappa": -0.04,
+        "front_left": {
+          "fz_n": 1070.3,
+          "fx_n": -1445.01,
+          "dx_mm": -0.4955,
+          "dy_mm": 0.0135,
+          "d_gamma_deg": 0.0008,
+          "d_caster_deg": 0.2274,
+          "d_delta_deg": -0.1481
+        },
+        "rear_left": {
+          "fz_n": 690.0,
+          "fx_n": -936.18,
+          "dx_mm": -0.2775,
+          "dy_mm": 0.0657,
+          "d_gamma_deg": -0.0207,
+          "d_caster_deg": 0.1321,
+          "d_delta_deg": -0.0701
+        }
+      },
+      {
+        "kappa": -0.05,
+        "front_left": {
+          "fz_n": 1166.2,
+          "fx_n": -1799.59,
+          "dx_mm": -0.6113,
+          "dy_mm": 0.047,
+          "d_gamma_deg": -0.0111,
+          "d_caster_deg": 0.2846,
+          "d_delta_deg": -0.1624
+        },
+        "rear_left": {
+          "fz_n": 652.5,
+          "fx_n": -998.72,
+          "dx_mm": -0.2947,
+          "dy_mm": 0.0704,
+          "d_gamma_deg": -0.0223,
+          "d_caster_deg": 0.1416,
+          "d_delta_deg": -0.0725
+        }
+      },
+      {
+        "kappa": -0.06,
+        "front_left": {
+          "fz_n": 1262.0,
+          "fx_n": -2158.41,
+          "dx_mm": -0.7298,
+          "dy_mm": 0.0788,
+          "d_gamma_deg": -0.0218,
+          "d_caster_deg": 0.3426,
+          "d_delta_deg": -0.1873
+        },
+        "rear_left": {
+          "fz_n": 615.0,
+          "fx_n": -1023.16,
+          "dx_mm": -0.301,
+          "dy_mm": 0.0713,
+          "d_gamma_deg": -0.0226,
+          "d_caster_deg": 0.1454,
+          "d_delta_deg": -0.0721
+        }
+      },
+      {
+        "kappa": -0.07,
+        "front_left": {
+          "fz_n": 1357.8,
+          "fx_n": -2486.07,
+          "dx_mm": -0.8384,
+          "dy_mm": 0.1059,
+          "d_gamma_deg": -0.0309,
+          "d_caster_deg": 0.3956,
+          "d_delta_deg": -0.2109
+        },
+        "rear_left": {
+          "fz_n": 577.5,
+          "fx_n": -1023.13,
+          "dx_mm": -0.3003,
+          "dy_mm": 0.0694,
+          "d_gamma_deg": -0.0221,
+          "d_caster_deg": 0.1457,
+          "d_delta_deg": -0.0698
+        }
+      },
+      {
+        "kappa": -0.08,
+        "front_left": {
+          "fz_n": 1453.7,
+          "fx_n": -2780.13,
+          "dx_mm": -0.9362,
+          "dy_mm": 0.128,
+          "d_gamma_deg": -0.0381,
+          "d_caster_deg": 0.443,
+          "d_delta_deg": -0.2338
+        },
+        "rear_left": {
+          "fz_n": 540.0,
+          "fx_n": -1004.49,
+          "dx_mm": -0.2942,
+          "dy_mm": 0.0655,
+          "d_gamma_deg": -0.0209,
+          "d_caster_deg": 0.1433,
+          "d_delta_deg": -0.0661
+        }
+      },
+      {
+        "kappa": -0.09,
+        "front_left": {
+          "fz_n": 1549.5,
+          "fx_n": -3042.27,
+          "dx_mm": -1.0238,
+          "dy_mm": 0.1458,
+          "d_gamma_deg": -0.0437,
+          "d_caster_deg": 0.4852,
+          "d_delta_deg": -0.2558
+        },
+        "rear_left": {
+          "fz_n": 502.5,
+          "fx_n": -969.75,
+          "dx_mm": -0.2834,
+          "dy_mm": 0.0594,
+          "d_gamma_deg": -0.0189,
+          "d_caster_deg": 0.1384,
+          "d_delta_deg": -0.0611
+        }
+      },
+      {
+        "kappa": -0.1,
+        "front_left": {
+          "fz_n": 1645.3,
+          "fx_n": -3279.13,
+          "dx_mm": -1.1031,
+          "dy_mm": 0.1593,
+          "d_gamma_deg": -0.0478,
+          "d_caster_deg": 0.5232,
+          "d_delta_deg": -0.276
+        },
+        "rear_left": {
+          "fz_n": 465.0,
+          "fx_n": -920.58,
+          "dx_mm": -0.2686,
+          "dy_mm": 0.0512,
+          "d_gamma_deg": -0.0163,
+          "d_caster_deg": 0.1315,
+          "d_delta_deg": -0.0551
+        }
+      },
+      {
+        "kappa": -0.11,
+        "front_left": {
+          "fz_n": 1741.2,
+          "fx_n": -3501.41,
+          "dx_mm": -1.1774,
+          "dy_mm": 0.1677,
+          "d_gamma_deg": -0.0503,
+          "d_caster_deg": 0.5588,
+          "d_delta_deg": -0.2931
+        },
+        "rear_left": {
+          "fz_n": 427.5,
+          "fx_n": -858.98,
+          "dx_mm": -0.2502,
+          "dy_mm": 0.041,
+          "d_gamma_deg": -0.0129,
+          "d_caster_deg": 0.1227,
+          "d_delta_deg": -0.0483
+        }
+      },
+      {
+        "kappa": -0.12,
+        "front_left": {
+          "fz_n": 1837.0,
+          "fx_n": -3720.24,
+          "dx_mm": -1.2501,
+          "dy_mm": 0.1696,
+          "d_gamma_deg": -0.0506,
+          "d_caster_deg": 0.5938,
+          "d_delta_deg": -0.306
+        },
+        "rear_left": {
+          "fz_n": 390.0,
+          "fx_n": -787.73,
+          "dx_mm": -0.2291,
+          "dy_mm": 0.03,
+          "d_gamma_deg": -0.0093,
+          "d_caster_deg": 0.1125,
+          "d_delta_deg": -0.0413
+        }
+      },
+      {
+        "kappa": -0.13,
+        "front_left": {
+          "fz_n": 1932.8,
+          "fx_n": -3942.49,
+          "dx_mm": -1.3234,
+          "dy_mm": 0.1637,
+          "d_gamma_deg": -0.0485,
+          "d_caster_deg": 0.6292,
+          "d_delta_deg": -0.3141
+        },
+        "rear_left": {
+          "fz_n": 352.5,
+          "fx_n": -710.29,
+          "dx_mm": -0.2063,
+          "dy_mm": 0.0201,
+          "d_gamma_deg": -0.0061,
+          "d_caster_deg": 0.1014,
+          "d_delta_deg": -0.0347
+        }
+      },
+      {
+        "kappa": -0.14,
+        "front_left": {
+          "fz_n": 2028.7,
+          "fx_n": -4168.22,
+          "dx_mm": -1.3972,
+          "dy_mm": 0.1499,
+          "d_gamma_deg": -0.0437,
+          "d_caster_deg": 0.6652,
+          "d_delta_deg": -0.3176
+        },
+        "rear_left": {
+          "fz_n": 315.0,
+          "fx_n": -629.91,
+          "dx_mm": -0.1828,
+          "dy_mm": 0.0128,
+          "d_gamma_deg": -0.0037,
+          "d_caster_deg": 0.0898,
+          "d_delta_deg": -0.029
+        }
+      }
+    ]
+  },
+  "structural_linkage_and_bearing_limit_loads": {
+    "max_braking_and_cornering_combined": {
+      "description": "Combined -1.8g braking + 1.5g cornering on loaded outer front & rear corners (with aero downforce)",
+      "front_left_inputs": {
+        "fx_cp_n": -1613.0583000000001,
+        "fy_cp_n": -1344.2152500000002,
+        "fz_cp_n": 1452.3705000000002,
+        "mz_cp_nm": -45.0,
+        "zw_m": 0.022,
+        "d_rack_m": 0.012,
+        "f_arb_link_n": -730.1805139688722
+      },
+      "rear_left_inputs": {
+        "fx_cp_n": -883.7829,
+        "fy_cp_n": -1303.01325,
+        "fz_cp_n": 1019.7495000000001,
+        "mz_cp_nm": -30.0,
+        "zw_m": 0.005,
+        "d_rack_m": 0.0,
+        "f_arb_link_n": -1996.1054022985195
+      },
+      "front_left": {
+        "wishbone_and_linkage_axial_n": {
+          "lca_front_n": 2148.05,
+          "lca_rear_n": -4551.16,
+          "uca_front_axial_equiv_n": -171.85,
+          "uca_rear_axial_equiv_n": 2708.73,
+          "tie_rod_n": -94.17,
+          "pushrod_n": -2057.97,
+          "coilover_damper_n": -993.58,
+          "arb_drop_link_n": -730.18
+        },
+        "chassis_rod_end_reactions_n": {
+          "lca_front_mag_n": 2148.05,
+          "lca_rear_mag_n": 4551.16,
+          "uca_front_vec_n": [
+            -489.72,
+            125.04,
+            81.8
+          ],
+          "uca_front_mag_n": 512.01,
+          "uca_rear_vec_n": [
+            -466.38,
+            -2517.41,
+            -310.92
+          ],
+          "uca_rear_mag_n": 2579.06,
+          "ubj_reaction_vec_n": [
+            -1022.84,
+            -733.65,
+            -1445.43
+          ],
+          "ubj_reaction_mag_n": 1916.69,
+          "lbj_reaction_mag_n": 3267.75
+        },
+        "rocker_7075_t653_reactions": {
+          "pivot_bearing_force_vec_n": [
+            -1790.1,
+            1630.34,
+            -1199.06
+          ],
+          "pivot_bearing_force_mag_n": 2701.89,
+          "pivot_bearing_moment_vec_nm": [
+            -0.92,
+            -1.99,
+            1.56
+          ],
+          "pivot_bearing_moment_mag_nm": 2.69,
+          "pivot_axis_residual_torque_nm": -0.0
+        },
+        "wheel_bearing_reactions": {
+          "radial_force_n": 2191.98,
+          "axial_thrust_force_n": 1308.99,
+          "axial_thrust_signed_n": -1308.99,
+          "resultant_force_n": 2553.09,
+          "tilting_moment_nm": 269.77,
+          "hub_brake_drive_torque_nm": 326.69,
+          "hub_wrench_wc": [
+            -1367.69,
+            -1593.2,
+            1452.37,
+            -316.66,
+            279.01,
+            -37.14
+          ]
+        },
+        "upright_force_residual_n": 5.569494857771083e-13
+      },
+      "rear_left": {
+        "wishbone_and_linkage_axial_n": {
+          "lca_front_n": 817.3,
+          "lca_rear_n": -2835.91,
+          "uca_front_axial_equiv_n": 854.45,
+          "uca_rear_axial_equiv_n": 1433.23,
+          "tie_rod_n": 375.35,
+          "pushrod_n": -2062.77,
+          "coilover_damper_n": -674.67,
+          "arb_drop_link_n": -1996.11
+        },
+        "chassis_rod_end_reactions_n": {
+          "lca_front_mag_n": 817.3,
+          "lca_rear_mag_n": 2835.91,
+          "uca_front_vec_n": [
+            -137.35,
+            -753.95,
+            -52.76
+          ],
+          "uca_front_mag_n": 768.17,
+          "uca_rear_vec_n": [
+            -145.03,
+            -1252.3,
+            -109.32
+          ],
+          "uca_rear_mag_n": 1265.4,
+          "ubj_reaction_vec_n": [
+            -585.92,
+            -166.24,
+            -1043.69
+          ],
+          "ubj_reaction_mag_n": 1208.4,
+          "lbj_reaction_mag_n": 2368.5
+        },
+        "rocker_7075_t653_reactions": {
+          "pivot_bearing_force_vec_n": [
+            -2699.32,
+            1824.75,
+            -2043.17
+          ],
+          "pivot_bearing_force_mag_n": 3845.85,
+          "pivot_bearing_moment_vec_nm": [
+            -4.01,
+            2.35,
+            -3.56
+          ],
+          "pivot_bearing_moment_mag_nm": 5.85,
+          "pivot_axis_residual_torque_nm": -0.0
+        },
+        "wheel_bearing_reactions": {
+          "radial_force_n": 1377.6,
+          "axial_thrust_force_n": 1273.19,
+          "axial_thrust_signed_n": -1273.19,
+          "resultant_force_n": 1875.85,
+          "tilting_moment_nm": 260.44,
+          "hub_brake_drive_torque_nm": 178.72,
+          "hub_wrench_wc": [
+            -883.7,
+            -1303.07,
+            1019.75,
+            -258.72,
+            179.5,
+            -24.84
+          ]
+        },
+        "upright_force_residual_n": 4.2537719614005497e-13
+      }
+    },
+    "max_lateral_load_2p0g": {
+      "description": "Peak 2.0g steady-state cornering on loaded outer front & rear corners",
+      "front_left_inputs": {
+        "fx_cp_n": 0.0,
+        "fy_cp_n": -2163.1050000000005,
+        "fz_cp_n": 1236.0600000000002,
+        "mz_cp_nm": -55.0,
+        "zw_m": 0.018,
+        "d_rack_m": 0.016,
+        "f_arb_link_n": -892.3703530992324
+      },
+      "rear_left_inputs": {
+        "fx_cp_n": 0.0,
+        "fy_cp_n": -2643.795,
+        "fz_cp_n": 1510.74,
+        "mz_cp_nm": -50.0,
+        "zw_m": 0.018,
+        "d_rack_m": 0.0,
+        "f_arb_link_n": -2439.486193613146
+      },
+      "front_left": {
+        "wishbone_and_linkage_axial_n": {
+          "lca_front_n": -3012.23,
+          "lca_rear_n": -372.02,
+          "uca_front_axial_equiv_n": 2124.22,
+          "uca_rear_axial_equiv_n": 1010.04,
+          "tie_rod_n": -152.56,
+          "pushrod_n": -2114.05,
+          "coilover_damper_n": -954.83,
+          "arb_drop_link_n": -892.37
+        },
+        "chassis_rod_end_reactions_n": {
+          "lca_front_mag_n": 3012.23,
+          "lca_rear_mag_n": 372.02,
+          "uca_front_vec_n": [
+            251.69,
+            -1976.34,
+            -138.64
+          ],
+          "uca_front_mag_n": 1997.12,
+          "uca_rear_vec_n": [
+            245.6,
+            -928.33,
+            -66.96
+          ],
+          "uca_rear_mag_n": 962.6,
+          "ubj_reaction_vec_n": [
+            424.91,
+            -1207.06,
+            -1463.42
+          ],
+          "ubj_reaction_mag_n": 1944.0,
+          "lbj_reaction_mag_n": 3300.17
+        },
+        "rocker_7075_t653_reactions": {
+          "pivot_bearing_force_vec_n": [
+            -1919.41,
+            1677.97,
+            -1246.61
+          ],
+          "pivot_bearing_force_mag_n": 2837.92,
+          "pivot_bearing_moment_vec_nm": [
+            -0.67,
+            -1.75,
+            1.37
+          ],
+          "pivot_bearing_moment_mag_nm": 2.32,
+          "pivot_axis_residual_torque_nm": 0.0
+        },
+        "wheel_bearing_reactions": {
+          "radial_force_n": 1269.36,
+          "axial_thrust_force_n": 2143.73,
+          "axial_thrust_signed_n": -2143.73,
+          "resultant_force_n": 2491.36,
+          "tilting_moment_nm": 439.06,
+          "hub_brake_drive_torque_nm": -0.85,
+          "hub_wrench_wc": [
+            476.77,
+            -2109.91,
+            1236.06,
+            -424.89,
+            -96.01,
+            -55.0
+          ]
+        },
+        "upright_force_residual_n": 3.639754730461873e-13
+      },
+      "rear_left": {
+        "wishbone_and_linkage_axial_n": {
+          "lca_front_n": -2153.05,
+          "lca_rear_n": -2182.52,
+          "uca_front_axial_equiv_n": 2282.89,
+          "uca_rear_axial_equiv_n": 1326.45,
+          "tie_rod_n": 680.99,
+          "pushrod_n": -2778.05,
+          "coilover_damper_n": -1039.16,
+          "arb_drop_link_n": -2439.49
+        },
+        "chassis_rod_end_reactions_n": {
+          "lca_front_mag_n": 2153.05,
+          "lca_rear_mag_n": 2182.52,
+          "uca_front_vec_n": [
+            200.76,
+            -1993.23,
+            -304.8
+          ],
+          "uca_front_mag_n": 2026.37,
+          "uca_rear_vec_n": [
+            214.8,
+            -1148.8,
+            -201.31
+          ],
+          "uca_rear_mag_n": 1185.92,
+          "ubj_reaction_vec_n": [
+            20.63,
+            -634.32,
+            -1634.39
+          ],
+          "ubj_reaction_mag_n": 1753.29,
+          "lbj_reaction_mag_n": 3960.44
+        },
+        "rocker_7075_t653_reactions": {
+          "pivot_bearing_force_vec_n": [
+            -3514.62,
+            2412.73,
+            -2634.61
+          ],
+          "pivot_bearing_force_mag_n": 5011.49,
+          "pivot_bearing_moment_vec_nm": [
+            -4.48,
+            2.48,
+            -3.92
+          ],
+          "pivot_bearing_moment_mag_nm": 6.45,
+          "pivot_axis_residual_torque_nm": -0.0
+        },
+        "wheel_bearing_reactions": {
+          "radial_force_n": 1604.0,
+          "axial_thrust_force_n": 2588.27,
+          "axial_thrust_signed_n": -2588.27,
+          "resultant_force_n": 3044.99,
+          "tilting_moment_nm": 528.31,
+          "hub_brake_drive_torque_nm": -1.78,
+          "hub_wrench_wc": [
+            1.02,
+            -2643.79,
+            1510.74,
+            -525.94,
+            -0.2,
+            -50.0
+          ]
+        },
+        "upright_force_residual_n": 6.872923309706385e-13
+      }
+    },
+    "max_bump_3p5g": {
+      "description": "Peak 3.5g vertical bump / kerb impact (pure jounce at 30 mm bump travel)",
+      "front_left_inputs": {
+        "fx_cp_n": -247.21200000000005,
+        "fy_cp_n": 0.0,
+        "fz_cp_n": 2163.1050000000005,
+        "mz_cp_nm": 0.0,
+        "zw_m": 0.03,
+        "d_rack_m": 0.0,
+        "f_arb_link_n": 0.0
+      },
+      "rear_left_inputs": {
+        "fx_cp_n": -302.148,
+        "fy_cp_n": 0.0,
+        "fz_cp_n": 2643.795,
+        "mz_cp_nm": 0.0,
+        "zw_m": 0.03,
+        "d_rack_m": 0.0,
+        "f_arb_link_n": 0.0
+      },
+      "front_left": {
+        "wishbone_and_linkage_axial_n": {
+          "lca_front_n": 878.29,
+          "lca_rear_n": 111.17,
+          "uca_front_axial_equiv_n": 1051.93,
+          "uca_rear_axial_equiv_n": 1017.83,
+          "tie_rod_n": -92.93,
+          "pushrod_n": -3411.71,
+          "coilover_damper_n": -2242.49,
+          "arb_drop_link_n": 0.0
+        },
+        "chassis_rod_end_reactions_n": {
+          "lca_front_mag_n": 878.29,
+          "lca_rear_mag_n": 111.17,
+          "uca_front_vec_n": [
+            35.94,
+            -1016.35,
+            -9.77
+          ],
+          "uca_front_mag_n": 1017.04,
+          "uca_rear_vec_n": [
+            38.41,
+            -921.3,
+            -83.53
+          ],
+          "uca_rear_mag_n": 925.88,
+          "ubj_reaction_vec_n": [
+            -20.23,
+            831.42,
+            -2084.04
+          ],
+          "ubj_reaction_mag_n": 2243.86,
+          "lbj_reaction_mag_n": 964.4
+        },
+        "rocker_7075_t653_reactions": {
+          "pivot_bearing_force_vec_n": [
+            -2334.16,
+            2678.98,
+            -1920.27
+          ],
+          "pivot_bearing_force_mag_n": 4038.9,
+          "pivot_bearing_moment_vec_nm": [
+            -2.86,
+            -3.99,
+            3.12
+          ],
+          "pivot_bearing_moment_mag_nm": 5.82,
+          "pivot_axis_residual_torque_nm": 0.0
+        },
+        "wheel_bearing_reactions": {
+          "radial_force_n": 2174.86,
+          "axial_thrust_force_n": 100.6,
+          "axial_thrust_signed_n": 100.6,
+          "resultant_force_n": 2177.19,
+          "tilting_moment_nm": 20.44,
+          "hub_brake_drive_torque_nm": 50.23,
+          "hub_wrench_wc": [
+            -247.21,
+            -0.06,
+            2163.11,
+            20.43,
+            50.18,
+            2.34
+          ]
+        },
+        "upright_force_residual_n": 4.786213969956485e-13
+      },
+      "rear_left": {
+        "wishbone_and_linkage_axial_n": {
+          "lca_front_n": 1526.23,
+          "lca_rear_n": 210.69,
+          "uca_front_axial_equiv_n": 2262.19,
+          "uca_rear_axial_equiv_n": 1236.71,
+          "tie_rod_n": -58.3,
+          "pushrod_n": -4984.47,
+          "coilover_damper_n": -2868.41,
+          "arb_drop_link_n": 0.0
+        },
+        "chassis_rod_end_reactions_n": {
+          "lca_front_mag_n": 1526.23,
+          "lca_rear_mag_n": 210.69,
+          "uca_front_vec_n": [
+            207.26,
+            -1974.6,
+            -375.74
+          ],
+          "uca_front_mag_n": 2020.69,
+          "uca_rear_vec_n": [
+            225.88,
+            -1051.74,
+            -238.55
+          ],
+          "uca_rear_mag_n": 1101.85,
+          "ubj_reaction_vec_n": [
+            -238.07,
+            1524.04,
+            -2534.83
+          ],
+          "ubj_reaction_mag_n": 2967.28,
+          "lbj_reaction_mag_n": 1674.5
+        },
+        "rocker_7075_t653_reactions": {
+          "pivot_bearing_force_vec_n": [
+            -3081.4,
+            4406.83,
+            -3469.13
+          ],
+          "pivot_bearing_force_mag_n": 6399.23,
+          "pivot_bearing_moment_vec_nm": [
+            -2.32,
+            -6.46,
+            0.9
+          ],
+          "pivot_bearing_moment_mag_nm": 6.92,
+          "pivot_axis_residual_torque_nm": -0.0
+        },
+        "wheel_bearing_reactions": {
+          "radial_force_n": 2658.64,
+          "axial_thrust_force_n": 112.21,
+          "axial_thrust_signed_n": 112.21,
+          "resultant_force_n": 2661.0,
+          "tilting_moment_nm": 22.8,
+          "hub_brake_drive_torque_nm": 61.4,
+          "hub_wrench_wc": [
+            -302.15,
+            -0.27,
+            2643.8,
+            22.75,
+            61.36,
+            2.61
+          ]
+        },
+        "upright_force_residual_n": 4.786246561513344e-13
+      }
+    }
+  },
+  "kinematic_trajectories_3d": {
+    "front_left": [
+      {
+        "z_w_mm": -35.0,
+        "wheel_center_m": [
+          -0.0004018,
+          0.6073631,
+          0.1681272
+        ],
+        "contact_patch_m": [
+          -0.0003958,
+          0.6128035,
+          -0.035
+        ],
+        "lbj_m": [
+          7.46e-05,
+          0.5821759,
+          0.0878723
+        ],
+        "ubj_m": [
+          -0.0102041,
+          0.5557161,
+          0.2457092
+        ],
+        "tie_outer_m": [
+          0.068389,
+          0.5635906,
+          0.1138639
+        ],
+        "pushrod_wishbone_m": [
+          -0.0044954,
+          0.5151791,
+          0.2632923
+        ],
+        "pushrod_rocker_m": [
+          0.0067604,
+          0.1939221,
+          0.5429252
+        ],
+        "damper_rocker_m": [
+          -0.0018034,
+          0.1361108,
+          0.5881432
+        ],
+        "arb_link_rocker_m": [
+          -0.0173489,
+          0.15904,
+          0.5702127
+        ],
+        "arb_arm_tip_m": [
+          -0.1458381,
+          0.156254,
+          0.5706173
+        ]
+      },
+      {
+        "z_w_mm": -30.0,
+        "wheel_center_m": [
+          -0.0003466,
+          0.6076463,
+          0.1731228
+        ],
+        "contact_patch_m": [
+          -0.0003418,
+          0.6132483,
+          -0.03
+        ],
+        "lbj_m": [
+          0.0003915,
+          0.5825229,
+          0.0928499
+        ],
+        "ubj_m": [
+          -0.0103903,
+          0.5559364,
+          0.2506319
+        ],
+        "tie_outer_m": [
+          0.0686248,
+          0.5639271,
+          0.1190461
+        ],
+        "pushrod_wishbone_m": [
+          -0.0046565,
+          0.5151297,
+          0.2675713
+        ],
+        "pushrod_rocker_m": [
+          0.0079448,
+          0.191717,
+          0.5446502
+        ],
+        "damper_rocker_m": [
+          -0.0058814,
+          0.1345413,
+          0.5893709
+        ],
+        "arb_link_rocker_m": [
+          -0.0192907,
+          0.1582926,
+          0.5707973
+        ],
+        "arb_arm_tip_m": [
+          -0.1477943,
+          0.156254,
+          0.5710791
+        ]
+      },
+      {
+        "z_w_mm": -25.0,
+        "wheel_center_m": [
+          -0.0002905,
+          0.6078606,
+          0.1781175
+        ],
+        "contact_patch_m": [
+          -0.0002867,
+          0.6136494,
+          -0.025
+        ],
+        "lbj_m": [
+          0.0007073,
+          0.5828109,
+          0.0978244
+        ],
+        "ubj_m": [
+          -0.010576,
+          0.5560785,
+          0.2555467
+        ],
+        "tie_outer_m": [
+          0.0688587,
+          0.5641989,
+          0.1242217
+        ],
+        "pushrod_wishbone_m": [
+          -0.004817,
+          0.5150129,
+          0.2718396
+        ],
+        "pushrod_rocker_m": [
+          0.0089075,
+          0.1894949,
+          0.5463884
+        ],
+        "damper_rocker_m": [
+          -0.0100093,
+          0.1332309,
+          0.590396
+        ],
+        "arb_link_rocker_m": [
+          -0.0212563,
+          0.1576686,
+          0.5712854
+        ],
+        "arb_arm_tip_m": [
+          -0.1497684,
+          0.156254,
+          0.5714726
+        ]
+      },
+      {
+        "z_w_mm": -20.0,
+        "wheel_center_m": [
+          -0.0002336,
+          0.6080062,
+          0.1831114
+        ],
+        "contact_patch_m": [
+          -0.0002307,
+          0.6140067,
+          -0.02
+        ],
+        "lbj_m": [
+          0.001022,
+          0.5830402,
+          0.1027959
+        ],
+        "ubj_m": [
+          -0.0107611,
+          0.5561427,
+          0.2604535
+        ],
+        "tie_outer_m": [
+          0.0690906,
+          0.5644064,
+          0.1293907
+        ],
+        "pushrod_wishbone_m": [
+          -0.0049768,
+          0.514829,
+          0.2760972
+        ],
+        "pushrod_rocker_m": [
+          0.0096602,
+          0.1872543,
+          0.5481411
+        ],
+        "damper_rocker_m": [
+          -0.0141894,
+          0.1321656,
+          0.5912293
+        ],
+        "arb_link_rocker_m": [
+          -0.0232468,
+          0.1571614,
+          0.5716822
+        ],
+        "arb_arm_tip_m": [
+          -0.1517635,
+          0.156254,
+          0.5717979
+        ]
+      },
+      {
+        "z_w_mm": -15.0,
+        "wheel_center_m": [
+          -0.000176,
+          0.6080836,
+          0.1881043
+        ],
+        "contact_patch_m": [
+          -0.000174,
+          0.6143203,
+          -0.015
+        ],
+        "lbj_m": [
+          0.0013356,
+          0.5832109,
+          0.1077642
+        ],
+        "ubj_m": [
+          -0.0109456,
+          0.5561297,
+          0.2653523
+        ],
+        "tie_outer_m": [
+          0.0693207,
+          0.56455,
+          0.134553
+        ],
+        "pushrod_wishbone_m": [
+          -0.005136,
+          0.5145785,
+          0.2803441
+        ],
+        "pushrod_rocker_m": [
+          0.0102096,
+          0.1849935,
+          0.5499096
+        ],
+        "damper_rocker_m": [
+          -0.0184241,
+          0.1313373,
+          0.5918773
+        ],
+        "arb_link_rocker_m": [
+          -0.0252632,
+          0.156767,
+          0.5719907
+        ],
+        "arb_arm_tip_m": [
+          -0.1537822,
+          0.156254,
+          0.5720542
+        ]
+      },
+      {
+        "z_w_mm": -10.0,
+        "wheel_center_m": [
+          -0.0001178,
+          0.608093,
+          0.1930961
+        ],
+        "contact_patch_m": [
+          -0.0001165,
+          0.6145904,
+          -0.01
+        ],
+        "lbj_m": [
+          0.0016482,
+          0.5833234,
+          0.1127293
+        ],
+        "ubj_m": [
+          -0.0111296,
+          0.5560397,
+          0.2702431
+        ],
+        "tie_outer_m": [
+          0.0695489,
+          0.5646299,
+          0.1397086
+        ],
+        "pushrod_wishbone_m": [
+          -0.0052946,
+          0.5142616,
+          0.2845802
+        ],
+        "pushrod_rocker_m": [
+          0.0105587,
+          0.1827112,
+          0.5516949
+        ],
+        "damper_rocker_m": [
+          -0.0227158,
+          0.1307425,
+          0.5923425
+        ],
+        "arb_link_rocker_m": [
+          -0.0273068,
+          0.1564838,
+          0.5722123
+        ],
+        "arb_arm_tip_m": [
+          -0.1558266,
+          0.156254,
+          0.5722401
+        ]
+      },
+      {
+        "z_w_mm": -5.0,
+        "wheel_center_m": [
+          -5.91e-05,
+          0.6080345,
+          0.1980868
+        ],
+        "contact_patch_m": [
+          -5.85e-05,
+          0.6148169,
+          -0.005
+        ],
+        "lbj_m": [
+          0.0019596,
+          0.5833777,
+          0.1176913
+        ],
+        "ubj_m": [
+          -0.0113131,
+          0.555873,
+          0.2751257
+        ],
+        "tie_outer_m": [
+          0.0697753,
+          0.5646465,
+          0.1448577
+        ],
+        "pushrod_wishbone_m": [
+          -0.0054526,
+          0.5138787,
+          0.2888055
+        ],
+        "pushrod_rocker_m": [
+          0.0107068,
+          0.180406,
+          0.5534981
+        ],
+        "damper_rocker_m": [
+          -0.027067,
+          0.1303819,
+          0.5926246
+        ],
+        "arb_link_rocker_m": [
+          -0.0293787,
+          0.156312,
+          0.5723466
+        ],
+        "arb_arm_tip_m": [
+          -0.1578986,
+          0.156254,
+          0.5723535
+        ]
+      },
+      {
+        "z_w_mm": 0.0,
+        "wheel_center_m": [
+          -0.0,
+          0.6079084,
+          0.2030762
+        ],
+        "contact_patch_m": [
+          -0.0,
+          0.615,
+          0.0
+        ],
+        "lbj_m": [
+          0.00227,
+          0.583374,
+          0.12265
+        ],
+        "ubj_m": [
+          -0.011496,
+          0.55563,
+          0.28
+        ],
+        "tie_outer_m": [
+          0.07,
+          0.5646,
+          0.15
+        ],
+        "pushrod_wishbone_m": [
+          -0.00561,
+          0.51343,
+          0.29302
+        ],
+        "pushrod_rocker_m": [
+          0.01065,
+          0.178077,
+          0.55532
+        ],
+        "damper_rocker_m": [
+          -0.03148,
+          0.13026,
+          0.59272
+        ],
+        "arb_link_rocker_m": [
+          -0.03148,
+          0.156254,
+          0.572392
+        ],
+        "arb_arm_tip_m": [
+          -0.16,
+          0.156254,
+          0.572392
+        ]
+      },
+      {
+        "z_w_mm": 5.0,
+        "wheel_center_m": [
+          5.94e-05,
+          0.6077149,
+          0.2080643
+        ],
+        "contact_patch_m": [
+          5.89e-05,
+          0.6151397,
+          0.005
+        ],
+        "lbj_m": [
+          0.0025793,
+          0.5833124,
+          0.1276054
+        ],
+        "ubj_m": [
+          -0.0116783,
+          0.5553108,
+          0.284866
+        ],
+        "tie_outer_m": [
+          0.070223,
+          0.5644906,
+          0.1551356
+        ],
+        "pushrod_wishbone_m": [
+          -0.0057667,
+          0.5129157,
+          0.2972235
+        ],
+        "pushrod_rocker_m": [
+          0.0103808,
+          0.175723,
+          0.5571614
+        ],
+        "damper_rocker_m": [
+          -0.0359574,
+          0.1303855,
+          0.5926218
+        ],
+        "arb_link_rocker_m": [
+          -0.033612,
+          0.1563138,
+          0.5723453
+        ],
+        "arb_arm_tip_m": [
+          -0.162132,
+          0.156254,
+          0.5723524
+        ]
+      },
+      {
+        "z_w_mm": 10.0,
+        "wheel_center_m": [
+          0.0001191,
+          0.607454,
+          0.2130509
+        ],
+        "contact_patch_m": [
+          0.0001181,
+          0.615236,
+          0.01
+        ],
+        "lbj_m": [
+          0.0028875,
+          0.5831929,
+          0.1325574
+        ],
+        "ubj_m": [
+          -0.0118601,
+          0.5549157,
+          0.2897235
+        ],
+        "tie_outer_m": [
+          0.0704442,
+          0.5643186,
+          0.1602644
+        ],
+        "pushrod_wishbone_m": [
+          -0.0059229,
+          0.5123358,
+          0.3014159
+        ],
+        "pushrod_rocker_m": [
+          0.0098879,
+          0.1733433,
+          0.5590229
+        ],
+        "damper_rocker_m": [
+          -0.0405017,
+          0.1307715,
+          0.5923199
+        ],
+        "arb_link_rocker_m": [
+          -0.0357759,
+          0.1564975,
+          0.5722015
+        ],
+        "arb_arm_tip_m": [
+          -0.1642956,
+          0.156254,
+          0.572231
+        ]
+      },
+      {
+        "z_w_mm": 15.0,
+        "wheel_center_m": [
+          0.000179,
+          0.6071259,
+          0.218036
+        ],
+        "contact_patch_m": [
+          0.0001776,
+          0.615289,
+          0.015
+        ],
+        "lbj_m": [
+          0.0031945,
+          0.5830157,
+          0.137506
+        ],
+        "ubj_m": [
+          -0.0120413,
+          0.5544446,
+          0.2945723
+        ],
+        "tie_outer_m": [
+          0.0706639,
+          0.564084,
+          0.1653864
+        ],
+        "pushrod_wishbone_m": [
+          -0.0060783,
+          0.5116907,
+          0.3055971
+        ],
+        "pushrod_rocker_m": [
+          0.0091558,
+          0.1709371,
+          0.5609052
+        ],
+        "damper_rocker_m": [
+          -0.0451155,
+          0.1314363,
+          0.5917999
+        ],
+        "arb_link_rocker_m": [
+          -0.0379728,
+          0.1568141,
+          0.5719539
+        ],
+        "arb_arm_tip_m": [
+          -0.1664916,
+          0.156254,
+          0.5720237
+        ]
+      },
+      {
+        "z_w_mm": 20.0,
+        "wheel_center_m": [
+          0.0002389,
+          0.6067306,
+          0.2230193
+        ],
+        "contact_patch_m": [
+          0.0002371,
+          0.6152987,
+          0.02
+        ],
+        "lbj_m": [
+          0.0035005,
+          0.5827809,
+          0.142451
+        ],
+        "ubj_m": [
+          -0.0122219,
+          0.5538979,
+          0.2994123
+        ],
+        "tie_outer_m": [
+          0.0708819,
+          0.5637871,
+          0.1705014
+        ],
+        "pushrod_wishbone_m": [
+          -0.0062332,
+          0.5109803,
+          0.309767
+        ],
+        "pushrod_rocker_m": [
+          0.0081631,
+          0.1685039,
+          0.5628085
+        ],
+        "damper_rocker_m": [
+          -0.0498014,
+          0.1324049,
+          0.5910422
+        ],
+        "arb_link_rocker_m": [
+          -0.0402041,
+          0.1572753,
+          0.5715931
+        ],
+        "arb_arm_tip_m": [
+          -0.1687199,
+          0.156254,
+          0.5717257
+        ]
+      },
+      {
+        "z_w_mm": 25.0,
+        "wheel_center_m": [
+          0.0002988,
+          0.6062681,
+          0.2280007
+        ],
+        "contact_patch_m": [
+          0.0002967,
+          0.6152652,
+          0.025
+        ],
+        "lbj_m": [
+          0.0038054,
+          0.5824884,
+          0.1473924
+        ],
+        "ubj_m": [
+          -0.012402,
+          0.5532753,
+          0.3042432
+        ],
+        "tie_outer_m": [
+          0.0710984,
+          0.563428,
+          0.1756093
+        ],
+        "pushrod_wishbone_m": [
+          -0.0063874,
+          0.5102046,
+          0.3139253
+        ],
+        "pushrod_rocker_m": [
+          0.0068814,
+          0.1660437,
+          0.564733
+        ],
+        "damper_rocker_m": [
+          -0.0545619,
+          0.1337107,
+          0.5900207
+        ],
+        "arb_link_rocker_m": [
+          -0.0424709,
+          0.1578971,
+          0.5711067
+        ],
+        "arb_arm_tip_m": [
+          -0.1709802,
+          0.156254,
+          0.5713319
+        ]
+      },
+      {
+        "z_w_mm": 30.0,
+        "wheel_center_m": [
+          0.0003586,
+          0.6057383,
+          0.2329801
+        ],
+        "contact_patch_m": [
+          0.0003562,
+          0.6151885,
+          0.03
+        ],
+        "lbj_m": [
+          0.0041091,
+          0.5821382,
+          0.1523301
+        ],
+        "ubj_m": [
+          -0.0125814,
+          0.5525771,
+          0.3090649
+        ],
+        "tie_outer_m": [
+          0.0713133,
+          0.5630068,
+          0.1807101
+        ],
+        "pushrod_wishbone_m": [
+          -0.0065409,
+          0.5093637,
+          0.3180719
+        ],
+        "pushrod_rocker_m": [
+          0.0052717,
+          0.1635567,
+          0.5666785
+        ],
+        "damper_rocker_m": [
+          -0.0593997,
+          0.1353994,
+          0.5886997
+        ],
+        "arb_link_rocker_m": [
+          -0.0447745,
+          0.1587012,
+          0.5704777
+        ],
+        "arb_arm_tip_m": [
+          -0.1732707,
+          0.156254,
+          0.5708366
+        ]
+      },
+      {
+        "z_w_mm": 35.0,
+        "wheel_center_m": [
+          0.0004183,
+          0.6051414,
+          0.2379574
+        ],
+        "contact_patch_m": [
+          0.0004156,
+          0.6150686,
+          0.035
+        ],
+        "lbj_m": [
+          0.0044118,
+          0.5817305,
+          0.1572638
+        ],
+        "ubj_m": [
+          -0.0127603,
+          0.5518031,
+          0.3138771
+        ],
+        "tie_outer_m": [
+          0.0715267,
+          0.5625236,
+          0.1858036
+        ],
+        "pushrod_wishbone_m": [
+          -0.0066938,
+          0.5084577,
+          0.3222066
+        ],
+        "pushrod_rocker_m": [
+          0.0032803,
+          0.1610438,
+          0.5686441
+        ],
+        "damper_rocker_m": [
+          -0.0643173,
+          0.1375343,
+          0.5870297
+        ],
+        "arb_link_rocker_m": [
+          -0.0471161,
+          0.1597178,
+          0.5696825
+        ],
+        "arb_arm_tip_m": [
+          -0.1755882,
+          0.156254,
+          0.5702345
+        ]
+      }
+    ],
+    "rear_left": [
+      {
+        "z_w_mm": -35.0,
+        "wheel_center_m": [
+          -0.002179,
+          0.6090537,
+          0.1681893
+        ],
+        "contact_patch_m": [
+          -0.0021804,
+          0.6111406,
+          -0.035
+        ],
+        "lbj_m": [
+          0.0005956,
+          0.574719,
+          0.0782861
+        ],
+        "ubj_m": [
+          -0.0045532,
+          0.5206069,
+          0.2464385
+        ],
+        "tie_outer_m": [
+          -0.0809974,
+          0.5887544,
+          0.1287368
+        ],
+        "pushrod_wishbone_m": [
+          0.0018128,
+          0.4965775,
+          0.2632313
+        ],
+        "pushrod_rocker_m": [
+          0.0645778,
+          0.1301726,
+          0.4707281
+        ],
+        "damper_rocker_m": [
+          0.0546327,
+          0.056895,
+          0.4918869
+        ],
+        "arb_link_rocker_m": [
+          0.037699,
+          0.0899086,
+          0.4681165
+        ],
+        "arb_arm_tip_m": [
+          -0.0326598,
+          0.09141,
+          0.4342602
+        ]
+      },
+      {
+        "z_w_mm": -30.0,
+        "wheel_center_m": [
+          -0.0018582,
+          0.6093795,
+          0.1731845
+        ],
+        "contact_patch_m": [
+          -0.0018593,
+          0.6118871,
+          -0.03
+        ],
+        "lbj_m": [
+          0.0005105,
+          0.5752303,
+          0.083199
+        ],
+        "ubj_m": [
+          -0.003899,
+          0.5207714,
+          0.2512605
+        ],
+        "tie_outer_m": [
+          -0.0808548,
+          0.5891745,
+          0.1340414
+        ],
+        "pushrod_wishbone_m": [
+          0.0024107,
+          0.4964423,
+          0.2676378
+        ],
+        "pushrod_rocker_m": [
+          0.0656399,
+          0.1284151,
+          0.4721005
+        ],
+        "damper_rocker_m": [
+          0.0511395,
+          0.0550897,
+          0.4902481
+        ],
+        "arb_link_rocker_m": [
+          0.0366161,
+          0.0898649,
+          0.467413
+        ],
+        "arb_arm_tip_m": [
+          -0.0339472,
+          0.09141,
+          0.4339869
+        ]
+      },
+      {
+        "z_w_mm": -25.0,
+        "wheel_center_m": [
+          -0.0015406,
+          0.6096259,
+          0.1781787
+        ],
+        "contact_patch_m": [
+          -0.0015414,
+          0.6125681,
+          -0.025
+        ],
+        "lbj_m": [
+          0.0004253,
+          0.5756689,
+          0.0881108
+        ],
+        "ubj_m": [
+          -0.003246,
+          0.5208514,
+          0.2560734
+        ],
+        "tie_outer_m": [
+          -0.0807122,
+          0.5895133,
+          0.1393428
+        ],
+        "pushrod_wishbone_m": [
+          0.0030067,
+          0.4962306,
+          0.2720313
+        ],
+        "pushrod_rocker_m": [
+          0.0665641,
+          0.1265663,
+          0.4734158
+        ],
+        "damper_rocker_m": [
+          0.0476173,
+          0.0535587,
+          0.4884861
+        ],
+        "arb_link_rocker_m": [
+          0.0355571,
+          0.0899079,
+          0.4666925
+        ],
+        "arb_arm_tip_m": [
+          -0.0352006,
+          0.09141,
+          0.4336779
+        ]
+      },
+      {
+        "z_w_mm": -20.0,
+        "wheel_center_m": [
+          -0.0012262,
+          0.6097934,
+          0.1831717
+        ],
+        "contact_patch_m": [
+          -0.0012267,
+          0.6131839,
+          -0.02
+        ],
+        "lbj_m": [
+          0.0003402,
+          0.5760351,
+          0.0930214
+        ],
+        "ubj_m": [
+          -0.0025943,
+          0.5208474,
+          0.2608773
+        ],
+        "tie_outer_m": [
+          -0.0805697,
+          0.5897712,
+          0.1446411
+        ],
+        "pushrod_wishbone_m": [
+          0.003601,
+          0.4959429,
+          0.2764116
+        ],
+        "pushrod_rocker_m": [
+          0.0673523,
+          0.1246283,
+          0.4746744
+        ],
+        "damper_rocker_m": [
+          0.0440678,
+          0.0522975,
+          0.4866036
+        ],
+        "arb_link_rocker_m": [
+          0.0345218,
+          0.0900362,
+          0.4659554
+        ],
+        "arb_arm_tip_m": [
+          -0.0364212,
+          0.09141,
+          0.4333352
+        ]
+      },
+      {
+        "z_w_mm": -15.0,
+        "wheel_center_m": [
+          -0.000915,
+          0.6098824,
+          0.1881635
+        ],
+        "contact_patch_m": [
+          -0.0009152,
+          0.6137347,
+          -0.015
+        ],
+        "lbj_m": [
+          0.0002551,
+          0.576329,
+          0.0979307
+        ],
+        "ubj_m": [
+          -0.0019438,
+          0.5207601,
+          0.2656719
+        ],
+        "tie_outer_m": [
+          -0.0804272,
+          0.5899486,
+          0.149936
+        ],
+        "pushrod_wishbone_m": [
+          0.0041934,
+          0.4955796,
+          0.2807787
+        ],
+        "pushrod_rocker_m": [
+          0.0680047,
+          0.1226023,
+          0.4758761
+        ],
+        "damper_rocker_m": [
+          0.0404927,
+          0.0513061,
+          0.484602
+        ],
+        "arb_link_rocker_m": [
+          0.0335108,
+          0.0902493,
+          0.4652022
+        ],
+        "arb_arm_tip_m": [
+          -0.0376091,
+          0.09141,
+          0.4329611
+        ]
+      },
+      {
+        "z_w_mm": -10.0,
+        "wheel_center_m": [
+          -0.0006069,
+          0.6098932,
+          0.1931539
+        ],
+        "contact_patch_m": [
+          -0.0006069,
+          0.6142208,
+          -0.01
+        ],
+        "lbj_m": [
+          0.0001701,
+          0.576551,
+          0.1028386
+        ],
+        "ubj_m": [
+          -0.0012946,
+          0.5205897,
+          0.2704574
+        ],
+        "tie_outer_m": [
+          -0.0802848,
+          0.5900457,
+          0.1552275
+        ],
+        "pushrod_wishbone_m": [
+          0.0047841,
+          0.4951412,
+          0.2851325
+        ],
+        "pushrod_rocker_m": [
+          0.0685194,
+          0.1204891,
+          0.4770193
+        ],
+        "damper_rocker_m": [
+          0.0368945,
+          0.0505875,
+          0.4824815
+        ],
+        "arb_link_rocker_m": [
+          0.0325249,
+          0.0905481,
+          0.4644334
+        ],
+        "arb_arm_tip_m": [
+          -0.0387638,
+          0.09141,
+          0.4325578
+        ]
+      },
+      {
+        "z_w_mm": -5.0,
+        "wheel_center_m": [
+          -0.0003019,
+          0.6098259,
+          0.1981429
+        ],
+        "contact_patch_m": [
+          -0.0003018,
+          0.6146425,
+          -0.005
+        ],
+        "lbj_m": [
+          8.5e-05,
+          0.5767013,
+          0.1077451
+        ],
+        "ubj_m": [
+          -0.0006467,
+          0.5203365,
+          0.2752334
+        ],
+        "tie_outer_m": [
+          -0.0801424,
+          0.5900628,
+          0.1605156
+        ],
+        "pushrod_wishbone_m": [
+          0.005373,
+          0.4946279,
+          0.289473
+        ],
+        "pushrod_rocker_m": [
+          0.068893,
+          0.1182885,
+          0.4781017
+        ],
+        "damper_rocker_m": [
+          0.0332758,
+          0.0501487,
+          0.4802414
+        ],
+        "arb_link_rocker_m": [
+          0.0315656,
+          0.0909341,
+          0.4636492
+        ],
+        "arb_arm_tip_m": [
+          -0.0398841,
+          0.09141,
+          0.4321281
+        ]
+      },
+      {
+        "z_w_mm": 0.0,
+        "wheel_center_m": [
+          -0.0,
+          0.6096808,
+          0.2031304
+        ],
+        "contact_patch_m": [
+          -0.0,
+          0.615,
+          0.0
+        ],
+        "lbj_m": [
+          0.0,
+          0.57678,
+          0.11265
+        ],
+        "ubj_m": [
+          0.0,
+          0.520001,
+          0.28
+        ],
+        "tie_outer_m": [
+          -0.08,
+          0.59,
+          0.1658
+        ],
+        "pushrod_wishbone_m": [
+          0.00596,
+          0.49404,
+          0.2938
+        ],
+        "pushrod_rocker_m": [
+          0.06912,
+          0.116,
+          0.47912
+        ],
+        "damper_rocker_m": [
+          0.02964,
+          0.05,
+          0.47788
+        ],
+        "arb_link_rocker_m": [
+          0.030635,
+          0.09141,
+          0.46285
+        ],
+        "arb_arm_tip_m": [
+          -0.040968,
+          0.09141,
+          0.431675
+        ]
+      },
+      {
+        "z_w_mm": 5.0,
+        "wheel_center_m": [
+          0.0002989,
+          0.6094581,
+          0.2081162
+        ],
+        "contact_patch_m": [
+          0.0002985,
+          0.6152934,
+          0.005
+        ],
+        "lbj_m": [
+          -8.5e-05,
+          0.5767872,
+          0.1175533
+        ],
+        "ubj_m": [
+          0.0006454,
+          0.5195832,
+          0.2847569
+        ],
+        "tie_outer_m": [
+          -0.0798577,
+          0.5898574,
+          0.1710807
+        ],
+        "pushrod_wishbone_m": [
+          0.0065452,
+          0.4933777,
+          0.2981135
+        ],
+        "pushrod_rocker_m": [
+          0.0691928,
+          0.1136223,
+          0.4800696
+        ],
+        "damper_rocker_m": [
+          0.0259912,
+          0.050156,
+          0.4753945
+        ],
+        "arb_link_rocker_m": [
+          0.0297357,
+          0.0919796,
+          0.4620361
+        ],
+        "arb_arm_tip_m": [
+          -0.0420126,
+          0.09141,
+          0.4312023
+        ]
+      },
+      {
+        "z_w_mm": 10.0,
+        "wheel_center_m": [
+          0.0005948,
+          0.6091577,
+          0.2131003
+        ],
+        "contact_patch_m": [
+          0.0005938,
+          0.615523,
+          0.01
+        ],
+        "lbj_m": [
+          -0.00017,
+          0.5767231,
+          0.122455
+        ],
+        "ubj_m": [
+          0.0012894,
+          0.5190834,
+          0.2895041
+        ],
+        "tie_outer_m": [
+          -0.0797155,
+          0.5896352,
+          0.1763575
+        ],
+        "pushrod_wishbone_m": [
+          0.0071285,
+          0.4926411,
+          0.3024133
+        ],
+        "pushrod_rocker_m": [
+          0.0691016,
+          0.1111535,
+          0.4809446
+        ],
+        "damper_rocker_m": [
+          0.0223344,
+          0.0506357,
+          0.4727809
+        ],
+        "arb_link_rocker_m": [
+          0.0288712,
+          0.0926478,
+          0.461208
+        ],
+        "arb_arm_tip_m": [
+          -0.043014,
+          0.09141,
+          0.4307145
+        ]
+      },
+      {
+        "z_w_mm": 15.0,
+        "wheel_center_m": [
+          0.0008877,
+          0.6087798,
+          0.2180825
+        ],
+        "contact_patch_m": [
+          0.0008857,
+          0.6156888,
+          0.015
+        ],
+        "lbj_m": [
+          -0.0002549,
+          0.5765876,
+          0.1273548
+        ],
+        "ubj_m": [
+          0.0019321,
+          0.5185016,
+          0.2942413
+        ],
+        "tie_outer_m": [
+          -0.0795733,
+          0.5893334,
+          0.1816303
+        ],
+        "pushrod_wishbone_m": [
+          0.00771,
+          0.4918304,
+          0.3066992
+        ],
+        "pushrod_rocker_m": [
+          0.0688334,
+          0.1085909,
+          0.4817374
+        ],
+        "damper_rocker_m": [
+          0.0186758,
+          0.0514642,
+          0.4700339
+        ],
+        "arb_link_rocker_m": [
+          0.0280458,
+          0.0934215,
+          0.4603659
+        ],
+        "arb_arm_tip_m": [
+          -0.0439673,
+          0.09141,
+          0.4302175
+        ]
+      },
+      {
+        "z_w_mm": 20.0,
+        "wheel_center_m": [
+          0.0011776,
+          0.6083243,
+          0.2230628
+        ],
+        "contact_patch_m": [
+          0.0011742,
+          0.6157909,
+          0.02
+        ],
+        "lbj_m": [
+          -0.0003398,
+          0.5763808,
+          0.1322527
+        ],
+        "ubj_m": [
+          0.0025734,
+          0.5178378,
+          0.2989683
+        ],
+        "tie_outer_m": [
+          -0.0794312,
+          0.5889518,
+          0.1868989
+        ],
+        "pushrod_wishbone_m": [
+          0.0082896,
+          0.4909456,
+          0.3109712
+        ],
+        "pushrod_rocker_m": [
+          0.0683714,
+          0.1059311,
+          0.4824383
+        ],
+        "damper_rocker_m": [
+          0.0150233,
+          0.0526738,
+          0.4671466
+        ],
+        "arb_link_rocker_m": [
+          0.0272653,
+          0.0943091,
+          0.4595104
+        ],
+        "arb_arm_tip_m": [
+          -0.0448659,
+          0.09141,
+          0.4297185
+        ]
+      },
+      {
+        "z_w_mm": 25.0,
+        "wheel_center_m": [
+          0.0014646,
+          0.6077912,
+          0.2280409
+        ],
+        "contact_patch_m": [
+          0.0014593,
+          0.6158294,
+          0.025
+        ],
+        "lbj_m": [
+          -0.0004246,
+          0.5761026,
+          0.1371486
+        ],
+        "ubj_m": [
+          0.0032133,
+          0.5170921,
+          0.303685
+        ],
+        "tie_outer_m": [
+          -0.0792891,
+          0.5884906,
+          0.1921633
+        ],
+        "pushrod_wishbone_m": [
+          0.0088672,
+          0.4899866,
+          0.3152289
+        ],
+        "pushrod_rocker_m": [
+          0.0676939,
+          0.1031692,
+          0.4830344
+        ],
+        "damper_rocker_m": [
+          0.0113868,
+          0.0543065,
+          0.4641096
+        ],
+        "arb_link_rocker_m": [
+          0.0265368,
+          0.095322,
+          0.4586421
+        ],
+        "arb_arm_tip_m": [
+          -0.0457012,
+          0.09141,
+          0.4292271
+        ]
+      },
+      {
+        "z_w_mm": 30.0,
+        "wheel_center_m": [
+          0.0017488,
+          0.6071802,
+          0.2330169
+        ],
+        "contact_patch_m": [
+          0.001741,
+          0.6158044,
+          0.03
+        ],
+        "lbj_m": [
+          -0.0005095,
+          0.5757529,
+          0.1420423
+        ],
+        "ubj_m": [
+          0.0038517,
+          0.5162643,
+          0.3083912
+        ],
+        "tie_outer_m": [
+          -0.0791472,
+          0.5879495,
+          0.1974231
+        ],
+        "pushrod_wishbone_m": [
+          0.0094429,
+          0.4889534,
+          0.3194722
+        ],
+        "pushrod_rocker_m": [
+          0.0667717,
+          0.1002989,
+          0.483509
+        ],
+        "damper_rocker_m": [
+          0.0077798,
+          0.0564189,
+          0.4609103
+        ],
+        "arb_link_rocker_m": [
+          0.0258702,
+          0.0964751,
+          0.4577618
+        ],
+        "arb_arm_tip_m": [
+          -0.0464614,
+          0.09141,
+          0.4287556
+        ]
+      },
+      {
+        "z_w_mm": 35.0,
+        "wheel_center_m": [
+          0.0020301,
+          0.6064913,
+          0.2379905
+        ],
+        "contact_patch_m": [
+          0.0020193,
+          0.6157158,
+          0.035
+        ],
+        "lbj_m": [
+          -0.0005943,
+          0.5753317,
+          0.1469337
+        ],
+        "ubj_m": [
+          0.0044887,
+          0.5153543,
+          0.3130865
+        ],
+        "tie_outer_m": [
+          -0.0790053,
+          0.5873285,
+          0.2026784
+        ],
+        "pushrod_wishbone_m": [
+          0.0100166,
+          0.4878459,
+          0.3237009
+        ],
+        "pushrod_rocker_m": [
+          0.0655648,
+          0.0973113,
+          0.4838387
+        ],
+        "damper_rocker_m": [
+          0.0042204,
+          0.059088,
+          0.4575318
+        ],
+        "arb_link_rocker_m": [
+          0.0252788,
+          0.0977892,
+          0.4568704
+        ],
+        "arb_arm_tip_m": [
+          -0.0471304,
+          0.09141,
+          0.4283208
+        ]
+      }
+    ]
+  },
+  "combined_heave_roll_pitch_grid": {
+    "heave_mm": [
+      -12.0,
+      -6.0,
+      0.0,
+      6.0,
+      12.0
+    ],
+    "roll_deg": [
+      -3.0,
+      -1.5,
+      0.0,
+      1.5,
+      3.0
+    ],
+    "pitch_deg": [
+      -1.0,
+      0.0,
+      1.0
+    ],
+    "points": [
+      {
+        "heave_mm": -12.0,
+        "roll_deg": -3.0,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          5.4,
+          -58.964,
+          32.276,
+          -32.087
+        ],
+        "camber_veh_4_deg": [
+          -2.1018,
+          -1.4173,
+          -2.5091,
+          -0.6571
+        ],
+        "toe_4_deg": [
+          -0.0044,
+          0.1574,
+          -0.0584,
+          -0.0304
+        ],
+        "f_rc_y_mm": -24.257,
+        "f_rc_z_3d_mm": 48.37,
+        "r_rc_y_mm": -283.979,
+        "r_rc_z_3d_mm": 31.479,
+        "x_pc_cg_mm": 47.029,
+        "z_pc_mm": 98.487,
+        "anti_dive_f_pct": 57.099,
+        "anti_squat_r_pct": 41.2,
+        "max_closure_err_mm": 2.542e-11
+      },
+      {
+        "heave_mm": -12.0,
+        "roll_deg": -3.0,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          20.187,
+          -44.187,
+          20.187,
+          -44.187
+        ],
+        "camber_veh_4_deg": [
+          -2.421,
+          -1.4692,
+          -2.1118,
+          -0.3807
+        ],
+        "toe_4_deg": [
+          -0.0119,
+          0.0927,
+          -0.0267,
+          -0.0668
+        ],
+        "f_rc_y_mm": -34.988,
+        "f_rc_z_3d_mm": 32.715,
+        "r_rc_y_mm": -193.298,
+        "r_rc_z_3d_mm": 53.274,
+        "x_pc_cg_mm": 149.419,
+        "z_pc_mm": 97.579,
+        "anti_dive_f_pct": 56.99,
+        "anti_squat_r_pct": 41.244,
+        "max_closure_err_mm": 2.47e-12
+      },
+      {
+        "heave_mm": -12.0,
+        "roll_deg": -3.0,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          34.964,
+          -29.4,
+          8.087,
+          -56.276
+        ],
+        "camber_veh_4_deg": [
+          -2.7993,
+          -1.5857,
+          -1.7374,
+          -0.128
+        ],
+        "toe_4_deg": [
+          -0.0157,
+          0.0476,
+          -0.0066,
+          -0.1176
+        ],
+        "f_rc_y_mm": -62.672,
+        "f_rc_z_3d_mm": 17.05,
+        "r_rc_y_mm": -146.958,
+        "r_rc_z_3d_mm": 73.808,
+        "x_pc_cg_mm": 252.443,
+        "z_pc_mm": 93.288,
+        "anti_dive_f_pct": 56.879,
+        "anti_squat_r_pct": 41.289,
+        "max_closure_err_mm": 4.302e-12
+      },
+      {
+        "heave_mm": -12.0,
+        "roll_deg": -1.5,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          -10.686,
+          -42.879,
+          16.191,
+          -16.002
+        ],
+        "camber_veh_4_deg": [
+          -1.8219,
+          -1.477,
+          -1.9856,
+          -1.0599
+        ],
+        "toe_4_deg": [
+          0.0121,
+          0.088,
+          -0.0187,
+          -0.0035
+        ],
+        "f_rc_y_mm": -12.436,
+        "f_rc_z_3d_mm": 48.37,
+        "r_rc_y_mm": -142.586,
+        "r_rc_z_3d_mm": 37.77,
+        "x_pc_cg_mm": 47.077,
+        "z_pc_mm": 98.523,
+        "anti_dive_f_pct": 57.099,
+        "anti_squat_r_pct": 41.2,
+        "max_closure_err_mm": 1.527e-12
+      },
+      {
+        "heave_mm": -12.0,
+        "roll_deg": -1.5,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          4.099,
+          -28.099,
+          4.099,
+          -28.099
+        ],
+        "camber_veh_4_deg": [
+          -2.0766,
+          -1.599,
+          -1.6191,
+          -0.7532
+        ],
+        "toe_4_deg": [
+          -0.0034,
+          0.0444,
+          -0.0027,
+          -0.0215
+        ],
+        "f_rc_y_mm": -17.933,
+        "f_rc_z_3d_mm": 32.696,
+        "r_rc_y_mm": -97.023,
+        "r_rc_z_3d_mm": 57.529,
+        "x_pc_cg_mm": 149.549,
+        "z_pc_mm": 97.611,
+        "anti_dive_f_pct": 56.99,
+        "anti_squat_r_pct": 41.244,
+        "max_closure_err_mm": 1.055e-12
+      },
+      {
+        "heave_mm": -12.0,
+        "roll_deg": -1.5,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          18.879,
+          -13.314,
+          -7.998,
+          -40.191
+        ],
+        "camber_veh_4_deg": [
+          -2.3904,
+          -1.7829,
+          -1.2751,
+          -0.4694
+        ],
+        "toe_4_deg": [
+          -0.0115,
+          0.0158,
+          0.0011,
+          -0.0532
+        ],
+        "f_rc_y_mm": -32.269,
+        "f_rc_z_3d_mm": 17.048,
+        "r_rc_y_mm": -73.753,
+        "r_rc_z_3d_mm": 77.013,
+        "x_pc_cg_mm": 252.653,
+        "z_pc_mm": 93.312,
+        "anti_dive_f_pct": 56.879,
+        "anti_squat_r_pct": 41.289,
+        "max_closure_err_mm": 1.971e-12
+      },
+      {
+        "heave_mm": -12.0,
+        "roll_deg": 0.0,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          -26.782,
+          -26.782,
+          0.095,
+          0.095
+        ],
+        "camber_veh_4_deg": [
+          -1.6129,
+          -1.6129,
+          -1.5027,
+          -1.5027
+        ],
+        "toe_4_deg": [
+          0.0413,
+          0.0413,
+          -0.0,
+          -0.0
+        ],
+        "f_rc_y_mm": 0.0,
+        "f_rc_z_3d_mm": 48.371,
+        "r_rc_y_mm": 0.0,
+        "r_rc_z_3d_mm": 39.88,
+        "x_pc_cg_mm": 47.093,
+        "z_pc_mm": 98.534,
+        "anti_dive_f_pct": 57.099,
+        "anti_squat_r_pct": 41.2,
+        "max_closure_err_mm": 9.268e-13
+      },
+      {
+        "heave_mm": -12.0,
+        "roll_deg": 0.0,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          -12.0,
+          -12.0,
+          -12.0,
+          -12.0
+        ],
+        "camber_veh_4_deg": [
+          -1.8021,
+          -1.8021,
+          -1.1663,
+          -1.1663
+        ],
+        "toe_4_deg": [
+          0.0139,
+          0.0139,
+          -0.0005,
+          -0.0005
+        ],
+        "f_rc_y_mm": -0.0,
+        "f_rc_z_3d_mm": 32.691,
+        "r_rc_y_mm": -0.0,
+        "r_rc_z_3d_mm": 58.955,
+        "x_pc_cg_mm": 149.592,
+        "z_pc_mm": 97.622,
+        "anti_dive_f_pct": 56.99,
+        "anti_squat_r_pct": 41.244,
+        "max_closure_err_mm": 9.263e-13
+      },
+      {
+        "heave_mm": -12.0,
+        "roll_deg": 0.0,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          2.782,
+          2.782,
+          -24.095,
+          -24.095
+        ],
+        "camber_veh_4_deg": [
+          -2.0515,
+          -2.0515,
+          -0.8522,
+          -0.8522
+        ],
+        "toe_4_deg": [
+          -0.0024,
+          -0.0024,
+          -0.014,
+          -0.014
+        ],
+        "f_rc_y_mm": 0.0,
+        "f_rc_z_3d_mm": 17.05,
+        "r_rc_y_mm": 0.0,
+        "r_rc_z_3d_mm": 78.087,
+        "x_pc_cg_mm": 252.723,
+        "z_pc_mm": 93.319,
+        "anti_dive_f_pct": 56.879,
+        "anti_squat_r_pct": 41.289,
+        "max_closure_err_mm": 8.986e-13
+      },
+      {
+        "heave_mm": -12.0,
+        "roll_deg": 1.5,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          -42.879,
+          -10.686,
+          -16.002,
+          16.191
+        ],
+        "camber_veh_4_deg": [
+          -1.477,
+          -1.8219,
+          -1.0599,
+          -1.9856
+        ],
+        "toe_4_deg": [
+          0.088,
+          0.0121,
+          -0.0035,
+          -0.0187
+        ],
+        "f_rc_y_mm": 12.436,
+        "f_rc_z_3d_mm": 48.37,
+        "r_rc_y_mm": 142.586,
+        "r_rc_z_3d_mm": 37.77,
+        "x_pc_cg_mm": 47.077,
+        "z_pc_mm": 98.523,
+        "anti_dive_f_pct": 57.099,
+        "anti_squat_r_pct": 41.2,
+        "max_closure_err_mm": 1.527e-12
+      },
+      {
+        "heave_mm": -12.0,
+        "roll_deg": 1.5,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          -28.099,
+          4.099,
+          -28.099,
+          4.099
+        ],
+        "camber_veh_4_deg": [
+          -1.599,
+          -2.0766,
+          -0.7532,
+          -1.6191
+        ],
+        "toe_4_deg": [
+          0.0444,
+          -0.0034,
+          -0.0215,
+          -0.0027
+        ],
+        "f_rc_y_mm": 17.933,
+        "f_rc_z_3d_mm": 32.696,
+        "r_rc_y_mm": 97.023,
+        "r_rc_z_3d_mm": 57.529,
+        "x_pc_cg_mm": 149.549,
+        "z_pc_mm": 97.611,
+        "anti_dive_f_pct": 56.99,
+        "anti_squat_r_pct": 41.244,
+        "max_closure_err_mm": 1.055e-12
+      },
+      {
+        "heave_mm": -12.0,
+        "roll_deg": 1.5,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          -13.314,
+          18.879,
+          -40.191,
+          -7.998
+        ],
+        "camber_veh_4_deg": [
+          -1.7829,
+          -2.3904,
+          -0.4694,
+          -1.2751
+        ],
+        "toe_4_deg": [
+          0.0158,
+          -0.0115,
+          -0.0532,
+          0.0011
+        ],
+        "f_rc_y_mm": 32.269,
+        "f_rc_z_3d_mm": 17.048,
+        "r_rc_y_mm": 73.753,
+        "r_rc_z_3d_mm": 77.013,
+        "x_pc_cg_mm": 252.653,
+        "z_pc_mm": 93.312,
+        "anti_dive_f_pct": 56.879,
+        "anti_squat_r_pct": 41.289,
+        "max_closure_err_mm": 1.971e-12
+      },
+      {
+        "heave_mm": -12.0,
+        "roll_deg": 3.0,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          -58.964,
+          5.4,
+          -32.087,
+          32.276
+        ],
+        "camber_veh_4_deg": [
+          -1.4173,
+          -2.1018,
+          -0.6571,
+          -2.5091
+        ],
+        "toe_4_deg": [
+          0.1574,
+          -0.0044,
+          -0.0304,
+          -0.0584
+        ],
+        "f_rc_y_mm": 24.257,
+        "f_rc_z_3d_mm": 48.37,
+        "r_rc_y_mm": 283.979,
+        "r_rc_z_3d_mm": 31.479,
+        "x_pc_cg_mm": 47.029,
+        "z_pc_mm": 98.487,
+        "anti_dive_f_pct": 57.099,
+        "anti_squat_r_pct": 41.2,
+        "max_closure_err_mm": 2.542e-11
+      },
+      {
+        "heave_mm": -12.0,
+        "roll_deg": 3.0,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          -44.187,
+          20.187,
+          -44.187,
+          20.187
+        ],
+        "camber_veh_4_deg": [
+          -1.4692,
+          -2.421,
+          -0.3807,
+          -2.1118
+        ],
+        "toe_4_deg": [
+          0.0927,
+          -0.0119,
+          -0.0668,
+          -0.0267
+        ],
+        "f_rc_y_mm": 34.988,
+        "f_rc_z_3d_mm": 32.715,
+        "r_rc_y_mm": 193.298,
+        "r_rc_z_3d_mm": 53.274,
+        "x_pc_cg_mm": 149.419,
+        "z_pc_mm": 97.579,
+        "anti_dive_f_pct": 56.99,
+        "anti_squat_r_pct": 41.244,
+        "max_closure_err_mm": 2.47e-12
+      },
+      {
+        "heave_mm": -12.0,
+        "roll_deg": 3.0,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          -29.4,
+          34.964,
+          -56.276,
+          8.087
+        ],
+        "camber_veh_4_deg": [
+          -1.5857,
+          -2.7993,
+          -0.128,
+          -1.7374
+        ],
+        "toe_4_deg": [
+          0.0476,
+          -0.0157,
+          -0.1176,
+          -0.0066
+        ],
+        "f_rc_y_mm": 62.672,
+        "f_rc_z_3d_mm": 17.05,
+        "r_rc_y_mm": 146.958,
+        "r_rc_z_3d_mm": 73.808,
+        "x_pc_cg_mm": 252.443,
+        "z_pc_mm": 93.288,
+        "anti_dive_f_pct": 56.879,
+        "anti_squat_r_pct": 41.289,
+        "max_closure_err_mm": 4.302e-12
+      },
+      {
+        "heave_mm": -6.0,
+        "roll_deg": -3.0,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          11.4,
+          -52.964,
+          38.276,
+          -26.087
+        ],
+        "camber_veh_4_deg": [
+          -2.2242,
+          -1.4304,
+          -2.7151,
+          -0.8027
+        ],
+        "toe_4_deg": [
+          -0.0081,
+          0.1285,
+          -0.0783,
+          -0.0176
+        ],
+        "f_rc_y_mm": -27.778,
+        "f_rc_z_3d_mm": 42.016,
+        "r_rc_y_mm": -371.092,
+        "r_rc_z_3d_mm": 19.428,
+        "x_pc_cg_mm": 46.127,
+        "z_pc_mm": 98.197,
+        "anti_dive_f_pct": 57.055,
+        "anti_squat_r_pct": 41.178,
+        "max_closure_err_mm": 7.716e-12
+      },
+      {
+        "heave_mm": -6.0,
+        "roll_deg": -3.0,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          26.187,
+          -38.187,
+          26.187,
+          -38.187
+        ],
+        "camber_veh_4_deg": [
+          -2.5675,
+          -1.5089,
+          -2.306,
+          -0.5149
+        ],
+        "toe_4_deg": [
+          -0.0138,
+          0.0723,
+          -0.041,
+          -0.047
+        ],
+        "f_rc_y_mm": -42.487,
+        "f_rc_z_3d_mm": 26.36,
+        "r_rc_y_mm": -229.567,
+        "r_rc_z_3d_mm": 42.715,
+        "x_pc_cg_mm": 148.766,
+        "z_pc_mm": 97.307,
+        "anti_dive_f_pct": 56.945,
+        "anti_squat_r_pct": 41.222,
+        "max_closure_err_mm": 1.749e-12
+      },
+      {
+        "heave_mm": -6.0,
+        "roll_deg": -3.0,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          40.964,
+          -23.4,
+          14.087,
+          -50.276
+        ],
+        "camber_veh_4_deg": [
+          -2.9699,
+          -1.6508,
+          -1.9202,
+          -0.2504
+        ],
+        "toe_4_deg": [
+          -0.017,
+          0.0338,
+          -0.0151,
+          -0.0905
+        ],
+        "f_rc_y_mm": -95.36,
+        "f_rc_z_3d_mm": 10.654,
+        "r_rc_y_mm": -166.699,
+        "r_rc_z_3d_mm": 63.711,
+        "x_pc_cg_mm": 252.047,
+        "z_pc_mm": 93.023,
+        "anti_dive_f_pct": 56.834,
+        "anti_squat_r_pct": 41.267,
+        "max_closure_err_mm": 3.421e-12
+      },
+      {
+        "heave_mm": -6.0,
+        "roll_deg": -1.5,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          -4.686,
+          -36.879,
+          22.191,
+          -10.002
+        ],
+        "camber_veh_4_deg": [
+          -1.9181,
+          -1.5189,
+          -2.176,
+          -1.2203
+        ],
+        "toe_4_deg": [
+          0.0047,
+          0.0682,
+          -0.0311,
+          0.0004
+        ],
+        "f_rc_y_mm": -14.234,
+        "f_rc_z_3d_mm": 42.006,
+        "r_rc_y_mm": -186.388,
+        "r_rc_z_3d_mm": 27.669,
+        "x_pc_cg_mm": 46.18,
+        "z_pc_mm": 98.239,
+        "anti_dive_f_pct": 57.055,
+        "anti_squat_r_pct": 41.178,
+        "max_closure_err_mm": 1.082e-12
+      },
+      {
+        "heave_mm": -6.0,
+        "roll_deg": -1.5,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          10.099,
+          -22.099,
+          10.099,
+          -22.099
+        ],
+        "camber_veh_4_deg": [
+          -2.1969,
+          -1.6663,
+          -1.7981,
+          -0.9025
+        ],
+        "toe_4_deg": [
+          -0.0074,
+          0.0312,
+          -0.0091,
+          -0.0109
+        ],
+        "f_rc_y_mm": -21.798,
+        "f_rc_z_3d_mm": 26.341,
+        "r_rc_y_mm": -115.242,
+        "r_rc_z_3d_mm": 47.786,
+        "x_pc_cg_mm": 148.896,
+        "z_pc_mm": 97.347,
+        "anti_dive_f_pct": 56.945,
+        "anti_squat_r_pct": 41.222,
+        "max_closure_err_mm": 8.465e-13
+      },
+      {
+        "heave_mm": -6.0,
+        "roll_deg": -1.5,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          24.879,
+          -7.314,
+          -1.998,
+          -34.191
+        ],
+        "camber_veh_4_deg": [
+          -2.5347,
+          -1.8747,
+          -1.4429,
+          -0.6074
+        ],
+        "toe_4_deg": [
+          -0.0134,
+          0.0077,
+          0.0008,
+          -0.0357
+        ],
+        "f_rc_y_mm": -49.404,
+        "f_rc_z_3d_mm": 10.699,
+        "r_rc_y_mm": -83.665,
+        "r_rc_z_3d_mm": 67.363,
+        "x_pc_cg_mm": 252.25,
+        "z_pc_mm": 93.054,
+        "anti_dive_f_pct": 56.834,
+        "anti_squat_r_pct": 41.267,
+        "max_closure_err_mm": 1.416e-12
+      },
+      {
+        "heave_mm": -6.0,
+        "roll_deg": 0.0,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          -20.782,
+          -20.782,
+          6.095,
+          6.095
+        ],
+        "camber_veh_4_deg": [
+          -1.6824,
+          -1.6824,
+          -1.678,
+          -1.678
+        ],
+        "toe_4_deg": [
+          0.0286,
+          0.0286,
+          -0.0045,
+          -0.0045
+        ],
+        "f_rc_y_mm": 0.0,
+        "f_rc_z_3d_mm": 42.003,
+        "r_rc_y_mm": 0.0,
+        "r_rc_z_3d_mm": 30.434,
+        "x_pc_cg_mm": 46.198,
+        "z_pc_mm": 98.253,
+        "anti_dive_f_pct": 57.055,
+        "anti_squat_r_pct": 41.178,
+        "max_closure_err_mm": 8.656e-13
+      },
+      {
+        "heave_mm": -6.0,
+        "roll_deg": 0.0,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          -6.0,
+          -6.0,
+          -6.0,
+          -6.0
+        ],
+        "camber_veh_4_deg": [
+          -1.8962,
+          -1.8962,
+          -1.3304,
+          -1.3304
+        ],
+        "toe_4_deg": [
+          0.0062,
+          0.0062,
+          0.0013,
+          0.0013
+        ],
+        "f_rc_y_mm": 0.0,
+        "f_rc_z_3d_mm": 26.336,
+        "r_rc_y_mm": 0.0,
+        "r_rc_z_3d_mm": 49.486,
+        "x_pc_cg_mm": 148.939,
+        "z_pc_mm": 97.36,
+        "anti_dive_f_pct": 56.945,
+        "anti_squat_r_pct": 41.222,
+        "max_closure_err_mm": 9.211e-13
+      },
+      {
+        "heave_mm": -6.0,
+        "roll_deg": 0.0,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          8.782,
+          8.782,
+          -18.095,
+          -18.095
+        ],
+        "camber_veh_4_deg": [
+          -2.1696,
+          -2.1696,
+          -1.0052,
+          -1.0052
+        ],
+        "toe_4_deg": [
+          -0.0066,
+          -0.0066,
+          -0.0057,
+          -0.0057
+        ],
+        "f_rc_y_mm": 0.0,
+        "f_rc_z_3d_mm": 10.719,
+        "r_rc_y_mm": 0.0,
+        "r_rc_z_3d_mm": 68.588,
+        "x_pc_cg_mm": 252.317,
+        "z_pc_mm": 93.064,
+        "anti_dive_f_pct": 56.834,
+        "anti_squat_r_pct": 41.267,
+        "max_closure_err_mm": 8.396e-13
+      },
+      {
+        "heave_mm": -6.0,
+        "roll_deg": 1.5,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          -36.879,
+          -4.686,
+          -10.002,
+          22.191
+        ],
+        "camber_veh_4_deg": [
+          -1.5189,
+          -1.9181,
+          -1.2203,
+          -2.176
+        ],
+        "toe_4_deg": [
+          0.0682,
+          0.0047,
+          0.0004,
+          -0.0311
+        ],
+        "f_rc_y_mm": 14.234,
+        "f_rc_z_3d_mm": 42.006,
+        "r_rc_y_mm": 186.388,
+        "r_rc_z_3d_mm": 27.669,
+        "x_pc_cg_mm": 46.18,
+        "z_pc_mm": 98.239,
+        "anti_dive_f_pct": 57.055,
+        "anti_squat_r_pct": 41.178,
+        "max_closure_err_mm": 1.082e-12
+      },
+      {
+        "heave_mm": -6.0,
+        "roll_deg": 1.5,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          -22.099,
+          10.099,
+          -22.099,
+          10.099
+        ],
+        "camber_veh_4_deg": [
+          -1.6663,
+          -2.1969,
+          -0.9025,
+          -1.7981
+        ],
+        "toe_4_deg": [
+          0.0312,
+          -0.0074,
+          -0.0109,
+          -0.0091
+        ],
+        "f_rc_y_mm": 21.798,
+        "f_rc_z_3d_mm": 26.341,
+        "r_rc_y_mm": 115.242,
+        "r_rc_z_3d_mm": 47.786,
+        "x_pc_cg_mm": 148.896,
+        "z_pc_mm": 97.347,
+        "anti_dive_f_pct": 56.945,
+        "anti_squat_r_pct": 41.222,
+        "max_closure_err_mm": 8.465e-13
+      },
+      {
+        "heave_mm": -6.0,
+        "roll_deg": 1.5,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          -7.314,
+          24.879,
+          -34.191,
+          -1.998
+        ],
+        "camber_veh_4_deg": [
+          -1.8747,
+          -2.5347,
+          -0.6074,
+          -1.4429
+        ],
+        "toe_4_deg": [
+          0.0077,
+          -0.0134,
+          -0.0357,
+          0.0008
+        ],
+        "f_rc_y_mm": 49.404,
+        "f_rc_z_3d_mm": 10.699,
+        "r_rc_y_mm": 83.665,
+        "r_rc_z_3d_mm": 67.363,
+        "x_pc_cg_mm": 252.25,
+        "z_pc_mm": 93.054,
+        "anti_dive_f_pct": 56.834,
+        "anti_squat_r_pct": 41.267,
+        "max_closure_err_mm": 1.416e-12
+      },
+      {
+        "heave_mm": -6.0,
+        "roll_deg": 3.0,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          -52.964,
+          11.4,
+          -26.087,
+          38.276
+        ],
+        "camber_veh_4_deg": [
+          -1.4304,
+          -2.2242,
+          -0.8027,
+          -2.7151
+        ],
+        "toe_4_deg": [
+          0.1285,
+          -0.0081,
+          -0.0176,
+          -0.0783
+        ],
+        "f_rc_y_mm": 27.778,
+        "f_rc_z_3d_mm": 42.016,
+        "r_rc_y_mm": 371.092,
+        "r_rc_z_3d_mm": 19.428,
+        "x_pc_cg_mm": 46.127,
+        "z_pc_mm": 98.197,
+        "anti_dive_f_pct": 57.055,
+        "anti_squat_r_pct": 41.178,
+        "max_closure_err_mm": 7.716e-12
+      },
+      {
+        "heave_mm": -6.0,
+        "roll_deg": 3.0,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          -38.187,
+          26.187,
+          -38.187,
+          26.187
+        ],
+        "camber_veh_4_deg": [
+          -1.5089,
+          -2.5675,
+          -0.5149,
+          -2.306
+        ],
+        "toe_4_deg": [
+          0.0723,
+          -0.0138,
+          -0.047,
+          -0.041
+        ],
+        "f_rc_y_mm": 42.487,
+        "f_rc_z_3d_mm": 26.36,
+        "r_rc_y_mm": 229.567,
+        "r_rc_z_3d_mm": 42.715,
+        "x_pc_cg_mm": 148.766,
+        "z_pc_mm": 97.307,
+        "anti_dive_f_pct": 56.945,
+        "anti_squat_r_pct": 41.222,
+        "max_closure_err_mm": 1.749e-12
+      },
+      {
+        "heave_mm": -6.0,
+        "roll_deg": 3.0,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          -23.4,
+          40.964,
+          -50.276,
+          14.087
+        ],
+        "camber_veh_4_deg": [
+          -1.6508,
+          -2.9699,
+          -0.2504,
+          -1.9202
+        ],
+        "toe_4_deg": [
+          0.0338,
+          -0.017,
+          -0.0905,
+          -0.0151
+        ],
+        "f_rc_y_mm": 95.36,
+        "f_rc_z_3d_mm": 10.654,
+        "r_rc_y_mm": 166.699,
+        "r_rc_z_3d_mm": 63.711,
+        "x_pc_cg_mm": 252.047,
+        "z_pc_mm": 93.023,
+        "anti_dive_f_pct": 56.834,
+        "anti_squat_r_pct": 41.267,
+        "max_closure_err_mm": 3.421e-12
+      },
+      {
+        "heave_mm": 0.0,
+        "roll_deg": -3.0,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          17.4,
+          -46.964,
+          44.276,
+          -20.087
+        ],
+        "camber_veh_4_deg": [
+          -2.3564,
+          -1.4544,
+          -2.9272,
+          -0.9538
+        ],
+        "toe_4_deg": [
+          -0.0109,
+          0.1033,
+          -0.1008,
+          -0.0081
+        ],
+        "f_rc_y_mm": -32.342,
+        "f_rc_z_3d_mm": 35.661,
+        "r_rc_y_mm": -536.335,
+        "r_rc_z_3d_mm": 5.059,
+        "x_pc_cg_mm": 45.224,
+        "z_pc_mm": 97.906,
+        "anti_dive_f_pct": 57.01,
+        "anti_squat_r_pct": 41.155,
+        "max_closure_err_mm": 6.37e-12
+      },
+      {
+        "heave_mm": 0.0,
+        "roll_deg": -3.0,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          32.187,
+          -32.187,
+          32.187,
+          -32.187
+        ],
+        "camber_veh_4_deg": [
+          -2.7237,
+          -1.559,
+          -2.506,
+          -0.6547
+        ],
+        "toe_4_deg": [
+          -0.0152,
+          0.0548,
+          -0.0581,
+          -0.0306
+        ],
+        "f_rc_y_mm": -54.356,
+        "f_rc_z_3d_mm": 20.002,
+        "r_rc_y_mm": -282.978,
+        "r_rc_z_3d_mm": 31.657,
+        "x_pc_cg_mm": 148.105,
+        "z_pc_mm": 97.035,
+        "anti_dive_f_pct": 56.9,
+        "anti_squat_r_pct": 41.2,
+        "max_closure_err_mm": 1.249e-12
+      },
+      {
+        "heave_mm": 0.0,
+        "roll_deg": -3.0,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          46.964,
+          -17.4,
+          20.087,
+          -44.276
+        ],
+        "camber_veh_4_deg": [
+          -3.1504,
+          -1.726,
+          -2.1086,
+          -0.3788
+        ],
+        "toe_4_deg": [
+          -0.0183,
+          0.0224,
+          -0.0265,
+          -0.0671
+        ],
+        "f_rc_y_mm": -215.775,
+        "f_rc_z_3d_mm": 4.048,
+        "r_rc_y_mm": -192.791,
+        "r_rc_z_3d_mm": 53.44,
+        "x_pc_cg_mm": 251.632,
+        "z_pc_mm": 92.758,
+        "anti_dive_f_pct": 56.788,
+        "anti_squat_r_pct": 41.245,
+        "max_closure_err_mm": 2.47e-12
+      },
+      {
+        "heave_mm": 0.0,
+        "roll_deg": -1.5,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          1.314,
+          -30.879,
+          28.191,
+          -4.002
+        ],
+        "camber_veh_4_deg": [
+          -2.0241,
+          -1.5713,
+          -2.3722,
+          -1.3862
+        ],
+        "toe_4_deg": [
+          -0.0012,
+          0.0513,
+          -0.0464,
+          0.0012
+        ],
+        "f_rc_y_mm": -16.574,
+        "f_rc_z_3d_mm": 35.644,
+        "r_rc_y_mm": -269.557,
+        "r_rc_z_3d_mm": 16.991,
+        "x_pc_cg_mm": 45.283,
+        "z_pc_mm": 97.956,
+        "anti_dive_f_pct": 57.01,
+        "anti_squat_r_pct": 41.155,
+        "max_closure_err_mm": 9.659e-12
+      },
+      {
+        "heave_mm": 0.0,
+        "roll_deg": -1.5,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          16.099,
+          -16.099,
+          16.099,
+          -16.099
+        ],
+        "camber_veh_4_deg": [
+          -2.3269,
+          -1.7436,
+          -1.9827,
+          -1.0573
+        ],
+        "toe_4_deg": [
+          -0.0104,
+          0.0202,
+          -0.0186,
+          -0.0036
+        ],
+        "f_rc_y_mm": -27.944,
+        "f_rc_z_3d_mm": 19.991,
+        "r_rc_y_mm": -142.083,
+        "r_rc_z_3d_mm": 37.926,
+        "x_pc_cg_mm": 148.234,
+        "z_pc_mm": 97.082,
+        "anti_dive_f_pct": 56.9,
+        "anti_squat_r_pct": 41.2,
+        "max_closure_err_mm": 8.986e-13
+      },
+      {
+        "heave_mm": 0.0,
+        "roll_deg": -1.5,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          30.879,
+          -1.314,
+          4.002,
+          -28.191
+        ],
+        "camber_veh_4_deg": [
+          -2.6888,
+          -1.9764,
+          -1.6162,
+          -0.751
+        ],
+        "toe_4_deg": [
+          -0.0149,
+          0.0012,
+          -0.0026,
+          -0.0217
+        ],
+        "f_rc_y_mm": -114.341,
+        "f_rc_z_3d_mm": 4.301,
+        "r_rc_y_mm": -96.768,
+        "r_rc_z_3d_mm": 57.682,
+        "x_pc_cg_mm": 251.83,
+        "z_pc_mm": 92.797,
+        "anti_dive_f_pct": 56.788,
+        "anti_squat_r_pct": 41.245,
+        "max_closure_err_mm": 9.992e-12
+      },
+      {
+        "heave_mm": 0.0,
+        "roll_deg": 0.0,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          -14.782,
+          -14.782,
+          12.095,
+          12.095
+        ],
+        "camber_veh_4_deg": [
+          -1.7619,
+          -1.7619,
+          -1.8589,
+          -1.8589
+        ],
+        "toe_4_deg": [
+          0.0181,
+          0.0181,
+          -0.012,
+          -0.012
+        ],
+        "f_rc_y_mm": -0.0,
+        "f_rc_z_3d_mm": 35.64,
+        "r_rc_y_mm": 0.0,
+        "r_rc_z_3d_mm": 20.998,
+        "x_pc_cg_mm": 45.302,
+        "z_pc_mm": 97.972,
+        "anti_dive_f_pct": 57.01,
+        "anti_squat_r_pct": 41.155,
+        "max_closure_err_mm": 7.772e-13
+      },
+      {
+        "heave_mm": 0.0,
+        "roll_deg": 0.0,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camber_veh_4_deg": [
+          -2.0,
+          -2.0,
+          -1.5,
+          -1.5
+        ],
+        "toe_4_deg": [
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "f_rc_y_mm": 0.0,
+        "f_rc_z_3d_mm": 19.989,
+        "r_rc_y_mm": 0.0,
+        "r_rc_z_3d_mm": 40.029,
+        "x_pc_cg_mm": 148.277,
+        "z_pc_mm": 97.098,
+        "anti_dive_f_pct": 56.9,
+        "anti_squat_r_pct": 41.2,
+        "max_closure_err_mm": 9.155e-13
+      },
+      {
+        "heave_mm": 0.0,
+        "roll_deg": 0.0,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          14.782,
+          14.782,
+          -12.095,
+          -12.095
+        ],
+        "camber_veh_4_deg": [
+          -2.2975,
+          -2.2975,
+          -1.1637,
+          -1.1637
+        ],
+        "toe_4_deg": [
+          -0.0098,
+          -0.0098,
+          -0.0006,
+          -0.0006
+        ],
+        "f_rc_y_mm": 0.0,
+        "f_rc_z_3d_mm": 4.401,
+        "r_rc_y_mm": 0.0,
+        "r_rc_z_3d_mm": 59.104,
+        "x_pc_cg_mm": 251.895,
+        "z_pc_mm": 92.81,
+        "anti_dive_f_pct": 56.788,
+        "anti_squat_r_pct": 41.245,
+        "max_closure_err_mm": 8.882e-13
+      },
+      {
+        "heave_mm": 0.0,
+        "roll_deg": 1.5,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          -30.879,
+          1.314,
+          -4.002,
+          28.191
+        ],
+        "camber_veh_4_deg": [
+          -1.5713,
+          -2.0241,
+          -1.3862,
+          -2.3722
+        ],
+        "toe_4_deg": [
+          0.0513,
+          -0.0012,
+          0.0012,
+          -0.0464
+        ],
+        "f_rc_y_mm": 16.574,
+        "f_rc_z_3d_mm": 35.644,
+        "r_rc_y_mm": 269.557,
+        "r_rc_z_3d_mm": 16.991,
+        "x_pc_cg_mm": 45.283,
+        "z_pc_mm": 97.956,
+        "anti_dive_f_pct": 57.01,
+        "anti_squat_r_pct": 41.155,
+        "max_closure_err_mm": 9.659e-12
+      },
+      {
+        "heave_mm": 0.0,
+        "roll_deg": 1.5,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          -16.099,
+          16.099,
+          -16.099,
+          16.099
+        ],
+        "camber_veh_4_deg": [
+          -1.7436,
+          -2.3269,
+          -1.0573,
+          -1.9827
+        ],
+        "toe_4_deg": [
+          0.0202,
+          -0.0104,
+          -0.0036,
+          -0.0186
+        ],
+        "f_rc_y_mm": 27.944,
+        "f_rc_z_3d_mm": 19.991,
+        "r_rc_y_mm": 142.083,
+        "r_rc_z_3d_mm": 37.926,
+        "x_pc_cg_mm": 148.234,
+        "z_pc_mm": 97.082,
+        "anti_dive_f_pct": 56.9,
+        "anti_squat_r_pct": 41.2,
+        "max_closure_err_mm": 8.986e-13
+      },
+      {
+        "heave_mm": 0.0,
+        "roll_deg": 1.5,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          -1.314,
+          30.879,
+          -28.191,
+          4.002
+        ],
+        "camber_veh_4_deg": [
+          -1.9764,
+          -2.6888,
+          -0.751,
+          -1.6162
+        ],
+        "toe_4_deg": [
+          0.0012,
+          -0.0149,
+          -0.0217,
+          -0.0026
+        ],
+        "f_rc_y_mm": 114.341,
+        "f_rc_z_3d_mm": 4.301,
+        "r_rc_y_mm": 96.768,
+        "r_rc_z_3d_mm": 57.682,
+        "x_pc_cg_mm": 251.83,
+        "z_pc_mm": 92.797,
+        "anti_dive_f_pct": 56.788,
+        "anti_squat_r_pct": 41.245,
+        "max_closure_err_mm": 9.992e-12
+      },
+      {
+        "heave_mm": 0.0,
+        "roll_deg": 3.0,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          -46.964,
+          17.4,
+          -20.087,
+          44.276
+        ],
+        "camber_veh_4_deg": [
+          -1.4544,
+          -2.3564,
+          -0.9538,
+          -2.9272
+        ],
+        "toe_4_deg": [
+          0.1033,
+          -0.0109,
+          -0.0081,
+          -0.1008
+        ],
+        "f_rc_y_mm": 32.342,
+        "f_rc_z_3d_mm": 35.661,
+        "r_rc_y_mm": 536.335,
+        "r_rc_z_3d_mm": 5.059,
+        "x_pc_cg_mm": 45.224,
+        "z_pc_mm": 97.906,
+        "anti_dive_f_pct": 57.01,
+        "anti_squat_r_pct": 41.155,
+        "max_closure_err_mm": 6.37e-12
+      },
+      {
+        "heave_mm": 0.0,
+        "roll_deg": 3.0,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          -32.187,
+          32.187,
+          -32.187,
+          32.187
+        ],
+        "camber_veh_4_deg": [
+          -1.559,
+          -2.7237,
+          -0.6547,
+          -2.506
+        ],
+        "toe_4_deg": [
+          0.0548,
+          -0.0152,
+          -0.0306,
+          -0.0581
+        ],
+        "f_rc_y_mm": 54.356,
+        "f_rc_z_3d_mm": 20.002,
+        "r_rc_y_mm": 282.978,
+        "r_rc_z_3d_mm": 31.657,
+        "x_pc_cg_mm": 148.105,
+        "z_pc_mm": 97.035,
+        "anti_dive_f_pct": 56.9,
+        "anti_squat_r_pct": 41.2,
+        "max_closure_err_mm": 1.249e-12
+      },
+      {
+        "heave_mm": 0.0,
+        "roll_deg": 3.0,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          -17.4,
+          46.964,
+          -44.276,
+          20.087
+        ],
+        "camber_veh_4_deg": [
+          -1.726,
+          -3.1504,
+          -0.3788,
+          -2.1086
+        ],
+        "toe_4_deg": [
+          0.0224,
+          -0.0183,
+          -0.0671,
+          -0.0265
+        ],
+        "f_rc_y_mm": 215.775,
+        "f_rc_z_3d_mm": 4.048,
+        "r_rc_y_mm": 192.791,
+        "r_rc_z_3d_mm": 53.44,
+        "x_pc_cg_mm": 251.632,
+        "z_pc_mm": 92.758,
+        "anti_dive_f_pct": 56.788,
+        "anti_squat_r_pct": 41.245,
+        "max_closure_err_mm": 2.47e-12
+      },
+      {
+        "heave_mm": 6.0,
+        "roll_deg": -3.0,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          23.4,
+          -40.964,
+          50.276,
+          -14.087
+        ],
+        "camber_veh_4_deg": [
+          -2.4982,
+          -1.4892,
+          -3.1455,
+          -1.1105
+        ],
+        "toe_4_deg": [
+          -0.013,
+          0.0814,
+          -0.126,
+          -0.0019
+        ],
+        "f_rc_y_mm": -38.632,
+        "f_rc_z_3d_mm": 29.307,
+        "r_rc_y_mm": -969.672,
+        "r_rc_z_3d_mm": -17.288,
+        "x_pc_cg_mm": 44.322,
+        "z_pc_mm": 97.614,
+        "anti_dive_f_pct": 56.966,
+        "anti_squat_r_pct": 41.133,
+        "max_closure_err_mm": 1.788e-11
+      },
+      {
+        "heave_mm": 6.0,
+        "roll_deg": -3.0,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          38.187,
+          -26.187,
+          38.187,
+          -26.187
+        ],
+        "camber_veh_4_deg": [
+          -2.8897,
+          -1.6193,
+          -2.712,
+          -0.8002
+        ],
+        "toe_4_deg": [
+          -0.0164,
+          0.0399,
+          -0.078,
+          -0.0177
+        ],
+        "f_rc_y_mm": -76.57,
+        "f_rc_z_3d_mm": 13.627,
+        "r_rc_y_mm": -369.359,
+        "r_rc_z_3d_mm": 19.627,
+        "x_pc_cg_mm": 147.433,
+        "z_pc_mm": 96.762,
+        "anti_dive_f_pct": 56.855,
+        "anti_squat_r_pct": 41.178,
+        "max_closure_err_mm": 1.749e-12
+      },
+      {
+        "heave_mm": 6.0,
+        "roll_deg": -3.0,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          52.964,
+          -11.4,
+          26.087,
+          -38.276
+        ],
+        "camber_veh_4_deg": [
+          -3.3409,
+          -1.8111,
+          -2.3027,
+          -0.5128
+        ],
+        "toe_4_deg": [
+          -0.0201,
+          0.013,
+          -0.0407,
+          -0.0472
+        ],
+        "f_rc_y_mm": 566.036,
+        "f_rc_z_3d_mm": -0.256,
+        "r_rc_y_mm": -228.854,
+        "r_rc_z_3d_mm": 42.886,
+        "x_pc_cg_mm": 251.199,
+        "z_pc_mm": 92.494,
+        "anti_dive_f_pct": 56.741,
+        "anti_squat_r_pct": 41.222,
+        "max_closure_err_mm": 1.887e-12
+      },
+      {
+        "heave_mm": 6.0,
+        "roll_deg": -1.5,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          7.314,
+          -24.879,
+          34.191,
+          1.998
+        ],
+        "camber_veh_4_deg": [
+          -2.1398,
+          -1.6338,
+          -2.5742,
+          -1.5577
+        ],
+        "toe_4_deg": [
+          -0.0057,
+          0.037,
+          -0.0644,
+          -0.0011
+        ],
+        "f_rc_y_mm": -19.809,
+        "f_rc_z_3d_mm": 29.287,
+        "r_rc_y_mm": -488.174,
+        "r_rc_z_3d_mm": 4.302,
+        "x_pc_cg_mm": 44.384,
+        "z_pc_mm": 97.671,
+        "anti_dive_f_pct": 56.966,
+        "anti_squat_r_pct": 41.133,
+        "max_closure_err_mm": 9.992e-13
+      },
+      {
+        "heave_mm": 6.0,
+        "roll_deg": -1.5,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          22.099,
+          -10.099,
+          22.099,
+          -10.099
+        ],
+        "camber_veh_4_deg": [
+          -2.4666,
+          -1.8309,
+          -2.173,
+          -1.2177
+        ],
+        "toe_4_deg": [
+          -0.0126,
+          0.0113,
+          -0.0309,
+          0.0004
+        ],
+        "f_rc_y_mm": -39.529,
+        "f_rc_z_3d_mm": 13.644,
+        "r_rc_y_mm": -185.516,
+        "r_rc_z_3d_mm": 27.831,
+        "x_pc_cg_mm": 147.563,
+        "z_pc_mm": 96.816,
+        "anti_dive_f_pct": 56.855,
+        "anti_squat_r_pct": 41.178,
+        "max_closure_err_mm": 9.992e-13
+      },
+      {
+        "heave_mm": 6.0,
+        "roll_deg": -1.5,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          36.879,
+          4.686,
+          10.002,
+          -22.191
+        ],
+        "camber_veh_4_deg": [
+          -2.8526,
+          -2.0879,
+          -1.7951,
+          -0.9002
+        ],
+        "toe_4_deg": [
+          -0.0161,
+          -0.0038,
+          -0.009,
+          -0.011
+        ],
+        "f_rc_y_mm": 262.366,
+        "f_rc_z_3d_mm": -1.509,
+        "r_rc_y_mm": -114.884,
+        "r_rc_z_3d_mm": 47.94,
+        "x_pc_cg_mm": 251.392,
+        "z_pc_mm": 92.54,
+        "anti_dive_f_pct": 56.741,
+        "anti_squat_r_pct": 41.222,
+        "max_closure_err_mm": 9.159e-13
+      },
+      {
+        "heave_mm": 6.0,
+        "roll_deg": 0.0,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          -8.782,
+          -8.782,
+          18.095,
+          18.095
+        ],
+        "camber_veh_4_deg": [
+          -1.8513,
+          -1.8513,
+          -2.0454,
+          -2.0454
+        ],
+        "toe_4_deg": [
+          0.0095,
+          0.0095,
+          -0.0224,
+          -0.0224
+        ],
+        "f_rc_y_mm": 0.0,
+        "f_rc_z_3d_mm": 29.281,
+        "r_rc_y_mm": 0.0,
+        "r_rc_z_3d_mm": 11.568,
+        "x_pc_cg_mm": 44.405,
+        "z_pc_mm": 97.689,
+        "anti_dive_f_pct": 56.966,
+        "anti_squat_r_pct": 41.133,
+        "max_closure_err_mm": 8.882e-13
+      },
+      {
+        "heave_mm": 6.0,
+        "roll_deg": 0.0,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          6.0,
+          6.0,
+          6.0,
+          6.0
+        ],
+        "camber_veh_4_deg": [
+          -2.1136,
+          -2.1136,
+          -1.6752,
+          -1.6752
+        ],
+        "toe_4_deg": [
+          -0.0048,
+          -0.0048,
+          -0.0044,
+          -0.0044
+        ],
+        "f_rc_y_mm": 0.0,
+        "f_rc_z_3d_mm": 13.653,
+        "r_rc_y_mm": 0.0,
+        "r_rc_z_3d_mm": 30.583,
+        "x_pc_cg_mm": 147.606,
+        "z_pc_mm": 96.834,
+        "anti_dive_f_pct": 56.855,
+        "anti_squat_r_pct": 41.178,
+        "max_closure_err_mm": 7.997e-13
+      },
+      {
+        "heave_mm": 6.0,
+        "roll_deg": 0.0,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          20.782,
+          20.782,
+          -6.095,
+          -6.095
+        ],
+        "camber_veh_4_deg": [
+          -2.4351,
+          -2.4351,
+          -1.3277,
+          -1.3277
+        ],
+        "toe_4_deg": [
+          -0.0121,
+          -0.0121,
+          0.0013,
+          0.0013
+        ],
+        "f_rc_y_mm": 0.0,
+        "f_rc_z_3d_mm": -1.902,
+        "r_rc_y_mm": 0.0,
+        "r_rc_z_3d_mm": 49.635,
+        "x_pc_cg_mm": 251.456,
+        "z_pc_mm": 92.555,
+        "anti_dive_f_pct": 56.741,
+        "anti_squat_r_pct": 41.222,
+        "max_closure_err_mm": 9.107e-13
+      },
+      {
+        "heave_mm": 6.0,
+        "roll_deg": 1.5,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          -24.879,
+          7.314,
+          1.998,
+          34.191
+        ],
+        "camber_veh_4_deg": [
+          -1.6338,
+          -2.1398,
+          -1.5577,
+          -2.5742
+        ],
+        "toe_4_deg": [
+          0.037,
+          -0.0057,
+          -0.0011,
+          -0.0644
+        ],
+        "f_rc_y_mm": 19.809,
+        "f_rc_z_3d_mm": 29.287,
+        "r_rc_y_mm": 488.174,
+        "r_rc_z_3d_mm": 4.302,
+        "x_pc_cg_mm": 44.384,
+        "z_pc_mm": 97.671,
+        "anti_dive_f_pct": 56.966,
+        "anti_squat_r_pct": 41.133,
+        "max_closure_err_mm": 9.992e-13
+      },
+      {
+        "heave_mm": 6.0,
+        "roll_deg": 1.5,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          -10.099,
+          22.099,
+          -10.099,
+          22.099
+        ],
+        "camber_veh_4_deg": [
+          -1.8309,
+          -2.4666,
+          -1.2177,
+          -2.173
+        ],
+        "toe_4_deg": [
+          0.0113,
+          -0.0126,
+          0.0004,
+          -0.0309
+        ],
+        "f_rc_y_mm": 39.529,
+        "f_rc_z_3d_mm": 13.644,
+        "r_rc_y_mm": 185.516,
+        "r_rc_z_3d_mm": 27.831,
+        "x_pc_cg_mm": 147.563,
+        "z_pc_mm": 96.816,
+        "anti_dive_f_pct": 56.855,
+        "anti_squat_r_pct": 41.178,
+        "max_closure_err_mm": 9.992e-13
+      },
+      {
+        "heave_mm": 6.0,
+        "roll_deg": 1.5,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          4.686,
+          36.879,
+          -22.191,
+          10.002
+        ],
+        "camber_veh_4_deg": [
+          -2.0879,
+          -2.8526,
+          -0.9002,
+          -1.7951
+        ],
+        "toe_4_deg": [
+          -0.0038,
+          -0.0161,
+          -0.011,
+          -0.009
+        ],
+        "f_rc_y_mm": -262.366,
+        "f_rc_z_3d_mm": -1.509,
+        "r_rc_y_mm": 114.884,
+        "r_rc_z_3d_mm": 47.94,
+        "x_pc_cg_mm": 251.392,
+        "z_pc_mm": 92.54,
+        "anti_dive_f_pct": 56.741,
+        "anti_squat_r_pct": 41.222,
+        "max_closure_err_mm": 9.159e-13
+      },
+      {
+        "heave_mm": 6.0,
+        "roll_deg": 3.0,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          -40.964,
+          23.4,
+          -14.087,
+          50.276
+        ],
+        "camber_veh_4_deg": [
+          -1.4892,
+          -2.4982,
+          -1.1105,
+          -3.1455
+        ],
+        "toe_4_deg": [
+          0.0814,
+          -0.013,
+          -0.0019,
+          -0.126
+        ],
+        "f_rc_y_mm": 38.632,
+        "f_rc_z_3d_mm": 29.307,
+        "r_rc_y_mm": 969.672,
+        "r_rc_z_3d_mm": -17.288,
+        "x_pc_cg_mm": 44.322,
+        "z_pc_mm": 97.614,
+        "anti_dive_f_pct": 56.966,
+        "anti_squat_r_pct": 41.133,
+        "max_closure_err_mm": 1.788e-11
+      },
+      {
+        "heave_mm": 6.0,
+        "roll_deg": 3.0,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          -26.187,
+          38.187,
+          -26.187,
+          38.187
+        ],
+        "camber_veh_4_deg": [
+          -1.6193,
+          -2.8897,
+          -0.8002,
+          -2.712
+        ],
+        "toe_4_deg": [
+          0.0399,
+          -0.0164,
+          -0.0177,
+          -0.078
+        ],
+        "f_rc_y_mm": 76.57,
+        "f_rc_z_3d_mm": 13.627,
+        "r_rc_y_mm": 369.359,
+        "r_rc_z_3d_mm": 19.627,
+        "x_pc_cg_mm": 147.433,
+        "z_pc_mm": 96.762,
+        "anti_dive_f_pct": 56.855,
+        "anti_squat_r_pct": 41.178,
+        "max_closure_err_mm": 1.749e-12
+      },
+      {
+        "heave_mm": 6.0,
+        "roll_deg": 3.0,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          -11.4,
+          52.964,
+          -38.276,
+          26.087
+        ],
+        "camber_veh_4_deg": [
+          -1.8111,
+          -3.3409,
+          -0.5128,
+          -2.3027
+        ],
+        "toe_4_deg": [
+          0.013,
+          -0.0201,
+          -0.0472,
+          -0.0407
+        ],
+        "f_rc_y_mm": -566.036,
+        "f_rc_z_3d_mm": -0.256,
+        "r_rc_y_mm": 228.854,
+        "r_rc_z_3d_mm": 42.886,
+        "x_pc_cg_mm": 251.199,
+        "z_pc_mm": 92.494,
+        "anti_dive_f_pct": 56.741,
+        "anti_squat_r_pct": 41.222,
+        "max_closure_err_mm": 1.887e-12
+      },
+      {
+        "heave_mm": 12.0,
+        "roll_deg": -3.0,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          29.4,
+          -34.964,
+          56.276,
+          -8.087
+        ],
+        "camber_veh_4_deg": [
+          -2.6499,
+          -1.5345,
+          -3.37,
+          -1.2726
+        ],
+        "toe_4_deg": [
+          -0.0145,
+          0.0625,
+          -0.1538,
+          0.001
+        ],
+        "f_rc_y_mm": -48.074,
+        "f_rc_z_3d_mm": 22.951,
+        "r_rc_y_mm": -5110.347,
+        "r_rc_z_3d_mm": -150.059,
+        "x_pc_cg_mm": 43.418,
+        "z_pc_mm": 97.321,
+        "anti_dive_f_pct": 56.921,
+        "anti_squat_r_pct": 41.11,
+        "max_closure_err_mm": 4.81e-11
+      },
+      {
+        "heave_mm": 12.0,
+        "roll_deg": -3.0,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          44.187,
+          -20.187,
+          44.187,
+          -20.187
+        ],
+        "camber_veh_4_deg": [
+          -3.0656,
+          -1.6898,
+          -2.924,
+          -0.9512
+        ],
+        "toe_4_deg": [
+          -0.0177,
+          0.0275,
+          -0.1005,
+          -0.0082
+        ],
+        "f_rc_y_mm": -135.058,
+        "f_rc_z_3d_mm": 7.172,
+        "r_rc_y_mm": -532.672,
+        "r_rc_z_3d_mm": 5.315,
+        "x_pc_cg_mm": 146.753,
+        "z_pc_mm": 96.488,
+        "anti_dive_f_pct": 56.809,
+        "anti_squat_r_pct": 41.156,
+        "max_closure_err_mm": 6.217e-12
+      },
+      {
+        "heave_mm": 12.0,
+        "roll_deg": -3.0,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          58.964,
+          -5.4,
+          32.087,
+          -32.276
+        ],
+        "camber_veh_4_deg": [
+          -3.5414,
+          -1.9061,
+          -2.5027,
+          -0.6526
+        ],
+        "toe_4_deg": [
+          -0.0224,
+          0.0055,
+          -0.0578,
+          -0.0309
+        ],
+        "f_rc_y_mm": 111.864,
+        "f_rc_z_3d_mm": -7.676,
+        "r_rc_y_mm": -281.9,
+        "r_rc_z_3d_mm": 31.839,
+        "x_pc_cg_mm": 250.748,
+        "z_pc_mm": 92.228,
+        "anti_dive_f_pct": 56.694,
+        "anti_squat_r_pct": 41.2,
+        "max_closure_err_mm": 1.249e-12
+      },
+      {
+        "heave_mm": 12.0,
+        "roll_deg": -1.5,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          13.314,
+          -18.879,
+          40.191,
+          7.998
+        ],
+        "camber_veh_4_deg": [
+          -2.2653,
+          -1.7065,
+          -2.7822,
+          -1.7348
+        ],
+        "toe_4_deg": [
+          -0.0091,
+          0.025,
+          -0.0852,
+          -0.0065
+        ],
+        "f_rc_y_mm": -24.687,
+        "f_rc_z_3d_mm": 22.934,
+        "r_rc_y_mm": -2614.953,
+        "r_rc_z_3d_mm": -36.81,
+        "x_pc_cg_mm": 43.484,
+        "z_pc_mm": 97.384,
+        "anti_dive_f_pct": 56.921,
+        "anti_squat_r_pct": 41.11,
+        "max_closure_err_mm": 2.692e-12
+      },
+      {
+        "heave_mm": 12.0,
+        "roll_deg": -1.5,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          28.099,
+          -4.099,
+          28.099,
+          -4.099
+        ],
+        "camber_veh_4_deg": [
+          -2.6162,
+          -1.928,
+          -2.3691,
+          -1.3835
+        ],
+        "toe_4_deg": [
+          -0.0142,
+          0.004,
+          -0.0461,
+          0.0012
+        ],
+        "f_rc_y_mm": -70.496,
+        "f_rc_z_3d_mm": 7.284,
+        "r_rc_y_mm": -267.713,
+        "r_rc_z_3d_mm": 17.166,
+        "x_pc_cg_mm": 146.883,
+        "z_pc_mm": 96.549,
+        "anti_dive_f_pct": 56.809,
+        "anti_squat_r_pct": 41.156,
+        "max_closure_err_mm": 1.11e-12
+      },
+      {
+        "heave_mm": 12.0,
+        "roll_deg": -1.5,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          42.879,
+          10.686,
+          16.002,
+          -16.191
+        ],
+        "camber_veh_4_deg": [
+          -3.0264,
+          -2.2091,
+          -1.9797,
+          -1.0549
+        ],
+        "toe_4_deg": [
+          -0.0174,
+          -0.0077,
+          -0.0184,
+          -0.0037
+        ],
+        "f_rc_y_mm": 56.023,
+        "f_rc_z_3d_mm": -8.059,
+        "r_rc_y_mm": -141.541,
+        "r_rc_z_3d_mm": 38.084,
+        "x_pc_cg_mm": 250.938,
+        "z_pc_mm": 92.282,
+        "anti_dive_f_pct": 56.694,
+        "anti_squat_r_pct": 41.2,
+        "max_closure_err_mm": 1.055e-12
+      },
+      {
+        "heave_mm": 12.0,
+        "roll_deg": 0.0,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          -2.782,
+          -2.782,
+          24.095,
+          24.095
+        ],
+        "camber_veh_4_deg": [
+          -1.9506,
+          -1.9506,
+          -2.2376,
+          -2.2376
+        ],
+        "toe_4_deg": [
+          0.0027,
+          0.0027,
+          -0.0357,
+          -0.0357
+        ],
+        "f_rc_y_mm": 0.0,
+        "f_rc_z_3d_mm": 22.931,
+        "r_rc_y_mm": 0.0,
+        "r_rc_z_3d_mm": 2.145,
+        "x_pc_cg_mm": 43.507,
+        "z_pc_mm": 97.405,
+        "anti_dive_f_pct": 56.921,
+        "anti_squat_r_pct": 41.11,
+        "max_closure_err_mm": 9.992e-13
+      },
+      {
+        "heave_mm": 12.0,
+        "roll_deg": 0.0,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          12.0,
+          12.0,
+          12.0,
+          12.0
+        ],
+        "camber_veh_4_deg": [
+          -2.237,
+          -2.237,
+          -1.856,
+          -1.856
+        ],
+        "toe_4_deg": [
+          -0.0084,
+          -0.0084,
+          -0.0118,
+          -0.0118
+        ],
+        "f_rc_y_mm": 0.0,
+        "f_rc_z_3d_mm": 7.329,
+        "r_rc_y_mm": 0.0,
+        "r_rc_z_3d_mm": 21.146,
+        "x_pc_cg_mm": 146.926,
+        "z_pc_mm": 96.569,
+        "anti_dive_f_pct": 56.809,
+        "anti_squat_r_pct": 41.156,
+        "max_closure_err_mm": 8.327e-13
+      },
+      {
+        "heave_mm": 12.0,
+        "roll_deg": 0.0,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          26.782,
+          26.782,
+          -0.095,
+          -0.095
+        ],
+        "camber_veh_4_deg": [
+          -2.5825,
+          -2.5825,
+          -1.4973,
+          -1.4973
+        ],
+        "toe_4_deg": [
+          -0.0139,
+          -0.0139,
+          0.0,
+          0.0
+        ],
+        "f_rc_y_mm": 0.0,
+        "f_rc_z_3d_mm": -8.189,
+        "r_rc_y_mm": 0.0,
+        "r_rc_z_3d_mm": 40.178,
+        "x_pc_cg_mm": 251.001,
+        "z_pc_mm": 92.299,
+        "anti_dive_f_pct": 56.694,
+        "anti_squat_r_pct": 41.2,
+        "max_closure_err_mm": 8.773e-13
+      },
+      {
+        "heave_mm": 12.0,
+        "roll_deg": 1.5,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          -18.879,
+          13.314,
+          7.998,
+          40.191
+        ],
+        "camber_veh_4_deg": [
+          -1.7065,
+          -2.2653,
+          -1.7348,
+          -2.7822
+        ],
+        "toe_4_deg": [
+          0.025,
+          -0.0091,
+          -0.0065,
+          -0.0852
+        ],
+        "f_rc_y_mm": 24.687,
+        "f_rc_z_3d_mm": 22.934,
+        "r_rc_y_mm": 2614.953,
+        "r_rc_z_3d_mm": -36.81,
+        "x_pc_cg_mm": 43.484,
+        "z_pc_mm": 97.384,
+        "anti_dive_f_pct": 56.921,
+        "anti_squat_r_pct": 41.11,
+        "max_closure_err_mm": 2.692e-12
+      },
+      {
+        "heave_mm": 12.0,
+        "roll_deg": 1.5,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          -4.099,
+          28.099,
+          -4.099,
+          28.099
+        ],
+        "camber_veh_4_deg": [
+          -1.928,
+          -2.6162,
+          -1.3835,
+          -2.3691
+        ],
+        "toe_4_deg": [
+          0.004,
+          -0.0142,
+          0.0012,
+          -0.0461
+        ],
+        "f_rc_y_mm": 70.496,
+        "f_rc_z_3d_mm": 7.284,
+        "r_rc_y_mm": 267.713,
+        "r_rc_z_3d_mm": 17.166,
+        "x_pc_cg_mm": 146.883,
+        "z_pc_mm": 96.549,
+        "anti_dive_f_pct": 56.809,
+        "anti_squat_r_pct": 41.156,
+        "max_closure_err_mm": 1.11e-12
+      },
+      {
+        "heave_mm": 12.0,
+        "roll_deg": 1.5,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          10.686,
+          42.879,
+          -16.191,
+          16.002
+        ],
+        "camber_veh_4_deg": [
+          -2.2091,
+          -3.0264,
+          -1.0549,
+          -1.9797
+        ],
+        "toe_4_deg": [
+          -0.0077,
+          -0.0174,
+          -0.0037,
+          -0.0184
+        ],
+        "f_rc_y_mm": -56.023,
+        "f_rc_z_3d_mm": -8.059,
+        "r_rc_y_mm": 141.541,
+        "r_rc_z_3d_mm": 38.084,
+        "x_pc_cg_mm": 250.938,
+        "z_pc_mm": 92.282,
+        "anti_dive_f_pct": 56.694,
+        "anti_squat_r_pct": 41.2,
+        "max_closure_err_mm": 1.055e-12
+      },
+      {
+        "heave_mm": 12.0,
+        "roll_deg": 3.0,
+        "pitch_deg": -1.0,
+        "dz_4_mm": [
+          -34.964,
+          29.4,
+          -8.087,
+          56.276
+        ],
+        "camber_veh_4_deg": [
+          -1.5345,
+          -2.6499,
+          -1.2726,
+          -3.37
+        ],
+        "toe_4_deg": [
+          0.0625,
+          -0.0145,
+          0.001,
+          -0.1538
+        ],
+        "f_rc_y_mm": 48.074,
+        "f_rc_z_3d_mm": 22.951,
+        "r_rc_y_mm": 5110.347,
+        "r_rc_z_3d_mm": -150.059,
+        "x_pc_cg_mm": 43.418,
+        "z_pc_mm": 97.321,
+        "anti_dive_f_pct": 56.921,
+        "anti_squat_r_pct": 41.11,
+        "max_closure_err_mm": 4.81e-11
+      },
+      {
+        "heave_mm": 12.0,
+        "roll_deg": 3.0,
+        "pitch_deg": 0.0,
+        "dz_4_mm": [
+          -20.187,
+          44.187,
+          -20.187,
+          44.187
+        ],
+        "camber_veh_4_deg": [
+          -1.6898,
+          -3.0656,
+          -0.9512,
+          -2.924
+        ],
+        "toe_4_deg": [
+          0.0275,
+          -0.0177,
+          -0.0082,
+          -0.1005
+        ],
+        "f_rc_y_mm": 135.058,
+        "f_rc_z_3d_mm": 7.172,
+        "r_rc_y_mm": 532.672,
+        "r_rc_z_3d_mm": 5.315,
+        "x_pc_cg_mm": 146.753,
+        "z_pc_mm": 96.488,
+        "anti_dive_f_pct": 56.809,
+        "anti_squat_r_pct": 41.156,
+        "max_closure_err_mm": 6.217e-12
+      },
+      {
+        "heave_mm": 12.0,
+        "roll_deg": 3.0,
+        "pitch_deg": 1.0,
+        "dz_4_mm": [
+          -5.4,
+          58.964,
+          -32.276,
+          32.087
+        ],
+        "camber_veh_4_deg": [
+          -1.9061,
+          -3.5414,
+          -0.6526,
+          -2.5027
+        ],
+        "toe_4_deg": [
+          0.0055,
+          -0.0224,
+          -0.0309,
+          -0.0578
+        ],
+        "f_rc_y_mm": -111.864,
+        "f_rc_z_3d_mm": -7.676,
+        "r_rc_y_mm": 281.9,
+        "r_rc_z_3d_mm": 31.839,
+        "x_pc_cg_mm": 250.748,
+        "z_pc_mm": 92.228,
+        "anti_dive_f_pct": 56.694,
+        "anti_squat_r_pct": 41.2,
+        "max_closure_err_mm": 1.249e-12
+      }
+    ]
+  },
+  "csv_exports": [
+    "vd_correlation_lab/results/02_suspension_elastokinematics_v2/kinematics_heave_sweep.csv",
+    "vd_correlation_lab/results/02_suspension_elastokinematics_v2/kinematics_roll_sweep.csv",
+    "vd_correlation_lab/results/02_suspension_elastokinematics_v2/kinematics_steering_sweep.csv"
+  ]
+}

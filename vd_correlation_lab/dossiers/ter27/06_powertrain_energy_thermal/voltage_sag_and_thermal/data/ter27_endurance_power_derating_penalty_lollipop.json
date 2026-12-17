@@ -1,0 +1,58 @@
+{
+  "chart_id": "ter27_endurance_power_derating_penalty_lollipop",
+  "vehicle_id": "ter27",
+  "domain": "06_powertrain_energy_thermal",
+  "plot_type": "lollipop_range",
+  "title": "TeR27: 22 km Endurance Lap-Time Penalty from Stator Thermal Derating (135..165 C)",
+  "subtitle": "Predictive Thermal Control Keeps Stator in 135..155 C Window, Avoiding +90.8 s Uncontrolled Derating",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "powertrain_stator_thermal_derating",
+  "model_correlation_ref": "results/03_torque_vectoring_and_4wd_control/CONTROL_4WD_POWERTRAIN_AUDIT_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/powertrain/ecu_control.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "22 km Endurance Total Time Penalty",
+    "x_unit": "s",
+    "y_label": "Thermal Management Strategy",
+    "y_unit": "-",
+    "categories": [
+      "Predictive Cooling\n(T_stator 138 C, No Derate)",
+      "Nominal Passive\n(T_stator 148 C, Minor Trim)",
+      "Hot Day 38 C Track\n(T_stator 155 C, Soft Cap)",
+      "Uncontrolled Soak\n(T_stator > 165 C, Hard Derate)"
+    ]
+  },
+  "kpis": {
+    "predictive_stator_window_c": "135..155",
+    "uncontrolled_derate_penalty_s": 90.8,
+    "predictive_penalty_s": 0.0
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Zero Derating Target (0.0 s)",
+      "axis": "x",
+      "value": 0.0,
+      "color": "#1E6B52",
+      "linestyle": "--"
+    }
+  ],
+  "series": [
+    {
+      "name": "Endurance Time Loss vs Ideal [s]",
+      "kind": "scatter",
+      "y": [
+        0.0,
+        11.4,
+        28.6,
+        90.8
+      ],
+      "color": "#B22222",
+      "marker": "D"
+    }
+  ],
+  "notes": "Predictive stator thermal scheduling prevents hitting the 160 C hard derate threshold, saving up to 90.8 s over 22 km."
+}

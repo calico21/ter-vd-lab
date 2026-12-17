@@ -1,0 +1,7 @@
+{
+  "wheel_radius": 0.2032,
+  "wheel_inertia": 0.35,
+  "tire_compound": "R20",
+  "tire_variant": "R20",
+  "use_neural_tire": false
+}

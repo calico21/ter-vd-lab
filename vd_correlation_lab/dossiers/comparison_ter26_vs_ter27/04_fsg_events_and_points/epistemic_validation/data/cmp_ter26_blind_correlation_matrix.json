@@ -1,0 +1,121 @@
+{
+  "chart_id": "cmp_ter26_blind_correlation_matrix",
+  "vehicle_id": "comparison_ter26_vs_ter27",
+  "domain": "04_fsg_events_and_points",
+  "subtopic": "epistemic_validation",
+  "plot_type": "annotated_matrix",
+  "title": "TeR26 44-DOF Blind Telemetry Correlation (47,872 Samples) vs TeR27 Pending Status",
+  "subtitle": "Donor physics lineage benchmark (TeR26 blind R, R^2, RMSE, MAE, Bias); TeR27 awaits first track session",
+  "badge": "TeR26 (RWD 300kg) vs TeR27 (4WD 280kg)",
+  "evidence_level": "pending_track_telemetry",
+  "source_model": "44-DOF CasADi Blind Validation (Run 20261004T095356.855Z)",
+  "model_correlation_ref": "TeR26 vehicle_summary.json vs TeR27 telemetry_status.json",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/manifest.json"
+  ],
+  "axes": {
+    "x_label": "Blind Validation Metric (TeR26 Donor, TeR27=0 Runs)",
+    "x_unit": "-",
+    "y_label": "Measured Channel (n=47,872)",
+    "y_unit": "-",
+    "z_label": "Metric Value",
+    "z_unit": "-",
+    "x_categories": [
+      "Pearson R",
+      "R^2",
+      "RMSE",
+      "MAE",
+      "Bias"
+    ],
+    "y_categories": [
+      "wz [rad/s]",
+      "ay [m/s^2]",
+      "ax [m/s^2]",
+      "vx [m/s]",
+      "omega_FL",
+      "omega_FR",
+      "omega_RL",
+      "omega_RR"
+    ]
+  },
+  "kpis": {
+    "ter26_n_samples": 47872,
+    "ter26_wz_r2": 0.949,
+    "ter27_track_sessions": 0,
+    "ter27_status": "pending_track_telemetry"
+  },
+  "limits_and_thresholds": [],
+  "notes": "TeR26 donor physics achieved R^2=0.949 on wz and R=0.991 on vx across 47,872 blind samples; TeR27 has 0 track sessions and awaits T1-T5.",
+  "series": [
+    {
+      "name": "TeR26 Blind Correlation",
+      "z": [
+        [
+          0.976,
+          0.949,
+          0.179,
+          0.101,
+          0.018
+        ],
+        [
+          0.962,
+          0.921,
+          1.872,
+          1.303,
+          0.371
+        ],
+        [
+          0.941,
+          0.872,
+          0.942,
+          0.773,
+          0.296
+        ],
+        [
+          0.991,
+          0.929,
+          0.812,
+          0.722,
+          0.703
+        ],
+        [
+          0.989,
+          0.944,
+          3.477,
+          2.942,
+          2.678
+        ],
+        [
+          0.991,
+          0.952,
+          3.534,
+          3.029,
+          2.798
+        ],
+        [
+          0.978,
+          0.954,
+          3.146,
+          2.278,
+          0.65
+        ],
+        [
+          0.99,
+          0.977,
+          2.484,
+          1.921,
+          0.565
+        ]
+      ]
+    }
+  ],
+  "extra": {
+    "cell_fmt": ".3f"
+  },
+  "cmap": "corporate_gold",
+  "figsize": [
+    14.6,
+    7.6
+  ]
+}

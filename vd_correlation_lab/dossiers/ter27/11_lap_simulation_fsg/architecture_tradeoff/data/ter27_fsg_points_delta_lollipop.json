@@ -1,0 +1,66 @@
+{
+  "chart_id": "ter27_fsg_points_delta_lollipop",
+  "vehicle_id": "ter27",
+  "domain": "11_lap_simulation_fsg",
+  "plot_type": "lollipop_range",
+  "title": "TeR27 (4WD): Per-Event FSG Points Comparison (4WD 280 kg vs RWD 260 kg)",
+  "subtitle": "Direct event-by-event FSG dynamic score comparison (+108.99 pts net 4WD advantage)",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "14-DOF Coupled Physics + FSG Scoring Model",
+  "model_correlation_ref": "DEEP_VD_YMD_HANDLING_AUDIT_TER27.json (tradeoff_4wd_inhub_vs_rwd_260kg)",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/chassis.yaml",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "FSG Score",
+    "x_unit": "pts",
+    "y_label": "FSG Dynamic Event",
+    "y_unit": "-",
+    "categories": [
+      "Skidpad",
+      "Acceleration",
+      "Autocross",
+      "Endurance",
+      "Efficiency",
+      "Total Dynamic"
+    ]
+  },
+  "kpis": {
+    "total_4wd_pts": 549.32,
+    "total_rwd_pts": 440.33
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "RWD 260 kg Counterfactual",
+      "y": [
+        56.86,
+        28.7,
+        62.8,
+        207.91,
+        84.06,
+        440.33
+      ],
+      "color": "#7A7A7A",
+      "marker": "o"
+    },
+    {
+      "name": "TeR27 4WD In-Hub 280 kg",
+      "y": [
+        64.37,
+        66.5,
+        82.37,
+        242.52,
+        93.56,
+        549.32
+      ],
+      "color": "#8C6200",
+      "marker": "D"
+    }
+  ],
+  "notes": "4WD In-Hub dominates Acceleration (+37.80 pts), Endurance (+34.61 pts), and Autocross (+19.57 pts).",
+  "subtopic": "architecture_tradeoff"
+}

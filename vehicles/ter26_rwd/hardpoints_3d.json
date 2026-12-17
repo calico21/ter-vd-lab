@@ -1,0 +1,402 @@
+{
+  "schema_version": "1.0.0",
+  "frame": "iso_8855",
+  "origin_description": "front_axle_ground_centerline",
+  "units": "m",
+  "symmetry_rule": "mirror_y",
+  "wheelbase_m": 1.55,
+  "track_front_m": 1.2,
+  "track_rear_m": 1.18,
+  "nominal_wheel_radius_m": 0.2032,
+  "front_left": {
+    "defined": true,
+    "actuation_topology": "pushrod_coilover",
+    "pushrod_attachment": "lower_wishbone",
+    "lca_front": {
+      "defined": true,
+      "coords_m": [
+        0.032774,
+        0.245,
+        0.126645
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "lca_rear": {
+      "defined": true,
+      "coords_m": [
+        -0.144948,
+        0.245,
+        0.12898
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "lbj": {
+      "defined": true,
+      "coords_m": [
+        0.004797,
+        0.565853,
+        0.1346
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "uca_front": {
+      "defined": true,
+      "coords_m": [
+        0.109916,
+        0.245,
+        0.24731
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "uca_rear": {
+      "defined": true,
+      "coords_m": [
+        -0.119867,
+        0.245,
+        0.228048
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "ubj": {
+      "defined": true,
+      "coords_m": [
+        -0.004993,
+        0.551138,
+        0.2746
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "tie_inner": {
+      "defined": true,
+      "coords_m": [
+        0.095,
+        0.14478,
+        0.19
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "tie_outer": {
+      "defined": true,
+      "coords_m": [
+        0.067176,
+        0.571546,
+        0.223748
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "wheel_center": {
+      "defined": true,
+      "coords_m": [
+        0.0,
+        0.6,
+        0.2032
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx"
+    },
+    "contact_patch": {
+      "defined": true,
+      "coords_m": [
+        0.0,
+        0.6,
+        0.0
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx"
+    },
+    "pushrod_wishbone": {
+      "defined": true,
+      "coords_m": [
+        0.002305,
+        0.51078,
+        0.175346
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "pushrod_rocker": {
+      "defined": true,
+      "coords_m": [
+        -0.024666,
+        0.240998,
+        0.616322
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "rocker_pivot": {
+      "defined": true,
+      "coords_m": [
+        -0.022939,
+        0.195,
+        0.588087
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "rocker_axis_p1": {
+      "defined": true,
+      "coords_m": [
+        -0.062865,
+        0.195,
+        0.585645
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "damper_rocker": {
+      "defined": true,
+      "coords_m": [
+        -0.026618,
+        0.184318,
+        0.648229
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "damper_chassis": {
+      "defined": true,
+      "coords_m": [
+        -0.024664,
+        0.025,
+        0.616288
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "arb_link_rocker": {
+      "defined": true,
+      "coords_m": [
+        -0.02322,
+        0.221131,
+        0.592684
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "arb_arm_tip": {
+      "defined": true,
+      "coords_m": [
+        -0.019558,
+        0.221131,
+        0.532796
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "arb_chassis_piv": {
+      "defined": true,
+      "coords_m": [
+        0.050312,
+        0.221131,
+        0.537069
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    }
+  },
+  "rear_left": {
+    "defined": true,
+    "actuation_topology": "pushrod_coilover",
+    "pushrod_attachment": "upper_wishbone",
+    "lca_front": {
+      "defined": true,
+      "coords_m": [
+        -1.46025,
+        0.307165,
+        0.126164
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "lca_rear": {
+      "defined": true,
+      "coords_m": [
+        -1.64192,
+        0.307564,
+        0.130722
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "lbj": {
+      "defined": true,
+      "coords_m": [
+        -1.55,
+        0.535385,
+        0.13
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "uca_front": {
+      "defined": true,
+      "coords_m": [
+        -1.46957,
+        0.318,
+        0.231596
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "uca_rear": {
+      "defined": true,
+      "coords_m": [
+        -1.62779,
+        0.318,
+        0.251211
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "ubj": {
+      "defined": true,
+      "coords_m": [
+        -1.55,
+        0.498993,
+        0.265
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "tie_inner": {
+      "defined": true,
+      "coords_m": [
+        -1.645,
+        0.31275,
+        0.1904
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "tie_outer": {
+      "defined": true,
+      "coords_m": [
+        -1.62,
+        0.55,
+        0.205
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "wheel_center": {
+      "defined": true,
+      "coords_m": [
+        -1.55,
+        0.59,
+        0.2032
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx"
+    },
+    "contact_patch": {
+      "defined": true,
+      "coords_m": [
+        -1.55,
+        0.59,
+        0.0
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx"
+    },
+    "pushrod_wishbone": {
+      "defined": true,
+      "coords_m": [
+        -1.54745,
+        0.468425,
+        0.285585
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "pushrod_rocker": {
+      "defined": true,
+      "coords_m": [
+        -1.53051,
+        0.265694,
+        0.422107
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "rocker_pivot": {
+      "defined": true,
+      "coords_m": [
+        -1.48497,
+        0.26384,
+        0.437032
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "rocker_axis_p1": {
+      "defined": true,
+      "coords_m": [
+        -1.47683,
+        0.245855,
+        0.409696
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "damper_rocker": {
+      "defined": true,
+      "coords_m": [
+        -1.49287,
+        0.20756,
+        0.471016
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "damper_chassis": {
+      "defined": true,
+      "coords_m": [
+        -1.33584,
+        0.246477,
+        0.492514
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "arb_link_rocker": {
+      "defined": true,
+      "coords_m": [
+        -1.51704,
+        0.230398,
+        0.44871
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "arb_arm_tip": {
+      "defined": true,
+      "coords_m": [
+        -1.74328,
+        0.230398,
+        0.381672
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    },
+    "arb_chassis_piv": {
+      "defined": true,
+      "coords_m": [
+        -1.72331,
+        0.230398,
+        0.31458
+      ],
+      "provenance": "cad_nominal",
+      "source": "TER21 FINAL.xlsx via ter26_double_wishbone_3d.py"
+    }
+  },
+  "notes": "Converted from axle-local mm in TER21 FINAL.xlsx (ter26_double_wishbone_3d.py) to ISO 8855 meters from front axle ground centerline."
+}

@@ -1,0 +1,219 @@
+{
+  "chart_id": "ter27_deep_vd_skidpad_limit_analysis_plate",
+  "vehicle_id": "ter27",
+  "domain": "11_lap_simulation_fsg",
+  "plot_type": "panel_grid_2x2",
+  "title": "TeR27 (4WD): Complete Deep-VD Skidpad R=9.125 m Limit Analysis Plate",
+  "subtitle": "TV authority sweep (0-100%), elastic LLTD sweep, static camber sweep & 14-DOF AL-QP vs Passive closure",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "DifferentiableVehicle14Dof Skidpad Limit Solver",
+  "model_correlation_ref": "DEEP_VD_YMD_HANDLING_AUDIT_TER27.json (skidpad_r9p125m_limit_analysis)",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/ecu_parameters.yaml",
+  "figsize": [
+    15.4,
+    9.8
+  ],
+  "axes": {
+    "x_label": "Sweep Parameter",
+    "x_unit": "-",
+    "y_label": "Skidpad Time",
+    "y_unit": "s"
+  },
+  "kpis": {
+    "certified_lap_s": 4.793,
+    "delta_vs_passive_ms": 74.0
+  },
+  "limits_and_thresholds": [],
+  "series": [],
+  "notes": "Complete 4-panel deep-VD Skidpad certification: 4.793 s with 100% AL-QP TV, 44.74% LLTD, and -2.0 deg camber.",
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  },
+  "panels": [
+    {
+      "title": "A. Active TV Authority Sweep (0 -> 100%)",
+      "axes": {
+        "x_label": "AL-QP TV Authority",
+        "x_unit": "%",
+        "y_label": "Skidpad Time",
+        "y_unit": "s"
+      },
+      "series": [
+        {
+          "name": "Skidpad Time",
+          "kind": "line",
+          "x": [
+            0.0,
+            25.0,
+            50.0,
+            75.0,
+            100.0,
+            120.0
+          ],
+          "y": [
+            4.867,
+            4.8443,
+            4.8247,
+            4.8077,
+            4.793,
+            4.7827
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "linewidth": 2.2
+        }
+      ],
+      "legend_loc": "upper right",
+      "limits_and_thresholds": [
+        {
+          "label": "5.00 s Gate",
+          "axis": "y",
+          "value": 5.0,
+          "color": "#B22222",
+          "linestyle": "--"
+        }
+      ]
+    },
+    {
+      "title": "B. Elastic LLTD Sweep (38 -> 52%)",
+      "axes": {
+        "x_label": "Front Elastic LLTD",
+        "x_unit": "%",
+        "y_label": "Skidpad Time",
+        "y_unit": "s"
+      },
+      "series": [
+        {
+          "name": "Skidpad Time",
+          "kind": "line",
+          "x": [
+            35.0,
+            40.0,
+            45.0,
+            50.0,
+            55.0,
+            60.0
+          ],
+          "y": [
+            4.7865,
+            4.7898,
+            4.7932,
+            4.7965,
+            4.7998,
+            4.8031
+          ],
+          "color": "#8C6200",
+          "marker": "s",
+          "linewidth": 2.1
+        }
+      ],
+      "legend_loc": "upper right"
+    },
+    {
+      "title": "C. Front Static Camber Sweep (-3.5 -> 0 deg)",
+      "axes": {
+        "x_label": "Front Camber",
+        "x_unit": "deg",
+        "y_label": "Skidpad Time",
+        "y_unit": "s"
+      },
+      "series": [
+        {
+          "name": "Skidpad Time",
+          "kind": "line",
+          "x": [
+            -0.5,
+            -1.0,
+            -1.5,
+            -2.0,
+            -2.5,
+            -3.0
+          ],
+          "y": [
+            4.7935,
+            4.7938,
+            4.7931,
+            4.793,
+            4.7957,
+            4.8006
+          ],
+          "color": "#1E6B52",
+          "marker": "D",
+          "linewidth": 2.1
+        }
+      ],
+      "legend_loc": "upper right"
+    },
+    {
+      "title": "D. AL-QP vs Passive Limit Metrics",
+      "axes": {
+        "x_label": "Metric Value",
+        "x_unit": "-",
+        "y_label": "Skidpad Metric",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "Passive 4WD",
+          "kind": "hbar",
+          "x": [
+            "Lap Time (s)",
+            "Speed (10 km/h)",
+            "Peak ay (g)",
+            "Reserve (kNm)"
+          ],
+          "y": [
+            4.838,
+            4.26,
+            1.3672,
+            0.965
+          ],
+          "color": "#7A7A7A",
+          "alpha": 0.55
+        },
+        {
+          "name": "AL-QP 4WD",
+          "kind": "hbar",
+          "x": [
+            "Lap Time (s)",
+            "Speed (10 km/h)",
+            "Peak ay (g)",
+            "Reserve (kNm)"
+          ],
+          "y": [
+            4.793,
+            4.3,
+            1.4071,
+            2.45
+          ],
+          "color": "#111111",
+          "alpha": 0.85
+        },
+        {
+          "name": "AL-QP 4WD (Marker)",
+          "kind": "scatter",
+          "x": [
+            4.793,
+            4.3,
+            1.4071,
+            2.45
+          ],
+          "y": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "markersize": 7.0,
+          "alpha": 0.95
+        }
+      ],
+      "legend_loc": "lower right"
+    }
+  ],
+  "subtopic": "skidpad_deep_vd"
+}

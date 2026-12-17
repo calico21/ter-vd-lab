@@ -1,0 +1,94 @@
+{
+  "chart_id": "ter26_3stage_ablation_lollipop",
+  "vehicle_id": "ter26",
+  "domain": "12_telemetry_correlation",
+  "plot_type": "lollipop_range",
+  "title": "TeR26 (RWD): 3-Stage Blind Validation Ablation (Before -> Hygiene -> Full Calibration)",
+  "subtitle": "Blind R^2 progression on 20261004T095356.855Z (n=47,872) across 7-DOF, 14-DOF & 44-DOF CasADi",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "measured_telemetry",
+  "source_model": "hygiene_blind_benchmark_v2",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "vd_correlation_lab/results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "axes": {
+    "x_label": "Blind Coefficient of Determination R^2",
+    "x_unit": "-",
+    "y_label": "Model & Signal Channel",
+    "y_unit": "-",
+    "categories": [
+      "wz_rads (44-DOF)",
+      "ay_cg_ms2 (44-DOF)",
+      "ax_cg_ms2 (44-DOF)",
+      "vx_ms (44-DOF)",
+      "wz_rads (14-DOF)",
+      "ay_cg_ms2 (14-DOF)",
+      "wz_rads (7-DOF)",
+      "ay_cg_ms2 (7-DOF)"
+    ]
+  },
+  "kpis": {
+    "44dof_ay_r2_gain": 0.3,
+    "14dof_ay_r2_gain": 0.268
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "0.90 R^2 Gate",
+      "axis": "x",
+      "value": 0.9,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "notes": "Sensor hygiene alone lifts blind lateral acceleration R^2 from 0.62-0.68 to 0.92-0.95 across every vehicle model tier.",
+  "series": [
+    {
+      "name": "Stage 1: Before Hygiene",
+      "y": [
+        0.8826,
+        0.6207,
+        0.8361,
+        0.9353,
+        0.9,
+        0.6832,
+        0.8994,
+        0.6832
+      ],
+      "color": "#7A7A7A",
+      "marker": "o"
+    },
+    {
+      "name": "Stage 2: Sensor Hygiene Only",
+      "y": [
+        0.9571,
+        0.9258,
+        0.7993,
+        0.8759,
+        0.9624,
+        0.952,
+        0.9633,
+        0.9512
+      ],
+      "color": "#B8860B",
+      "marker": "s"
+    },
+    {
+      "name": "Stage 3: Full Calibrated",
+      "y": [
+        0.9492,
+        0.9207,
+        0.8716,
+        0.9292,
+        0.9564,
+        0.9512,
+        0.9575,
+        0.9514
+      ],
+      "color": "#111111",
+      "marker": "D"
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.2
+  ]
+}

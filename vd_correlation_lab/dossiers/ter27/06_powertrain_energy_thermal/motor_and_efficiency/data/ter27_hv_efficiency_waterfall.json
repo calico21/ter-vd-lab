@@ -1,0 +1,64 @@
+{
+  "chart_id": "ter27_hv_efficiency_waterfall",
+  "vehicle_id": "ter27",
+  "domain": "06_powertrain_energy_thermal",
+  "plot_type": "waterfall_cascade",
+  "title": "TeR27 NOVEL: Autocross 1184 m HV Energy-to-Wheel Loss Waterfall [kJ]",
+  "subtitle": "Positive HV Draw (1126.3 kJ) -> Cu I^2R (-89.4 kJ) -> Inverter (-42.5 kJ) -> Iron+G12.5 (-78.4 kJ) = 916.0 kJ wheel work",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "electrothermal_14dof_autocross",
+  "model_correlation_ref": "results/03_torque_vectoring_and_4wd_control/CONTROL_4WD_POWERTRAIN_AUDIT_TER27.json",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/powertrain/drivetrain.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/powertrain/ecu_control.json"
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Powertrain Energy Conversion Stage",
+    "x_unit": "-",
+    "y_label": "Autocross Lap Energy",
+    "y_unit": "kJ",
+    "categories": [
+      "HV Positive\nDraw (80kW cap)",
+      "Stator Cu\nJoule I^2R",
+      "Inverter\nIGBT + Cond",
+      "Iron Core +\nG=12.5 Gear",
+      "Mechanical\nWheel Work"
+    ]
+  },
+  "kpis": {
+    "hv_pos_kj": 1126.26,
+    "cu_loss_kj": 89.38,
+    "inv_loss_kj": 42.49,
+    "iron_gear_loss_kj": 78.39,
+    "mech_wheel_kj": 915.99,
+    "regen_recovered_kj": 318.46,
+    "net_hv_kwh": 0.2244
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "Autocross Energy Cascade [kJ]",
+      "kind": "bar",
+      "y": [
+        1126.26,
+        -89.38,
+        -42.49,
+        -78.39,
+        915.99
+      ],
+      "step_types": [
+        "total",
+        "neg",
+        "neg",
+        "neg",
+        "total"
+      ]
+    }
+  ],
+  "notes": "Stator copper Joule loss (89.4 kJ) is the largest drive loss, followed by iron+gear (78.4 kJ) and inverter (42.5 kJ); regen recovers 318.5 kJ."
+}

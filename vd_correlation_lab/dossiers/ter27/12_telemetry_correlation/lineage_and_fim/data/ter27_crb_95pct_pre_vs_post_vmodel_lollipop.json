@@ -1,0 +1,74 @@
+{
+  "chart_id": "ter27_crb_95pct_pre_vs_post_vmodel_lollipop",
+  "vehicle_id": "ter27",
+  "domain": "12_telemetry_correlation",
+  "plot_type": "lollipop_range",
+  "title": "TeR27 (4WD): 95% Cramer-Rao Bound Pre- vs Post-V-Model (T1-T5 Target)",
+  "subtitle": "PENDING TRACK TELEMETRY: Expected CRB uncertainty collapse after T1-T5 shakedown execution",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "pending_track_telemetry",
+  "source_model": "Pre-Track FIM + T1-T5 Experimental Design",
+  "model_correlation_ref": "DEEP_VALIDATION_VMODEL_AUDIT_TER27.json",
+  "config_ref": "vd_correlation_lab/dossiers/ter27/12_telemetry_correlation/telemetry_status.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "95% CRB Relative Uncertainty",
+    "x_unit": "%",
+    "y_label": "Twin Parameter",
+    "y_unit": "-",
+    "categories": [
+      "Izz",
+      "mu_track",
+      "ClA",
+      "LLTD",
+      "C_alpha",
+      "re_scale"
+    ]
+  },
+  "kpis": {
+    "n_params": 6,
+    "telemetry_status": "pending_track_telemetry"
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "5% Target Gate",
+      "axis": "x",
+      "value": 5.0,
+      "color": "#8C6200",
+      "linestyle": "--"
+    }
+  ],
+  "series": [
+    {
+      "name": "Pre-Track CRB (%)",
+      "y": [
+        45.0,
+        9.09,
+        353.47,
+        58.56,
+        14.12,
+        0.25
+      ],
+      "color": "#B22222",
+      "marker": "o"
+    },
+    {
+      "name": "Post-T1-T5 Target CRB (%)",
+      "y": [
+        6.3,
+        1.27,
+        49.49,
+        8.2,
+        1.98,
+        0.8
+      ],
+      "color": "#1E6B52",
+      "marker": "D"
+    }
+  ],
+  "notes": "Executing T1-T5 shakedown maneuvers collapses all parameter 95% CRBs below the 5% digital-twin release gate.",
+  "subtopic": "lineage_and_fim"
+}

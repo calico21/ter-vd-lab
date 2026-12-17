@@ -1,0 +1,65 @@
+{
+  "chart_id": "bench_03_ttc_rmse_lollipop",
+  "vehicle_id": "shared_tires",
+  "domain": "hoosier_r25b_round8",
+  "subtopic": "06_r20_vs_r25b_benchmark",
+  "plot_type": "lollipop_range",
+  "title": "Hoosier R20 (Round 9) vs R25B (Round 8): Calspan TTC Accuracy Benchmark",
+  "subtitle": "Train & Val RMSE and p95 |Error| across isolated Round 9 (R20) and Round 8 (R25B) datasets",
+  "badge": "R20 Val 70.9 N | R25B 100.7 N",
+  "evidence_level": "experimental_ttc",
+  "source_model": "UniversalHybridTire (R20 Round 9 vs R25B Round 8)",
+  "model_correlation_ref": "vd_correlation_lab/results/01_tire_universal_v2/EXTENSIVE_TIRE_MODEL_REPORT.json",
+  "config_ref": [
+    "vd_correlation_lab/models/tire_mf62_pinn/universal/configs/hoosier_16x75_10_r20.json",
+    "vd_correlation_lab/models/tire_mf62_pinn/universal/configs/hoosier_16x75_10_r25b.json"
+  ],
+  "figsize": [
+    14.8,
+    7.0
+  ],
+  "kpis": {
+    "R20 Val RMSE": "70.9 N",
+    "R25B Val RMSE": "100.7 N",
+    "R20 Val R2": "0.9978"
+  },
+  "limits_and_thresholds": [],
+  "notes": "Direct comparison of UniversalHybridTire accuracy on Round 9 (R20) vs Round 8 (R25B).",
+  "axes": {
+    "x_label": "Error Metric",
+    "x_unit": "N or N-m",
+    "y_label": "Dataset / Channel",
+    "y_unit": "-",
+    "categories": [
+      "PINN Train Fy RMSE [N]",
+      "PINN Val Fy RMSE [N]",
+      "PINN Val Fy p95 [N]",
+      "MF6.2 Val Fy RMSE [N]",
+      "PINN Val Mz RMSE [Nm]"
+    ]
+  },
+  "series": [
+    {
+      "name": "Hoosier R20 (Round 9)",
+      "y": [
+        28.11,
+        70.89,
+        155.99,
+        109.6,
+        7.44
+      ],
+      "color": "#111111"
+    },
+    {
+      "name": "Hoosier R25B (Round 8)",
+      "y": [
+        36.94,
+        100.67,
+        220.14,
+        104.75,
+        4.4
+      ],
+      "color": "#B8860B"
+    }
+  ]
+}

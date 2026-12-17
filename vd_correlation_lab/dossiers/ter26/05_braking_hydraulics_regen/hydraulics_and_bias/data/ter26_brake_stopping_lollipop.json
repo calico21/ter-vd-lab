@@ -1,0 +1,57 @@
+{
+  "chart_id": "ter26_brake_stopping_lollipop",
+  "vehicle_id": "ter26",
+  "domain": "05_braking_hydraulics_regen",
+  "plot_type": "lollipop_range",
+  "title": "TeR26 (RWD): Stopping Distance Across 60 / 80 / 100 km/h (Dry mu=1.45 vs Wet mu=0.90)",
+  "subtitle": "Aerodynamic downforce compresses high-speed stopping distance in both dry and wet conditions",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "ter26_stopping_range_audit",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/brakes/brakes.json",
+  "axes": {
+    "x_label": "Stopping Distance",
+    "x_unit": "m",
+    "y_label": "Initial Speed",
+    "y_unit": "-",
+    "categories": [
+      "60 -> 0 km/h",
+      "80 -> 0 km/h",
+      "100 -> 0 km/h"
+    ]
+  },
+  "kpis": {
+    "dry_100_m": 20.1,
+    "wet_100_m": 31.82
+  },
+  "limits_and_thresholds": [],
+  "notes": "Wet track (mu=0.90) extends 100->0 km/h distance by +11.8 m, underscoring the need for wet bias-bar shift (+2% front).",
+  "series": [
+    {
+      "name": "Dry Track (mu=1.45) [m]",
+      "y": [
+        8.56,
+        14.06,
+        20.1
+      ],
+      "color": "#B8860B",
+      "marker": "o"
+    },
+    {
+      "name": "Wet Track (mu=0.90) [m]",
+      "y": [
+        13.71,
+        22.39,
+        31.82
+      ],
+      "color": "#111111",
+      "marker": "D"
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.2
+  ],
+  "subtopic": "hydraulics_and_bias"
+}

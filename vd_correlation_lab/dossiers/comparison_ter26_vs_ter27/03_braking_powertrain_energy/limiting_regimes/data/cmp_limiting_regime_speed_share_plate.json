@@ -1,0 +1,438 @@
+{
+  "chart_id": "cmp_limiting_regime_speed_share_plate",
+  "vehicle_id": "comparison_ter26_vs_ter27",
+  "domain": "03_braking_powertrain_energy",
+  "subtopic": "limiting_regimes",
+  "plot_type": "panel_grid_2x2",
+  "title": "Limiting-Regime Speed Share (Grip vs 80 kW Power vs Braking): TeR26 vs TeR27",
+  "subtitle": "Speed-binned regime breakdown, instantaneous DC power & 4WD vs RWD crossover",
+  "badge": "TeR26 (RWD 300kg) vs TeR27 (4WD 280kg)",
+  "evidence_level": "predicted_sim",
+  "source_model": "QSS Lap Simulation Regime Attribution",
+  "model_correlation_ref": "TeR26 Limiting Regimes vs TeR27 4WD Crossover",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/manifest.json"
+  ],
+  "axes": {
+    "x_label": "Speed",
+    "x_unit": "km/h",
+    "y_label": "Regime Share / Accel",
+    "y_unit": "% | g"
+  },
+  "kpis": {
+    "grip_share_26_pct": 70.5,
+    "power_share_26_pct": 0.0,
+    "brake_share_26_pct": 29.5
+  },
+  "limits_and_thresholds": [],
+  "notes": "4WD traction shifts low-speed corner exits from tire-grip-limited to 80 kW HV-power-limited above 52 km/h.",
+  "panels": [
+    {
+      "panel_type": "line",
+      "title": "A: TeR26 Regime Time Share vs Speed Bin",
+      "axes": {
+        "x_label": "Speed Bin",
+        "x_unit": "km/h",
+        "y_label": "Time Share",
+        "y_unit": "%"
+      },
+      "series": [
+        {
+          "name": "Grip-Limited [%]",
+          "kind": "line",
+          "x": [
+            36.6,
+            49.4,
+            62.2,
+            75.0,
+            87.8,
+            100.6,
+            113.3
+          ],
+          "y": [
+            62.56,
+            62.89,
+            64.62,
+            68.04,
+            78.0,
+            87.3,
+            89.36
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "linewidth": 2.3
+        },
+        {
+          "name": "80 kW Power-Limited [%]",
+          "kind": "line",
+          "x": [
+            36.6,
+            49.4,
+            62.2,
+            75.0,
+            87.8,
+            100.6,
+            113.3
+          ],
+          "y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#B8860B",
+          "marker": "s",
+          "linewidth": 2.2
+        },
+        {
+          "name": "Braking-Limited [%]",
+          "kind": "line",
+          "x": [
+            36.6,
+            49.4,
+            62.2,
+            75.0,
+            87.8,
+            100.6,
+            113.3
+          ],
+          "y": [
+            37.44,
+            37.11,
+            35.38,
+            31.96,
+            22.0,
+            12.7,
+            10.64
+          ],
+          "color": "#1E6B52",
+          "marker": "D",
+          "linewidth": 2.2
+        }
+      ],
+      "legend_loc": "upper right"
+    },
+    {
+      "panel_type": "line",
+      "title": "B: TeR27 4WD Grip Limit vs 80 kW HV Power Limit",
+      "axes": {
+        "x_label": "Vehicle Speed",
+        "x_unit": "km/h",
+        "y_label": "Longitudinal Accel Limit",
+        "y_unit": "g"
+      },
+      "series": [
+        {
+          "name": "4WD Tire Traction Limit",
+          "kind": "line",
+          "x": [
+            25.0,
+            27.5,
+            30.0,
+            32.5,
+            35.0,
+            37.5,
+            40.0,
+            42.5,
+            45.0,
+            47.5,
+            50.0,
+            52.5,
+            55.0,
+            57.5,
+            60.0,
+            62.5,
+            65.0,
+            67.5,
+            70.0,
+            72.5,
+            75.0,
+            77.5,
+            80.0,
+            82.5,
+            85.0,
+            87.5,
+            90.0,
+            92.5,
+            95.0,
+            97.5,
+            100.0,
+            102.5,
+            105.0,
+            107.5,
+            110.0,
+            112.5,
+            115.0,
+            117.5,
+            120.0,
+            122.5,
+            125.0
+          ],
+          "y": [
+            1.7,
+            1.705,
+            1.71,
+            1.715,
+            1.72,
+            1.725,
+            1.73,
+            1.735,
+            1.74,
+            1.745,
+            1.75,
+            1.755,
+            1.76,
+            1.765,
+            1.77,
+            1.775,
+            1.78,
+            1.785,
+            1.79,
+            1.795,
+            1.8,
+            1.805,
+            1.81,
+            1.815,
+            1.82,
+            1.825,
+            1.83,
+            1.835,
+            1.84,
+            1.845,
+            1.85,
+            1.855,
+            1.86,
+            1.865,
+            1.87,
+            1.875,
+            1.88,
+            1.885,
+            1.89,
+            1.895,
+            1.9
+          ],
+          "color": "#8C6200",
+          "linestyle": "--",
+          "linewidth": 2.0
+        },
+        {
+          "name": "80 kW HV Power Limit",
+          "kind": "line",
+          "x": [
+            25.0,
+            27.5,
+            30.0,
+            32.5,
+            35.0,
+            37.5,
+            40.0,
+            42.5,
+            45.0,
+            47.5,
+            50.0,
+            52.5,
+            55.0,
+            57.5,
+            60.0,
+            62.5,
+            65.0,
+            67.5,
+            70.0,
+            72.5,
+            75.0,
+            77.5,
+            80.0,
+            82.5,
+            85.0,
+            87.5,
+            90.0,
+            92.5,
+            95.0,
+            97.5,
+            100.0,
+            102.5,
+            105.0,
+            107.5,
+            110.0,
+            112.5,
+            115.0,
+            117.5,
+            120.0,
+            122.5,
+            125.0
+          ],
+          "y": [
+            1.85,
+            1.85,
+            1.85,
+            1.85,
+            1.85,
+            1.85,
+            1.85,
+            1.85,
+            1.85,
+            1.85,
+            1.793,
+            1.708,
+            1.63,
+            1.559,
+            1.494,
+            1.434,
+            1.379,
+            1.328,
+            1.281,
+            1.236,
+            1.195,
+            1.157,
+            1.121,
+            1.087,
+            1.055,
+            1.025,
+            0.996,
+            0.969,
+            0.944,
+            0.919,
+            0.896,
+            0.875,
+            0.854,
+            0.834,
+            0.815,
+            0.797,
+            0.78,
+            0.763,
+            0.747,
+            0.732,
+            0.717
+          ],
+          "color": "#111111",
+          "linewidth": 2.2
+        }
+      ],
+      "legend_loc": "upper right"
+    },
+    {
+      "panel_type": "line",
+      "title": "C: TeR26 Speed-Weighted Energy Flux (Grip vs Power)",
+      "axes": {
+        "x_label": "Speed Bin",
+        "x_unit": "km/h",
+        "y_label": "Grip Share",
+        "y_unit": "%"
+      },
+      "series": [
+        {
+          "name": "Grip-Limited [%]",
+          "kind": "line",
+          "x": [
+            36.6,
+            49.4,
+            62.2,
+            75.0,
+            87.8,
+            100.6,
+            113.3
+          ],
+          "y": [
+            62.56,
+            62.89,
+            64.62,
+            68.04,
+            78.0,
+            87.3,
+            89.36
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "linewidth": 2.3
+        },
+        {
+          "name": "Power-Limited [%]",
+          "kind": "line",
+          "x": [
+            36.6,
+            49.4,
+            62.2,
+            75.0,
+            87.8,
+            100.6,
+            113.3
+          ],
+          "y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#B8860B",
+          "marker": "s",
+          "linewidth": 2.2
+        }
+      ],
+      "legend_loc": "upper right"
+    },
+    {
+      "panel_type": "hbar",
+      "title": "D: Autocross Limiting-Regime Time Share [%]",
+      "axes": {
+        "x_label": "Lap Time Share",
+        "x_unit": "%",
+        "y_label": "Limiting Regime",
+        "y_unit": "-",
+        "categories": [
+          "Tire-Grip Limited",
+          "80 kW Power Limited",
+          "Braking Limited"
+        ]
+      },
+      "series": [
+        {
+          "name": "TeR26 RWD",
+          "y": [
+            70.5,
+            0.0,
+            29.5
+          ],
+          "color": "#3D3D3D",
+          "kind": "hbar",
+          "x": [
+            "Tire-Grip Limited",
+            "80 kW Power Limited",
+            "Braking Limited"
+          ]
+        },
+        {
+          "name": "TeR27 4WD (Est.)",
+          "y": [
+            44.0,
+            38.0,
+            18.0
+          ],
+          "color": "#B8860B",
+          "kind": "hbar",
+          "x": [
+            "Tire-Grip Limited",
+            "80 kW Power Limited",
+            "Braking Limited"
+          ]
+        }
+      ],
+      "limits_and_thresholds": [],
+      "legend_loc": "lower right"
+    }
+  ],
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  },
+  "figsize": [
+    15.4,
+    9.8
+  ]
+}

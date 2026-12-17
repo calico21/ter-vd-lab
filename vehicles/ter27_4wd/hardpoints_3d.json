@@ -1,0 +1,402 @@
+{
+  "schema_version": "1.0.0",
+  "frame": "iso_8855",
+  "origin_description": "front_axle_ground_centerline",
+  "units": "m",
+  "symmetry_rule": "mirror_y",
+  "wheelbase_m": 1.54,
+  "track_front_m": 1.23,
+  "track_rear_m": 1.23,
+  "nominal_wheel_radius_m": 0.2032,
+  "front_left": {
+    "defined": true,
+    "actuation_topology": "pushrod_coilover",
+    "pushrod_attachment": "upper_wishbone",
+    "lca_front": {
+      "defined": true,
+      "coords_m": [
+        0.16183,
+        0.155082,
+        0.109853
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "lca_rear": {
+      "defined": true,
+      "coords_m": [
+        -0.16,
+        0.16,
+        0.13
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "lbj": {
+      "defined": true,
+      "coords_m": [
+        0.00227,
+        0.583374,
+        0.12265
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "uca_front": {
+      "defined": true,
+      "coords_m": [
+        0.11997,
+        0.24508,
+        0.267003
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "uca_rear": {
+      "defined": true,
+      "coords_m": [
+        -0.12024,
+        0.244304,
+        0.257951
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "ubj": {
+      "defined": true,
+      "coords_m": [
+        -0.011496,
+        0.55563,
+        0.28
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "tie_inner": {
+      "defined": true,
+      "coords_m": [
+        0.05,
+        0.14478,
+        0.1445
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "tie_outer": {
+      "defined": true,
+      "coords_m": [
+        0.07,
+        0.5646,
+        0.15
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "wheel_center": {
+      "defined": true,
+      "coords_m": [
+        0.0,
+        0.615,
+        0.2032
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "contact_patch": {
+      "defined": true,
+      "coords_m": [
+        0.0,
+        0.615,
+        0.0
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "pushrod_wishbone": {
+      "defined": true,
+      "coords_m": [
+        -0.00561,
+        0.51343,
+        0.29302
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "pushrod_rocker": {
+      "defined": true,
+      "coords_m": [
+        0.01065,
+        0.178077,
+        0.55532
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "rocker_pivot": {
+      "defined": true,
+      "coords_m": [
+        -0.03148,
+        0.17988,
+        0.55391
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "rocker_axis_p1": {
+      "defined": true,
+      "coords_m": [
+        -0.03148,
+        0.20614,
+        0.58748
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "damper_rocker": {
+      "defined": true,
+      "coords_m": [
+        -0.03148,
+        0.13026,
+        0.59272
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "damper_chassis": {
+      "defined": true,
+      "coords_m": [
+        -0.18718,
+        0.130259,
+        0.59272
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "arb_link_rocker": {
+      "defined": true,
+      "coords_m": [
+        -0.03148,
+        0.156254,
+        0.572392
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "arb_arm_tip": {
+      "defined": true,
+      "coords_m": [
+        -0.16,
+        0.156254,
+        0.572392
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "arb_chassis_piv": {
+      "defined": true,
+      "coords_m": [
+        -0.16,
+        0.156254,
+        0.515
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    }
+  },
+  "rear_left": {
+    "defined": true,
+    "actuation_topology": "pushrod_coilover",
+    "pushrod_attachment": "upper_wishbone",
+    "lca_front": {
+      "defined": true,
+      "coords_m": [
+        -1.39,
+        0.24,
+        0.1182
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "lca_rear": {
+      "defined": true,
+      "coords_m": [
+        -1.69,
+        0.24,
+        0.113
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "lbj": {
+      "defined": true,
+      "coords_m": [
+        -1.54,
+        0.57678,
+        0.11265
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "uca_front": {
+      "defined": true,
+      "coords_m": [
+        -1.39,
+        0.24,
+        0.2375
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "uca_rear": {
+      "defined": true,
+      "coords_m": [
+        -1.69,
+        0.24,
+        0.2782
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "ubj": {
+      "defined": true,
+      "coords_m": [
+        -1.54,
+        0.520001,
+        0.28
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "tie_inner": {
+      "defined": true,
+      "coords_m": [
+        -1.635,
+        0.24,
+        0.1594
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "tie_outer": {
+      "defined": true,
+      "coords_m": [
+        -1.62,
+        0.59,
+        0.1658
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "wheel_center": {
+      "defined": true,
+      "coords_m": [
+        -1.54,
+        0.615,
+        0.2032
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "contact_patch": {
+      "defined": true,
+      "coords_m": [
+        -1.54,
+        0.615,
+        0.0
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "pushrod_wishbone": {
+      "defined": true,
+      "coords_m": [
+        -1.53404,
+        0.49404,
+        0.2938
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "pushrod_rocker": {
+      "defined": true,
+      "coords_m": [
+        -1.47088,
+        0.116,
+        0.47912
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "rocker_pivot": {
+      "defined": true,
+      "coords_m": [
+        -1.50035,
+        0.10722,
+        0.46285
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "rocker_axis_p1": {
+      "defined": true,
+      "coords_m": [
+        -1.521832,
+        0.119463,
+        0.495154
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "damper_rocker": {
+      "defined": true,
+      "coords_m": [
+        -1.51036,
+        0.05,
+        0.47788
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "damper_chassis": {
+      "defined": true,
+      "coords_m": [
+        -1.64,
+        0.05,
+        0.39166
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "arb_link_rocker": {
+      "defined": true,
+      "coords_m": [
+        -1.509365,
+        0.09141,
+        0.46285
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "arb_arm_tip": {
+      "defined": true,
+      "coords_m": [
+        -1.580968,
+        0.09141,
+        0.431675
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    },
+    "arb_chassis_piv": {
+      "defined": true,
+      "coords_m": [
+        -1.565,
+        0.09141,
+        0.395
+      ],
+      "provenance": "cad_nominal",
+      "source": "ter27_4wd/suspension.json double_wishbone_kinematics"
+    }
+  },
+  "notes": "Migrated from ter27_4wd/suspension.json double_wishbone_kinematics (ISO 8855 m)."
+}

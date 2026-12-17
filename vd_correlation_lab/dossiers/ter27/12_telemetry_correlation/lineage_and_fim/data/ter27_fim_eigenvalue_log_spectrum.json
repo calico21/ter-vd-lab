@@ -1,0 +1,53 @@
+{
+  "chart_id": "ter27_fim_eigenvalue_log_spectrum",
+  "vehicle_id": "ter27",
+  "domain": "12_telemetry_correlation",
+  "plot_type": "lollipop_range",
+  "title": "TeR27 (4WD): Pre-Track FIM Eigenvalue Log10 Spectrum (cond = 3.00e6)",
+  "subtitle": "PENDING TRACK TELEMETRY: Modal observability spectrum separating well-excited vs weak twin parameters",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "pending_track_telemetry",
+  "source_model": "Pre-Track Fisher Information Matrix",
+  "model_correlation_ref": "DEEP_VALIDATION_VMODEL_AUDIT_TER27.json (eigenvalues_norm)",
+  "config_ref": "vd_correlation_lab/dossiers/ter27/12_telemetry_correlation/telemetry_status.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "log10(Normalized Eigenvalue)",
+    "x_unit": "-",
+    "y_label": "FIM Eigenmode",
+    "y_unit": "-",
+    "categories": [
+      "Mode_1",
+      "Mode_2",
+      "Mode_3",
+      "Mode_4",
+      "Mode_5",
+      "Mode_6"
+    ]
+  },
+  "kpis": {
+    "fim_cond_number": 2999025.2,
+    "telemetry_status": "pending_track_telemetry"
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "log10(lambda_i)",
+      "y": [
+        5.964,
+        3.514,
+        2.464,
+        1.303,
+        1.052,
+        -0.513
+      ],
+      "color": "#111111",
+      "marker": "D"
+    }
+  ],
+  "notes": "Condition number 3.00e6 confirms weak pre-track excitation along aero ClA and yaw inertia Izz modes.",
+  "subtopic": "lineage_and_fim"
+}

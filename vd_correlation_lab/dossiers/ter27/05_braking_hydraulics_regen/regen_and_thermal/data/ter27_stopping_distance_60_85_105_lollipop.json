@@ -1,0 +1,72 @@
+{
+  "chart_id": "ter27_stopping_distance_60_85_105_lollipop",
+  "vehicle_id": "ter27",
+  "domain": "05_braking_hydraulics_regen",
+  "plot_type": "lollipop_range",
+  "title": "TeR27: Stopping Distance Comparison from 60, 85 & 105 km/h (Active Aero vs Passive vs No-Aero)",
+  "subtitle": "105 -> 0 km/h: Active Pitch Aero = 21.32 m vs No-Aero = 29.99 m (-8.67 m saved)",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "brake_aero_stopping_60_85_105",
+  "model_correlation_ref": "results/06_master_vehicle_closure/AERO_VALIDATION_AND_PLATFORM_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/brakes/brakes.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Braking Stopping Distance (100% -> 0 km/h)",
+    "x_unit": "m",
+    "y_label": "Initial Braking Speed",
+    "y_unit": "-",
+    "categories": [
+      "60 -> 0 km/h",
+      "85 -> 0 km/h",
+      "105 -> 0 km/h"
+    ]
+  },
+  "kpis": {
+    "stop_60_active_m": 8.53,
+    "stop_85_active_m": 15.1,
+    "stop_105_active_m": 21.32,
+    "stop_105_no_aero_m": 29.99,
+    "aero_saving_105_m": 8.67
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "Active Pitch Aero (ClA=4.68 m^2, 14 mm Packer)",
+      "kind": "scatter",
+      "y": [
+        8.53,
+        15.1,
+        21.32
+      ],
+      "color": "#1E6B52",
+      "marker": "D"
+    },
+    {
+      "name": "Passive Aero (Stall-Limited)",
+      "kind": "scatter",
+      "y": [
+        8.65,
+        15.45,
+        23.65
+      ],
+      "color": "#B8860B",
+      "marker": "o"
+    },
+    {
+      "name": "No-Aero Baseline (ClA=0)",
+      "kind": "scatter",
+      "y": [
+        9.97,
+        20.01,
+        29.99
+      ],
+      "color": "#B22222",
+      "marker": "^"
+    }
+  ],
+  "notes": "Active pitch-controlled aero saves -8.67 m at 105 km/h and -4.8 m at 85 km/h, allowing significantly later braking markers."
+}

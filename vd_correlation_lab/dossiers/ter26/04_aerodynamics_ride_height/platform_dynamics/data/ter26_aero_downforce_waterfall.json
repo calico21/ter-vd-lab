@@ -1,0 +1,62 @@
+{
+  "chart_id": "ter26_aero_downforce_waterfall",
+  "vehicle_id": "ter26",
+  "domain": "04_aerodynamics_ride_height",
+  "plot_type": "waterfall_cascade",
+  "title": "TeR26 (RWD): Total ClA (4.09 m^2) Sub-Component Downforce Attribution",
+  "subtitle": "Undertray/Diffuser (48%), Rear Wing (27%), Front Wing (26%), Chassis/Wheel Lift (-1%)",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "ter26_aero_component_breakdown",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/aero/aero_map.json",
+  "axes": {
+    "x_label": "Aerodynamic Element",
+    "x_unit": "-",
+    "y_label": "ClA Contribution",
+    "y_unit": "m^2",
+    "categories": [
+      "Baseline",
+      "Front Wing",
+      "Undertray + Diffuser",
+      "Rear Wing",
+      "Sidepods",
+      "Chassis/Wheel Lift",
+      "Total ClA"
+    ]
+  },
+  "kpis": {
+    "cla_total_m2": 4.09,
+    "undertray_share_pct": 48.2
+  },
+  "limits_and_thresholds": [],
+  "notes": "Ground-effect undertray and diffuser supply nearly half of total ClA with minimal drag penalty.",
+  "series": [
+    {
+      "name": "ClA Attribution [m^2]",
+      "y": [
+        0.0,
+        1.06,
+        1.97,
+        1.12,
+        0.22,
+        -0.28,
+        4.09
+      ],
+      "step_types": [
+        "total",
+        "pos",
+        "pos",
+        "pos",
+        "pos",
+        "neg",
+        "total"
+      ]
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.2
+  ],
+  "subtopic": "platform_dynamics"
+}

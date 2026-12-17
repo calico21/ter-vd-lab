@@ -1,0 +1,245 @@
+{
+  "chart_id": "ter26_weight_dist_lltd_pareto",
+  "vehicle_id": "ter26",
+  "domain": "01_mass_inertia_packaging",
+  "plot_type": "parallel_coordinates",
+  "title": "TeR26 (RWD): Weight Distribution WF% vs CG Height Multi-Objective Trade Study",
+  "subtitle": "Sweep WF% in [42, 50]% and h_CG in [195, 225] mm | Color=Min Inside Fz at 1.8 g",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "ter26_wf_hcg_pareto",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter26/chassis/vehicle.json",
+  "axes": {
+    "x_label": "Parameter / Metric",
+    "x_unit": "-",
+    "y_label": "Normalized",
+    "y_unit": "-",
+    "z_label": "Min Inside Fz (1.8 g)",
+    "z_unit": "N",
+    "categories": [
+      "WF [%]",
+      "h_CG [mm]",
+      "Min Fz @1.8g [N]",
+      "Roll @1.8g [deg]",
+      "Pitch @1.8g [deg]"
+    ],
+    "bounds": [
+      [
+        41.0,
+        51.0
+      ],
+      [
+        190.0,
+        230.0
+      ],
+      [
+        50.0,
+        350.0
+      ],
+      [
+        0.85,
+        1.25
+      ],
+      [
+        0.7,
+        1.05
+      ]
+    ]
+  },
+  "kpis": {
+    "selected_WF_pct": 46.0,
+    "selected_hCG_mm": 210.0,
+    "lltd_pct": 43.1
+  },
+  "limits_and_thresholds": [],
+  "notes": "WF=46.0% at h_CG=210 mm maximizes rear-drive traction while keeping front/rear inside Fz balanced above 150 N at 1.8 g.",
+  "series": [
+    {
+      "name": "WF=42%, h=195mm",
+      "y": [
+        42.0,
+        195.0,
+        247.0,
+        0.945,
+        0.768
+      ],
+      "objective": 247.0,
+      "highlight": false
+    },
+    {
+      "name": "WF=42%, h=210mm",
+      "y": [
+        42.0,
+        210.0,
+        218.5,
+        1.017,
+        0.827
+      ],
+      "objective": 218.5,
+      "highlight": false
+    },
+    {
+      "name": "WF=42%, h=225mm",
+      "y": [
+        42.0,
+        225.0,
+        190.0,
+        1.09,
+        0.886
+      ],
+      "objective": 190.0,
+      "highlight": false
+    },
+    {
+      "name": "WF=44%, h=195mm",
+      "y": [
+        44.0,
+        195.0,
+        276.5,
+        0.945,
+        0.768
+      ],
+      "objective": 276.5,
+      "highlight": false
+    },
+    {
+      "name": "WF=44%, h=210mm",
+      "y": [
+        44.0,
+        210.0,
+        247.9,
+        1.017,
+        0.827
+      ],
+      "objective": 247.9,
+      "highlight": false
+    },
+    {
+      "name": "WF=44%, h=225mm",
+      "y": [
+        44.0,
+        225.0,
+        219.4,
+        1.09,
+        0.886
+      ],
+      "objective": 219.4,
+      "highlight": false
+    },
+    {
+      "name": "WF=46%, h=195mm",
+      "y": [
+        46.0,
+        195.0,
+        296.5,
+        0.945,
+        0.768
+      ],
+      "objective": 296.5,
+      "highlight": false
+    },
+    {
+      "name": "WF=46%, h=210mm (TeR26)",
+      "y": [
+        46.0,
+        210.0,
+        258.1,
+        1.017,
+        0.827
+      ],
+      "objective": 258.1,
+      "highlight": true
+    },
+    {
+      "name": "WF=46%, h=225mm",
+      "y": [
+        46.0,
+        225.0,
+        219.8,
+        1.09,
+        0.886
+      ],
+      "objective": 219.8,
+      "highlight": false
+    },
+    {
+      "name": "WF=48%, h=195mm",
+      "y": [
+        48.0,
+        195.0,
+        267.0,
+        0.945,
+        0.768
+      ],
+      "objective": 267.0,
+      "highlight": false
+    },
+    {
+      "name": "WF=48%, h=210mm",
+      "y": [
+        48.0,
+        210.0,
+        228.7,
+        1.017,
+        0.827
+      ],
+      "objective": 228.7,
+      "highlight": false
+    },
+    {
+      "name": "WF=48%, h=225mm",
+      "y": [
+        48.0,
+        225.0,
+        190.4,
+        1.09,
+        0.886
+      ],
+      "objective": 190.4,
+      "highlight": false
+    },
+    {
+      "name": "WF=50%, h=195mm",
+      "y": [
+        50.0,
+        195.0,
+        237.6,
+        0.945,
+        0.768
+      ],
+      "objective": 237.6,
+      "highlight": false
+    },
+    {
+      "name": "WF=50%, h=210mm",
+      "y": [
+        50.0,
+        210.0,
+        199.3,
+        1.017,
+        0.827
+      ],
+      "objective": 199.3,
+      "highlight": false
+    },
+    {
+      "name": "WF=50%, h=225mm",
+      "y": [
+        50.0,
+        225.0,
+        161.0,
+        1.09,
+        0.886
+      ],
+      "objective": 161.0,
+      "highlight": false
+    }
+  ],
+  "cmap": "cividis",
+  "figsize": [
+    14.6,
+    7.2
+  ],
+  "subtopic": "load_transfer_maps"
+}

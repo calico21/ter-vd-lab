@@ -1,0 +1,96 @@
+{
+  "chart_id": "ter27_fim_channel_information_share",
+  "vehicle_id": "ter27",
+  "domain": "12_telemetry_correlation",
+  "plot_type": "annotated_matrix",
+  "title": "TeR27 (4WD): FIM Sensor Channel Information Share (%)",
+  "subtitle": "PENDING TRACK TELEMETRY: Per-sensor contribution to parameter Fisher Information across wz, ay, ax, omega_r",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "pending_track_telemetry",
+  "source_model": "Pre-Track Fisher Information Matrix",
+  "model_correlation_ref": "DEEP_VALIDATION_VMODEL_AUDIT_TER27.json (channel_share_pct)",
+  "config_ref": "vd_correlation_lab/dossiers/ter27/12_telemetry_correlation/telemetry_status.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "DAQ Channel",
+    "x_unit": "-",
+    "y_label": "Twin Parameter",
+    "y_unit": "-",
+    "z_label": "Information Share",
+    "z_unit": "%",
+    "x_categories": [
+      "wz",
+      "ay",
+      "ax",
+      "omega_r"
+    ],
+    "y_categories": [
+      "Izz",
+      "mu_track",
+      "ClA",
+      "LLTD",
+      "C_alpha",
+      "re_scale"
+    ]
+  },
+  "kpis": {
+    "n_channels": 4,
+    "n_params": 6,
+    "telemetry_status": "pending_track_telemetry"
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "Channel Information Share",
+      "z": [
+        [
+          61.8,
+          30.1,
+          2.4,
+          5.7
+        ],
+        [
+          52.6,
+          32.0,
+          2.4,
+          13.0
+        ],
+        [
+          43.5,
+          27.4,
+          4.9,
+          24.2
+        ],
+        [
+          63.3,
+          16.9,
+          1.7,
+          18.1
+        ],
+        [
+          26.8,
+          36.1,
+          3.3,
+          33.9
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          100.0
+        ]
+      ]
+    }
+  ],
+  "notes": "200 Hz IMU wz and ay dominate Izz and cornering stiffness identifiability; longitudinal ax and wheel speeds anchor CdA and re_scale.",
+  "cmap": "cividis",
+  "extra": {
+    "cell_fmt": ".1f",
+    "vmin": 0.0,
+    "vmax": 100.0
+  },
+  "subtopic": "lineage_and_fim"
+}

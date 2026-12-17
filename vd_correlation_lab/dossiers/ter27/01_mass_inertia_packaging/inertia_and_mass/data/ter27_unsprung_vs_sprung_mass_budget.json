@@ -1,0 +1,76 @@
+{
+  "chart_id": "ter27_unsprung_vs_sprung_mass_budget",
+  "vehicle_id": "ter27",
+  "domain": "01_mass_inertia_packaging",
+  "plot_type": "waterfall_cascade",
+  "title": "TeR27: Sprung vs 4x In-Hub Unsprung Mass Budget Closure (280.0 kg With 68 kg Driver)",
+  "subtitle": "Sprung Mass=226.0 kg (80.7%) | 4x In-Hub Unsprung=54.0 kg (13.5 kg/corner, 19.3%)",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "vehicle_closure_mass_budget",
+  "model_correlation_ref": "results/06_master_vehicle_closure/PARAMETRIC_AUDIT_AND_CLOSURE_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/chassis/vehicle.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Subsystem Mass Group",
+    "x_unit": "-",
+    "y_label": "Cumulative Mass",
+    "y_unit": "kg",
+    "categories": [
+      "Chassis &\nBody/Aero",
+      "HV Pack &\nInverters",
+      "Suspension\nSprung",
+      "Driver\n(FSG Spec)",
+      "Total Sprung\nMass",
+      "Front 2x\nIn-Hub (27kg)",
+      "Rear 2x\nIn-Hub (27kg)",
+      "Total Vehicle\nMass"
+    ]
+  },
+  "kpis": {
+    "total_mass_kg": 280.0,
+    "sprung_mass_kg": 226.0,
+    "unsprung_total_kg": 54.0,
+    "unsprung_per_corner_kg": 13.5,
+    "sprung_pct": 80.7
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "TeR27 Design Mass Target (280.0 kg)",
+      "axis": "y",
+      "value": 280.0,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "series": [
+    {
+      "name": "Mass Budget [kg]",
+      "kind": "bar",
+      "y": [
+        66.0,
+        58.0,
+        34.0,
+        68.0,
+        226.0,
+        27.0,
+        27.0,
+        280.0
+      ],
+      "step_types": [
+        "total",
+        "pos",
+        "pos",
+        "pos",
+        "total",
+        "pos",
+        "pos",
+        "total"
+      ]
+    }
+  ],
+  "notes": "Each in-hub corner carries 13.5 kg unsprung mass (54.0 kg total), leaving 226.0 kg sprung mass including the 68.0 kg FSG driver."
+}

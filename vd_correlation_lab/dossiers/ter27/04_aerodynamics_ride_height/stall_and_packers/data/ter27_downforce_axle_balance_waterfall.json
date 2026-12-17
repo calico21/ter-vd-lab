@@ -1,0 +1,66 @@
+{
+  "chart_id": "ter27_downforce_axle_balance_waterfall",
+  "vehicle_id": "ter27",
+  "domain": "04_aerodynamics_ride_height",
+  "plot_type": "waterfall_cascade",
+  "title": "TeR27 NOVEL: 105 km/h Downforce & Ground-Effect Axle Balance Waterfall",
+  "subtitle": "Nominal ClA=4.68 (2439 N) + 14mm Packer Ground Effect (+298 N -> 2737 N) vs Unmitigated Squat (-362 N)",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "coupled_aero_suspension_equilibrium",
+  "model_correlation_ref": "results/06_master_vehicle_closure/AERO_VALIDATION_AND_PLATFORM_TER27.json",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/aero/aero_map.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/suspension/springs_dampers.json"
+  ],
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "105 km/h Coupled Aero-Platform Contribution",
+    "x_unit": "-",
+    "y_label": "Total Aerodynamic Downforce",
+    "y_unit": "N",
+    "categories": [
+      "Rigid Static\n(ClA=4.68)",
+      "+Front GE\n(h_f=15.0 mm)",
+      "+Rear Diffuser GE\n(h_r=12.5 mm)",
+      "Packer 14mm\nEquilibrium",
+      "-Unmitigated\nStall Squat",
+      "Unmitigated\nEquilibrium"
+    ]
+  },
+  "kpis": {
+    "rigid_static_105kmh_n": 2438.5,
+    "packer14_total_n": 2736.6,
+    "packer14_front_axle_n": 1194.4,
+    "packer14_rear_axle_n": 1542.2,
+    "unmitigated_total_n": 2374.4,
+    "packer_net_gain_n": 362.2
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "Downforce Cascade @ 105 km/h [N]",
+      "kind": "bar",
+      "y": [
+        2438.5,
+        23.9,
+        274.2,
+        2736.6,
+        -362.2,
+        2374.4
+      ],
+      "step_types": [
+        "total",
+        "pos",
+        "pos",
+        "total",
+        "neg",
+        "total"
+      ]
+    }
+  ],
+  "notes": "14 mm packers capture +297.6 N ground effect (1194 N front, 1542 N rear) while preventing -362.2 N unmitigated squat loss."
+}

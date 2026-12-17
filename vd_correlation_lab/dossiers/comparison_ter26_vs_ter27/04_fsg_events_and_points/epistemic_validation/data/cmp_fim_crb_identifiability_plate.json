@@ -1,0 +1,287 @@
+{
+  "chart_id": "cmp_fim_crb_identifiability_plate",
+  "vehicle_id": "comparison_ter26_vs_ter27",
+  "domain": "04_fsg_events_and_points",
+  "subtopic": "epistemic_validation",
+  "plot_type": "panel_grid_2x2",
+  "title": "Pre-Track FIM Cramer-Rao Bound (CRB) & Channel Identifiability: TeR27 vs TeR26",
+  "subtitle": "95% CRB parameter confidence intervals pre- vs post-T1-T5 & Fisher channel information share",
+  "badge": "TeR26 (RWD 300kg) vs TeR27 (4WD 280kg)",
+  "evidence_level": "pending_track_telemetry",
+  "source_model": "Fisher Information Matrix (FIM) + Cramer-Rao Lower Bound",
+  "model_correlation_ref": "TeR27 Pre-Track FIM vs TeR26 Blind Lineage",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/manifest.json"
+  ],
+  "axes": {
+    "x_label": "Parameter / Channel",
+    "x_unit": "-",
+    "y_label": "CRB / Info Share",
+    "y_unit": "%"
+  },
+  "kpis": {
+    "fim_cond": 2999025.2,
+    "track_sessions": 0,
+    "donor_samples": 47872
+  },
+  "limits_and_thresholds": [],
+  "notes": "Pre-track FIM condition number (2.999e6) confirms that T1-T5 shakedown excitation is required to identify TeR27 physical parameters.",
+  "panels": [
+    {
+      "panel_type": "hbar",
+      "title": "A: Pre-Track CRB 95% CI vs Post-T1-T5 Target [%]",
+      "axes": {
+        "x_label": "95% CRB Confidence Interval",
+        "x_unit": "%",
+        "y_label": "Twin Parameter",
+        "y_unit": "-",
+        "categories": [
+          "Izz",
+          "mu_track",
+          "ClA",
+          "LLTD",
+          "C_alpha",
+          "re_scale"
+        ]
+      },
+      "series": [
+        {
+          "name": "Pre-Track CRB (%)",
+          "y": [
+            45.0,
+            9.09,
+            353.47,
+            58.56,
+            14.12,
+            0.25
+          ],
+          "color": "#B22222",
+          "kind": "hbar",
+          "x": [
+            "Izz",
+            "mu_track",
+            "ClA",
+            "LLTD",
+            "C_alpha",
+            "re_scale"
+          ]
+        },
+        {
+          "name": "Post-T1-T5 Target (%)",
+          "y": [
+            6.3,
+            1.27,
+            49.49,
+            8.2,
+            1.98,
+            0.8
+          ],
+          "color": "#1E6B52",
+          "kind": "hbar",
+          "x": [
+            "Izz",
+            "mu_track",
+            "ClA",
+            "LLTD",
+            "C_alpha",
+            "re_scale"
+          ]
+        }
+      ],
+      "limits_and_thresholds": [],
+      "legend_loc": "lower right"
+    },
+    {
+      "panel_type": "contour",
+      "title": "B: FIM Channel Information Share Map [%]",
+      "cmap": "corporate_gold",
+      "axes": {
+        "x_label": "Parameter Index",
+        "x_unit": "-",
+        "y_label": "Channel Index",
+        "y_unit": "-",
+        "z_label": "Info Share",
+        "z_unit": "%"
+      },
+      "series": [
+        {
+          "name": "FIM Share",
+          "kind": "contour",
+          "x": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "y": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "z": [
+            [
+              61.8,
+              30.1,
+              2.4,
+              5.7
+            ],
+            [
+              52.6,
+              32.0,
+              2.4,
+              13.0
+            ],
+            [
+              43.5,
+              27.4,
+              4.9,
+              24.2
+            ],
+            [
+              63.3,
+              16.9,
+              1.7,
+              18.1
+            ],
+            [
+              26.8,
+              36.1,
+              3.3,
+              33.9
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              100.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "panel_type": "line",
+      "title": "C: FIM Eigenvalue Log Spectrum (Pre-Track Ill-Conditioning)",
+      "axes": {
+        "x_label": "log10(Eigenvalue)",
+        "x_unit": "-",
+        "y_label": "FIM Mode",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "FIM log10(lambda)",
+          "kind": "hbar",
+          "x": [
+            "Eig_1",
+            "Eig_2",
+            "Eig_3",
+            "Eig_4",
+            "Eig_5",
+            "Eig_6"
+          ],
+          "y": [
+            5.9638,
+            3.5136,
+            2.4637,
+            1.3033,
+            1.0522,
+            -0.5129
+          ],
+          "color": "#8C6200",
+          "alpha": 0.85
+        },
+        {
+          "name": "FIM log10(lambda) (Marker)",
+          "kind": "scatter",
+          "x": [
+            5.9638,
+            3.5136,
+            2.4637,
+            1.3033,
+            1.0522,
+            -0.5129
+          ],
+          "y": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "markersize": 7.0,
+          "alpha": 0.95
+        }
+      ]
+    },
+    {
+      "panel_type": "hbar",
+      "title": "D: Epistemic Telemetry Status (TeR26 vs TeR27)",
+      "axes": {
+        "x_label": "Value",
+        "x_unit": "k samples | runs | %",
+        "y_label": "Audit Metric",
+        "y_unit": "-",
+        "categories": [
+          "Validated Track Samples [k]",
+          "Track Sessions Logged",
+          "44-DOF Blind wz R^2 [%]",
+          "44-DOF Blind ay R^2 [%]"
+        ]
+      },
+      "series": [
+        {
+          "name": "TeR26 (Validated Blind)",
+          "y": [
+            47.872,
+            1.0,
+            94.92,
+            92.07
+          ],
+          "color": "#1E6B52",
+          "kind": "hbar",
+          "x": [
+            "Validated Track Samples [k]",
+            "Track Sessions Logged",
+            "44-DOF Blind wz R^2 [%]",
+            "44-DOF Blind ay R^2 [%]"
+          ]
+        },
+        {
+          "name": "TeR27 (Pending Track)",
+          "y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#B22222",
+          "kind": "hbar",
+          "x": [
+            "Validated Track Samples [k]",
+            "Track Sessions Logged",
+            "44-DOF Blind wz R^2 [%]",
+            "44-DOF Blind ay R^2 [%]"
+          ]
+        }
+      ],
+      "limits_and_thresholds": [],
+      "legend_loc": "lower right"
+    }
+  ],
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  },
+  "figsize": [
+    15.4,
+    9.8
+  ]
+}

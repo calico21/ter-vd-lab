@@ -1,0 +1,111 @@
+{
+  "chart_id": "ter27_7_limit_maneuvers_corner_loads",
+  "vehicle_id": "ter27",
+  "domain": "01_mass_inertia_packaging",
+  "plot_type": "lollipop_range",
+  "title": "TeR27: 4-Corner Normal Load Envelope Across 7 Canonical Limit Maneuvers (0..2.5 g)",
+  "subtitle": "Exact Mass/CG/LLTD/Aero Closure (280.0 kg, 45/55%, LLTD_f=44.74%, ClA=4.68 m^2)",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "vehicle_closure_4corner_7maneuvers",
+  "model_correlation_ref": "results/06_master_vehicle_closure/PARAMETRIC_AUDIT_AND_CLOSURE_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/chassis/vehicle.json",
+  "figsize": [
+    14.6,
+    7.2
+  ],
+  "axes": {
+    "x_label": "Corner Vertical Normal Load Fz",
+    "x_unit": "N",
+    "y_label": "Canonical Limit Maneuver",
+    "y_unit": "-",
+    "categories": [
+      "1. Static 0.0g (0 km/h)",
+      "2. Launch +1.2g (25 km/h)",
+      "3. Braking -1.5g (70 km/h)",
+      "4. Braking -2.5g + Aero (105 km/h)",
+      "5. Skidpad 1.8g (45 km/h)",
+      "6. Limit Corner 2.5g (105 km/h)",
+      "7. Trail Brake 1.8g/-1.0g (85 km/h)"
+    ]
+  },
+  "kpis": {
+    "peak_fr_2p5g_n": 1927.6,
+    "peak_rr_2p5g_n": 2284.1,
+    "min_fl_2p5g_105kmh_n": 478.9,
+    "min_rl_2p5g_105kmh_n": 494.7,
+    "braking_2p5g_front_peak_n": 1849.8
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Wheel Lift Threshold (Fz = 0 N)",
+      "axis": "x",
+      "value": 0.0,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "series": [
+    {
+      "name": "FL (Inside Front) [N]",
+      "kind": "scatter",
+      "y": [
+        618.0,
+        340.9,
+        1266.1,
+        1849.8,
+        204.0,
+        478.9,
+        738.7
+      ],
+      "color": "#111111",
+      "marker": "o"
+    },
+    {
+      "name": "FR (Outside Front) [N]",
+      "kind": "scatter",
+      "y": [
+        618.0,
+        340.9,
+        1266.1,
+        1849.8,
+        1247.1,
+        1927.6,
+        1781.7
+      ],
+      "color": "#B8860B",
+      "marker": "D"
+    },
+    {
+      "name": "RL (Inside Rear) [N]",
+      "kind": "scatter",
+      "y": [
+        755.4,
+        1101.7,
+        649.2,
+        742.8,
+        227.6,
+        494.7,
+        268.0
+      ],
+      "color": "#3D3D3D",
+      "marker": "s"
+    },
+    {
+      "name": "RR (Outside Rear) [N]",
+      "kind": "scatter",
+      "y": [
+        755.4,
+        1101.7,
+        649.2,
+        742.8,
+        1516.0,
+        2284.1,
+        1556.4
+      ],
+      "color": "#1E6B52",
+      "marker": "^"
+    }
+  ],
+  "notes": "Across all 7 limit maneuvers up to 2.5g, all 4 corners remain positively loaded (min Fz > 0 N) when 105 km/h ClA=4.68 m^2 downforce is active."
+}

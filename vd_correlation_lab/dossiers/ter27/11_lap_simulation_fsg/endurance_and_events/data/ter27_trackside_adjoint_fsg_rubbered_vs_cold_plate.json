@@ -1,0 +1,241 @@
+{
+  "chart_id": "ter27_trackside_adjoint_fsg_rubbered_vs_cold_plate",
+  "vehicle_id": "ter27",
+  "domain": "11_lap_simulation_fsg",
+  "plot_type": "panel_grid_2x2",
+  "title": "TeR27 (4WD): Trackside Adjoint Setup Optimization (FSG_RUBBERED vs COLD_TEST_OCT)",
+  "subtitle": "Per-event FSG points gain (+19.93 pts FSG_RUBBERED, +10.07 pts COLD_TEST_OCT) & lap time reductions",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "Trackside Adjoint Setup Optimizer",
+  "model_correlation_ref": "event_optimization_results.json + trackside_setup_optimization_report.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/suspension.yaml",
+  "figsize": [
+    15.4,
+    9.8
+  ],
+  "axes": {
+    "x_label": "Event",
+    "x_unit": "-",
+    "y_label": "Points / Time",
+    "y_unit": "-"
+  },
+  "kpis": {
+    "fsg_rubbered_gain_pts": 19.93,
+    "cold_oct_gain_pts": 10.07
+  },
+  "limits_and_thresholds": [],
+  "series": [],
+  "notes": "Adjoint setup optimization recovers +19.93 FSG points on rubbered summer asphalt and +10.07 points on cold October test asphalt.",
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  },
+  "panels": [
+    {
+      "title": "A. FSG_RUBBERED Points Gains (+19.93 pts)",
+      "axes": {
+        "x_label": "Points Gain",
+        "x_unit": "pts",
+        "y_label": "Event",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "FSG_RUBBERED",
+          "kind": "hbar",
+          "x": [
+            "Skidpad",
+            "Autocross",
+            "Endur+Eff"
+          ],
+          "y": [
+            4.17,
+            10.39,
+            5.37
+          ],
+          "color": "#8C6200",
+          "alpha": 0.85
+        },
+        {
+          "name": "FSG_RUBBERED (Marker)",
+          "kind": "scatter",
+          "x": [
+            4.17,
+            10.39,
+            5.37
+          ],
+          "y": [
+            0,
+            1,
+            2
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "markersize": 7.0,
+          "alpha": 0.95
+        }
+      ],
+      "legend_loc": "lower right"
+    },
+    {
+      "title": "B. COLD_TEST_OCT Points Gains (+10.07 pts)",
+      "axes": {
+        "x_label": "Points Gain",
+        "x_unit": "pts",
+        "y_label": "Event",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "COLD_TEST_OCT",
+          "kind": "hbar",
+          "x": [
+            "Skidpad",
+            "Autocross",
+            "Endur+Eff"
+          ],
+          "y": [
+            0.0,
+            3.03,
+            7.04
+          ],
+          "color": "#111111",
+          "alpha": 0.85
+        },
+        {
+          "name": "COLD_TEST_OCT (Marker)",
+          "kind": "scatter",
+          "x": [
+            0.0,
+            3.03,
+            7.04
+          ],
+          "y": [
+            0,
+            1,
+            2
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "markersize": 7.0,
+          "alpha": 0.95
+        }
+      ],
+      "legend_loc": "lower right"
+    },
+    {
+      "title": "C. Autocross Time: Base vs Optimized [s]",
+      "axes": {
+        "x_label": "Autocross Time",
+        "x_unit": "s",
+        "y_label": "Track Profile",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "Baseline",
+          "kind": "hbar",
+          "x": [
+            "FSG_RUBBERED",
+            "COLD_TEST_OCT"
+          ],
+          "y": [
+            45.6521,
+            48.5571
+          ],
+          "color": "#7A7A7A",
+          "alpha": 0.55
+        },
+        {
+          "name": "Optimized",
+          "kind": "hbar",
+          "x": [
+            "FSG_RUBBERED",
+            "COLD_TEST_OCT"
+          ],
+          "y": [
+            44.1111,
+            47.183
+          ],
+          "color": "#1E6B52",
+          "alpha": 0.85
+        },
+        {
+          "name": "Optimized (Marker)",
+          "kind": "scatter",
+          "x": [
+            44.1111,
+            47.183
+          ],
+          "y": [
+            0,
+            1
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "markersize": 7.0,
+          "alpha": 0.95
+        }
+      ],
+      "legend_loc": "lower right"
+    },
+    {
+      "title": "D. Endurance Lap Time: Base vs Optimized [s]",
+      "axes": {
+        "x_label": "Endurance Lap Time",
+        "x_unit": "s",
+        "y_label": "Track Profile",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "Baseline",
+          "kind": "hbar",
+          "x": [
+            "FSG_RUBBERED",
+            "COLD_TEST_OCT"
+          ],
+          "y": [
+            55.7298,
+            57.6767
+          ],
+          "color": "#7A7A7A",
+          "alpha": 0.55
+        },
+        {
+          "name": "Optimized",
+          "kind": "hbar",
+          "x": [
+            "FSG_RUBBERED",
+            "COLD_TEST_OCT"
+          ],
+          "y": [
+            55.499,
+            57.4206
+          ],
+          "color": "#111111",
+          "alpha": 0.85
+        },
+        {
+          "name": "Optimized (Marker)",
+          "kind": "scatter",
+          "x": [
+            55.499,
+            57.4206
+          ],
+          "y": [
+            0,
+            1
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "markersize": 7.0,
+          "alpha": 0.95
+        }
+      ],
+      "legend_loc": "lower right"
+    }
+  ],
+  "subtopic": "endurance_and_events"
+}

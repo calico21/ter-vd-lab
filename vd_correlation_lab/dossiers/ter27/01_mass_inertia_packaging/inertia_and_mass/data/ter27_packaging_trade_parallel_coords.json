@@ -1,0 +1,123 @@
+{
+  "chart_id": "ter27_packaging_trade_parallel_coords",
+  "vehicle_id": "ter27",
+  "domain": "01_mass_inertia_packaging",
+  "plot_type": "parallel_coordinates",
+  "title": "TeR27: Multi-Axis Mass, Inertia & Packaging Trade Study Across Vehicle Architectures",
+  "subtitle": "Comparing TeR26 RWD vs TeR27 4WD Baseline vs Lightened Target vs Driverless DV Variant",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "calibrated_model",
+  "source_model": "vehicle_closure_packaging_trade",
+  "model_correlation_ref": "results/06_master_vehicle_closure/PARAMETRIC_AUDIT_AND_CLOSURE_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/chassis/vehicle.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Packaging Axis",
+    "x_unit": "-",
+    "y_label": "Normalized Axis",
+    "y_unit": "-",
+    "categories": [
+      "Total Mass\n[kg]",
+      "Unsprung/Corner\n[kg]",
+      "h_CG\n[mm]",
+      "Izz Total\n[kg*m^2]",
+      "Front Dist\n[%]",
+      "Aero ClA\n[m^2]"
+    ],
+    "bounds": [
+      [
+        260.0,
+        310.0
+      ],
+      [
+        9.0,
+        15.0
+      ],
+      [
+        265.0,
+        315.0
+      ],
+      [
+        75.0,
+        110.0
+      ],
+      [
+        42.0,
+        50.0
+      ],
+      [
+        3.5,
+        5.2
+      ]
+    ]
+  },
+  "kpis": {
+    "ter27_mass_kg": 280.0,
+    "ter27_izz_kgm2": 133.62,
+    "ter27_h_cg_mm": 290.0,
+    "ter27_cla_m2": 4.68
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "TeR26 RWD (300 kg)",
+      "kind": "line",
+      "y": [
+        300.0,
+        10.0,
+        305.0,
+        102.0,
+        44.0,
+        3.85
+      ],
+      "color": "#7A7A7A",
+      "linewidth": 2.0
+    },
+    {
+      "name": "TeR27 4WD Baseline (280 kg)",
+      "kind": "line",
+      "y": [
+        280.0,
+        13.5,
+        290.0,
+        133.62,
+        45.0,
+        4.68
+      ],
+      "highlight": true,
+      "color": "#B8860B"
+    },
+    {
+      "name": "TeR27 Lightened Target (268 kg)",
+      "kind": "line",
+      "y": [
+        268.0,
+        12.2,
+        278.0,
+        89.5,
+        45.5,
+        4.68
+      ],
+      "color": "#1E6B52",
+      "linewidth": 2.1
+    },
+    {
+      "name": "TeR27 DV Autonomous (291 kg)",
+      "kind": "line",
+      "y": [
+        291.0,
+        13.5,
+        298.0,
+        99.4,
+        46.2,
+        4.55
+      ],
+      "color": "#3D3D3D",
+      "linewidth": 2.0
+    }
+  ],
+  "notes": "TeR27 cuts 20 kg and lowers h_CG by 15 mm vs TeR26 while packaging 4x in-hub motors and high-downforce ClA=4.68 m^2 aero."
+}

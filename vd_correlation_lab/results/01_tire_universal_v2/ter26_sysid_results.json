@@ -1,0 +1,189 @@
+{
+  "data_source": "data/telemetry_ter26_corrected/ter26_corrected_all.parquet",
+  "method": "Unclamped observability-aware closed-loop 4-wheel planar + spin + compliance rollout",
+  "observability": {
+    "ir_frames_found": 0,
+    "mz_sensor_present": false,
+    "front_wheel_speed_present": false,
+    "freeze_lambda_therm": true,
+    "freeze_lambda_mz": true,
+    "freeze_lambda_kx": true,
+    "t_init_c": 20.0
+  },
+  "frozen_parameters": {
+    "lambda_mz": 1.0,
+    "lambda_therm": 1.0,
+    "reason_mz": "No self-aligning torque Mz or steering-torque sensor in October CAN logs",
+    "reason_therm": "ir_frames_found == 0 in October CAN logs (T_init fixed to 20.0 C ambient)",
+    "lambda_kx": 1.0,
+    "reason_kx": "front_wheel_speed_present == False (0 Front_RPM CAN frames in October logs; longitudinal slip stiffness unobservable)"
+  },
+  "identified_lambda_track": {
+    "lambda_mux": 0.5327992000077068,
+    "lambda_muy": 0.8506322694621425,
+    "lambda_kx": 1.0,
+    "lambda_ky": 0.674759109428915,
+    "lambda_mz": 1.0,
+    "lambda_therm": 1.0
+  },
+  "chassis_and_actuator_identified": {
+    "c_steer_ay_rad_per_ms2": 0.002814,
+    "k_brake_gain": 0.68372,
+    "eta_drive": 0.89071
+  },
+  "parameter_bound_audit": {
+    "lambda_mux": {
+      "value": 0.5328,
+      "bounds": [
+        0.35,
+        1.15
+      ],
+      "at_bound": false
+    },
+    "lambda_muy": {
+      "value": 0.85063,
+      "bounds": [
+        0.35,
+        1.15
+      ],
+      "at_bound": false
+    },
+    "lambda_ky": {
+      "value": 0.67476,
+      "bounds": [
+        0.35,
+        1.15
+      ],
+      "at_bound": false
+    },
+    "c_steer_ay": {
+      "value": 0.00281,
+      "bounds": [
+        0.0,
+        0.008
+      ],
+      "at_bound": false
+    },
+    "k_brake_gain": {
+      "value": 0.68372,
+      "bounds": [
+        0.4,
+        2.5
+      ],
+      "at_bound": false
+    },
+    "eta_drive": {
+      "value": 0.89071,
+      "bounds": [
+        0.55,
+        1.25
+      ],
+      "at_bound": false
+    }
+  },
+  "any_free_lambda_at_bound": false,
+  "sysid_wall_time_s": 108.891,
+  "calib_run_ids": [
+    "20261003T172622.377Z",
+    "20261004T093600.310Z"
+  ],
+  "blind_val_run_id": "20261004T095356.855Z",
+  "blind_validation_metrics": {
+    "legacy_v1_nominal": {
+      "ay_ms2": {
+        "rmse": 5.5749,
+        "mae": 4.4937,
+        "pearson_r": 0.8388,
+        "n": 1693
+      },
+      "wz_rads": {
+        "rmse": 0.8394,
+        "mae": 0.6935,
+        "pearson_r": 0.7716,
+        "n": 1693
+      },
+      "ax_propulsion_ms2": {
+        "rmse": 7.5152,
+        "mae": 6.0368,
+        "pearson_r": 0.1391,
+        "n": 1361
+      },
+      "ax_braking_ms2": {
+        "rmse": 10.5894,
+        "mae": 9.0194,
+        "pearson_r": 0.563,
+        "n": 332
+      },
+      "ax_total_ms2": {
+        "rmse": 8.2093,
+        "mae": 6.6217,
+        "pearson_r": 0.4936,
+        "n": 1693
+      }
+    },
+    "legacy_v1_oct_scaled": {
+      "ay_ms2": {
+        "rmse": 10.2881,
+        "mae": 7.2938,
+        "pearson_r": 0.3074,
+        "n": 1693
+      },
+      "wz_rads": {
+        "rmse": 2.5146,
+        "mae": 2.1515,
+        "pearson_r": 0.3548,
+        "n": 1693
+      },
+      "ax_propulsion_ms2": {
+        "rmse": 2.4444,
+        "mae": 1.9053,
+        "pearson_r": 0.4214,
+        "n": 1361
+      },
+      "ax_braking_ms2": {
+        "rmse": 6.7996,
+        "mae": 5.8474,
+        "pearson_r": 0.7345,
+        "n": 332
+      },
+      "ax_total_ms2": {
+        "rmse": 3.7243,
+        "mae": 2.6784,
+        "pearson_r": 0.8197,
+        "n": 1693
+      }
+    },
+    "universal_v2_adapted": {
+      "ay_ms2": {
+        "rmse": 3.1042,
+        "mae": 2.3394,
+        "pearson_r": 0.9187,
+        "n": 1693
+      },
+      "wz_rads": {
+        "rmse": 0.1827,
+        "mae": 0.1439,
+        "pearson_r": 0.9796,
+        "n": 1693
+      },
+      "ax_propulsion_ms2": {
+        "rmse": 1.9363,
+        "mae": 1.7138,
+        "pearson_r": 0.7779,
+        "n": 1361
+      },
+      "ax_braking_ms2": {
+        "rmse": 3.9723,
+        "mae": 3.6373,
+        "pearson_r": 0.7161,
+        "n": 332
+      },
+      "ax_total_ms2": {
+        "rmse": 2.4715,
+        "mae": 2.091,
+        "pearson_r": 0.9246,
+        "n": 1693
+      }
+    }
+  }
+}

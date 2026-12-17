@@ -1,0 +1,93 @@
+{
+  "chart_id": "ter27_setup_sensitivity_correlation_matrix",
+  "vehicle_id": "ter27",
+  "domain": "10_setup_sensitivity",
+  "plot_type": "annotated_matrix",
+  "title": "TeR27 (4WD): Cross-Event Adjoint Sensitivity Matrix (FSG Events)",
+  "subtitle": "Normalized adjoint sensitivities across FSG points, Autocross, Skidpad, and Endurance",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "CasADi Adjoint Sensitivity",
+  "model_correlation_ref": "design_event_sensitivities.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/chassis.yaml",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "FSG Event Metric",
+    "x_unit": "-",
+    "y_label": "Design Parameter",
+    "y_unit": "-",
+    "z_label": "Sensitivity",
+    "z_unit": "-",
+    "x_categories": [
+      "dFSG (pts)",
+      "dAutoX (0.1s)",
+      "dSkid (0.01s)",
+      "dEndur (0.1s)"
+    ],
+    "y_categories": [
+      "+5% Track Grip (lambda_mu)",
+      "-5% Aero Drag (CdA)",
+      "+5% Aero Downforce (ClA)",
+      "-1.0 kg Unsprung Mass",
+      "-1.0 kg Sprung Mass",
+      "+5% Gear Ratio (G=12.5)"
+    ]
+  },
+  "kpis": {
+    "n_params": 6,
+    "n_events": 4
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "Cross-Event Sensitivity",
+      "z": [
+        [
+          27.55,
+          -8.62,
+          -13.33,
+          -6.9
+        ],
+        [
+          11.7,
+          -0.12,
+          -0.1,
+          -0.1
+        ],
+        [
+          2.65,
+          -1.59,
+          -1.06,
+          -1.28
+        ],
+        [
+          1.59,
+          -0.36,
+          -0.26,
+          -0.29
+        ],
+        [
+          1.29,
+          -0.27,
+          -0.14,
+          -0.21
+        ],
+        [
+          1.05,
+          -0.17,
+          -0.0,
+          -0.13
+        ]
+      ]
+    }
+  ],
+  "notes": "Adjoint sensitivities align consistently across Skidpad, Autocross, and Endurance, confirming no severe inter-event conflict.",
+  "cmap": "RdBu_r",
+  "extra": {
+    "cell_fmt": ".2f"
+  },
+  "subtopic": "adjoint_sensitivity"
+}

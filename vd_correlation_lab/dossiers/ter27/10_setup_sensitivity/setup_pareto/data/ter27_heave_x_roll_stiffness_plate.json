@@ -1,0 +1,245 @@
+{
+  "chart_id": "ter27_heave_x_roll_stiffness_plate",
+  "vehicle_id": "ter27",
+  "domain": "10_setup_sensitivity",
+  "plot_type": "panel_grid_2x2",
+  "title": "TeR27 (4WD): Decoupled Heave Spring Stiffness Trade-Off Plate",
+  "subtitle": "Pitch control, ISO-B CPLV grip loss, mean aero ClA & Autocross lap time vs front heave stiffness k_heave",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "TeRSuspensionV2 + 14-DOF Optimizer",
+  "model_correlation_ref": "event_optimization_results.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/suspension.yaml",
+  "figsize": [
+    15.4,
+    9.8
+  ],
+  "axes": {
+    "x_label": "Front Heave Stiffness",
+    "x_unit": "N/mm",
+    "y_label": "Metric",
+    "y_unit": "-"
+  },
+  "kpis": {
+    "opt_k_heave_f_n_mm": 58.9,
+    "opt_k_heave_r_n_mm": 50.3
+  },
+  "limits_and_thresholds": [],
+  "series": [],
+  "notes": "Decoupled heave stiffness ~58.9 N/mm locks in aero platform height without inducing ISO-B bumpy-track tire hop.",
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  },
+  "panels": [
+    {
+      "title": "A. Peak Braking Pitch vs Front Heave Stiffness",
+      "axes": {
+        "x_label": "k_heave_F",
+        "x_unit": "N/mm",
+        "y_label": "Peak Pitch",
+        "y_unit": "deg"
+      },
+      "series": [
+        {
+          "name": "Peak Pitch",
+          "kind": "line",
+          "x": [
+            35.0,
+            38.6,
+            42.1,
+            45.7,
+            49.3,
+            52.9,
+            56.4,
+            60.0,
+            63.6,
+            67.1,
+            70.7,
+            74.3,
+            77.9,
+            81.4,
+            85.0
+          ],
+          "y": [
+            1.291,
+            1.2,
+            1.123,
+            1.057,
+            0.999,
+            0.948,
+            0.902,
+            0.862,
+            0.825,
+            0.792,
+            0.762,
+            0.734,
+            0.709,
+            0.685,
+            0.664
+          ],
+          "color": "#111111",
+          "marker": "o"
+        }
+      ],
+      "legend_loc": "upper right"
+    },
+    {
+      "title": "B. ISO-B CPLV Grip Loss vs Front Heave Stiffness",
+      "axes": {
+        "x_label": "k_heave_F",
+        "x_unit": "N/mm",
+        "y_label": "CPLV Grip Loss",
+        "y_unit": "%"
+      },
+      "series": [
+        {
+          "name": "ISO-B CPLV",
+          "kind": "line",
+          "x": [
+            35.0,
+            38.6,
+            42.1,
+            45.7,
+            49.3,
+            52.9,
+            56.4,
+            60.0,
+            63.6,
+            67.1,
+            70.7,
+            74.3,
+            77.9,
+            81.4,
+            85.0
+          ],
+          "y": [
+            1.83,
+            1.77,
+            1.72,
+            1.66,
+            1.61,
+            1.6,
+            1.65,
+            1.76,
+            1.87,
+            1.99,
+            2.1,
+            2.22,
+            2.33,
+            2.45,
+            2.56
+          ],
+          "color": "#B22222",
+          "marker": "s"
+        }
+      ],
+      "legend_loc": "upper left"
+    },
+    {
+      "title": "C. Mean Aero ClA vs Front Heave Stiffness",
+      "axes": {
+        "x_label": "k_heave_F",
+        "x_unit": "N/mm",
+        "y_label": "Effective ClA",
+        "y_unit": "m^2"
+      },
+      "series": [
+        {
+          "name": "Mean ClA",
+          "kind": "line",
+          "x": [
+            35.0,
+            38.6,
+            42.1,
+            45.7,
+            49.3,
+            52.9,
+            56.4,
+            60.0,
+            63.6,
+            67.1,
+            70.7,
+            74.3,
+            77.9,
+            81.4,
+            85.0
+          ],
+          "y": [
+            4.452,
+            4.515,
+            4.568,
+            4.61,
+            4.643,
+            4.665,
+            4.678,
+            4.68,
+            4.671,
+            4.653,
+            4.624,
+            4.585,
+            4.536,
+            4.477,
+            4.408
+          ],
+          "color": "#1E6B52",
+          "marker": "^"
+        }
+      ],
+      "legend_loc": "lower center"
+    },
+    {
+      "title": "D. Autocross Time vs Front Heave Stiffness",
+      "axes": {
+        "x_label": "k_heave_F",
+        "x_unit": "N/mm",
+        "y_label": "Autocross Time",
+        "y_unit": "s"
+      },
+      "series": [
+        {
+          "name": "Autocross",
+          "kind": "line",
+          "x": [
+            35.0,
+            38.6,
+            42.1,
+            45.7,
+            49.3,
+            52.9,
+            56.4,
+            60.0,
+            63.6,
+            67.1,
+            70.7,
+            74.3,
+            77.9,
+            81.4,
+            85.0
+          ],
+          "y": [
+            78.237,
+            78.111,
+            78.005,
+            77.919,
+            77.854,
+            77.809,
+            77.785,
+            77.781,
+            77.797,
+            77.834,
+            77.892,
+            77.969,
+            78.067,
+            78.186,
+            78.325
+          ],
+          "color": "#8C6200",
+          "marker": "D"
+        }
+      ],
+      "legend_loc": "upper center"
+    }
+  ],
+  "subtopic": "setup_pareto"
+}

@@ -1,0 +1,74 @@
+{
+  "chart_id": "cmp_powertrain_loss_waterfall",
+  "vehicle_id": "comparison_ter26_vs_ter27",
+  "domain": "03_braking_powertrain_energy",
+  "subtopic": "powertrain_efficiency",
+  "plot_type": "waterfall_cascade",
+  "title": "Powertrain Energy Loss Cascade (22 km Endurance): TeR26 vs TeR27 HV Bridge",
+  "subtitle": "TeR26 22 km net pack draw waterfall [kWh] showing I^2R, SiC+motor, gearbox & 22 kW regen",
+  "badge": "TeR26 (RWD 300kg) vs TeR27 (4WD 280kg)",
+  "evidence_level": "predicted_sim",
+  "source_model": "22 km Electrothermal Energy Audit",
+  "model_correlation_ref": "TeR26 Energy Waterfall vs TeR27 HV Cascade",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/manifest.json"
+  ],
+  "axes": {
+    "x_label": "Energy Flow Stage",
+    "x_unit": "-",
+    "y_label": "Energy",
+    "y_unit": "kWh",
+    "categories": [
+      "Gross Traction",
+      "Pack I^2R",
+      "SiC + Motor",
+      "Gearbox",
+      "Aero + Rolling",
+      "22 kW Regen",
+      "Net Pack Draw"
+    ]
+  },
+  "kpis": {
+    "ter26_net_kwh": 5.82,
+    "ter27_net_kwh": 3.3855,
+    "ter27_hv_pos_kj": 1126.26
+  },
+  "limits_and_thresholds": [
+    {
+      "axis": "y",
+      "value": 3.3855,
+      "label": "TeR27 4WD Net 22 km Draw (3.39 kWh)",
+      "color": "#1E6B52",
+      "linestyle": "--"
+    }
+  ],
+  "notes": "TeR26 58 kW eco requires 5.79 kWh net over 22 km; TeR27 4WD -25 kW regen cuts net pack draw to 3.39 kWh (-41.5%).",
+  "series": [
+    {
+      "name": "Endurance Energy [kWh]",
+      "y": [
+        5.75,
+        0.34,
+        0.56,
+        0.35,
+        0.0,
+        -1.18,
+        5.82
+      ],
+      "step_types": [
+        "total",
+        "pos",
+        "pos",
+        "pos",
+        "pos",
+        "neg",
+        "total"
+      ]
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.2
+  ]
+}

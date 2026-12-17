@@ -1,0 +1,296 @@
+{
+  "chart_id": "ter26_openloop_horizon_05s_plate",
+  "vehicle_id": "ter26",
+  "domain": "12_telemetry_correlation",
+  "plot_type": "panel_grid_2x2",
+  "title": "TeR26 (RWD): Unassisted Open-Loop Horizon (0.0 -> 0.50 s, M=48 Windows)",
+  "subtitle": "44-DOF CasADi achieves 0.112 m position drift & 0.100 rad/s wz RMSE at 0.50 s",
+  "badge": "TeR26 | RWD | 300.0 kg | ClA=4.09 m^2 | G=11.5",
+  "evidence_level": "measured_telemetry",
+  "source_model": "openloop_horizon_05s",
+  "model_correlation_ref": "results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "config_ref": "vd_correlation_lab/results/05_all_telemetry_signals_vs_model/TER26_HYGIENE_BLIND_BENCHMARK.json",
+  "axes": {
+    "x_label": "Horizon t",
+    "x_unit": "s",
+    "y_label": "RMSE",
+    "y_unit": "-"
+  },
+  "kpis": {
+    "n_windows": 48,
+    "44dof_05s_pos_m": 0.11163,
+    "14dof_05s_pos_m": 0.15252
+  },
+  "limits_and_thresholds": [],
+  "notes": "Every model clears the 0.20 m MPC horizon gate at 0.50 s, with 44-DOF CasADi achieving 0.1116 m drift.",
+  "panels": [
+    {
+      "title": "A: Position Drift Error [m] (0.0 -> 0.50 s)",
+      "axes": {
+        "x_label": "Horizon t",
+        "x_unit": "s",
+        "y_label": "Position Error",
+        "y_unit": "m"
+      },
+      "series": [
+        {
+          "name": "44-DOF CasADi",
+          "kind": "line",
+          "x": [
+            0.0,
+            0.1,
+            0.25,
+            0.5
+          ],
+          "y": [
+            0.0,
+            0.00919,
+            0.03832,
+            0.11163
+          ],
+          "color": "#111111",
+          "marker": "D",
+          "linewidth": 2.4
+        },
+        {
+          "name": "7-DOF Planar",
+          "kind": "line",
+          "x": [
+            0.0,
+            0.1,
+            0.25,
+            0.5
+          ],
+          "y": [
+            0.0,
+            0.01068,
+            0.0445,
+            0.14493
+          ],
+          "color": "#B8860B",
+          "marker": "o",
+          "linewidth": 2.0
+        },
+        {
+          "name": "14-DOF Native",
+          "kind": "line",
+          "x": [
+            0.0,
+            0.1,
+            0.25,
+            0.5
+          ],
+          "y": [
+            0.0,
+            0.01135,
+            0.04647,
+            0.15252
+          ],
+          "color": "#7A7A7A",
+          "marker": "s",
+          "linestyle": "--"
+        }
+      ],
+      "limits_and_thresholds": [
+        {
+          "label": "0.20 m MPC Gate",
+          "axis": "y",
+          "value": 0.2,
+          "color": "#B22222",
+          "linestyle": "--"
+        }
+      ]
+    },
+    {
+      "title": "B: Yaw-Rate wz RMSE [rad/s] Across Horizon",
+      "axes": {
+        "x_label": "Horizon t",
+        "x_unit": "s",
+        "y_label": "wz RMSE",
+        "y_unit": "rad/s"
+      },
+      "series": [
+        {
+          "name": "44-DOF CasADi",
+          "kind": "line",
+          "x": [
+            0.1,
+            0.25,
+            0.5
+          ],
+          "y": [
+            0.12762,
+            0.07457,
+            0.09975
+          ],
+          "color": "#111111",
+          "marker": "D",
+          "linewidth": 2.3
+        },
+        {
+          "name": "7-DOF Planar",
+          "kind": "line",
+          "x": [
+            0.1,
+            0.25,
+            0.5
+          ],
+          "y": [
+            0.25681,
+            0.10132,
+            0.07482
+          ],
+          "color": "#B8860B",
+          "marker": "o"
+        },
+        {
+          "name": "14-DOF Native",
+          "kind": "line",
+          "x": [
+            0.1,
+            0.25,
+            0.5
+          ],
+          "y": [
+            0.26418,
+            0.11472,
+            0.08052
+          ],
+          "color": "#7A7A7A",
+          "marker": "s",
+          "linestyle": "--"
+        }
+      ]
+    },
+    {
+      "title": "C: Sideslip Angle beta RMSE [deg] Across Horizon",
+      "axes": {
+        "x_label": "Horizon t",
+        "x_unit": "s",
+        "y_label": "beta RMSE",
+        "y_unit": "deg"
+      },
+      "series": [
+        {
+          "name": "44-DOF CasADi",
+          "kind": "line",
+          "x": [
+            0.1,
+            0.25,
+            0.5
+          ],
+          "y": [
+            1.76986,
+            2.07158,
+            2.18017
+          ],
+          "color": "#111111",
+          "marker": "D",
+          "linewidth": 2.3
+        },
+        {
+          "name": "7-DOF Planar",
+          "kind": "line",
+          "x": [
+            0.1,
+            0.25,
+            0.5
+          ],
+          "y": [
+            1.57313,
+            2.09351,
+            2.15331
+          ],
+          "color": "#B8860B",
+          "marker": "o"
+        },
+        {
+          "name": "14-DOF Native",
+          "kind": "line",
+          "x": [
+            0.1,
+            0.25,
+            0.5
+          ],
+          "y": [
+            1.53853,
+            2.10547,
+            2.1875
+          ],
+          "color": "#7A7A7A",
+          "marker": "s",
+          "linestyle": "--"
+        }
+      ]
+    },
+    {
+      "title": "D: Speed vx RMSE [m/s] Across Horizon",
+      "axes": {
+        "x_label": "Horizon t",
+        "x_unit": "s",
+        "y_label": "vx RMSE",
+        "y_unit": "m/s"
+      },
+      "series": [
+        {
+          "name": "44-DOF CasADi",
+          "kind": "line",
+          "x": [
+            0.1,
+            0.25,
+            0.5
+          ],
+          "y": [
+            0.06522,
+            0.16455,
+            0.35448
+          ],
+          "color": "#111111",
+          "marker": "D",
+          "linewidth": 2.3
+        },
+        {
+          "name": "7-DOF Planar",
+          "kind": "line",
+          "x": [
+            0.1,
+            0.25,
+            0.5
+          ],
+          "y": [
+            0.06068,
+            0.14778,
+            0.38023
+          ],
+          "color": "#B8860B",
+          "marker": "o"
+        },
+        {
+          "name": "14-DOF Native",
+          "kind": "line",
+          "x": [
+            0.1,
+            0.25,
+            0.5
+          ],
+          "y": [
+            0.06048,
+            0.14939,
+            0.3844
+          ],
+          "color": "#7A7A7A",
+          "marker": "s",
+          "linestyle": "--"
+        }
+      ]
+    }
+  ],
+  "figsize": [
+    15.4,
+    9.8
+  ],
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  }
+}

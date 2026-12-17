@@ -1,0 +1,176 @@
+{
+  "chart_id": "ter27_packers_8_to_14mm_clearance",
+  "vehicle_id": "ter27",
+  "domain": "04_aerodynamics_ride_height",
+  "plot_type": "multi_line",
+  "title": "TeR27: Suspension Packer Gap Sweep (8..18 mm) vs 10 mm Ground Floor & CPLV",
+  "subtitle": "14 mm packer gap satisfies min_rh_f >= 10.0 mm under both ISO 8608 Class B+kerbs (10.25 mm) & -2.2g braking (11.37 mm)",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "TeRSuspensionV2_packer_sweep",
+  "model_correlation_ref": "results/02_suspension_elastokinematics_v2/SUSPENSION_V2_REPORT.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/suspension/springs_dampers.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Coilover Packer Gap",
+    "x_unit": "mm",
+    "y_label": "Minimum Front Ride Height h_f,min",
+    "y_unit": "mm",
+    "y2_label": "Contact Patch Load Variation (CPLV)",
+    "y2_unit": "-"
+  },
+  "kpis": {
+    "opt_packer_gap_mm": 14.0,
+    "min_rh_iso_b_14mm": 10.25,
+    "min_rh_brk_14mm": 11.37,
+    "unmitigated_splitter_mm": -32.66,
+    "packer14_splitter_mm": 1.24
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "Hard Diffuser Floor (10.0 mm)",
+      "axis": "y",
+      "value": 10.0,
+      "color": "#B22222",
+      "linestyle": "--"
+    },
+    {
+      "label": "Optimal Packer Gap (14.0 mm)",
+      "axis": "x",
+      "value": 14.0,
+      "color": "#1E6B52",
+      "linestyle": ":"
+    }
+  ],
+  "series": [
+    {
+      "name": "Min h_f in -2.2g Braking [mm]",
+      "kind": "line",
+      "x": [
+        8.0,
+        10.0,
+        12.0,
+        14.0,
+        16.0,
+        18.0
+      ],
+      "y": [
+        16.31,
+        14.66,
+        13.02,
+        11.37,
+        9.73,
+        8.1
+      ],
+      "color": "#111111",
+      "marker": "o",
+      "linewidth": 2.4
+    },
+    {
+      "name": "Min h_f in ISO B + 25mm Kerbs [mm]",
+      "kind": "line",
+      "x": [
+        8.0,
+        10.0,
+        12.0,
+        14.0,
+        16.0,
+        18.0
+      ],
+      "y": [
+        12.18,
+        11.48,
+        10.82,
+        10.25,
+        9.8,
+        9.48
+      ],
+      "color": "#B8860B",
+      "marker": "s",
+      "linewidth": 2.4
+    },
+    {
+      "name": "Total 4-Wheel CPLV [-] (Right Axis)",
+      "kind": "line",
+      "x": [
+        8.0,
+        10.0,
+        12.0,
+        14.0,
+        16.0,
+        18.0
+      ],
+      "y": [
+        0.3974,
+        0.394,
+        0.3903,
+        0.3872,
+        0.3847,
+        0.3833
+      ],
+      "color": "#1E6B52",
+      "marker": "^",
+      "linestyle": "--",
+      "linewidth": 2.1,
+      "secondary_y": true
+    }
+  ],
+  "notes": "14 mm packer gap is the exact Pareto optimum: >10 mm clearance in both braking and kerbs while minimizing bumpy-track CPLV.",
+  "regime_zones": [
+    {
+      "axis": "y",
+      "low": 0.0,
+      "high": 10.0,
+      "banner": "Diffuser / Splitter Strike Zone (<10 mm)",
+      "color": "#B22222",
+      "alpha": 0.14,
+      "banner_x": 0.02
+    },
+    {
+      "axis": "x",
+      "low": 12.5,
+      "high": 15.5,
+      "banner": "Optimal Packer Band (12.5-15.5 mm)",
+      "color": "#1E6B52",
+      "alpha": 0.11
+    }
+  ],
+  "design_points": [
+    {
+      "x": 8.0,
+      "y": 12.18,
+      "label": "8 mm Gap: ISO-B 12.2 mm (STRIKE)",
+      "marker": "X",
+      "color": "#B22222",
+      "xytext": [
+        14,
+        -14
+      ]
+    },
+    {
+      "x": 14.0,
+      "y": 10.25,
+      "label": "14 mm Optimum: ISO-B 10.25 mm",
+      "marker": "*",
+      "color": "#1E6B52",
+      "xytext": [
+        -155,
+        -20
+      ]
+    },
+    {
+      "x": 14.0,
+      "y": 11.37,
+      "label": "14 mm -2.2g Brk: 11.37 mm",
+      "marker": "o",
+      "color": "#C59B27",
+      "xytext": [
+        -145,
+        14
+      ]
+    }
+  ]
+}

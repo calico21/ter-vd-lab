@@ -1,0 +1,340 @@
+{
+  "schema_version": "fmea_fault_injection_audit_ter27_v1",
+  "canonical_vehicle": {
+    "vehicle_id": "ter27_4wd",
+    "mass_kg": 280.0,
+    "gear_ratio": 12.5,
+    "cl_a_m2": 4.68,
+    "cd_a_m2": 1.5,
+    "anti_dive_front_pct": 56.9,
+    "anti_squat_rear_pct": 41.2,
+    "hv_drive_limit_kw": 80.0,
+    "hv_regen_limit_kw": -25.0,
+    "battery_capacity_kwh": 7.2,
+    "battery_r_int_ohm": 0.14,
+    "battery_v_ocv_full_v": 600.0,
+    "battery_v_nom_v": 540.0,
+    "temp_derate_range_c": [
+      135.0,
+      155.0
+    ]
+  },
+  "fmea_1_single_motor_failure_1p8g": {
+    "scenario": "CCW high-speed corner-exit R=32.0 m, vx0=22.8 m/s (pre-fault ay~1.8g), RR motor cut to 0 Nm at t=1.00 s",
+    "pre_fault_mean_ay_g": 1.5134,
+    "peak_ay_g": 1.7725,
+    "fault_detection_latency_ms": 15.0,
+    "passive_uncompensated": {
+      "post_max_abs_beta_deg": 6.128,
+      "post_max_abs_ey_m": 7.57,
+      "spun_out": 0
+    },
+    "alqp_3wd_reconfiguration": {
+      "post_max_abs_beta_deg": 5.871,
+      "post_max_abs_ey_m": 4.565,
+      "max_p_dc_kw": 70.303,
+      "c99_f32_parity_rmse_nm": 0.000128,
+      "spun_out": 0
+    }
+  },
+  "fmea_2_sensor_faults_can_250ms": {
+    "phases": {
+      "0_to_1p0s": "Nominal 125 ms CAN delay",
+      "1p0_to_2p2s": "FL+FR encoder dropout + IMU drift (b_ay=+0.80 m/s^2, b_r=+0.065 rad/s)",
+      "2p2_to_3p5s": "CAN latency jump 125 -> 250 ms"
+    },
+    "iekf_vx_rmse_ms": 0.6145,
+    "peak_nis": 65.0,
+    "chi2_threshold_99pct": 11.34,
+    "max_wheel_cov_scale": 20000.0,
+    "fallback_max_abs_beta_deg": 2.544,
+    "uncomp_max_abs_beta_deg": 84.213,
+    "hv_power_violations": 0,
+    "bspd_trips": 0
+  },
+  "alqp_16iter_convergence_and_active_set": {
+    "regimes_16iter": {
+      "+80 kW Launch": {
+        "kappa_h": 51.15,
+        "final_primal_res": 0.008588,
+        "final_dual_res": 0.04624
+      },
+      "-25 kW Regen + Anti-Dive": {
+        "kappa_h": 51.43,
+        "final_primal_res": 0.004326,
+        "final_dual_res": 0.038221
+      },
+      "Limit Corner (SOC + CBF)": {
+        "kappa_h": 51.32,
+        "final_primal_res": 5.4e-05,
+        "final_dual_res": 0.014768
+      },
+      "Thermal Derate (145 degC)": {
+        "kappa_h": 48.5,
+        "final_primal_res": 0.001831,
+        "final_dual_res": 0.030741
+      }
+    },
+    "autocross_lap_kappa_mean": 50.61,
+    "autocross_lap_kappa_max": 54.16,
+    "fast_path_hit_pct": 91.0,
+    "constraint_duty_pct": {
+      "hv_80kw_cap": 8.29,
+      "hv_25kw_regen": 1.83,
+      "box_soc_eta_mu": 45.75,
+      "beal_gerdes_cbf": 12.25,
+      "front_rh_10mm": 0.0,
+      "thermal_derate_ge135c": 0.96
+    }
+  },
+  "asymmetric_tube_mpc_mrpi_sets": {
+    "z_quantile_eps_1e4": 3.719016,
+    "mrpi_b_cone_symmetric_m": 0.057,
+    "mrpi_b_cone_asymmetric_m": 0.0603,
+    "sigma_mz_asym_injected_nm": 841.91,
+    "split_mu_autocross_corner": {
+      "deterministic": {
+        "scenario": "scenario_a_split_mu_autocross_corner",
+        "controller": "deterministic_4wd_tv",
+        "duration_s": 7.0,
+        "fault_time_s": 2.0,
+        "distance_covered_m": 30.6,
+        "cones_hit": 907,
+        "cone_clearance_lt_150mm_ticks": 973,
+        "min_cone_clearance_m": -5.2554,
+        "max_abs_ey_m": 6.0354,
+        "mean_vx_ms": 3.718,
+        "mean_abs_ay_ms2": 7.2346,
+        "max_abs_beta_deg": 86.7027,
+        "max_abs_wz_rads": 4.3202,
+        "max_sigma_mz_asym_nm": 0.0,
+        "max_abs_d_mz_ext_nm": 527.705,
+        "max_b_cone_m": 0.0,
+        "max_b_friction": 0.0,
+        "hv_violations": 0,
+        "bspd_violations": 0,
+        "max_p_dc_kw": 77.0531,
+        "min_p_dc_kw": 8.1754,
+        "max_dMz_dbeta": -680.0,
+        "limp_home_detected_time_s": null,
+        "directional_stability_pass": 1,
+        "cone_safety_pass": 0,
+        "hv_bspd_pass": 1,
+        "all_gates_pass": 0
+      },
+      "baseline_tube_mpc": {
+        "scenario": "scenario_a_split_mu_autocross_corner",
+        "controller": "baseline_tube_mpc",
+        "duration_s": 7.0,
+        "fault_time_s": 2.0,
+        "distance_covered_m": 78.0,
+        "cones_hit": 0,
+        "cone_clearance_lt_150mm_ticks": 0,
+        "min_cone_clearance_m": 0.5798,
+        "max_abs_ey_m": 0.2002,
+        "mean_vx_ms": 11.0556,
+        "mean_abs_ay_ms2": 12.5403,
+        "max_abs_beta_deg": 1.7545,
+        "max_abs_wz_rads": 1.2235,
+        "max_sigma_mz_asym_nm": 0.0,
+        "max_abs_d_mz_ext_nm": 225.846,
+        "max_b_cone_m": 0.1571,
+        "max_b_friction": 0.1249,
+        "hv_violations": 0,
+        "bspd_violations": 0,
+        "max_p_dc_kw": 7.9189,
+        "min_p_dc_kw": -2.4667,
+        "max_dMz_dbeta": -680.0,
+        "limp_home_detected_time_s": null,
+        "directional_stability_pass": 1,
+        "cone_safety_pass": 1,
+        "hv_bspd_pass": 1,
+        "all_gates_pass": 1
+      },
+      "asymmetric_tube_mpc": {
+        "scenario": "scenario_a_split_mu_autocross_corner",
+        "controller": "refined_asymmetric_tube_mpc",
+        "duration_s": 7.0,
+        "fault_time_s": 2.0,
+        "distance_covered_m": 77.8,
+        "cones_hit": 0,
+        "cone_clearance_lt_150mm_ticks": 0,
+        "min_cone_clearance_m": 0.5742,
+        "max_abs_ey_m": 0.2058,
+        "mean_vx_ms": 11.0251,
+        "mean_abs_ay_ms2": 12.4793,
+        "max_abs_beta_deg": 1.1417,
+        "max_abs_wz_rads": 1.224,
+        "max_sigma_mz_asym_nm": 48.555,
+        "max_abs_d_mz_ext_nm": 220.666,
+        "max_b_cone_m": 0.1512,
+        "max_b_friction": 0.1251,
+        "hv_violations": 0,
+        "bspd_violations": 0,
+        "max_p_dc_kw": 8.3042,
+        "min_p_dc_kw": -3.2789,
+        "max_dMz_dbeta": -680.0,
+        "limp_home_detected_time_s": null,
+        "directional_stability_pass": 1,
+        "cone_safety_pass": 1,
+        "hv_bspd_pass": 1,
+        "all_gates_pass": 1
+      }
+    }
+  },
+  "iekf_pinn_observability_and_covariance": {
+    "straight_sigma_mu_max": 0.14,
+    "corner_sigma_mu_min": 0.008,
+    "corner_sigma_beta_deg_min": 0.085,
+    "nis_mean": 12.338,
+    "nis_in_95_band_pct": 1.6,
+    "observability_gain_corner_vs_straight": 13.37,
+    "mismatch_sweep_pct": [
+      -25,
+      -15,
+      -5,
+      0,
+      5,
+      15,
+      25
+    ],
+    "beta_rmse_pinn_deg": [
+      1.6514,
+      0.7749,
+      0.469,
+      0.653,
+      0.8946,
+      1.362,
+      1.7585
+    ],
+    "beta_rmse_nopinn_deg": [
+      1.2635,
+      0.8532,
+      0.6773,
+      0.653,
+      0.6584,
+      0.7469,
+      0.912
+    ]
+  },
+  "split_mu_exit_ms_anatomy": {
+    "source": "ecu_200hz_sil_traces.csv (split_mu_exit, 600 steps @ 200 Hz)",
+    "rl_torque_cut_to_zero_ms": 20.0,
+    "rl_peak_eta_mu": 1.8773,
+    "rl_peak_eta_mu_time_ms": 40.0,
+    "rl_mean_eta_mu": 1.3536,
+    "rl_min_fz_n": 305.9,
+    "rl_unit_circle_recovery_ms": 1665.0,
+    "rr_peak_transfer_torque_nm": 129.66
+  },
+  "regen_25kw_optimization": {
+    "peak_regen_efficiency_pct": 88.29,
+    "corner_regen_alqp_max_beta_deg": 2.807,
+    "corner_regen_alqp_energy_kj": 21.428,
+    "endurance_22km_pmp": {
+      "fixed_pace_no_regen_e_net_kwh": 4.9024,
+      "fixed_pace_half_regen_e_net_kwh": 4.144,
+      "fixed_pace_full_regen_e_net_kwh": 3.3855,
+      "full_regen_recovered_kwh": 1.5168,
+      "regen_recovery_pct": 30.94,
+      "pmp_0kw_vs_25kw_time_penalty_s": 32.58
+    }
+  },
+  "electrothermal_loss_breakdown": {
+    "autocross_1184m_kj": {
+      "copper_i2r": 90.35,
+      "inverter": 42.91,
+      "iron_core": 30.75,
+      "gear_g12p5": 49.11,
+      "battery_i2r_int": 22.67,
+      "total_losses": 235.78
+    },
+    "endurance_22km_kj": {
+      "copper_i2r": 1236.88,
+      "inverter": 669.78,
+      "iron_core": 607.04,
+      "gear_g12p5": 711.76,
+      "battery_i2r_int": 96.2,
+      "total_losses": 3321.66
+    }
+  },
+  "thermal_network_22km_endurance": {
+    "baseline_hot_soak": {
+      "peak_stator_c": 141.46,
+      "peak_rotor_c": 128.91,
+      "peak_inverter_c": 75.02,
+      "peak_battery_c": 71.3,
+      "min_derate_scale": 0.6771,
+      "cumulative_22km_time_cost_s": 90.81
+    },
+    "predictive_thermal_mgmt": {
+      "peak_stator_c": 52.0,
+      "peak_rotor_c": 55.0,
+      "peak_inverter_c": 45.0,
+      "peak_battery_c": 59.68,
+      "min_derate_scale": 1.0,
+      "cumulative_22km_time_cost_s": 0.0
+    },
+    "sil_stress_lap_derate_min": 0.9112
+  },
+  "voltage_sag_torque_envelope": {
+    "soc_100pct": {
+      "v_ocv_v": 600.0,
+      "v_dc_at_80kw_v": 580.71,
+      "i_dc_at_80kw_a": 137.76,
+      "p_batt_loss_80kw_kw": 2.657,
+      "fw_onset_rpm": 10216.3,
+      "fw_onset_kmh": 62.61,
+      "p_mech_at_100kmh_kw": 53.49
+    },
+    "soc_75pct": {
+      "v_ocv_v": 567.19,
+      "v_dc_at_80kw_v": 546.7,
+      "i_dc_at_80kw_a": 146.33,
+      "p_batt_loss_80kw_kw": 2.998,
+      "fw_onset_rpm": 9617.8,
+      "fw_onset_kmh": 58.94,
+      "p_mech_at_100kmh_kw": 50.36
+    },
+    "soc_50pct": {
+      "v_ocv_v": 534.21,
+      "v_dc_at_80kw_v": 512.35,
+      "i_dc_at_80kw_a": 156.14,
+      "p_batt_loss_80kw_kw": 3.413,
+      "fw_onset_rpm": 9013.5,
+      "fw_onset_kmh": 55.24,
+      "p_mech_at_100kmh_kw": 47.19
+    },
+    "soc_30pct": {
+      "v_ocv_v": 506.73,
+      "v_dc_at_80kw_v": 483.57,
+      "i_dc_at_80kw_a": 165.44,
+      "p_batt_loss_80kw_kw": 3.832,
+      "fw_onset_rpm": 8507.2,
+      "fw_onset_kmh": 52.14,
+      "p_mech_at_100kmh_kw": 44.54
+    },
+    "soc_15pct": {
+      "v_ocv_v": 482.05,
+      "v_dc_at_80kw_v": 457.58,
+      "i_dc_at_80kw_a": 174.83,
+      "p_batt_loss_80kw_kw": 4.279,
+      "fw_onset_rpm": 8050.0,
+      "fw_onset_kmh": 49.33,
+      "p_mech_at_100kmh_kw": 42.15
+    }
+  },
+  "figures": [
+    "figures/ed_ter27_deep_ctrl_fmea_single_motor_failure.png",
+    "figures/ed_ter27_deep_ctrl_fmea_sensor_faults_can_delay.png",
+    "figures/ed_ter27_deep_ctrl_alqp_convergence_active_set.png",
+    "figures/ed_ter27_deep_ctrl_tube_mpc_invariant_sets.png",
+    "figures/ed_ter27_deep_ctrl_iekf_observability_covariance.png",
+    "figures/ed_ter27_deep_ctrl_split_mu_transient_anatomy.png",
+    "figures/ed_ter27_deep_ctrl_energy_recovery_regen_strategy.png",
+    "figures/ed_ter27_deep_ctrl_powertrain_loss_breakdown.png",
+    "figures/ed_ter27_deep_ctrl_thermal_network_endurance_22km.png",
+    "figures/ed_ter27_deep_ctrl_voltage_sag_torque_envelope.png"
+  ],
+  "wall_time_s": 125.71
+}

@@ -1,0 +1,79 @@
+{
+  "chart_id": "cmp_fsg_5event_lollipop",
+  "vehicle_id": "comparison_ter26_vs_ter27",
+  "domain": "04_fsg_events_and_points",
+  "subtopic": "fsg_points_bridge",
+  "plot_type": "lollipop_range",
+  "title": "5-Event FSG Dynamic Scoreboard (440.3 -> 549.3 -> 591.5 pts): TeR26 vs TeR27",
+  "subtitle": "Baseline RWD vs 4WD 280 kg vs FSG rubbered trackside setup optimization",
+  "badge": "TeR26 (RWD 300kg) vs TeR27 (4WD 280kg)",
+  "evidence_level": "predicted_sim",
+  "source_model": "FSG Scoring Formula + Trackside Adjoint Setup Optimization",
+  "model_correlation_ref": "TeR26 RWD vs TeR27 4WD & Rubbered Optimum",
+  "config_ref": [
+    "src/mirena_sim/Scenes/Vehicle/configs/ter26/manifest.json",
+    "src/mirena_sim/Scenes/Vehicle/configs/ter27/manifest.json"
+  ],
+  "axes": {
+    "x_label": "FSG Event Points",
+    "x_unit": "pts",
+    "y_label": "FSG Dynamic Event",
+    "y_unit": "-",
+    "categories": [
+      "Skidpad",
+      "Acceleration",
+      "Autocross",
+      "Endurance",
+      "Efficiency"
+    ]
+  },
+  "kpis": {
+    "ter26_pts": 440.33,
+    "ter27_base_pts": 549.32,
+    "ter27_opt_pts": 591.5
+  },
+  "limits_and_thresholds": [],
+  "notes": "Trackside setup optimization on rubbered FSG asphalt lifts TeR27 from 549.32 to 591.50 dynamic pts (+151.17 pts over TeR26).",
+  "series": [
+    {
+      "name": "TeR26 RWD (440.33 pts)",
+      "y": [
+        56.86,
+        28.7,
+        62.8,
+        207.91,
+        84.06
+      ],
+      "color": "#3D3D3D",
+      "marker": "o"
+    },
+    {
+      "name": "TeR27 4WD Base (549.32 pts)",
+      "y": [
+        64.37,
+        66.5,
+        82.37,
+        242.52,
+        93.56
+      ],
+      "color": "#B8860B",
+      "marker": "D"
+    },
+    {
+      "name": "TeR27 Opt Rubbered (591.50 pts)",
+      "y": [
+        75.0,
+        66.5,
+        100.0,
+        250.0,
+        100.0
+      ],
+      "color": "#1E6B52",
+      "marker": "*"
+    }
+  ],
+  "figsize": [
+    14.6,
+    7.2
+  ]
+}

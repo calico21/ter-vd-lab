@@ -1,0 +1,289 @@
+{
+  "chart_id": "ter27_fim_identifiability_plate",
+  "vehicle_id": "ter27",
+  "domain": "12_telemetry_correlation",
+  "plot_type": "panel_grid_2x2",
+  "title": "TeR27 (4WD): Pre-Track FIM Identifiability, CRB Uncertainty & Acceptance Gates",
+  "subtitle": "PENDING TRACK TELEMETRY: Pre-track Cramer-Rao Bound log10(%), FIM spectrum, risk tornado & T1-T5 gates",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "pending_track_telemetry",
+  "source_model": "Pre-Track Fisher Information Matrix (TeR26 Donor Scaling)",
+  "model_correlation_ref": "DEEP_VALIDATION_VMODEL_AUDIT_TER27.json (fisher_information_identifiability)",
+  "config_ref": "vd_correlation_lab/dossiers/ter27/12_telemetry_correlation/telemetry_status.json",
+  "figsize": [
+    15.4,
+    9.8
+  ],
+  "axes": {
+    "x_label": "Metric",
+    "x_unit": "-",
+    "y_label": "Parameter",
+    "y_unit": "-"
+  },
+  "kpis": {
+    "fim_cond_number": 2999025.2,
+    "track_sessions": 0,
+    "telemetry_status": "pending_track_telemetry"
+  },
+  "limits_and_thresholds": [],
+  "series": [],
+  "notes": "Pre-track FIM analysis identifies Izz and high-speed aero ClA as weakly excited in donor runs, motivating T1-T5 shakedown tests.",
+  "layout": {
+    "nrows": 2,
+    "ncols": 2
+  },
+  "panels": [
+    {
+      "title": "A. Pre-Track FIM CRB log10(95% CI %) Uncertainty",
+      "axes": {
+        "x_label": "log10(95% CI Relative %)",
+        "x_unit": "log10(%)",
+        "y_label": "Twin Parameter",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "CRB log10(%)",
+          "kind": "hbar",
+          "x": [
+            "Izz",
+            "mu_track",
+            "ClA",
+            "LLTD",
+            "C_alpha",
+            "re_scale"
+          ],
+          "y": [
+            1.6532,
+            0.9586,
+            2.5484,
+            1.7676,
+            1.1498,
+            -0.6021
+          ],
+          "color": "#111111",
+          "alpha": 0.85
+        },
+        {
+          "name": "CRB log10(%) (Marker)",
+          "kind": "scatter",
+          "x": [
+            1.6532,
+            0.9586,
+            2.5484,
+            1.7676,
+            1.1498,
+            -0.6021
+          ],
+          "y": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "markersize": 7.0,
+          "alpha": 0.95
+        }
+      ],
+      "legend_loc": "lower right",
+      "limits_and_thresholds": [
+        {
+          "label": "5% Gate (0.70)",
+          "axis": "x",
+          "value": 0.6989700043360189,
+          "color": "#1E6B52",
+          "linestyle": "--"
+        },
+        {
+          "label": "10% Gate (1.00)",
+          "axis": "x",
+          "value": 1.0,
+          "color": "#B22222",
+          "linestyle": "--"
+        }
+      ]
+    },
+    {
+      "title": "B. Normalized FIM Eigenvalue Spectrum (log10)",
+      "axes": {
+        "x_label": "log10(Eigenvalue)",
+        "x_unit": "-",
+        "y_label": "FIM Mode",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "FIM log10(lambda)",
+          "kind": "hbar",
+          "x": [
+            "Eig_1",
+            "Eig_2",
+            "Eig_3",
+            "Eig_4",
+            "Eig_5",
+            "Eig_6"
+          ],
+          "y": [
+            5.9638,
+            3.5136,
+            2.4637,
+            1.3033,
+            1.0522,
+            -0.5129
+          ],
+          "color": "#8C6200",
+          "alpha": 0.85
+        },
+        {
+          "name": "FIM log10(lambda) (Marker)",
+          "kind": "scatter",
+          "x": [
+            5.9638,
+            3.5136,
+            2.4637,
+            1.3033,
+            1.0522,
+            -0.5129
+          ],
+          "y": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "markersize": 7.0,
+          "alpha": 0.95
+        }
+      ],
+      "legend_loc": "lower right"
+    },
+    {
+      "title": "C. Pre-Track Uncertainty Risk on 549.32 FSG Pts",
+      "axes": {
+        "x_label": "Score Uncertainty (+/- pts)",
+        "x_unit": "pts",
+        "y_label": "Parameter",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "Upside (+)",
+          "kind": "hbar",
+          "x": [
+            "+5% Track Grip (lambda_mu)",
+            "-5% Aero Drag (CdA)",
+            "+5% Aero Downforce (ClA)",
+            "-1.0 kg Unsprung Mass",
+            "-1.0 kg Sprung Mass",
+            "+5% Gear Ratio (G=12.5)"
+          ],
+          "y": [
+            17.91,
+            7.6,
+            1.72,
+            1.03,
+            0.84,
+            0.68
+          ],
+          "color": "#1E6B52",
+          "alpha": 0.85
+        },
+        {
+          "name": "Downside (-)",
+          "kind": "hbar",
+          "x": [
+            "+5% Track Grip (lambda_mu)",
+            "-5% Aero Drag (CdA)",
+            "+5% Aero Downforce (ClA)",
+            "-1.0 kg Unsprung Mass",
+            "-1.0 kg Sprung Mass",
+            "+5% Gear Ratio (G=12.5)"
+          ],
+          "y": [
+            -17.91,
+            -7.6,
+            -1.72,
+            -1.03,
+            -0.84,
+            -0.68
+          ],
+          "color": "#B22222",
+          "alpha": 0.75
+        }
+      ],
+      "legend_loc": "lower right",
+      "limits_and_thresholds": [
+        {
+          "label": "Nominal 549.32",
+          "axis": "x",
+          "value": 0.0,
+          "color": "#111111",
+          "linestyle": "-"
+        }
+      ]
+    },
+    {
+      "title": "D. Digital Twin Shakedown Acceptance Gates",
+      "axes": {
+        "x_label": "Gate Tolerance (Scaled)",
+        "x_unit": "-",
+        "y_label": "Acceptance Metric",
+        "y_unit": "-"
+      },
+      "series": [
+        {
+          "name": "T1-T5 Gate",
+          "kind": "hbar",
+          "x": [
+            "CdA CI (%)",
+            "LLTD CI (%)",
+            "Izz CI (%)",
+            "Skidpad (0.1s)",
+            "wz RMSE (0.01rad/s)"
+          ],
+          "y": [
+            5.0,
+            4.0,
+            8.0,
+            48.5,
+            12.0
+          ],
+          "color": "#8C6200",
+          "alpha": 0.85
+        },
+        {
+          "name": "T1-T5 Gate (Marker)",
+          "kind": "scatter",
+          "x": [
+            5.0,
+            4.0,
+            8.0,
+            48.5,
+            12.0
+          ],
+          "y": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "color": "#111111",
+          "marker": "o",
+          "markersize": 7.0,
+          "alpha": 0.95
+        }
+      ],
+      "legend_loc": "lower right"
+    }
+  ],
+  "subtopic": "lineage_and_fim"
+}

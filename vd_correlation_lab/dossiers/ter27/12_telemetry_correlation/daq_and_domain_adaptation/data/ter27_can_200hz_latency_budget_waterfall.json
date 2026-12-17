@@ -1,0 +1,68 @@
+{
+  "chart_id": "ter27_can_200hz_latency_budget_waterfall",
+  "vehicle_id": "ter27",
+  "domain": "12_telemetry_correlation",
+  "plot_type": "waterfall_cascade",
+  "title": "TeR27 (4WD): 200 Hz (5.0 ms) CAN + STM32F405 Latency Budget Cascade",
+  "subtitle": "PENDING TRACK TELEMETRY: End-to-end sensor-to-inverter pipeline latency vs 5.0 ms 200 Hz tick budget",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "pending_track_telemetry",
+  "source_model": "STM32F405 + CAN 1 Mbps Latency Budget",
+  "model_correlation_ref": "CONTROL_4WD_POWERTRAIN_AUDIT_TER27.json",
+  "config_ref": "vd_correlation_lab/dossiers/ter27/12_telemetry_correlation/telemetry_status.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Pipeline Stage",
+    "x_unit": "-",
+    "y_label": "Cumulative Latency",
+    "y_unit": "ms",
+    "categories": [
+      "CAN RX",
+      "IEKF-PINN",
+      "AL-QP 16it",
+      "CBF+Limits",
+      "CAN TX",
+      "Total Loop"
+    ]
+  },
+  "kpis": {
+    "total_loop_ms": 1.089,
+    "tick_budget_ms": 5.0,
+    "telemetry_status": "pending_track_telemetry"
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "5.0 ms (200 Hz) Budget",
+      "axis": "y",
+      "value": 5.0,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "series": [
+    {
+      "name": "Latency Stage",
+      "y": [
+        0.42,
+        0.078,
+        0.104,
+        0.037,
+        0.45,
+        1.089
+      ],
+      "step_types": [
+        "pos",
+        "pos",
+        "pos",
+        "pos",
+        "pos",
+        "total"
+      ]
+    }
+  ],
+  "notes": "Total end-to-end CAN RX + STM32F405 compute + CAN TX latency is 1.089 ms, leaving 78% timing margin inside the 5.0 ms 200 Hz period.",
+  "subtopic": "daq_and_domain_adaptation"
+}

@@ -1,0 +1,1843 @@
+{
+  "schema_version": "ter26_refactor_correlation_v1",
+  "generated_utc": "2026-12-06T11:15:10Z",
+  "dataset": {
+    "run_id": "20261004T095356.855Z",
+    "fs_raw_hz": 200.0,
+    "fs_replay_hz": 100.0,
+    "dt_replay_s": 0.01,
+    "n_samples_200hz": 113597,
+    "n_samples_100hz": 56799,
+    "n_active_eval_samples": 47872,
+    "duration_s": 567.98,
+    "filter": "4th-order zero-phase Butterworth (scipy.signal.butter(..., 12.0, fs=200.0) + filtfilt)",
+    "ir_sensor_audit": {
+      "has_t_tire_fr_c": true,
+      "has_t_tire_rl_c": true,
+      "parquet_t_tire_fr_c_non_nan": 0,
+      "parquet_t_tire_rl_c_non_nan": 0,
+      "october_logs_ir_frames_absent": true,
+      "swap_ir_tire_temp_channels_verified": true,
+      "rule": "raw_RL <-> real_FR (FL, RR unchanged)"
+    }
+  },
+  "protocol": {
+    "car_id": "ter26",
+    "compound_id": "hoosier_16x7.5_10_r20",
+    "mu_scale": 0.495282,
+    "standstill_vx_ms": 1.0,
+    "vx_observer_tau_s": 1.5,
+    "eval_mask": "is_active & valid_for_sysid & (vx_ref_ms > 1.5)"
+  },
+  "vehicle_comparison": [
+    {
+      "vehicle_model_id": "kinematic_bicycle",
+      "tire_model_id": "none_internal_friction_clamp",
+      "compound_id": "hoosier_16x7.5_10_r20",
+      "backend": "kinematic_bicycle",
+      "mu_scale": 0.495282,
+      "vx_observer_tau_s": 1.5,
+      "n_samples_total": 56799,
+      "n_samples_active": 47872,
+      "nan_count": 0,
+      "timing": {
+        "isolated_mean_100hz_sample_us": 248.76,
+        "isolated_equiv_400hz_step_us": 62.19,
+        "isolated_internal_substep_us": 62.19,
+        "internal_substep_dt_ms": 2.5,
+        "internal_substeps_per_100hz": 4,
+        "realtime_factor_x": 40.199,
+        "full_replay_wall_s": 18.372
+      },
+      "channels": {
+        "wz_rads": {
+          "n": 47872,
+          "pearson_r": 0.97409,
+          "r2": 0.90479,
+          "rmse": 0.25481,
+          "mae": 0.14928,
+          "bias": -0.03993
+        },
+        "ay_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.93838,
+          "r2": 0.7624,
+          "rmse": 3.31219,
+          "mae": 2.2892,
+          "bias": -0.58713
+        },
+        "ax_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.96337,
+          "r2": 0.89596,
+          "rmse": 0.84891,
+          "mae": 0.71133,
+          "bias": -0.4116
+        },
+        "vx_ms": {
+          "n": 47872,
+          "pearson_r": 0.98982,
+          "r2": 0.9577,
+          "rmse": 0.63699,
+          "mae": 0.48886,
+          "bias": 0.34943
+        },
+        "omega_rl_rads": {
+          "n": 47872,
+          "pearson_r": 0.96167,
+          "r2": 0.85278,
+          "rmse": 5.37159,
+          "mae": 4.08385,
+          "bias": 3.75445
+        },
+        "omega_rr_rads": {
+          "n": 47872,
+          "pearson_r": 0.98257,
+          "r2": 0.88593,
+          "rmse": 5.23868,
+          "mae": 4.1344,
+          "bias": 4.06046
+        },
+        "omega_rear_mean_rads": {
+          "n": 47872,
+          "pearson_r": 0.98703,
+          "r2": 0.89944,
+          "rmse": 4.6108,
+          "mae": 4.00631,
+          "bias": 3.90745
+        }
+      }
+    },
+    {
+      "vehicle_model_id": "planar_7dof",
+      "tire_model_id": "mf62_pinn_transient",
+      "compound_id": "hoosier_16x7.5_10_r20",
+      "backend": "planar_7dof",
+      "mu_scale": 0.495282,
+      "vx_observer_tau_s": 1.5,
+      "n_samples_total": 56799,
+      "n_samples_active": 47872,
+      "nan_count": 0,
+      "timing": {
+        "isolated_mean_100hz_sample_us": 4949.19,
+        "isolated_equiv_400hz_step_us": 1237.3,
+        "isolated_internal_substep_us": 1237.3,
+        "internal_substep_dt_ms": 2.5,
+        "internal_substeps_per_100hz": 4,
+        "realtime_factor_x": 2.021,
+        "full_replay_wall_s": 345.926
+      },
+      "channels": {
+        "wz_rads": {
+          "n": 47872,
+          "pearson_r": 0.97508,
+          "r2": 0.94675,
+          "rmse": 0.19057,
+          "mae": 0.12009,
+          "bias": -0.00188
+        },
+        "ay_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.93603,
+          "r2": 0.8745,
+          "rmse": 2.40722,
+          "mae": 1.59155,
+          "bias": -0.26827
+        },
+        "ax_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.91616,
+          "r2": 0.71865,
+          "rmse": 1.39603,
+          "mae": 1.15415,
+          "bias": -0.87614
+        },
+        "vx_ms": {
+          "n": 47872,
+          "pearson_r": 0.98907,
+          "r2": 0.97114,
+          "rmse": 0.52616,
+          "mae": 0.41746,
+          "bias": 0.06295
+        },
+        "omega_rl_rads": {
+          "n": 47872,
+          "pearson_r": 0.9726,
+          "r2": 0.87625,
+          "rmse": 4.92489,
+          "mae": 3.98945,
+          "bias": 3.69622
+        },
+        "omega_rr_rads": {
+          "n": 47872,
+          "pearson_r": 0.98822,
+          "r2": 0.92045,
+          "rmse": 4.37469,
+          "mae": 3.71732,
+          "bias": 3.66609
+        },
+        "omega_rear_mean_rads": {
+          "n": 47872,
+          "pearson_r": 0.98433,
+          "r2": 0.90473,
+          "rmse": 4.4879,
+          "mae": 3.80098,
+          "bias": 3.68115
+        }
+      }
+    },
+    {
+      "vehicle_model_id": "rigidbody_modular",
+      "tire_model_id": "mf62_pinn_transient",
+      "compound_id": "hoosier_16x7.5_10_r20",
+      "backend": "rigidbody_modular",
+      "mu_scale": 0.495282,
+      "vx_observer_tau_s": 1.5,
+      "n_samples_total": 56799,
+      "n_samples_active": 47872,
+      "nan_count": 0,
+      "timing": {
+        "isolated_mean_100hz_sample_us": 4979.62,
+        "isolated_equiv_400hz_step_us": 1244.91,
+        "isolated_internal_substep_us": 1244.91,
+        "internal_substep_dt_ms": 2.5,
+        "internal_substeps_per_100hz": 4,
+        "realtime_factor_x": 2.008,
+        "full_replay_wall_s": 351.133
+      },
+      "channels": {
+        "wz_rads": {
+          "n": 47872,
+          "pearson_r": 0.97499,
+          "r2": 0.94616,
+          "rmse": 0.19162,
+          "mae": 0.12055,
+          "bias": 0.00018
+        },
+        "ay_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.93657,
+          "r2": 0.87569,
+          "rmse": 2.39575,
+          "mae": 1.57923,
+          "bias": -0.24986
+        },
+        "ax_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.9166,
+          "r2": 0.71921,
+          "rmse": 1.39463,
+          "mae": 1.15311,
+          "bias": -0.87678
+        },
+        "vx_ms": {
+          "n": 47872,
+          "pearson_r": 0.98896,
+          "r2": 0.97078,
+          "rmse": 0.52945,
+          "mae": 0.42096,
+          "bias": 0.06029
+        },
+        "omega_rl_rads": {
+          "n": 47872,
+          "pearson_r": 0.97239,
+          "r2": 0.87655,
+          "rmse": 4.9188,
+          "mae": 3.97355,
+          "bias": 3.67728
+        },
+        "omega_rr_rads": {
+          "n": 47872,
+          "pearson_r": 0.9881,
+          "r2": 0.9204,
+          "rmse": 4.37606,
+          "mae": 3.71086,
+          "bias": 3.65907
+        },
+        "omega_rear_mean_rads": {
+          "n": 47872,
+          "pearson_r": 0.98417,
+          "r2": 0.90485,
+          "rmse": 4.48512,
+          "mae": 3.78935,
+          "bias": 3.66817
+        }
+      }
+    },
+    {
+      "vehicle_model_id": "native_14dof",
+      "tire_model_id": "mf62_pinn_transient",
+      "compound_id": "hoosier_16x7.5_10_r20",
+      "backend": "gdscript_rk4_14dof",
+      "mu_scale": 0.495282,
+      "vx_observer_tau_s": 1.5,
+      "n_samples_total": 56799,
+      "n_samples_active": 47872,
+      "nan_count": 0,
+      "timing": {
+        "isolated_mean_100hz_sample_us": 12306.23,
+        "isolated_equiv_400hz_step_us": 3076.56,
+        "isolated_internal_substep_us": 2461.25,
+        "internal_substep_dt_ms": 2.0,
+        "internal_substeps_per_100hz": 5,
+        "realtime_factor_x": 0.813,
+        "full_replay_wall_s": 837.357
+      },
+      "channels": {
+        "wz_rads": {
+          "n": 47872,
+          "pearson_r": 0.97396,
+          "r2": 0.94252,
+          "rmse": 0.19799,
+          "mae": 0.12582,
+          "bias": 0.00262
+        },
+        "ay_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.93512,
+          "r2": 0.87325,
+          "rmse": 2.4192,
+          "mae": 1.59744,
+          "bias": -0.23436
+        },
+        "ax_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.9163,
+          "r2": 0.71811,
+          "rmse": 1.39736,
+          "mae": 1.15591,
+          "bias": -0.8766
+        },
+        "vx_ms": {
+          "n": 47872,
+          "pearson_r": 0.98881,
+          "r2": 0.97051,
+          "rmse": 0.53185,
+          "mae": 0.42427,
+          "bias": 0.05238
+        },
+        "omega_rl_rads": {
+          "n": 47872,
+          "pearson_r": 0.97162,
+          "r2": 0.87673,
+          "rmse": 4.9153,
+          "mae": 3.93339,
+          "bias": 3.63186
+        },
+        "omega_rr_rads": {
+          "n": 47872,
+          "pearson_r": 0.98785,
+          "r2": 0.921,
+          "rmse": 4.35955,
+          "mae": 3.67407,
+          "bias": 3.61954
+        },
+        "omega_rear_mean_rads": {
+          "n": 47872,
+          "pearson_r": 0.98379,
+          "r2": 0.90557,
+          "rmse": 4.46808,
+          "mae": 3.75019,
+          "bias": 3.6257
+        }
+      }
+    }
+  ],
+  "tire_comparison": {
+    "native_14dof": [
+      {
+        "vehicle_model_id": "native_14dof",
+        "tire_model_id": "linear_saturated",
+        "compound_id": "hoosier_16x7.5_10_r20",
+        "backend": "gdscript_rk4_14dof",
+        "mu_scale": 0.495282,
+        "vx_observer_tau_s": 1.5,
+        "n_samples_total": 56799,
+        "n_samples_active": 47872,
+        "nan_count": 0,
+        "timing": {
+          "isolated_mean_100hz_sample_us": 2145.74,
+          "isolated_equiv_400hz_step_us": 536.44,
+          "isolated_internal_substep_us": 429.15,
+          "internal_substep_dt_ms": 2.0,
+          "internal_substeps_per_100hz": 5,
+          "realtime_factor_x": 4.66,
+          "full_replay_wall_s": 154.165
+        },
+        "channels": {
+          "wz_rads": {
+            "n": 47872,
+            "pearson_r": 0.97717,
+            "r2": 0.95476,
+            "rmse": 0.17564,
+            "mae": 0.10285,
+            "bias": -0.00747
+          },
+          "ay_cg_ms2": {
+            "n": 47872,
+            "pearson_r": 0.94307,
+            "r2": 0.88214,
+            "rmse": 2.33277,
+            "mae": 1.51988,
+            "bias": -0.30056
+          },
+          "ax_cg_ms2": {
+            "n": 47872,
+            "pearson_r": 0.912,
+            "r2": 0.70559,
+            "rmse": 1.42805,
+            "mae": 1.1787,
+            "bias": -0.90464
+          },
+          "vx_ms": {
+            "n": 47872,
+            "pearson_r": 0.98896,
+            "r2": 0.97125,
+            "rmse": 0.52509,
+            "mae": 0.4292,
+            "bias": 0.00209
+          },
+          "omega_rl_rads": {
+            "n": 47872,
+            "pearson_r": 0.97171,
+            "r2": 0.88557,
+            "rmse": 4.73576,
+            "mae": 3.73124,
+            "bias": 3.39024
+          },
+          "omega_rr_rads": {
+            "n": 47872,
+            "pearson_r": 0.98772,
+            "r2": 0.92868,
+            "rmse": 4.14214,
+            "mae": 3.43571,
+            "bias": 3.35004
+          },
+          "omega_rear_mean_rads": {
+            "n": 47872,
+            "pearson_r": 0.98363,
+            "r2": 0.91369,
+            "rmse": 4.27179,
+            "mae": 3.51784,
+            "bias": 3.37014
+          }
+        }
+      },
+      {
+        "vehicle_model_id": "native_14dof",
+        "tire_model_id": "pacejka_mf62",
+        "compound_id": "hoosier_16x7.5_10_r20",
+        "backend": "gdscript_rk4_14dof",
+        "mu_scale": 0.495282,
+        "vx_observer_tau_s": 1.5,
+        "n_samples_total": 56799,
+        "n_samples_active": 47872,
+        "nan_count": 0,
+        "timing": {
+          "isolated_mean_100hz_sample_us": 2603.87,
+          "isolated_equiv_400hz_step_us": 650.97,
+          "isolated_internal_substep_us": 520.77,
+          "internal_substep_dt_ms": 2.0,
+          "internal_substeps_per_100hz": 5,
+          "realtime_factor_x": 3.84,
+          "full_replay_wall_s": 183.55
+        },
+        "channels": {
+          "wz_rads": {
+            "n": 47872,
+            "pearson_r": 0.97729,
+            "r2": 0.95497,
+            "rmse": 0.17525,
+            "mae": 0.10435,
+            "bias": -0.00078
+          },
+          "ay_cg_ms2": {
+            "n": 47872,
+            "pearson_r": 0.94267,
+            "r2": 0.88345,
+            "rmse": 2.31978,
+            "mae": 1.50058,
+            "bias": -0.22447
+          },
+          "ax_cg_ms2": {
+            "n": 47872,
+            "pearson_r": 0.91177,
+            "r2": 0.70495,
+            "rmse": 1.4296,
+            "mae": 1.18014,
+            "bias": -0.90533
+          },
+          "vx_ms": {
+            "n": 47872,
+            "pearson_r": 0.989,
+            "r2": 0.9713,
+            "rmse": 0.52469,
+            "mae": 0.4274,
+            "bias": 0.01144
+          },
+          "omega_rl_rads": {
+            "n": 47872,
+            "pearson_r": 0.97172,
+            "r2": 0.88522,
+            "rmse": 4.74296,
+            "mae": 3.73879,
+            "bias": 3.40089
+          },
+          "omega_rr_rads": {
+            "n": 47872,
+            "pearson_r": 0.98781,
+            "r2": 0.92743,
+            "rmse": 4.17827,
+            "mae": 3.47942,
+            "bias": 3.40219
+          },
+          "omega_rear_mean_rads": {
+            "n": 47872,
+            "pearson_r": 0.98372,
+            "r2": 0.91288,
+            "rmse": 4.29161,
+            "mae": 3.54346,
+            "bias": 3.40154
+          }
+        }
+      },
+      {
+        "vehicle_model_id": "native_14dof",
+        "tire_model_id": "mf62_pinn_hybrid",
+        "compound_id": "hoosier_16x7.5_10_r20",
+        "backend": "gdscript_rk4_14dof",
+        "mu_scale": 0.495282,
+        "vx_observer_tau_s": 1.5,
+        "n_samples_total": 56799,
+        "n_samples_active": 47872,
+        "nan_count": 0,
+        "timing": {
+          "isolated_mean_100hz_sample_us": 11837.0,
+          "isolated_equiv_400hz_step_us": 2959.25,
+          "isolated_internal_substep_us": 2367.4,
+          "internal_substep_dt_ms": 2.0,
+          "internal_substeps_per_100hz": 5,
+          "realtime_factor_x": 0.845,
+          "full_replay_wall_s": 811.011
+        },
+        "channels": {
+          "wz_rads": {
+            "n": 47872,
+            "pearson_r": 0.97714,
+            "r2": 0.95442,
+            "rmse": 0.17631,
+            "mae": 0.10618,
+            "bias": -0.00348
+          },
+          "ay_cg_ms2": {
+            "n": 47872,
+            "pearson_r": 0.93867,
+            "r2": 0.87583,
+            "rmse": 2.3944,
+            "mae": 1.57112,
+            "bias": -0.25338
+          },
+          "ax_cg_ms2": {
+            "n": 47872,
+            "pearson_r": 0.91018,
+            "r2": 0.69956,
+            "rmse": 1.4426,
+            "mae": 1.18777,
+            "bias": -0.9163
+          },
+          "vx_ms": {
+            "n": 47872,
+            "pearson_r": 0.98901,
+            "r2": 0.97091,
+            "rmse": 0.52825,
+            "mae": 0.42534,
+            "bias": 0.03783
+          },
+          "omega_rl_rads": {
+            "n": 47872,
+            "pearson_r": 0.97201,
+            "r2": 0.87938,
+            "rmse": 4.86222,
+            "mae": 3.89619,
+            "bias": 3.58092
+          },
+          "omega_rr_rads": {
+            "n": 47872,
+            "pearson_r": 0.9881,
+            "r2": 0.92374,
+            "rmse": 4.2834,
+            "mae": 3.61013,
+            "bias": 3.54803
+          },
+          "omega_rear_mean_rads": {
+            "n": 47872,
+            "pearson_r": 0.98401,
+            "r2": 0.90807,
+            "rmse": 4.40867,
+            "mae": 3.69524,
+            "bias": 3.56447
+          }
+        }
+      },
+      {
+        "vehicle_model_id": "native_14dof",
+        "tire_model_id": "mf62_pinn_transient",
+        "compound_id": "hoosier_16x7.5_10_r20",
+        "backend": "gdscript_rk4_14dof",
+        "mu_scale": 0.495282,
+        "vx_observer_tau_s": 1.5,
+        "n_samples_total": 56799,
+        "n_samples_active": 47872,
+        "nan_count": 0,
+        "timing": {
+          "isolated_mean_100hz_sample_us": 12306.23,
+          "isolated_equiv_400hz_step_us": 3076.56,
+          "isolated_internal_substep_us": 2461.25,
+          "internal_substep_dt_ms": 2.0,
+          "internal_substeps_per_100hz": 5,
+          "realtime_factor_x": 0.813,
+          "full_replay_wall_s": 837.357
+        },
+        "channels": {
+          "wz_rads": {
+            "n": 47872,
+            "pearson_r": 0.97396,
+            "r2": 0.94252,
+            "rmse": 0.19799,
+            "mae": 0.12582,
+            "bias": 0.00262
+          },
+          "ay_cg_ms2": {
+            "n": 47872,
+            "pearson_r": 0.93512,
+            "r2": 0.87325,
+            "rmse": 2.4192,
+            "mae": 1.59744,
+            "bias": -0.23436
+          },
+          "ax_cg_ms2": {
+            "n": 47872,
+            "pearson_r": 0.9163,
+            "r2": 0.71811,
+            "rmse": 1.39736,
+            "mae": 1.15591,
+            "bias": -0.8766
+          },
+          "vx_ms": {
+            "n": 47872,
+            "pearson_r": 0.98881,
+            "r2": 0.97051,
+            "rmse": 0.53185,
+            "mae": 0.42427,
+            "bias": 0.05238
+          },
+          "omega_rl_rads": {
+            "n": 47872,
+            "pearson_r": 0.97162,
+            "r2": 0.87673,
+            "rmse": 4.9153,
+            "mae": 3.93339,
+            "bias": 3.63186
+          },
+          "omega_rr_rads": {
+            "n": 47872,
+            "pearson_r": 0.98785,
+            "r2": 0.921,
+            "rmse": 4.35955,
+            "mae": 3.67407,
+            "bias": 3.61954
+          },
+          "omega_rear_mean_rads": {
+            "n": 47872,
+            "pearson_r": 0.98379,
+            "r2": 0.90557,
+            "rmse": 4.46808,
+            "mae": 3.75019,
+            "bias": 3.6257
+          }
+        }
+      }
+    ],
+    "rigidbody_modular": [
+      {
+        "vehicle_model_id": "rigidbody_modular",
+        "tire_model_id": "linear_saturated",
+        "compound_id": "hoosier_16x7.5_10_r20",
+        "backend": "rigidbody_modular",
+        "mu_scale": 0.495282,
+        "vx_observer_tau_s": 1.5,
+        "n_samples_total": 56799,
+        "n_samples_active": 47872,
+        "nan_count": 0,
+        "timing": {
+          "isolated_mean_100hz_sample_us": 947.26,
+          "isolated_equiv_400hz_step_us": 236.82,
+          "isolated_internal_substep_us": 236.82,
+          "internal_substep_dt_ms": 2.5,
+          "internal_substeps_per_100hz": 4,
+          "realtime_factor_x": 10.557,
+          "full_replay_wall_s": 67.529
+        },
+        "channels": {
+          "wz_rads": {
+            "n": 47872,
+            "pearson_r": 0.97715,
+            "r2": 0.95461,
+            "rmse": 0.17594,
+            "mae": 0.10211,
+            "bias": -0.01025
+          },
+          "ay_cg_ms2": {
+            "n": 47872,
+            "pearson_r": 0.94352,
+            "r2": 0.88198,
+            "rmse": 2.33437,
+            "mae": 1.52626,
+            "bias": -0.32163
+          },
+          "ax_cg_ms2": {
+            "n": 47872,
+            "pearson_r": 0.91284,
+            "r2": 0.70775,
+            "rmse": 1.4228,
+            "mae": 1.1747,
+            "bias": -0.90306
+          },
+          "vx_ms": {
+            "n": 47872,
+            "pearson_r": 0.98914,
+            "r2": 0.9718,
+            "rmse": 0.52011,
+            "mae": 0.42328,
+            "bias": 0.00795
+          },
+          "omega_rl_rads": {
+            "n": 47872,
+            "pearson_r": 0.97238,
+            "r2": 0.8854,
+            "rmse": 4.73935,
+            "mae": 3.76519,
+            "bias": 3.4329
+          },
+          "omega_rr_rads": {
+            "n": 47872,
+            "pearson_r": 0.9879,
+            "r2": 0.92794,
+            "rmse": 4.16374,
+            "mae": 3.46955,
+            "bias": 3.39146
+          },
+          "omega_rear_mean_rads": {
+            "n": 47872,
+            "pearson_r": 0.98397,
+            "r2": 0.91301,
+            "rmse": 4.28853,
+            "mae": 3.55416,
+            "bias": 3.41218
+          }
+        }
+      },
+      {
+        "vehicle_model_id": "rigidbody_modular",
+        "tire_model_id": "pacejka_mf62",
+        "compound_id": "hoosier_16x7.5_10_r20",
+        "backend": "rigidbody_modular",
+        "mu_scale": 0.495282,
+        "vx_observer_tau_s": 1.5,
+        "n_samples_total": 56799,
+        "n_samples_active": 47872,
+        "nan_count": 0,
+        "timing": {
+          "isolated_mean_100hz_sample_us": 1121.1,
+          "isolated_equiv_400hz_step_us": 280.28,
+          "isolated_internal_substep_us": 280.28,
+          "internal_substep_dt_ms": 2.5,
+          "internal_substeps_per_100hz": 4,
+          "realtime_factor_x": 8.92,
+          "full_replay_wall_s": 79.813
+        },
+        "channels": {
+          "wz_rads": {
+            "n": 47872,
+            "pearson_r": 0.97724,
+            "r2": 0.95498,
+            "rmse": 0.17522,
+            "mae": 0.10343,
+            "bias": -0.0013
+          },
+          "ay_cg_ms2": {
+            "n": 47872,
+            "pearson_r": 0.94388,
+            "r2": 0.88479,
+            "rmse": 2.30645,
+            "mae": 1.49407,
+            "bias": -0.22408
+          },
+          "ax_cg_ms2": {
+            "n": 47872,
+            "pearson_r": 0.9131,
+            "r2": 0.70814,
+            "rmse": 1.42185,
+            "mae": 1.1748,
+            "bias": -0.90222
+          },
+          "vx_ms": {
+            "n": 47872,
+            "pearson_r": 0.9892,
+            "r2": 0.97198,
+            "rmse": 0.51843,
+            "mae": 0.42115,
+            "bias": 0.01195
+          },
+          "omega_rl_rads": {
+            "n": 47872,
+            "pearson_r": 0.97232,
+            "r2": 0.88617,
+            "rmse": 4.72326,
+            "mae": 3.74357,
+            "bias": 3.40738
+          },
+          "omega_rr_rads": {
+            "n": 47872,
+            "pearson_r": 0.98792,
+            "r2": 0.92726,
+            "rmse": 4.18332,
+            "mae": 3.49583,
+            "bias": 3.41939
+          },
+          "omega_rear_mean_rads": {
+            "n": 47872,
+            "pearson_r": 0.98404,
+            "r2": 0.91315,
+            "rmse": 4.28512,
+            "mae": 3.55291,
+            "bias": 3.41339
+          }
+        }
+      },
+      {
+        "vehicle_model_id": "rigidbody_modular",
+        "tire_model_id": "mf62_pinn_hybrid",
+        "compound_id": "hoosier_16x7.5_10_r20",
+        "backend": "rigidbody_modular",
+        "mu_scale": 0.495282,
+        "vx_observer_tau_s": 1.5,
+        "n_samples_total": 56799,
+        "n_samples_active": 47872,
+        "nan_count": 0,
+        "timing": {
+          "isolated_mean_100hz_sample_us": 4800.47,
+          "isolated_equiv_400hz_step_us": 1200.12,
+          "isolated_internal_substep_us": 1200.12,
+          "internal_substep_dt_ms": 2.5,
+          "internal_substeps_per_100hz": 4,
+          "realtime_factor_x": 2.083,
+          "full_replay_wall_s": 335.014
+        },
+        "channels": {
+          "wz_rads": {
+            "n": 47872,
+            "pearson_r": 0.97721,
+            "r2": 0.95485,
+            "rmse": 0.17548,
+            "mae": 0.10471,
+            "bias": -0.004
+          },
+          "ay_cg_ms2": {
+            "n": 47872,
+            "pearson_r": 0.94174,
+            "r2": 0.88052,
+            "rmse": 2.34872,
+            "mae": 1.5341,
+            "bias": -0.27329
+          },
+          "ax_cg_ms2": {
+            "n": 47872,
+            "pearson_r": 0.91218,
+            "r2": 0.70317,
+            "rmse": 1.4339,
+            "mae": 1.18154,
+            "bias": -0.91628
+          },
+          "vx_ms": {
+            "n": 47872,
+            "pearson_r": 0.98918,
+            "r2": 0.97152,
+            "rmse": 0.52268,
+            "mae": 0.41998,
+            "bias": 0.03906
+          },
+          "omega_rl_rads": {
+            "n": 47872,
+            "pearson_r": 0.97268,
+            "r2": 0.88029,
+            "rmse": 4.84384,
+            "mae": 3.90393,
+            "bias": 3.59193
+          },
+          "omega_rr_rads": {
+            "n": 47872,
+            "pearson_r": 0.98827,
+            "r2": 0.92353,
+            "rmse": 4.28912,
+            "mae": 3.62969,
+            "bias": 3.5704
+          },
+          "omega_rear_mean_rads": {
+            "n": 47872,
+            "pearson_r": 0.98438,
+            "r2": 0.90824,
+            "rmse": 4.40453,
+            "mae": 3.70861,
+            "bias": 3.58117
+          }
+        }
+      },
+      {
+        "vehicle_model_id": "rigidbody_modular",
+        "tire_model_id": "mf62_pinn_transient",
+        "compound_id": "hoosier_16x7.5_10_r20",
+        "backend": "rigidbody_modular",
+        "mu_scale": 0.495282,
+        "vx_observer_tau_s": 1.5,
+        "n_samples_total": 56799,
+        "n_samples_active": 47872,
+        "nan_count": 0,
+        "timing": {
+          "isolated_mean_100hz_sample_us": 4979.62,
+          "isolated_equiv_400hz_step_us": 1244.91,
+          "isolated_internal_substep_us": 1244.91,
+          "internal_substep_dt_ms": 2.5,
+          "internal_substeps_per_100hz": 4,
+          "realtime_factor_x": 2.008,
+          "full_replay_wall_s": 351.133
+        },
+        "channels": {
+          "wz_rads": {
+            "n": 47872,
+            "pearson_r": 0.97499,
+            "r2": 0.94616,
+            "rmse": 0.19162,
+            "mae": 0.12055,
+            "bias": 0.00018
+          },
+          "ay_cg_ms2": {
+            "n": 47872,
+            "pearson_r": 0.93657,
+            "r2": 0.87569,
+            "rmse": 2.39575,
+            "mae": 1.57923,
+            "bias": -0.24986
+          },
+          "ax_cg_ms2": {
+            "n": 47872,
+            "pearson_r": 0.9166,
+            "r2": 0.71921,
+            "rmse": 1.39463,
+            "mae": 1.15311,
+            "bias": -0.87678
+          },
+          "vx_ms": {
+            "n": 47872,
+            "pearson_r": 0.98896,
+            "r2": 0.97078,
+            "rmse": 0.52945,
+            "mae": 0.42096,
+            "bias": 0.06029
+          },
+          "omega_rl_rads": {
+            "n": 47872,
+            "pearson_r": 0.97239,
+            "r2": 0.87655,
+            "rmse": 4.9188,
+            "mae": 3.97355,
+            "bias": 3.67728
+          },
+          "omega_rr_rads": {
+            "n": 47872,
+            "pearson_r": 0.9881,
+            "r2": 0.9204,
+            "rmse": 4.37606,
+            "mae": 3.71086,
+            "bias": 3.65907
+          },
+          "omega_rear_mean_rads": {
+            "n": 47872,
+            "pearson_r": 0.98417,
+            "r2": 0.90485,
+            "rmse": 4.48512,
+            "mae": 3.78935,
+            "bias": 3.66817
+          }
+        }
+      }
+    ]
+  },
+  "all_runs": {
+    "native_14dof__mf62_pinn_transient": {
+      "vehicle_model_id": "native_14dof",
+      "tire_model_id": "mf62_pinn_transient",
+      "compound_id": "hoosier_16x7.5_10_r20",
+      "backend": "gdscript_rk4_14dof",
+      "mu_scale": 0.495282,
+      "vx_observer_tau_s": 1.5,
+      "n_samples_total": 56799,
+      "n_samples_active": 47872,
+      "nan_count": 0,
+      "timing": {
+        "isolated_mean_100hz_sample_us": 12306.23,
+        "isolated_equiv_400hz_step_us": 3076.56,
+        "isolated_internal_substep_us": 2461.25,
+        "internal_substep_dt_ms": 2.0,
+        "internal_substeps_per_100hz": 5,
+        "realtime_factor_x": 0.813,
+        "full_replay_wall_s": 837.357
+      },
+      "channels": {
+        "wz_rads": {
+          "n": 47872,
+          "pearson_r": 0.97396,
+          "r2": 0.94252,
+          "rmse": 0.19799,
+          "mae": 0.12582,
+          "bias": 0.00262
+        },
+        "ay_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.93512,
+          "r2": 0.87325,
+          "rmse": 2.4192,
+          "mae": 1.59744,
+          "bias": -0.23436
+        },
+        "ax_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.9163,
+          "r2": 0.71811,
+          "rmse": 1.39736,
+          "mae": 1.15591,
+          "bias": -0.8766
+        },
+        "vx_ms": {
+          "n": 47872,
+          "pearson_r": 0.98881,
+          "r2": 0.97051,
+          "rmse": 0.53185,
+          "mae": 0.42427,
+          "bias": 0.05238
+        },
+        "omega_rl_rads": {
+          "n": 47872,
+          "pearson_r": 0.97162,
+          "r2": 0.87673,
+          "rmse": 4.9153,
+          "mae": 3.93339,
+          "bias": 3.63186
+        },
+        "omega_rr_rads": {
+          "n": 47872,
+          "pearson_r": 0.98785,
+          "r2": 0.921,
+          "rmse": 4.35955,
+          "mae": 3.67407,
+          "bias": 3.61954
+        },
+        "omega_rear_mean_rads": {
+          "n": 47872,
+          "pearson_r": 0.98379,
+          "r2": 0.90557,
+          "rmse": 4.46808,
+          "mae": 3.75019,
+          "bias": 3.6257
+        }
+      }
+    },
+    "native_14dof__mf62_pinn_hybrid": {
+      "vehicle_model_id": "native_14dof",
+      "tire_model_id": "mf62_pinn_hybrid",
+      "compound_id": "hoosier_16x7.5_10_r20",
+      "backend": "gdscript_rk4_14dof",
+      "mu_scale": 0.495282,
+      "vx_observer_tau_s": 1.5,
+      "n_samples_total": 56799,
+      "n_samples_active": 47872,
+      "nan_count": 0,
+      "timing": {
+        "isolated_mean_100hz_sample_us": 11837.0,
+        "isolated_equiv_400hz_step_us": 2959.25,
+        "isolated_internal_substep_us": 2367.4,
+        "internal_substep_dt_ms": 2.0,
+        "internal_substeps_per_100hz": 5,
+        "realtime_factor_x": 0.845,
+        "full_replay_wall_s": 811.011
+      },
+      "channels": {
+        "wz_rads": {
+          "n": 47872,
+          "pearson_r": 0.97714,
+          "r2": 0.95442,
+          "rmse": 0.17631,
+          "mae": 0.10618,
+          "bias": -0.00348
+        },
+        "ay_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.93867,
+          "r2": 0.87583,
+          "rmse": 2.3944,
+          "mae": 1.57112,
+          "bias": -0.25338
+        },
+        "ax_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.91018,
+          "r2": 0.69956,
+          "rmse": 1.4426,
+          "mae": 1.18777,
+          "bias": -0.9163
+        },
+        "vx_ms": {
+          "n": 47872,
+          "pearson_r": 0.98901,
+          "r2": 0.97091,
+          "rmse": 0.52825,
+          "mae": 0.42534,
+          "bias": 0.03783
+        },
+        "omega_rl_rads": {
+          "n": 47872,
+          "pearson_r": 0.97201,
+          "r2": 0.87938,
+          "rmse": 4.86222,
+          "mae": 3.89619,
+          "bias": 3.58092
+        },
+        "omega_rr_rads": {
+          "n": 47872,
+          "pearson_r": 0.9881,
+          "r2": 0.92374,
+          "rmse": 4.2834,
+          "mae": 3.61013,
+          "bias": 3.54803
+        },
+        "omega_rear_mean_rads": {
+          "n": 47872,
+          "pearson_r": 0.98401,
+          "r2": 0.90807,
+          "rmse": 4.40867,
+          "mae": 3.69524,
+          "bias": 3.56447
+        }
+      }
+    },
+    "rigidbody_modular__mf62_pinn_transient": {
+      "vehicle_model_id": "rigidbody_modular",
+      "tire_model_id": "mf62_pinn_transient",
+      "compound_id": "hoosier_16x7.5_10_r20",
+      "backend": "rigidbody_modular",
+      "mu_scale": 0.495282,
+      "vx_observer_tau_s": 1.5,
+      "n_samples_total": 56799,
+      "n_samples_active": 47872,
+      "nan_count": 0,
+      "timing": {
+        "isolated_mean_100hz_sample_us": 4979.62,
+        "isolated_equiv_400hz_step_us": 1244.91,
+        "isolated_internal_substep_us": 1244.91,
+        "internal_substep_dt_ms": 2.5,
+        "internal_substeps_per_100hz": 4,
+        "realtime_factor_x": 2.008,
+        "full_replay_wall_s": 351.133
+      },
+      "channels": {
+        "wz_rads": {
+          "n": 47872,
+          "pearson_r": 0.97499,
+          "r2": 0.94616,
+          "rmse": 0.19162,
+          "mae": 0.12055,
+          "bias": 0.00018
+        },
+        "ay_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.93657,
+          "r2": 0.87569,
+          "rmse": 2.39575,
+          "mae": 1.57923,
+          "bias": -0.24986
+        },
+        "ax_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.9166,
+          "r2": 0.71921,
+          "rmse": 1.39463,
+          "mae": 1.15311,
+          "bias": -0.87678
+        },
+        "vx_ms": {
+          "n": 47872,
+          "pearson_r": 0.98896,
+          "r2": 0.97078,
+          "rmse": 0.52945,
+          "mae": 0.42096,
+          "bias": 0.06029
+        },
+        "omega_rl_rads": {
+          "n": 47872,
+          "pearson_r": 0.97239,
+          "r2": 0.87655,
+          "rmse": 4.9188,
+          "mae": 3.97355,
+          "bias": 3.67728
+        },
+        "omega_rr_rads": {
+          "n": 47872,
+          "pearson_r": 0.9881,
+          "r2": 0.9204,
+          "rmse": 4.37606,
+          "mae": 3.71086,
+          "bias": 3.65907
+        },
+        "omega_rear_mean_rads": {
+          "n": 47872,
+          "pearson_r": 0.98417,
+          "r2": 0.90485,
+          "rmse": 4.48512,
+          "mae": 3.78935,
+          "bias": 3.66817
+        }
+      }
+    },
+    "rigidbody_modular__mf62_pinn_hybrid": {
+      "vehicle_model_id": "rigidbody_modular",
+      "tire_model_id": "mf62_pinn_hybrid",
+      "compound_id": "hoosier_16x7.5_10_r20",
+      "backend": "rigidbody_modular",
+      "mu_scale": 0.495282,
+      "vx_observer_tau_s": 1.5,
+      "n_samples_total": 56799,
+      "n_samples_active": 47872,
+      "nan_count": 0,
+      "timing": {
+        "isolated_mean_100hz_sample_us": 4800.47,
+        "isolated_equiv_400hz_step_us": 1200.12,
+        "isolated_internal_substep_us": 1200.12,
+        "internal_substep_dt_ms": 2.5,
+        "internal_substeps_per_100hz": 4,
+        "realtime_factor_x": 2.083,
+        "full_replay_wall_s": 335.014
+      },
+      "channels": {
+        "wz_rads": {
+          "n": 47872,
+          "pearson_r": 0.97721,
+          "r2": 0.95485,
+          "rmse": 0.17548,
+          "mae": 0.10471,
+          "bias": -0.004
+        },
+        "ay_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.94174,
+          "r2": 0.88052,
+          "rmse": 2.34872,
+          "mae": 1.5341,
+          "bias": -0.27329
+        },
+        "ax_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.91218,
+          "r2": 0.70317,
+          "rmse": 1.4339,
+          "mae": 1.18154,
+          "bias": -0.91628
+        },
+        "vx_ms": {
+          "n": 47872,
+          "pearson_r": 0.98918,
+          "r2": 0.97152,
+          "rmse": 0.52268,
+          "mae": 0.41998,
+          "bias": 0.03906
+        },
+        "omega_rl_rads": {
+          "n": 47872,
+          "pearson_r": 0.97268,
+          "r2": 0.88029,
+          "rmse": 4.84384,
+          "mae": 3.90393,
+          "bias": 3.59193
+        },
+        "omega_rr_rads": {
+          "n": 47872,
+          "pearson_r": 0.98827,
+          "r2": 0.92353,
+          "rmse": 4.28912,
+          "mae": 3.62969,
+          "bias": 3.5704
+        },
+        "omega_rear_mean_rads": {
+          "n": 47872,
+          "pearson_r": 0.98438,
+          "r2": 0.90824,
+          "rmse": 4.40453,
+          "mae": 3.70861,
+          "bias": 3.58117
+        }
+      }
+    },
+    "planar_7dof__mf62_pinn_transient": {
+      "vehicle_model_id": "planar_7dof",
+      "tire_model_id": "mf62_pinn_transient",
+      "compound_id": "hoosier_16x7.5_10_r20",
+      "backend": "planar_7dof",
+      "mu_scale": 0.495282,
+      "vx_observer_tau_s": 1.5,
+      "n_samples_total": 56799,
+      "n_samples_active": 47872,
+      "nan_count": 0,
+      "timing": {
+        "isolated_mean_100hz_sample_us": 4949.19,
+        "isolated_equiv_400hz_step_us": 1237.3,
+        "isolated_internal_substep_us": 1237.3,
+        "internal_substep_dt_ms": 2.5,
+        "internal_substeps_per_100hz": 4,
+        "realtime_factor_x": 2.021,
+        "full_replay_wall_s": 345.926
+      },
+      "channels": {
+        "wz_rads": {
+          "n": 47872,
+          "pearson_r": 0.97508,
+          "r2": 0.94675,
+          "rmse": 0.19057,
+          "mae": 0.12009,
+          "bias": -0.00188
+        },
+        "ay_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.93603,
+          "r2": 0.8745,
+          "rmse": 2.40722,
+          "mae": 1.59155,
+          "bias": -0.26827
+        },
+        "ax_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.91616,
+          "r2": 0.71865,
+          "rmse": 1.39603,
+          "mae": 1.15415,
+          "bias": -0.87614
+        },
+        "vx_ms": {
+          "n": 47872,
+          "pearson_r": 0.98907,
+          "r2": 0.97114,
+          "rmse": 0.52616,
+          "mae": 0.41746,
+          "bias": 0.06295
+        },
+        "omega_rl_rads": {
+          "n": 47872,
+          "pearson_r": 0.9726,
+          "r2": 0.87625,
+          "rmse": 4.92489,
+          "mae": 3.98945,
+          "bias": 3.69622
+        },
+        "omega_rr_rads": {
+          "n": 47872,
+          "pearson_r": 0.98822,
+          "r2": 0.92045,
+          "rmse": 4.37469,
+          "mae": 3.71732,
+          "bias": 3.66609
+        },
+        "omega_rear_mean_rads": {
+          "n": 47872,
+          "pearson_r": 0.98433,
+          "r2": 0.90473,
+          "rmse": 4.4879,
+          "mae": 3.80098,
+          "bias": 3.68115
+        }
+      }
+    },
+    "native_14dof__pacejka_mf62": {
+      "vehicle_model_id": "native_14dof",
+      "tire_model_id": "pacejka_mf62",
+      "compound_id": "hoosier_16x7.5_10_r20",
+      "backend": "gdscript_rk4_14dof",
+      "mu_scale": 0.495282,
+      "vx_observer_tau_s": 1.5,
+      "n_samples_total": 56799,
+      "n_samples_active": 47872,
+      "nan_count": 0,
+      "timing": {
+        "isolated_mean_100hz_sample_us": 2603.87,
+        "isolated_equiv_400hz_step_us": 650.97,
+        "isolated_internal_substep_us": 520.77,
+        "internal_substep_dt_ms": 2.0,
+        "internal_substeps_per_100hz": 5,
+        "realtime_factor_x": 3.84,
+        "full_replay_wall_s": 183.55
+      },
+      "channels": {
+        "wz_rads": {
+          "n": 47872,
+          "pearson_r": 0.97729,
+          "r2": 0.95497,
+          "rmse": 0.17525,
+          "mae": 0.10435,
+          "bias": -0.00078
+        },
+        "ay_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.94267,
+          "r2": 0.88345,
+          "rmse": 2.31978,
+          "mae": 1.50058,
+          "bias": -0.22447
+        },
+        "ax_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.91177,
+          "r2": 0.70495,
+          "rmse": 1.4296,
+          "mae": 1.18014,
+          "bias": -0.90533
+        },
+        "vx_ms": {
+          "n": 47872,
+          "pearson_r": 0.989,
+          "r2": 0.9713,
+          "rmse": 0.52469,
+          "mae": 0.4274,
+          "bias": 0.01144
+        },
+        "omega_rl_rads": {
+          "n": 47872,
+          "pearson_r": 0.97172,
+          "r2": 0.88522,
+          "rmse": 4.74296,
+          "mae": 3.73879,
+          "bias": 3.40089
+        },
+        "omega_rr_rads": {
+          "n": 47872,
+          "pearson_r": 0.98781,
+          "r2": 0.92743,
+          "rmse": 4.17827,
+          "mae": 3.47942,
+          "bias": 3.40219
+        },
+        "omega_rear_mean_rads": {
+          "n": 47872,
+          "pearson_r": 0.98372,
+          "r2": 0.91288,
+          "rmse": 4.29161,
+          "mae": 3.54346,
+          "bias": 3.40154
+        }
+      }
+    },
+    "native_14dof__linear_saturated": {
+      "vehicle_model_id": "native_14dof",
+      "tire_model_id": "linear_saturated",
+      "compound_id": "hoosier_16x7.5_10_r20",
+      "backend": "gdscript_rk4_14dof",
+      "mu_scale": 0.495282,
+      "vx_observer_tau_s": 1.5,
+      "n_samples_total": 56799,
+      "n_samples_active": 47872,
+      "nan_count": 0,
+      "timing": {
+        "isolated_mean_100hz_sample_us": 2145.74,
+        "isolated_equiv_400hz_step_us": 536.44,
+        "isolated_internal_substep_us": 429.15,
+        "internal_substep_dt_ms": 2.0,
+        "internal_substeps_per_100hz": 5,
+        "realtime_factor_x": 4.66,
+        "full_replay_wall_s": 154.165
+      },
+      "channels": {
+        "wz_rads": {
+          "n": 47872,
+          "pearson_r": 0.97717,
+          "r2": 0.95476,
+          "rmse": 0.17564,
+          "mae": 0.10285,
+          "bias": -0.00747
+        },
+        "ay_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.94307,
+          "r2": 0.88214,
+          "rmse": 2.33277,
+          "mae": 1.51988,
+          "bias": -0.30056
+        },
+        "ax_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.912,
+          "r2": 0.70559,
+          "rmse": 1.42805,
+          "mae": 1.1787,
+          "bias": -0.90464
+        },
+        "vx_ms": {
+          "n": 47872,
+          "pearson_r": 0.98896,
+          "r2": 0.97125,
+          "rmse": 0.52509,
+          "mae": 0.4292,
+          "bias": 0.00209
+        },
+        "omega_rl_rads": {
+          "n": 47872,
+          "pearson_r": 0.97171,
+          "r2": 0.88557,
+          "rmse": 4.73576,
+          "mae": 3.73124,
+          "bias": 3.39024
+        },
+        "omega_rr_rads": {
+          "n": 47872,
+          "pearson_r": 0.98772,
+          "r2": 0.92868,
+          "rmse": 4.14214,
+          "mae": 3.43571,
+          "bias": 3.35004
+        },
+        "omega_rear_mean_rads": {
+          "n": 47872,
+          "pearson_r": 0.98363,
+          "r2": 0.91369,
+          "rmse": 4.27179,
+          "mae": 3.51784,
+          "bias": 3.37014
+        }
+      }
+    },
+    "rigidbody_modular__pacejka_mf62": {
+      "vehicle_model_id": "rigidbody_modular",
+      "tire_model_id": "pacejka_mf62",
+      "compound_id": "hoosier_16x7.5_10_r20",
+      "backend": "rigidbody_modular",
+      "mu_scale": 0.495282,
+      "vx_observer_tau_s": 1.5,
+      "n_samples_total": 56799,
+      "n_samples_active": 47872,
+      "nan_count": 0,
+      "timing": {
+        "isolated_mean_100hz_sample_us": 1121.1,
+        "isolated_equiv_400hz_step_us": 280.28,
+        "isolated_internal_substep_us": 280.28,
+        "internal_substep_dt_ms": 2.5,
+        "internal_substeps_per_100hz": 4,
+        "realtime_factor_x": 8.92,
+        "full_replay_wall_s": 79.813
+      },
+      "channels": {
+        "wz_rads": {
+          "n": 47872,
+          "pearson_r": 0.97724,
+          "r2": 0.95498,
+          "rmse": 0.17522,
+          "mae": 0.10343,
+          "bias": -0.0013
+        },
+        "ay_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.94388,
+          "r2": 0.88479,
+          "rmse": 2.30645,
+          "mae": 1.49407,
+          "bias": -0.22408
+        },
+        "ax_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.9131,
+          "r2": 0.70814,
+          "rmse": 1.42185,
+          "mae": 1.1748,
+          "bias": -0.90222
+        },
+        "vx_ms": {
+          "n": 47872,
+          "pearson_r": 0.9892,
+          "r2": 0.97198,
+          "rmse": 0.51843,
+          "mae": 0.42115,
+          "bias": 0.01195
+        },
+        "omega_rl_rads": {
+          "n": 47872,
+          "pearson_r": 0.97232,
+          "r2": 0.88617,
+          "rmse": 4.72326,
+          "mae": 3.74357,
+          "bias": 3.40738
+        },
+        "omega_rr_rads": {
+          "n": 47872,
+          "pearson_r": 0.98792,
+          "r2": 0.92726,
+          "rmse": 4.18332,
+          "mae": 3.49583,
+          "bias": 3.41939
+        },
+        "omega_rear_mean_rads": {
+          "n": 47872,
+          "pearson_r": 0.98404,
+          "r2": 0.91315,
+          "rmse": 4.28512,
+          "mae": 3.55291,
+          "bias": 3.41339
+        }
+      }
+    },
+    "rigidbody_modular__linear_saturated": {
+      "vehicle_model_id": "rigidbody_modular",
+      "tire_model_id": "linear_saturated",
+      "compound_id": "hoosier_16x7.5_10_r20",
+      "backend": "rigidbody_modular",
+      "mu_scale": 0.495282,
+      "vx_observer_tau_s": 1.5,
+      "n_samples_total": 56799,
+      "n_samples_active": 47872,
+      "nan_count": 0,
+      "timing": {
+        "isolated_mean_100hz_sample_us": 947.26,
+        "isolated_equiv_400hz_step_us": 236.82,
+        "isolated_internal_substep_us": 236.82,
+        "internal_substep_dt_ms": 2.5,
+        "internal_substeps_per_100hz": 4,
+        "realtime_factor_x": 10.557,
+        "full_replay_wall_s": 67.529
+      },
+      "channels": {
+        "wz_rads": {
+          "n": 47872,
+          "pearson_r": 0.97715,
+          "r2": 0.95461,
+          "rmse": 0.17594,
+          "mae": 0.10211,
+          "bias": -0.01025
+        },
+        "ay_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.94352,
+          "r2": 0.88198,
+          "rmse": 2.33437,
+          "mae": 1.52626,
+          "bias": -0.32163
+        },
+        "ax_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.91284,
+          "r2": 0.70775,
+          "rmse": 1.4228,
+          "mae": 1.1747,
+          "bias": -0.90306
+        },
+        "vx_ms": {
+          "n": 47872,
+          "pearson_r": 0.98914,
+          "r2": 0.9718,
+          "rmse": 0.52011,
+          "mae": 0.42328,
+          "bias": 0.00795
+        },
+        "omega_rl_rads": {
+          "n": 47872,
+          "pearson_r": 0.97238,
+          "r2": 0.8854,
+          "rmse": 4.73935,
+          "mae": 3.76519,
+          "bias": 3.4329
+        },
+        "omega_rr_rads": {
+          "n": 47872,
+          "pearson_r": 0.9879,
+          "r2": 0.92794,
+          "rmse": 4.16374,
+          "mae": 3.46955,
+          "bias": 3.39146
+        },
+        "omega_rear_mean_rads": {
+          "n": 47872,
+          "pearson_r": 0.98397,
+          "r2": 0.91301,
+          "rmse": 4.28853,
+          "mae": 3.55416,
+          "bias": 3.41218
+        }
+      }
+    },
+    "kinematic_bicycle__mf62_pinn_transient": {
+      "vehicle_model_id": "kinematic_bicycle",
+      "tire_model_id": "none_internal_friction_clamp",
+      "compound_id": "hoosier_16x7.5_10_r20",
+      "backend": "kinematic_bicycle",
+      "mu_scale": 0.495282,
+      "vx_observer_tau_s": 1.5,
+      "n_samples_total": 56799,
+      "n_samples_active": 47872,
+      "nan_count": 0,
+      "timing": {
+        "isolated_mean_100hz_sample_us": 248.76,
+        "isolated_equiv_400hz_step_us": 62.19,
+        "isolated_internal_substep_us": 62.19,
+        "internal_substep_dt_ms": 2.5,
+        "internal_substeps_per_100hz": 4,
+        "realtime_factor_x": 40.199,
+        "full_replay_wall_s": 18.372
+      },
+      "channels": {
+        "wz_rads": {
+          "n": 47872,
+          "pearson_r": 0.97409,
+          "r2": 0.90479,
+          "rmse": 0.25481,
+          "mae": 0.14928,
+          "bias": -0.03993
+        },
+        "ay_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.93838,
+          "r2": 0.7624,
+          "rmse": 3.31219,
+          "mae": 2.2892,
+          "bias": -0.58713
+        },
+        "ax_cg_ms2": {
+          "n": 47872,
+          "pearson_r": 0.96337,
+          "r2": 0.89596,
+          "rmse": 0.84891,
+          "mae": 0.71133,
+          "bias": -0.4116
+        },
+        "vx_ms": {
+          "n": 47872,
+          "pearson_r": 0.98982,
+          "r2": 0.9577,
+          "rmse": 0.63699,
+          "mae": 0.48886,
+          "bias": 0.34943
+        },
+        "omega_rl_rads": {
+          "n": 47872,
+          "pearson_r": 0.96167,
+          "r2": 0.85278,
+          "rmse": 5.37159,
+          "mae": 4.08385,
+          "bias": 3.75445
+        },
+        "omega_rr_rads": {
+          "n": 47872,
+          "pearson_r": 0.98257,
+          "r2": 0.88593,
+          "rmse": 5.23868,
+          "mae": 4.1344,
+          "bias": 4.06046
+        },
+        "omega_rear_mean_rads": {
+          "n": 47872,
+          "pearson_r": 0.98703,
+          "r2": 0.89944,
+          "rmse": 4.6108,
+          "mae": 4.00631,
+          "bias": 3.90745
+        }
+      }
+    }
+  },
+  "open_loop_zero_drift_check": {
+    "vehicle_model_id": "planar_7dof",
+    "tire_model_id": "pacejka_mf62",
+    "compound_id": "hoosier_16x7.5_10_r20",
+    "backend": "planar_7dof",
+    "mu_scale": 0.495282,
+    "vx_observer_tau_s": 0.0,
+    "n_samples_total": 56799,
+    "n_samples_active": 47872,
+    "nan_count": 0,
+    "timing": {
+      "isolated_mean_100hz_sample_us": 1023.81,
+      "isolated_equiv_400hz_step_us": 255.95,
+      "isolated_internal_substep_us": 255.95,
+      "internal_substep_dt_ms": 2.5,
+      "internal_substeps_per_100hz": 4,
+      "realtime_factor_x": 9.767,
+      "full_replay_wall_s": 69.894
+    },
+    "channels": {
+      "wz_rads": {
+        "n": 47872,
+        "pearson_r": 0.97265,
+        "r2": 0.94562,
+        "rmse": 0.19258,
+        "mae": 0.11764,
+        "bias": 0.00544
+      },
+      "ay_cg_ms2": {
+        "n": 47872,
+        "pearson_r": 0.92961,
+        "r2": 0.85597,
+        "rmse": 2.57876,
+        "mae": 1.75965,
+        "bias": -0.14446
+      },
+      "ax_cg_ms2": {
+        "n": 47872,
+        "pearson_r": 0.91173,
+        "r2": 0.70837,
+        "rmse": 1.42129,
+        "mae": 1.17211,
+        "bias": -0.88786
+      },
+      "vx_ms": {
+        "n": 47872,
+        "pearson_r": 0.92897,
+        "r2": 0.8624,
+        "rmse": 1.14882,
+        "mae": 0.90921,
+        "bias": 0.01132
+      },
+      "omega_rl_rads": {
+        "n": 47872,
+        "pearson_r": 0.91572,
+        "r2": 0.77694,
+        "rmse": 6.61188,
+        "mae": 5.18864,
+        "bias": 3.39192
+      },
+      "omega_rr_rads": {
+        "n": 47872,
+        "pearson_r": 0.9399,
+        "r2": 0.83265,
+        "rmse": 6.34522,
+        "mae": 5.04952,
+        "bias": 3.45074
+      },
+      "omega_rear_mean_rads": {
+        "n": 47872,
+        "pearson_r": 0.93072,
+        "r2": 0.80904,
+        "rmse": 6.35395,
+        "mae": 5.04231,
+        "bias": 3.42133
+      }
+    }
+  },
+  "casadi_c_reference": {
+    "library_path": "outputs/casadi_cache/libter_diff_14dof.so",
+    "note": "Compiled CasADi C-Codegen 14-DOF reference (configured for ter27_4wd at dt=0.005 s with 2x RK4 substeps; latency benchmark only).",
+    "step_dynamics_us": 44.2944074998195,
+    "step_jacobians_us": 1149.0297049999754,
+    "n_iters": 2000
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "compound": "Hoosier 16.0x7.5-10 R25B",
+  "tire_id": "hoosier_16x75_10_r25b",
+  "ttc_round": 8,
+  "total_chart_pairs": 31,
+  "subtopic_counts": {
+    "01_pure_slip_and_stiffness": 5,
+    "02_combined_slip_and_camber": 5,
+    "03_aligning_and_overturning": 5,
+    "04_transient_relaxation_bode": 5,
+    "05_thermal_pressure_passivity": 5,
+    "06_r20_vs_r25b_benchmark": 6
+  },
+  "ttc_validation": {
+    "n_samples": 52294,
+    "legacy_v1": {
+      "fy_rmse_n": 109.479,
+      "fy_r2": 0.99472,
+      "mz_rmse_nm": 4.661,
+      "mz_r2": 0.97213,
+      "mx_rmse_nm": 25.542
+    },
+    "universal_v2": {
+      "fy_rmse_n": 100.666,
+      "fy_r2": 0.99553,
+      "mz_rmse_nm": 4.397,
+      "mz_r2": 0.97519,
+      "mx_rmse_nm": 25.516
+    }
+  },
+  "passivity_audit": {
+    "grid_points": 8405,
+    "satisfied_points": 8405,
+    "satisfaction_pct": 100.0,
+    "max_violation_w": 0.0
+  },
+  "peak_fy_800n": 2063.098,
+  "peak_fx_800n": 1775.092,
+  "peak_mz_800n": 35.992,
+  "c_alpha_800n_deg": 568.41,
+  "sigma_alpha_800n_m": 0.2799,
+  "t_opt_c": 68.0,
+  "p0_kpa": 83.0,
+  "charts": [
+    "r25b_pure_01_calspan_pinn_vs_mf62_plate",
+    "r25b_pure_02_load_sweep_fy_fx_plate",
+    "r25b_pure_03_pressure_sweep_plate",
+    "r25b_pure_04_ttc_density_kde",
+    "r25b_pure_05_stiffness_curvature_trade",
+    "r25b_comb_01_pinn_residual_plate",
+    "r25b_comb_02_friction_ellipse_camber_plate",
+    "r25b_comb_03_utilization_contours_plate",
+    "r25b_comb_04_polar_anisotropy_rose",
+    "r25b_comb_05_camber_load_sensitivity",
+    "r25b_align_01_pneumatic_trail_mz_plate",
+    "r25b_align_02_overturning_camber_plate",
+    "r25b_align_03_mz_warning_lead_contour",
+    "r25b_align_04_footprint_geometry_plate",
+    "r25b_align_05_mz_ttc_uncertainty_violin",
+    "r25b_trans_01_relaxation_length_plate",
+    "r25b_trans_02_step_steer_response_plate",
+    "r25b_trans_03_bode_lag_bandwidth",
+    "r25b_trans_04_phase_lag_speed_load",
+    "r25b_trans_05_slalom_frequency_sweep_plate",
+    "r25b_therm_01_autocross_warmup_plate",
+    "r25b_therm_02_thermal_pressure_bell_plate",
+    "r25b_therm_03_passivity_audit_plate",
+    "r25b_therm_04_cold_vs_warm_stint",
+    "r25b_therm_05_pressure_build_sensitivity",
+    "bench_01_pure_combined_fy_fx_plate",
+    "bench_02_stiffness_aligning_transient_plate",
+    "bench_03_ttc_rmse_lollipop",
+    "bench_04_seven_axis_trade_parallel",
+    "bench_05_transient_bode_overlay",
+    "bench_06_setup_delta_waterfall"
+  ]
+}

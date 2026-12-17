@@ -1,0 +1,61 @@
+{
+  "chart_id": "ter27_hardpoint_sobol_tornado",
+  "vehicle_id": "ter27",
+  "domain": "02_suspension_kinematics_compliance",
+  "plot_type": "tornado_sensitivity",
+  "title": "TeR27: Front Hardpoint Sobol Total-Order Sensitivity Ranking (+/-1.0 mm)",
+  "subtitle": "Mean normalized Sobol ST across camber gain, bump steer, z_RC & anti-dive: lbj (0.206) > lca_front (0.168) > lca_rear (0.151)",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "sobol_variance_decomposition_1p0mm",
+  "model_correlation_ref": "results/02_suspension_elastokinematics_v2/DEEP_KINEMATICS_MONTECARLO_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/suspension/kinematics.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Mean Normalized Total-Order Sobol Index ST",
+    "x_unit": "-",
+    "y_label": "Front Suspension Hardpoint",
+    "y_unit": "-",
+    "categories": [
+      "lbj",
+      "lca_front",
+      "lca_rear",
+      "ubj",
+      "tie_inner",
+      "uca_front",
+      "tie_outer",
+      "uca_rear"
+    ],
+    "x_lim": [
+      0.0,
+      0.25
+    ]
+  },
+  "kpis": {
+    "rank1_lbj_st": 0.2062,
+    "rank2_lca_front_st": 0.168,
+    "rank3_lca_rear_st": 0.151,
+    "top3_cumulative_share_pct": 52.5
+  },
+  "limits_and_thresholds": [],
+  "series": [
+    {
+      "name": "Mean Normalized Sobol ST",
+      "kind": "hbar",
+      "y": [
+        0.2062,
+        0.168,
+        0.151,
+        0.1411,
+        0.1038,
+        0.0827,
+        0.0775,
+        0.0697
+      ]
+    }
+  ],
+  "notes": "Lower ball joint (lbj) and LCA chassis pickups drive 52.5% of total kinematic variance, guiding CNC upright & jig inspection."
+}

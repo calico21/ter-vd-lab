@@ -1,0 +1,101 @@
+{
+  "chart_id": "ter27_rocker_bearing_load_spectrum",
+  "vehicle_id": "ter27",
+  "domain": "02_suspension_kinematics_compliance",
+  "plot_type": "lollipop_range",
+  "title": "TeR27: 7075-T653 Rocker Pivot Bearing Load Spectrum (2x 6202-2RS + AXK1528)",
+  "subtitle": "3.5g bump peak radial=6399 N | 2.5g axial=616 N",
+  "badge": "TeR27 | 4WD In-Hub | 280.0 kg | ClA=4.68 m^2 | G=12.5",
+  "evidence_level": "predicted_sim",
+  "source_model": "3d_rocker_static_equilibrium",
+  "model_correlation_ref": "results/02_suspension_elastokinematics_v2/DEEP_KINEMATICS_MONTECARLO_TER27.json",
+  "config_ref": "src/mirena_sim/Scenes/Vehicle/configs/ter27/suspension/kinematics.json",
+  "figsize": [
+    14.6,
+    7.0
+  ],
+  "axes": {
+    "x_label": "Rocker Pivot Bearing Force",
+    "x_unit": "N",
+    "y_label": "Track & Bump Design Load Case",
+    "y_unit": "-",
+    "categories": [
+      "1.5g Lat",
+      "2.0g Lat",
+      "2.5g Lat",
+      "-2.0g Brk",
+      "Brk+Lat",
+      "3.5g Bump"
+    ]
+  },
+  "kpis": {
+    "peak_rear_3p5g_radial_n": 6399.2,
+    "peak_rear_2p5g_axial_n": 616.3,
+    "min_sf_dgbb_3p5g": 1.076,
+    "min_sf_thrust_2p5g": 43.8
+  },
+  "limits_and_thresholds": [
+    {
+      "label": "6202-2RS Static Rating C0 (3750 N)",
+      "axis": "x",
+      "value": 3750.0,
+      "color": "#B22222",
+      "linestyle": "--"
+    }
+  ],
+  "series": [
+    {
+      "name": "Front Radial Pivot Force [N]",
+      "kind": "scatter",
+      "y": [
+        2270.6,
+        2709.8,
+        3396.5,
+        2148.8,
+        2634.0,
+        4036.5
+      ],
+      "color": "#111111",
+      "marker": "o"
+    },
+    {
+      "name": "Rear Radial Pivot Force [N]",
+      "kind": "scatter",
+      "y": [
+        4022.2,
+        4987.8,
+        6203.9,
+        1847.9,
+        3829.7,
+        6396.1
+      ],
+      "color": "#B8860B",
+      "marker": "s"
+    },
+    {
+      "name": "Rear Axial Thrust (AXK1528) [N]",
+      "kind": "scatter",
+      "y": [
+        338.7,
+        490.0,
+        616.3,
+        19.5,
+        352.1,
+        198.6
+      ],
+      "color": "#1E6B52",
+      "marker": "D"
+    }
+  ],
+  "notes": "2x 6202-2RS span (24 mm) shares radial load cleanly while dedicated AXK1528 needle thrust handles pushrod axial force.",
+  "extra": {
+    "delta_labels": [
+      "Range [339 .. 4022] N",
+      "Range [490 .. 4988] N",
+      "Range [616 .. 6204] N",
+      "Range [20 .. 2149] N",
+      "Range [352 .. 3830] N",
+      "Range [199 .. 6396] N"
+    ]
+  }
+}
