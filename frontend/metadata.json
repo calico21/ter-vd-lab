@@ -1,0 +1,6 @@
+{
+  "name": "ter-vd-lab",
+  "description": "Tecnun eRacing Vehicle Dynamics, 3D Suspension Kinematics & Live Telemetry Workbench",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

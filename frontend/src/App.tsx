@@ -1,69 +1,130 @@
-import React, { useEffect, useState } from "react";
-import { v1Api } from "./api/client";
-import { CorrelationPanel } from "./features/correlation/CorrelationPanel";
-import { ExportGodotPanel } from "./features/export/ExportGodotPanel";
-import { Kinematics3DShell } from "./features/kinematics3d/Kinematics3DShell";
-import { LoadsShell } from "./features/loads/LoadsShell";
-import { PlotsShell } from "./features/plots/PlotsShell";
-import { VehiclesPanel } from "./features/vehicles/VehiclesPanel";
-import { WorkbenchLayout } from "./layouts/WorkbenchLayout";
-import { DEFAULT_WORKBENCH_STATE, type WorkbenchTab } from "./store/workbenchStore";
-import type { VehicleDetailResponse } from "./types/kinematics";
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
-export const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<WorkbenchTab>(DEFAULT_WORKBENCH_STATE.activeTab);
-  const [selectedVehicleId, setSelectedVehicleId] = useState<string>(
-    DEFAULT_WORKBENCH_STATE.selectedVehicleId
-  );
-  const [vehicleIds, setVehicleIds] = useState<string[]>(["ter26_rwd", "ter27_4wd"]);
-  const [vehicleDetail, setVehicleDetail] = useState<VehicleDetailResponse | null>(null);
-  const [vehicleError, setVehicleError] = useState<string | null>(null);
-  const [apiOnline, setApiOnline] = useState<boolean>(false);
+import React, { useEffect } from 'react';
+import { useLabStore } from './store/useLabStore.ts';
+import { TopBar } from './components/TopBar.tsx';
+import { NoticeBanner } from './components/NoticeBanner.tsx';
+import { KinematicsWorkspace } from './features/kinematics/KinematicsWorkspace.tsx';
+import { SweepsWorkspace } from './features/sweeps/SweepsWorkspace.tsx';
+import { LoadsWorkspace } from './features/loads/LoadsWorkspace.tsx';
+import { GarageWorkspace } from './features/garage/GarageWorkspace.tsx';
+import { OptimizerWorkspace } from './features/optimizer/OptimizerWorkspace.tsx';
+import { ExportWorkspace } from './features/export/ExportWorkspace.tsx';
+import { LiveTelemetryWorkspace } from './features/live/LiveTelemetryWorkspace.tsx';
+import type { WorkspaceId } from './types/api.ts';
 
-  useEffect(() => {
-    v1Api
-      .health()
-      .then(() => setApiOnline(true))
-      .catch(() => setApiOnline(false));
+class WorkbenchErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { error: Error | null }
+> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { error: null };
+  }
 
-    v1Api
-      .listVehicles()
-      .then((list) => {
-        if (list.length > 0) {
-          setVehicleIds(list.map((v) => v.vehicle_id));
-        }
-      })
-      .catch(() => undefined);
-  }, []);
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
 
-  useEffect(() => {
-    setVehicleError(null);
-    v1Api
-      .getVehicle(selectedVehicleId)
-      .then(setVehicleDetail)
-      .catch((err) => {
-        setVehicleDetail(null);
-        setVehicleError(err instanceof Error ? err.message : String(err));
-      });
-  }, [selectedVehicleId]);
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="h-screen w-screen bg-[var(--bg-void)] text-[var(--err)] p-6 font-mono-tabular text-xs">
+          <div className="border border-[var(--line-hairline)] border-l-2 border-l-[var(--err)] bg-[var(--bg-app)] p-4 max-w-xl">
+            <div className="font-semibold uppercase tracking-[0.08em] mb-2 text-[var(--text-primary)]">
+              TeR-KINEMATICS Runtime Fault
+            </div>
+            <p className="mb-3 text-[var(--text-secondary)]">{this.state.error.message}</p>
+            <button
+              type="button"
+              onClick={() => this.setState({ error: null })}
+              className="vd-btn vd-btn-danger"
+            >
+              Reintentar
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
-  return (
-    <WorkbenchLayout
-      activeTab={activeTab}
-      onTabChange={setActiveTab}
-      selectedVehicleId={selectedVehicleId}
-      vehicleIds={vehicleIds}
-      onVehicleChange={setSelectedVehicleId}
-      apiOnline={apiOnline}
-    >
-      {activeTab === "vehicles" && <VehiclesPanel vehicle={vehicleDetail} error={vehicleError} />}
-      {activeTab === "kinematics3d" && <Kinematics3DShell vehicleId={selectedVehicleId} />}
-      {activeTab === "plots" && <PlotsShell vehicleId={selectedVehicleId} />}
-      {activeTab === "loads" && <LoadsShell vehicleId={selectedVehicleId} />}
-      {activeTab === "correlation" && <CorrelationPanel vehicleId={selectedVehicleId} />}
-      {activeTab === "export" && <ExportGodotPanel vehicleId={selectedVehicleId} />}
-    </WorkbenchLayout>
-  );
+const KEY_TO_WORKSPACE: Record<string, WorkspaceId> = {
+  '1': 'kinematics',
+  '2': 'sweeps',
+  '3': 'loads',
+  '4': 'garage',
+  '5': 'optimizer',
+  '6': 'export',
+  '7': 'live',
 };
 
-export default App;
+export default function App() {
+  const { workspace, setWorkspace, bootstrap, bannerNotice, setBannerNotice, solverTelemetry } =
+    useLabStore();
+
+  useEffect(() => {
+    void bootstrap();
+  }, [bootstrap]);
+
+  // Keyboard shortcuts 1..7 for fast pit-wall workspace switching
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (!e.metaKey && !e.ctrlKey && !e.altKey && KEY_TO_WORKSPACE[e.key]) {
+        setWorkspace(KEY_TO_WORKSPACE[e.key]);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [setWorkspace]);
+
+  return (
+    <WorkbenchErrorBoundary>
+      <div className="flex flex-col h-screen w-screen bg-[var(--bg-void)] text-[var(--text-primary)] overflow-hidden">
+        <TopBar />
+
+        {bannerNotice && (
+          <NoticeBanner
+            kind={bannerNotice.kind}
+            text={bannerNotice.text}
+            compact
+            onDismiss={() => setBannerNotice(null)}
+          />
+        )}
+
+        {solverTelemetry.error && (
+          <NoticeBanner
+            kind="error"
+            title="Solver"
+            text={solverTelemetry.error}
+            compact
+          />
+        )}
+
+        <div className="flex-1 min-h-0 overflow-hidden bg-[var(--bg-app)]">
+          {workspace === 'kinematics' && <KinematicsWorkspace />}
+          {workspace === 'sweeps' && <SweepsWorkspace />}
+          {workspace === 'loads' && <LoadsWorkspace />}
+          {workspace === 'garage' && <GarageWorkspace />}
+          {workspace === 'optimizer' && <OptimizerWorkspace />}
+          {workspace === 'export' && <ExportWorkspace />}
+          {workspace === 'live' && <LiveTelemetryWorkspace />}
+        </div>
+      </div>
+    </WorkbenchErrorBoundary>
+  );
+}

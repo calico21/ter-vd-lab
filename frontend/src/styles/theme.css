@@ -1,235 +1,397 @@
-:root {
-  --bg-carbon: #090A0D;
-  --bg-surface: #12141A;
-  --bg-elevated: #181B24;
-  --border-subtle: #232836;
-  --border-strong: #32394D;
-  --text-primary: #F1F5F9;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
-  --accent-gold: #C5A059;
-  --accent-cyan: #38BDF8;
-  --accent-alert: #EF4444;
-  --accent-ok: #22C55E;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
+/* ==========================================================================
+   TeR-KINEMATICS — Obsidian Matte + Gold Engineering Design System
+   Reference aesthetic: McLaren ATLAS, MoTeC i2 Pro, Siemens NX Dark
+   Zero nested cards · Sharp hairline geometry · Tabular monospaced precision
+   ========================================================================== */
 
-* {
-  box-sizing: border-box;
+:root {
+  color-scheme: dark;
+  /* Core matte carbon & obsidian surfaces */
+  --bg-void: #060607;
+  --bg-app: #0A0A0C;
+  --bg-elevated: #101013;
+  --bg-input: #0D0D10;
+  --bg-hover: #141418;
+
+  /* Architectural hairlines */
+  --line-hairline: #1E1E22;
+  --line-subtle: #16161A;
+  --line-strong: #2E2E35;
+
+  /* Warm low-fatigue technical typography */
+  --text-primary: #ECEAE4;
+  --text-secondary: #9E9B93;
+  --text-muted: #636059;
+
+  /* Primary motorsport gold accent */
+  --accent-gold: #C9A24B;
+  --accent-gold-bright: #E0BC67;
+  --accent-gold-dim: rgba(201, 162, 75, 0.14);
+
+  /* Comparison series (Design B / Ghost / Lap B) */
+  --series-b: #9BA3B0;
+
+  /* Desaturated semantic indicators (dot / left-rule / text only) */
+  --ok: #52B788;
+  --ok-dim: rgba(82, 183, 136, 0.11);
+  --warn: #D4943A;
+  --warn-dim: rgba(212, 148, 58, 0.11);
+  --err: #D15B5B;
+  --err-dim: rgba(209, 91, 91, 0.11);
 }
 
 html,
 body,
 #root {
+  height: 100%;
+  width: 100%;
   margin: 0;
   padding: 0;
-  width: 100%;
-  height: 100%;
-  background-color: var(--bg-carbon);
+  background-color: var(--bg-void);
   color: var(--text-primary);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-}
-
-.mono,
-.kpi-value,
-table td,
-table th {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-.app-shell {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  grid-template-rows: 52px 1fr;
-  width: 100%;
-  height: 100vh;
+  font-family: "IBM Plex Sans", Inter, system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
   overflow: hidden;
-  background: var(--bg-carbon);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.top-status-bar {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 16px;
-  background: var(--bg-surface);
-  border-bottom: 1px solid var(--border-subtle);
+.font-mono-tabular {
+  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
-.sidebar-nav {
-  background: var(--bg-surface);
-  border-right: 1px solid var(--border-subtle);
-  padding: 12px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  overflow-y: auto;
-}
-
-.nav-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 9px 12px;
-  border-radius: 6px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 500;
-  text-align: left;
-  cursor: pointer;
-}
-
-.nav-item:hover {
-  background: var(--bg-elevated);
-  color: var(--text-primary);
-}
-
-.nav-item.active {
-  background: rgba(197, 160, 89, 0.12);
-  border-color: var(--accent-gold);
-  color: var(--accent-gold);
-}
-
-.main-viewport {
-  padding: 16px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.panel {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 8px;
-  padding: 14px 16px;
-}
-
-.panel-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.panel-title {
-  margin: 0;
-  font-size: 13px;
+/* Section header bar inside flat docked panes */
+.vd-sec-hdr {
+  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent-gold);
+  color: var(--text-secondary);
 }
 
-.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.grid-4 {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.kpi-card {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: 6px;
-  padding: 10px 12px;
-}
-
-.kpi-label {
+/* Flat precision inputs */
+.vd-input {
+  background-color: var(--bg-input);
+  border: 1px solid var(--line-hairline);
+  color: var(--text-primary);
+  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums lining-nums;
   font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-secondary);
-  margin-bottom: 4px;
+  padding: 2px 6px;
+  outline: none;
+  border-radius: 0px;
+  transition: border-color 100ms ease, background-color 100ms ease;
 }
 
-.kpi-value {
-  font-size: 18px;
-  font-weight: 600;
+.vd-input:hover:not(:disabled) {
+  border-color: var(--line-strong);
+}
+
+.vd-input:focus {
+  border-color: var(--accent-gold);
+  background-color: var(--bg-app);
+}
+
+.vd-input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Unboxed bottom-hairline input for dense precision tables */
+.vd-input-line {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line-subtle);
+  color: var(--text-primary);
+  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: 10px;
+  padding: 2px 3px;
+  outline: none;
+  border-radius: 0px;
+  transition: border-color 100ms ease, background-color 100ms ease;
+}
+
+.vd-input-line:hover:not(:disabled) {
+  border-bottom-color: var(--line-strong);
+  background-color: var(--bg-hover);
+}
+
+.vd-input-line:focus {
+  border-bottom-color: var(--accent-gold);
+  background-color: var(--bg-input);
+}
+
+.vd-input-line:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.vd-input-line[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.vd-input-line[type="number"]::-webkit-outer-spin-button,
+.vd-input-line[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Flat technical select */
+.vd-select {
+  background-color: var(--bg-input);
+  border: 1px solid var(--line-hairline);
+  color: var(--text-primary);
+  font-size: 11px;
+  padding: 2px 6px;
+  outline: none;
+  border-radius: 0px;
+  cursor: pointer;
+  transition: border-color 100ms ease;
+}
+
+.vd-select:hover:not(:disabled) {
+  border-color: var(--line-strong);
+}
+
+.vd-select:focus {
+  border-color: var(--accent-gold);
+}
+
+.vd-select option {
+  background-color: var(--bg-elevated);
   color: var(--text-primary);
 }
 
-.badge {
+/* Borderless inline dropdown for TopBar & precision tables */
+.vd-select-inline {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid transparent;
+  color: var(--text-primary);
+  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: 11px;
+  padding: 1px 4px;
+  outline: none;
+  border-radius: 0px;
+  cursor: pointer;
+  transition: border-color 100ms ease, color 100ms ease, background-color 100ms ease;
+}
+
+.vd-select-inline:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  border-bottom-color: var(--line-strong);
+}
+
+.vd-select-inline:focus {
+  border-bottom-color: var(--accent-gold);
+  background-color: var(--bg-input);
+}
+
+.vd-select-inline option {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+/* Restrained precision buttons (sharp 1px geometry, zero glow) */
+.vd-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 5px;
   padding: 3px 8px;
-  border-radius: 4px;
-  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 600;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-elevated);
+  font-weight: 500;
+  border: 1px solid var(--line-hairline);
+  background-color: transparent;
   color: var(--text-secondary);
+  border-radius: 1px;
+  cursor: pointer;
+  transition: background-color 100ms ease, border-color 100ms ease, color 100ms ease;
+  white-space: nowrap;
 }
 
-.badge.live {
-  border-color: var(--accent-cyan);
-  color: var(--accent-cyan);
-}
-
-.badge.gold {
-  border-color: var(--accent-gold);
-  color: var(--accent-gold);
-}
-
-.badge.alert {
-  border-color: var(--accent-alert);
-  color: var(--accent-alert);
-}
-
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12px;
-}
-
-.data-table th,
-.data-table td {
-  padding: 7px 10px;
-  text-align: left;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.data-table th {
-  color: var(--text-secondary);
-  font-weight: 600;
-  text-transform: uppercase;
-  font-size: 11px;
-}
-
-.btn {
-  padding: 7px 12px;
-  border-radius: 5px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-elevated);
+.vd-btn:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  border-color: var(--line-strong);
   color: var(--text-primary);
-  font-family: var(--font-mono);
-  font-size: 12px;
+}
+
+.vd-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* THE single solid primary action CTA per view */
+.vd-btn-gold {
+  background-color: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: #0A0A0C;
+  font-weight: 600;
+}
+
+.vd-btn-gold:hover:not(:disabled) {
+  background-color: var(--accent-gold-bright);
+  border-color: var(--accent-gold-bright);
+  color: #060607;
+}
+
+/* Secondary restrained gold-hairline action */
+.vd-btn-primary {
+  background-color: transparent;
+  border-color: rgba(201, 162, 75, 0.45);
+  color: var(--accent-gold-bright);
+}
+
+.vd-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-gold-dim);
+  border-color: var(--accent-gold);
+  color: var(--text-primary);
+}
+
+.vd-btn-ghost {
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--text-secondary);
+}
+
+.vd-btn-ghost:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  border-color: transparent;
+  color: var(--accent-gold-bright);
+}
+
+.vd-btn-amber {
+  background-color: transparent;
+  border-color: rgba(212, 148, 58, 0.45);
+  color: var(--warn);
+}
+
+.vd-btn-amber:hover:not(:disabled) {
+  background-color: var(--warn-dim);
+  border-color: var(--warn);
+  color: var(--text-primary);
+}
+
+.vd-btn-danger {
+  background-color: transparent;
+  border-color: rgba(209, 91, 91, 0.45);
+  color: var(--err);
+}
+
+.vd-btn-danger:hover:not(:disabled) {
+  background-color: var(--err-dim);
+  border-color: var(--err);
+  color: var(--text-primary);
+}
+
+.vd-btn-ok {
+  background-color: transparent;
+  border-color: rgba(82, 183, 136, 0.45);
+  color: var(--ok);
+}
+
+.vd-btn-ok:hover:not(:disabled) {
+  background-color: var(--ok-dim);
+  border-color: var(--ok);
+  color: var(--text-primary);
+}
+
+/* Minimalist 5px status dot */
+.vd-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+/* Precision thin-track range slider with vertical rectangular gold thumb */
+input[type="range"].vd-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #222228;
+  height: 2px;
+  border-radius: 0px;
+  outline: none;
+}
+
+input[type="range"].vd-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 7px;
+  height: 14px;
+  background: var(--accent-gold);
+  border: 1px solid #060607;
+  border-radius: 0px;
+  cursor: pointer;
+  transition: background-color 100ms ease;
+}
+
+input[type="range"].vd-slider::-webkit-slider-thumb:hover {
+  background: var(--accent-gold-bright);
+}
+
+input[type="range"].vd-slider::-moz-range-thumb {
+  width: 7px;
+  height: 14px;
+  background: var(--accent-gold);
+  border: 1px solid #060607;
+  border-radius: 0px;
   cursor: pointer;
 }
 
-.btn-gold {
-  border-color: var(--accent-gold);
-  color: var(--accent-gold);
-  background: rgba(197, 160, 89, 0.1);
+input[type="checkbox"] {
+  accent-color: var(--accent-gold);
 }
 
-.btn-cyan {
-  border-color: var(--accent-cyan);
-  color: var(--accent-cyan);
-  background: rgba(56, 189, 248, 0.1);
+/* Flat obsidian scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-app);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #25252B;
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gold);
+}
+
+/* uPlot Obsidian + Gold overrides */
+.uplot {
+  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace !important;
+  color: var(--text-secondary);
+  background-color: var(--bg-app);
+}
+
+.uplot .u-legend {
+  font-size: 10px !important;
+  text-align: left !important;
+  padding: 2px 6px !important;
+  margin: 0 !important;
+  color: var(--text-secondary);
+}
+
+.uplot .u-legend .u-series {
+  padding: 0 8px 0 0 !important;
+}
+
+.uplot .u-legend .u-value {
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--text-primary);
+}
+
+.uplot .u-cursor-x,
+.uplot .u-cursor-y {
+  border-color: rgba(201, 162, 75, 0.55) !important;
 }
