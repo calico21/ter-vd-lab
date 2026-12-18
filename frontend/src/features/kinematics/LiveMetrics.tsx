@@ -76,7 +76,7 @@ export const LiveMetrics: React.FC = () => {
       highlight: dirtyHardpointCount > 0,
     },
     {
-      label: 'Migración Lat. RC',
+      label: 'RC Lat. Migration',
       valA: yRcA !== undefined ? fmtSigned(mToMm(yRcA), 2) : '0.00',
       unit: 'mm',
     },
@@ -144,11 +144,11 @@ export const LiveMetrics: React.FC = () => {
   const residual = solvePointA?.max_residual_m ?? cA?.closure_residual_m ?? null;
 
   return (
-    <aside className="flex flex-col h-full bg-[var(--bg-app)] border-l border-[var(--line-hairline)] w-[280px] shrink-0 overflow-hidden">
+    <aside className="flex flex-col h-full bg-[var(--bg-panel)] w-full overflow-hidden">
       {/* Header + Flush Corner Underline Selector */}
       <div className="border-b border-[var(--line-hairline)] bg-[var(--bg-elevated)] shrink-0">
         <div className="flex items-center justify-between px-3 py-1.5 border-b border-[var(--line-subtle)]">
-          <span className="vd-sec-hdr">Métricas en Vivo</span>
+          <span className="vd-sec-hdr">Live Metrics</span>
           <span
             className={`inline-flex items-center gap-1.5 text-[9px] font-mono-tabular tracking-[0.06em] ${
               solvePointA?.converged ? 'text-[var(--ok)]' : 'text-[var(--err)]'
@@ -191,7 +191,7 @@ export const LiveMetrics: React.FC = () => {
               {vehicleBId && (
                 <th className="text-right px-1.5 py-1 font-medium text-[var(--series-b)]">B</th>
               )}
-              <th className="text-right pl-1 pr-3 py-1 font-medium w-[34px]">Un.</th>
+              <th className="text-right pl-1 pr-3 py-1 font-medium w-[34px]">Unit</th>
             </tr>
           </thead>
           <tbody>
@@ -226,13 +226,13 @@ export const LiveMetrics: React.FC = () => {
         {/* Numerical Conditioning integrated seamlessly via hairline divider */}
         <div className="border-t border-[var(--line-hairline)]">
           <div className="px-3 py-1.5 bg-[var(--bg-elevated)] border-b border-[var(--line-subtle)] vd-sec-hdr">
-            Condicionamiento Solver · {selectedCorner}
+            Conditioning · {selectedCorner}
           </div>
           <div className="grid grid-cols-3 divide-x divide-[var(--line-subtle)] font-mono-tabular text-[10px]">
             <div className="px-2.5 py-1.5">
-              <div className="text-[9px] text-[var(--text-muted)]">Residuo</div>
+              <div className="text-[9px] text-[var(--text-muted)]">Residual</div>
               <div className="text-[var(--ok)] font-medium mt-0.5">
-                {residual !== null ? residual.toExponential(1) : '—'}
+                {residual !== null ? residual.toExponential(2) : '—'}
               </div>
               <div className="text-[8px] text-[var(--text-muted)]">m</div>
             </div>
@@ -268,12 +268,12 @@ export const LiveMetrics: React.FC = () => {
         {/* 4-Corner Quick Summary Table (flush, zero cards) */}
         <div className="border-t border-[var(--line-hairline)]">
           <div className="px-3 py-1.5 bg-[var(--bg-elevated)] border-b border-[var(--line-subtle)] vd-sec-hdr">
-            Resumen 4 Esquinas
+            4-Corner Summary
           </div>
           <table className="w-full border-collapse font-mono-tabular text-[10px]">
             <thead>
               <tr className="border-b border-[var(--line-subtle)] text-[9px] text-[var(--text-muted)]">
-                <th className="text-left pl-3 py-1 font-medium">Esq.</th>
+                <th className="text-left pl-3 py-1 font-medium">Corner</th>
                 <th className="text-right px-2 py-1 font-medium">Camber</th>
                 <th className="text-right pr-3 py-1 font-medium">Toe</th>
               </tr>

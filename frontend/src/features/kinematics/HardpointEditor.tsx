@@ -13,12 +13,12 @@ import {
 
 const CORNERS: CornerId[] = ['FL', 'FR', 'RL', 'RR'];
 
-const PROV_SHORT: Record<Provenance, { label: string; cls: string }> = {
-  measured: { label: 'MEAS', cls: 'text-[var(--ok)]' },
-  cad_nominal: { label: 'CAD', cls: 'text-[var(--text-muted)]' },
-  calibrated: { label: 'CAL', cls: 'text-[var(--accent-gold)]' },
-  estimated: { label: 'EST', cls: 'text-[var(--warn)]' },
-  assumed: { label: 'ASM', cls: 'text-[var(--err)]' },
+const PROV_DOT: Record<Provenance, string> = {
+  measured: 'bg-[var(--ok)]',
+  cad_nominal: 'bg-[var(--text-faint)]',
+  calibrated: 'bg-[var(--gold)]',
+  estimated: 'bg-[var(--warn)]',
+  assumed: 'bg-[var(--err)]',
 };
 
 const HardpointCellInput: React.FC<{
@@ -173,7 +173,7 @@ export const HardpointEditor: React.FC = () => {
               disabled={isFrozen}
               onChange={(e) => setSymmetryLR(e.target.checked)}
             />
-            <span>Simetría L↔R</span>
+            <span>Symmetry L↔R</span>
           </label>
         </div>
 
@@ -198,15 +198,23 @@ export const HardpointEditor: React.FC = () => {
         {isFrozen && (
           <div className="flex items-center gap-1.5 px-3 py-1 text-[10px] border-t border-[var(--line-subtle)] border-l-2 border-l-[var(--accent-gold)] bg-[var(--bg-elevated)] text-[var(--accent-gold-bright)] font-mono-tabular">
             <Lock className="w-3 h-3 shrink-0" />
-            <span>frozen_release: edición bloqueada (solo lectura)</span>
+            <span>frozen_release: read-only</span>
           </div>
         )}
       </div>
 
-      {/* Scrollable Flat Subsystem Precision Tables (ZERO nested cards) */}
+      {/* Single Sticky X / Y / Z (mm) Header */}
+      <div className="grid grid-cols-[136px_1fr_1fr_1fr] items-center px-3 py-1 bg-[var(--bg-surface)] border-b border-[var(--border)] text-[9px] font-mono-tabular uppercase tracking-[0.06em] text-[var(--text-muted)] shrink-0">
+        <span>Node</span>
+        <span className="text-right pr-1">X (mm)</span>
+        <span className="text-right pr-1">Y (mm)</span>
+        <span className="text-right pr-1">Z (mm)</span>
+      </div>
+
+      {/* Scrollable Flat Subsystem Precision Tables */}
       <div className="flex-1 overflow-y-auto">
         {!draftHardpointsA ? (
-          <div className="text-[var(--text-muted)] text-[11px] p-3">Cargando hardpoints...</div>
+          <div className="text-[var(--text-muted)] text-[11px] p-3">Loading hardpoints...</div>
         ) : (
           HARDPOINT_SUBSYSTEM_GROUPS.map((group) => {
             const visibleRows = group.fields
@@ -220,24 +228,21 @@ export const HardpointEditor: React.FC = () => {
 
             return (
               <div key={group.id} className="border-b border-[var(--line-hairline)]">
-                <div className="px-3 py-1 bg-[var(--bg-elevated)] border-b border-[var(--line-subtle)] flex items-center justify-between">
+                <div className="px-3 py-1 bg-[var(--bg-elevated)] border-b border-[var(--line-subtle)]">
                   <span className="vd-sec-hdr">{group.label}</span>
-                  <span className="text-[9px] font-mono-tabular text-[var(--text-muted)]">
-                    X / Y / Z [mm]
-                  </span>
                 </div>
                 <table className="w-full border-collapse">
                   <tbody>
                     {visibleRows.map(({ field, coords_m, entry }) => {
                       const prov = entry?.provenance ?? 'cad_nominal';
-                      const provMeta = PROV_SHORT[prov] ?? PROV_SHORT.cad_nominal;
+                      const dotCls = PROV_DOT[prov] ?? PROV_DOT.cad_nominal;
                       return (
                         <tr
                           key={field}
                           className="border-b last:border-b-0 border-[var(--line-subtle)] hover:bg-[var(--bg-hover)] transition-colors"
                         >
-                          <td className="pl-3 pr-2 py-0.5 align-middle w-[144px] min-w-[144px]">
-                            <div className="flex items-center justify-between gap-2">
+                          <td className="pl-3 pr-1.5 py-0.5 align-middle w-[136px] min-w-[136px]">
+                            <div className="flex items-center justify-between gap-1.5">
                               <span
                                 className="font-mono-tabular text-[10px] text-[var(--text-secondary)] truncate"
                                 title={field}
@@ -245,11 +250,9 @@ export const HardpointEditor: React.FC = () => {
                                 {field}
                               </span>
                               <span
-                                className={`text-[8px] font-mono-tabular tracking-[0.05em] shrink-0 ${provMeta.cls}`}
-                                title={`Proveniencia: ${prov}`}
-                              >
-                                {provMeta.label}
-                              </span>
+                                className={`w-[5px] h-[5px] rounded-full shrink-0 opacity-80 ${dotCls}`}
+                                title={`Provenance: ${prov}`}
+                              />
                             </div>
                           </td>
                           {([0, 1, 2] as const).map((axisIdx) => {
@@ -282,37 +285,37 @@ export const HardpointEditor: React.FC = () => {
       {revModalOpen && (
         <div className="px-3 py-2 border-t border-[var(--line-hairline)] bg-[var(--bg-elevated)] space-y-1.5 shrink-0">
           <div className="vd-sec-hdr text-[var(--accent-gold-bright)]">
-            Crear Revisión Inmutable
+            Create Immutable Revision
           </div>
           <input
             type="text"
-            placeholder="Etiqueta (ej. Ajuste bump steer delantero)"
+            placeholder="Label (e.g. Front bump steer tuning)"
             value={revLabel}
             onChange={(e) => setRevLabel(e.target.value)}
             className="vd-input w-full"
           />
           <input
             type="text"
-            placeholder="Notas técnicas opcionales..."
+            placeholder="Optional technical notes..."
             value={revNotes}
             onChange={(e) => setRevNotes(e.target.value)}
             className="vd-input w-full"
           />
           <div className="flex justify-end gap-1.5">
             <button type="button" onClick={() => setRevModalOpen(false)} className="vd-btn">
-              Cancelar
+              Cancel
             </button>
             <button
               type="button"
               onClick={async () => {
-                await createRevisionFromDraft(revLabel || 'Actualización hardpoints', revNotes);
+                await createRevisionFromDraft(revLabel || 'Hardpoint update', revNotes);
                 setRevLabel('');
                 setRevNotes('');
                 setRevModalOpen(false);
               }}
               className="vd-btn vd-btn-gold"
             >
-              Confirmar Revisión
+              Confirm Revision
             </button>
           </div>
         </div>
@@ -327,7 +330,7 @@ export const HardpointEditor: React.FC = () => {
           className="vd-btn flex-1 text-[10px]"
         >
           <RotateCcw className="w-3 h-3" />
-          Descartar
+          Discard
         </button>
         <button
           type="button"
@@ -336,7 +339,7 @@ export const HardpointEditor: React.FC = () => {
           className="vd-btn vd-btn-gold flex-1 text-[10px]"
         >
           <Save className="w-3 h-3" />
-          Guardar
+          Save
         </button>
         <button
           type="button"
@@ -345,7 +348,7 @@ export const HardpointEditor: React.FC = () => {
           className="vd-btn flex-1 text-[10px]"
         >
           <Tag className="w-3 h-3" />
-          Revisión
+          Revision
         </button>
       </div>
     </div>

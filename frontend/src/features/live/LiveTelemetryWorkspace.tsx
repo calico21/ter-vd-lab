@@ -457,7 +457,7 @@ export const LiveTelemetryWorkspace: React.FC = () => {
               className={`vd-btn ${mockPlaying ? 'vd-btn-amber' : 'vd-btn-gold'}`}
             >
               {mockPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-              {mockPlaying ? 'Pausa Replay' : 'Reproducir Sample'}
+              {mockPlaying ? 'Pause Replay' : 'Play Sample'}
             </button>
           )}
           <select
@@ -557,7 +557,7 @@ export const LiveTelemetryWorkspace: React.FC = () => {
       {/* Rolling uPlot Telemetry Strips */}
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[var(--line-hairline)]">
         <UPlotChart
-          title="Velocidad vx"
+          title="Speed vx"
           unit="m/s"
           xLabel="t [s]"
           height={140}
@@ -627,7 +627,7 @@ export const LiveTelemetryWorkspace: React.FC = () => {
               onChange={(e) => setTrackColorMode(e.target.value as 'speed' | 'pedals')}
               className="vd-select-inline text-[10px]"
             >
-              <option value="speed">Velocidad</option>
+              <option value="speed">Speed</option>
               <option value="pedals">Freno/Gas</option>
             </select>
           </div>
@@ -653,7 +653,7 @@ export const LiveTelemetryWorkspace: React.FC = () => {
         <div className="px-3 py-2 bg-[var(--bg-elevated)] flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <span className="vd-sec-hdr text-[var(--text-primary)]">
-              Comparador de Vueltas por Distancia (dist_m)
+              Lap Comparator by Distance (dist_m)
             </span>
             {isSynthetic && <PreviewTag kind="synthetic" />}
           </div>
@@ -737,7 +737,7 @@ export const LiveTelemetryWorkspace: React.FC = () => {
         {compareData && (
           <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[var(--line-hairline)]">
             <UPlotChart
-              title="Velocidad vx (Lap A vs Lap B)"
+              title="Speed vx (Lap A vs Lap B)"
               unit="m/s"
               xLabel="dist_m"
               height={155}

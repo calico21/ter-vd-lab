@@ -372,7 +372,7 @@ export const OptimizerWorkspace: React.FC = () => {
             }`}
           >
             <Cpu className="w-3.5 h-3.5" />
-            <span>Packaging y Optimizador Multi-Objetivo</span>
+            <span>Packaging & Multi-Objective Optimizer</span>
           </button>
           <button
             type="button"
@@ -384,7 +384,7 @@ export const OptimizerWorkspace: React.FC = () => {
             }`}
           >
             <Crosshair className="w-3.5 h-3.5" />
-            <span>Target Solver (Cinemática Inversa)</span>
+            <span>Target Solver (Inverse Kinematics)</span>
           </button>
         </div>
 
@@ -600,7 +600,7 @@ export const OptimizerWorkspace: React.FC = () => {
                   <div className="shrink-0 px-3 py-2 border-t border-[var(--line-hairline)] bg-[var(--bg-elevated)]">
                     <button type="button" onClick={() => void handleSaveConstraints()} className="vd-btn vd-btn-primary w-full">
                       <Save className="w-3 h-3" />
-                      PUT /constraints (Guardar en SSOT)
+                      PUT /constraints (Save to SSOT)
                     </button>
                   </div>
                 </div>

@@ -278,7 +278,7 @@ export const TargetDiagnosticsPanel: React.FC<TargetDiagnosticsPanelProps> = ({
                     <th className="text-left pl-3 pr-1 py-1 font-medium">ID / Métrica</th>
                     <th className="px-1 py-1 font-medium">Actual</th>
                     <th className="px-1 py-1 font-medium">Obj.</th>
-                    <th className="px-1 py-1 font-medium">Residuo</th>
+                    <th className="px-1 py-1 font-medium">Residual</th>
                     <th className="px-1 py-1 font-medium">Slack / λ</th>
                     <th className="pl-1 pr-3 py-1 font-medium">Estado</th>
                   </tr>

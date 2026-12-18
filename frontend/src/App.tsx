@@ -6,6 +6,8 @@
 import React, { useEffect } from 'react';
 import { useLabStore } from './store/useLabStore.ts';
 import { TopBar } from './components/TopBar.tsx';
+import { ActivityRail } from './components/ActivityRail.tsx';
+import { StatusBar } from './components/StatusBar.tsx';
 import { NoticeBanner } from './components/NoticeBanner.tsx';
 import { KinematicsWorkspace } from './features/kinematics/KinematicsWorkspace.tsx';
 import { SweepsWorkspace } from './features/sweeps/SweepsWorkspace.tsx';
@@ -43,7 +45,7 @@ class WorkbenchErrorBoundary extends React.Component<
               onClick={() => this.setState({ error: null })}
               className="vd-btn vd-btn-danger"
             >
-              Reintentar
+              Retry
             </button>
           </div>
         </div>
@@ -115,15 +117,20 @@ export default function App() {
           />
         )}
 
-        <div className="flex-1 min-h-0 overflow-hidden bg-[var(--bg-app)]">
-          {workspace === 'kinematics' && <KinematicsWorkspace />}
-          {workspace === 'sweeps' && <SweepsWorkspace />}
-          {workspace === 'loads' && <LoadsWorkspace />}
-          {workspace === 'garage' && <GarageWorkspace />}
-          {workspace === 'optimizer' && <OptimizerWorkspace />}
-          {workspace === 'export' && <ExportWorkspace />}
-          {workspace === 'live' && <LiveTelemetryWorkspace />}
+        <div className="flex flex-1 min-h-0 overflow-hidden">
+          <ActivityRail />
+          <main className="flex-1 min-w-0 min-h-0 overflow-hidden bg-[var(--bg-canvas)]">
+            {workspace === 'kinematics' && <KinematicsWorkspace />}
+            {workspace === 'sweeps' && <SweepsWorkspace />}
+            {workspace === 'loads' && <LoadsWorkspace />}
+            {workspace === 'garage' && <GarageWorkspace />}
+            {workspace === 'optimizer' && <OptimizerWorkspace />}
+            {workspace === 'export' && <ExportWorkspace />}
+            {workspace === 'live' && <LiveTelemetryWorkspace />}
+          </main>
         </div>
+
+        <StatusBar />
       </div>
     </WorkbenchErrorBoundary>
   );

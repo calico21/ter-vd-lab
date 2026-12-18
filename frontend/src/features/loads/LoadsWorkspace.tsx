@@ -266,7 +266,7 @@ export const LoadsWorkspace: React.FC = () => {
         <div className="px-3 py-2 border-b border-[var(--line-hairline)] bg-[var(--bg-elevated)] flex items-center justify-between gap-2">
           <div>
             <div className="vd-sec-hdr text-[var(--text-primary)]">
-              Estática 3D Plücker · Cargas en Barras y Rocker
+              3D Plücker Statics · Link & Rocker Loads
             </div>
             <div className="text-[10px] font-mono-tabular text-[var(--text-muted)]">
               + Tracción · − Compresión

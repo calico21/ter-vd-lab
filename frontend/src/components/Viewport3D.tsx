@@ -2,6 +2,17 @@ import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import {
+  Activity,
+  Box,
+  Compass,
+  Crosshair,
+  GitCommitHorizontal,
+  Layers,
+  MoveDiagonal2,
+  Spline,
+  Target,
+} from 'lucide-react';
 import type {
   CornerForceResult,
   CornerId,
@@ -36,25 +47,29 @@ export interface Viewport3DProps {
 
 const CORNERS: CornerId[] = ['FL', 'FR', 'RL', 'RR'];
 
-const LAYER_LABELS: Array<{ key: keyof Viewport3DLayers; label: string }> = [
-  { key: 'kingpin', label: 'Kingpin' },
-  { key: 'rollCenter', label: 'IC/RC' },
-  { key: 'svsa', label: 'SVSA' },
-  { key: 'ghostB', label: 'Ghost B' },
-  { key: 'plucker', label: 'Plücker' },
-  { key: 'packaging', label: 'Pack.' },
-  { key: 'refGeometries', label: 'RefGeom' },
-  { key: 'hardpointDeltas', label: 'Δ Vec' },
-  { key: 'isoCurve', label: 'Iso-Curva' },
+const LAYER_LABELS: Array<{
+  key: keyof Viewport3DLayers;
+  label: string;
+  Icon: React.ComponentType<{ className?: string }>;
+}> = [
+  { key: 'kingpin', label: 'Kingpin', Icon: Crosshair },
+  { key: 'rollCenter', label: 'IC/RC', Icon: Target },
+  { key: 'svsa', label: 'SVSA', Icon: GitCommitHorizontal },
+  { key: 'ghostB', label: 'Ghost B', Icon: Layers },
+  { key: 'plucker', label: 'Plücker', Icon: Activity },
+  { key: 'packaging', label: 'Packaging', Icon: Box },
+  { key: 'refGeometries', label: 'Ref Geom', Icon: Compass },
+  { key: 'hardpointDeltas', label: 'Δ Vectors', Icon: MoveDiagonal2 },
+  { key: 'isoCurve', label: 'Iso-Curve', Icon: Spline },
 ];
 
-const CAMERA_PRESETS: Array<{ id: CameraPresetId; label: string }> = [
-  { id: 'ISO', label: 'ISO' },
-  { id: 'Front', label: 'Front' },
-  { id: 'Side', label: 'Side' },
-  { id: 'Top', label: 'Top' },
-  { id: 'FL', label: 'FL' },
-  { id: 'RL', label: 'RL' },
+const CAMERA_PRESETS: Array<{ id: CameraPresetId; label: string; title: string }> = [
+  { id: 'ISO', label: 'ISO', title: 'Isometric 3D View' },
+  { id: 'Front', label: 'F', title: 'Front View' },
+  { id: 'Side', label: 'S', title: 'Side View' },
+  { id: 'Top', label: 'T', title: 'Top View' },
+  { id: 'FL', label: 'FL', title: 'Front-Left Corner' },
+  { id: 'RL', label: 'RL', title: 'Rear-Left Corner' },
 ];
 
 function v3FromIso(p: Vec3): THREE.Vector3 {
@@ -98,6 +113,110 @@ function makeLine(pointsIso: Vec3[], mat: THREE.LineBasicMaterial): THREE.Line {
   const pts = pointsIso.map((p) => v3FromIso(p));
   const geo = new THREE.BufferGeometry().setFromPoints(pts);
   return new THREE.Line(geo, mat);
+}
+
+function buildTireLatheGeo(): THREE.LatheGeometry {
+  // Normalized profile around Y axis: radius 1.0, width 1.0 (-0.5..+0.5), inner bead 0.62
+  const pts: THREE.Vector2[] = [
+    new THREE.Vector2(0.62, -0.44),
+    new THREE.Vector2(0.84, -0.48),
+    new THREE.Vector2(0.97, -0.46),
+    new THREE.Vector2(1.0, -0.34),
+    new THREE.Vector2(1.0, 0.34),
+    new THREE.Vector2(0.97, 0.46),
+    new THREE.Vector2(0.84, 0.48),
+    new THREE.Vector2(0.62, 0.44),
+    new THREE.Vector2(0.62, -0.44),
+  ];
+  return new THREE.LatheGeometry(pts, 36);
+}
+
+function makeRockerPlate(
+  pPivot: Vec3,
+  pPush: Vec3,
+  pDamp: Vec3,
+  mat: THREE.Material,
+): THREE.Mesh | null {
+  const a = v3FromIso(pPivot);
+  const b = v3FromIso(pPush);
+  const c = v3FromIso(pDamp);
+  const ab = new THREE.Vector3().subVectors(b, a);
+  const ac = new THREE.Vector3().subVectors(c, a);
+  const normal = new THREE.Vector3().crossVectors(ab, ac);
+  if (normal.length() < 1e-6 || ab.length() < 1e-5) return null;
+  normal.normalize();
+  const u = ab.clone().normalize();
+  const v = new THREE.Vector3().crossVectors(normal, u).normalize();
+
+  const bx = ab.dot(u);
+  const by = ab.dot(v);
+  const cx = ac.dot(u);
+  const cy = ac.dot(v);
+
+  const shape = new THREE.Shape();
+  shape.moveTo(0, 0);
+  shape.lineTo(bx, by);
+  shape.lineTo(cx, cy);
+  shape.closePath();
+
+  const thickness = 0.008;
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: thickness,
+    bevelEnabled: true,
+    bevelSegments: 2,
+    steps: 1,
+    bevelSize: 0.0012,
+    bevelThickness: 0.0012,
+  });
+  geo.translate(0, 0, -thickness * 0.5);
+
+  const basis = new THREE.Matrix4().makeBasis(u, v, normal);
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.copy(a);
+  mesh.quaternion.setFromRotationMatrix(basis);
+  return mesh;
+}
+
+function makeHelicalSpring(
+  p1: Vec3,
+  p2: Vec3,
+  coilRadius: number,
+  wireRadius: number,
+  turns: number,
+  mat: THREE.Material,
+): THREE.Mesh | null {
+  const a = v3FromIso(p1);
+  const b = v3FromIso(p2);
+  const diff = new THREE.Vector3().subVectors(b, a);
+  const len = diff.length();
+  if (len < 0.02) return null;
+  const axis = diff.clone().normalize();
+  const ref = Math.abs(axis.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
+  const u = new THREE.Vector3().crossVectors(axis, ref).normalize();
+  const v = new THREE.Vector3().crossVectors(axis, u).normalize();
+
+  const startOffset = 0.16;
+  const endOffset = 0.84;
+  const pts: THREE.Vector3[] = [];
+  const steps = turns * 12;
+  pts.push(a.clone());
+  for (let i = 0; i <= steps; i++) {
+    const f = i / steps;
+    const t = startOffset + f * (endOffset - startOffset);
+    const angle = f * turns * Math.PI * 2;
+    const r = coilRadius * Math.sin(Math.min(1, f * 6) * Math.PI * 0.5) * Math.sin(Math.min(1, (1 - f) * 6) * Math.PI * 0.5);
+    const pt = a
+      .clone()
+      .addScaledVector(axis, t * len)
+      .addScaledVector(u, Math.cos(angle) * r)
+      .addScaledVector(v, Math.sin(angle) * r);
+    pts.push(pt);
+  }
+  pts.push(b.clone());
+
+  const curve = new THREE.CatmullRomCurve3(pts);
+  const geo = new THREE.TubeGeometry(curve, Math.max(48, steps), wireRadius, 7, false);
+  return new THREE.Mesh(geo, mat);
 }
 
 function disposeGroup(
@@ -218,14 +337,15 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
     }
 
     const renderer = new THREE.WebGLRenderer({
-      antialias: !isSoftwareGl,
+      antialias: true,
       powerPreference: 'high-performance',
-      alpha: false,
+      alpha: true,
     });
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height, false);
+    renderer.setClearColor(0x000000, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
+    renderer.toneMappingExposure = 1.12;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.shadowMap.enabled = false;
     renderer.domElement.style.width = '100%';
@@ -234,8 +354,8 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
     mount.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#050506');
-    scene.fog = new THREE.Fog('#050506', 4.0, 9.6);
+    scene.background = null;
+    scene.fog = new THREE.FogExp2('#131519', 0.13);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -264,21 +384,37 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
     rimLight.position.set(-3.0, 2.2, 3.0);
     scene.add(rimLight);
 
-    // Matte obsidian ground contact plane (z_iso = 0 -> y_three = 0)
-    const groundGeo = new THREE.PlaneGeometry(18, 18);
+    // Radial studio graphite floor with soft alpha fade (no hard horizon)
+    const floorCanvas = document.createElement('canvas');
+    floorCanvas.width = 256;
+    floorCanvas.height = 256;
+    const fctx = floorCanvas.getContext('2d');
+    if (fctx) {
+      const grad = fctx.createRadialGradient(128, 128, 16, 128, 128, 128);
+      grad.addColorStop(0, 'rgba(34, 37, 44, 0.85)');
+      grad.addColorStop(0.55, 'rgba(20, 22, 26, 0.45)');
+      grad.addColorStop(1, 'rgba(16, 17, 20, 0.0)');
+      fctx.fillStyle = grad;
+      fctx.fillRect(0, 0, 256, 256);
+    }
+    const floorTex = new THREE.CanvasTexture(floorCanvas);
+    const groundGeo = new THREE.CircleGeometry(7.5, 48);
     const groundMat = new THREE.MeshBasicMaterial({
-      color: '#050506',
-      polygonOffset: true,
-      polygonOffsetFactor: 1,
-      polygonOffsetUnits: 1,
+      map: floorTex,
+      transparent: true,
+      depthWrite: false,
     });
     const groundMesh = new THREE.Mesh(groundGeo, groundMat);
     groundMesh.rotation.x = -Math.PI / 2;
     groundMesh.position.set(-0.77, -0.002, 0);
     scene.add(groundMesh);
 
-    const gridHelper = new THREE.GridHelper(5.6, 28, '#26262C', '#151519');
+    const gridHelper = new THREE.GridHelper(5.6, 28, '#2C303A', '#1E2128');
     gridHelper.position.set(-0.77, 0.001, 0);
+    if (!Array.isArray(gridHelper.material)) {
+      gridHelper.material.transparent = true;
+      gridHelper.material.opacity = 0.55;
+    }
     scene.add(gridHelper);
 
     // Subtle ISO 8855 origin triad at front axle centerline ground
@@ -293,17 +429,21 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
     scene.add(originTriad);
 
     // Shared reusable geometries
-    const unitCyl = new THREE.CylinderGeometry(1, 1, 1, 12, 1);
-    const unitSphere = new THREE.SphereGeometry(1, 12, 10);
+    const unitCyl = new THREE.CylinderGeometry(1, 1, 1, 14, 1);
+    const unitSphere = new THREE.SphereGeometry(1, 14, 12);
     const unitCone = new THREE.ConeGeometry(1, 1, 16, 1, true);
-    const tireCylGeo = new THREE.CylinderGeometry(1, 1, 1, 28, 1);
-    const rimCylGeo = new THREE.CylinderGeometry(1, 1, 1, 20, 1);
+    const tireLatheGeo = buildTireLatheGeo();
+    const tireEdgesGeo = new THREE.EdgesGeometry(tireLatheGeo, 24);
+    const rimCylGeo = new THREE.CylinderGeometry(1, 1, 1, 24, 1);
+    const contactShadowGeo = new THREE.CircleGeometry(1, 24);
     const sharedGeos = new Set<THREE.BufferGeometry>([
       unitCyl,
       unitSphere,
       unitCone,
-      tireCylGeo,
+      tireLatheGeo,
+      tireEdgesGeo,
       rimCylGeo,
+      contactShadowGeo,
     ]);
 
     // Satin titanium / machined aluminum / anodized motorsport gold materials
@@ -358,19 +498,27 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
       roughness: 0.72,
     });
     const matTire = new THREE.MeshStandardMaterial({
-      color: '#161619',
-      roughness: 0.9,
-      metalness: 0.04,
+      color: '#22242A',
+      roughness: 0.86,
+      metalness: 0.08,
       transparent: true,
-      opacity: 0.5,
-      depthWrite: false,
+      opacity: 0.82,
+    });
+    const matTireEdge = new THREE.LineBasicMaterial({
+      color: '#4B505E',
+      transparent: true,
+      opacity: 0.28,
     });
     const matRim = new THREE.MeshStandardMaterial({
-      color: '#46464D',
-      metalness: 0.75,
-      roughness: 0.32,
+      color: '#5B606E',
+      metalness: 0.82,
+      roughness: 0.26,
+    });
+    const matContactShadow = new THREE.MeshBasicMaterial({
+      color: '#07080A',
       transparent: true,
-      opacity: 0.8,
+      opacity: 0.42,
+      depthWrite: false,
     });
     // Ghost Design B in cool titanium silver
     const matGhost = new THREE.MeshBasicMaterial({
@@ -592,13 +740,37 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
       addLink(c.tie_inner_m, c.tie_outer_m, 0.006, mTie);
       addLink(c.pushrod_wishbone_m, c.pushrod_rocker_m, 0.0065, mPush);
 
-      addLink(c.rocker_pivot_m, c.pushrod_rocker_m, 0.008, mRock);
-      addLink(c.rocker_pivot_m, c.damper_rocker_m, 0.008, mRock);
-      addLink(c.pushrod_rocker_m, c.damper_rocker_m, 0.007, mRock);
+      if (!isGhost && c.rocker_pivot_m && c.pushrod_rocker_m && c.damper_rocker_m) {
+        const rockerPlate = makeRockerPlate(
+          c.rocker_pivot_m,
+          c.pushrod_rocker_m,
+          c.damper_rocker_m,
+          mRock,
+        );
+        if (rockerPlate) parent.add(rockerPlate);
+      } else {
+        addLink(c.rocker_pivot_m, c.pushrod_rocker_m, 0.008, mRock);
+        addLink(c.rocker_pivot_m, c.damper_rocker_m, 0.008, mRock);
+        addLink(c.pushrod_rocker_m, c.damper_rocker_m, 0.007, mRock);
+      }
       addLink(c.rocker_pivot_m, c.arb_link_rocker_m, 0.0065, mRock);
       addLink(c.rocker_pivot_m, c.rocker_axis_p1_m, 0.0055, mJnt);
 
-      addLink(c.damper_rocker_m, c.damper_chassis_m, 0.014, mDamp);
+      if (!isGhost && c.damper_rocker_m && c.damper_chassis_m) {
+        // Inner damper cylinder + helical coil spring
+        addLink(c.damper_rocker_m, c.damper_chassis_m, 0.0085, mUp);
+        const springMesh = makeHelicalSpring(
+          c.damper_rocker_m,
+          c.damper_chassis_m,
+          0.022,
+          0.0038,
+          6,
+          mDamp,
+        );
+        if (springMesh) parent.add(springMesh);
+      } else {
+        addLink(c.damper_rocker_m, c.damper_chassis_m, 0.014, mDamp);
+      }
       addLink(c.heave_rocker_pnt_m, c.heave_chassis_pnt_m, 0.012, mDamp);
       addLink(c.roll_rocker_pnt_m, c.roll_chassis_pnt_m, 0.011, mArb);
 
@@ -630,23 +802,36 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
       const qTire = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), axisThree);
 
       const tireWidth = 0.19;
-      const tireMesh = new THREE.Mesh(tireCylGeo, isGhost ? matGhostTire : matTire);
+      const tireMesh = new THREE.Mesh(tireLatheGeo, isGhost ? matGhostTire : matTire);
       tireMesh.position.copy(wcThree);
       tireMesh.quaternion.copy(qTire);
       tireMesh.scale.set(wheelR, tireWidth, wheelR);
       parent.add(tireMesh);
 
       if (!isGhost) {
+        const tireEdges = new THREE.LineSegments(tireEdgesGeo, matTireEdge);
+        tireEdges.position.copy(wcThree);
+        tireEdges.quaternion.copy(qTire);
+        tireEdges.scale.set(wheelR, tireWidth, wheelR);
+        parent.add(tireEdges);
+
         const rimMesh = new THREE.Mesh(rimCylGeo, matRim);
         rimMesh.position.copy(wcThree);
         rimMesh.quaternion.copy(qTire);
-        rimMesh.scale.set(wheelR * 0.62, tireWidth * 0.85, wheelR * 0.62);
+        rimMesh.scale.set(wheelR * 0.61, tireWidth * 0.84, wheelR * 0.61);
         parent.add(rimMesh);
 
         const cpThree = v3FromIso(c.contact_patch_m);
+        // Soft ground contact shadow under tire at z = 0
+        const shadowDisc = new THREE.Mesh(contactShadowGeo, matContactShadow);
+        shadowDisc.rotation.x = -Math.PI / 2;
+        shadowDisc.position.set(cpThree.x, 0.001, cpThree.z);
+        shadowDisc.scale.set(wheelR * 0.88, tireWidth * 0.95, 1);
+        parent.add(shadowDisc);
+
         const cpMarker = makeJoint(
           [c.contact_patch_m[0], c.contact_patch_m[1], Math.max(0.003, c.contact_patch_m[2])],
-          0.013,
+          0.011,
           unitSphere,
           matContactPatch,
         );
@@ -1137,90 +1322,77 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
   }, [cameraPreset, cameraPresetSeq]);
 
   return (
-    <div className="relative w-full h-full bg-[#050506] overflow-hidden select-none">
+    <div
+      className="relative w-full h-full overflow-hidden select-none"
+      style={{ background: 'linear-gradient(180deg, #1A1C21 0%, #101114 100%)' }}
+    >
       {/* Isolated WebGL mount container */}
       <div ref={mountRef} className="w-full h-full" />
 
-      {/* Single thin floating HUD strip (solid translucent obsidian, ZERO backdrop-filter) */}
-      {!compactHud && (onSelectPreset || onToggleLayer) && (
-        <div
-          className="absolute top-2 left-2 right-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-2 py-1 border border-[var(--line-hairline)] pointer-events-auto"
-          style={{ backgroundColor: 'rgba(10, 10, 12, 0.86)' }}
-        >
-          {onSelectPreset ? (
-            <div className="flex items-center gap-0.5 shrink-0">
-              {CAMERA_PRESETS.map((p) => {
-                const active = cameraPreset === p.id;
-                return (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => onSelectPreset(p.id)}
-                    className={`px-1.5 py-0.5 text-[10px] font-mono-tabular cursor-pointer border-b transition-colors ${
-                      active
-                        ? 'border-[var(--accent-gold)] text-[var(--accent-gold-bright)] font-semibold'
-                        : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                    }`}
-                  >
-                    {p.label}
-                  </button>
-                );
-              })}
-            </div>
-          ) : (
-            <div />
-          )}
-
-          {onToggleLayer && (
-            <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 pl-2 border-l border-[var(--line-hairline)]">
-              {LAYER_LABELS.map((item) => {
-                const active = layers[item.key];
-                const isGhostB = item.key === 'ghostB';
-                const ghostMissing = isGhostB && !solvePointB;
-                const dotColor = !active
-                  ? 'bg-[#3A3A44]'
-                  : isGhostB
-                    ? 'bg-[var(--series-b)]'
-                    : 'bg-[var(--accent-gold)]';
-                const activeCls = isGhostB
-                  ? 'border-[var(--series-b)]/60 bg-[var(--series-b)]/10 text-[var(--text-primary)]'
-                  : 'border-[var(--accent-gold)]/55 bg-[var(--accent-gold)]/10 text-[var(--text-primary)]';
-                return (
-                  <button
-                    key={item.key}
-                    type="button"
-                    aria-pressed={active}
-                    title={
-                      ghostMissing
-                        ? 'Capa Ghost B (selecciona Vehículo B en la barra superior para comparar)'
-                        : `${item.label}: ${active ? 'activo' : 'inactivo'}`
-                    }
-                    onClick={() => onToggleLayer(item.key)}
-                    className={`inline-flex items-center gap-1 px-1.5 py-0.5 border text-[10px] font-mono-tabular cursor-pointer transition-colors whitespace-nowrap ${
-                      active
-                        ? activeCls
-                        : 'border-transparent text-[var(--text-muted)] opacity-60 hover:opacity-95 hover:text-[var(--text-secondary)]'
-                    }`}
-                  >
-                    <span className={`vd-dot ${dotColor}`} />
-                    <span>{item.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
+      {/* Top-right compact View Axis / Camera Gizmo */}
+      {!compactHud && onSelectPreset && (
+        <div className="absolute top-2 right-2 flex items-center border border-[var(--border)] bg-[var(--bg-panel)]/90 pointer-events-auto">
+          {CAMERA_PRESETS.map((p) => {
+            const active = cameraPreset === p.id;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                title={p.title}
+                onClick={() => onSelectPreset(p.id)}
+                className={`h-6 px-2 text-[10px] font-mono-tabular cursor-pointer border-r last:border-r-0 border-[var(--border)] transition-colors ${
+                  active
+                    ? 'bg-[var(--bg-surface)] text-[var(--gold)] font-semibold'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text)] hover:bg-[var(--bg-hover)]'
+                }`}
+              >
+                {p.label}
+              </button>
+            );
+          })}
         </div>
       )}
 
-      {/* Bottom-left ISO 8855 Frame Legend */}
-      <div
-        className="absolute bottom-2 left-2 px-2 py-0.5 border border-[var(--line-hairline)] text-[9px] font-mono-tabular text-[var(--text-muted)] flex items-center gap-2.5 pointer-events-none"
-        style={{ backgroundColor: 'rgba(10, 10, 12, 0.84)' }}
-      >
-        <span className="tracking-[0.06em]">ISO 8855</span>
-        <span className="text-[var(--err)]">+X FWD</span>
-        <span className="text-[var(--ok)]">+Y LEFT</span>
-        <span className="text-[var(--accent-gold)]">+Z UP</span>
+      {/* Bottom-right discrete Icon Layer Toggle Bar */}
+      {!compactHud && onToggleLayer && (
+        <div className="absolute bottom-2 right-2 flex items-center border border-[var(--border)] bg-[var(--bg-panel)]/90 pointer-events-auto">
+          {LAYER_LABELS.map((item) => {
+            const active = layers[item.key];
+            const isGhostB = item.key === 'ghostB';
+            const ghostMissing = isGhostB && !solvePointB;
+            const Icon = item.Icon;
+            return (
+              <button
+                key={item.key}
+                type="button"
+                aria-pressed={active}
+                title={
+                  ghostMissing
+                    ? 'Ghost B (select Vehicle B in top bar to compare)'
+                    : `${item.label}: ${active ? 'ON' : 'OFF'}`
+                }
+                onClick={() => onToggleLayer(item.key)}
+                className={`h-6 px-2 flex items-center gap-1 text-[10px] font-mono-tabular cursor-pointer border-r last:border-r-0 border-[var(--border)] transition-colors whitespace-nowrap ${
+                  active
+                    ? isGhostB
+                      ? 'bg-[var(--bg-surface)] text-[var(--series-b)]'
+                      : 'bg-[var(--bg-surface)] text-[var(--gold)]'
+                    : 'text-[var(--text-faint)] hover:text-[var(--text-secondary)]'
+                }`}
+              >
+                <Icon className="w-3 h-3" />
+                <span className="hidden xl:inline">{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Bottom-left ISO 8855 Triad Legend */}
+      <div className="absolute bottom-2 left-2 px-2 py-0.5 border border-[var(--border)] bg-[var(--bg-panel)]/85 text-[9px] font-mono-tabular text-[var(--text-muted)] flex items-center gap-2 pointer-events-none">
+        <span className="text-[var(--err)]">+X</span>
+        <span className="text-[var(--ok)]">+Y</span>
+        <span className="text-[var(--gold)]">+Z</span>
       </div>
     </div>
   );

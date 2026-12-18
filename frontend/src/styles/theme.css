@@ -6,27 +6,36 @@
 
 :root {
   color-scheme: dark;
-  /* Core matte carbon & obsidian surfaces */
-  --bg-void: #060607;
-  --bg-app: #0A0A0C;
-  --bg-elevated: #101013;
-  --bg-input: #0D0D10;
-  --bg-hover: #141418;
+  /* Neutral graphite Desktop CAD surfaces */
+  --bg-canvas: #131417;
+  --bg-panel: #17181C;
+  --bg-surface: #1D1F24;
+  --border: #272A32;
+  --text: #E6E6E9;
+  --text-faint: #585C66;
+  --gold: #C8A24A;
+
+  /* Compatibility aliases */
+  --bg-void: var(--bg-canvas);
+  --bg-app: var(--bg-panel);
+  --bg-elevated: var(--bg-surface);
+  --bg-input: #141519;
+  --bg-hover: #22252B;
 
   /* Architectural hairlines */
-  --line-hairline: #1E1E22;
-  --line-subtle: #16161A;
-  --line-strong: #2E2E35;
+  --line-hairline: var(--border);
+  --line-subtle: #1F2229;
+  --line-strong: #363A45;
 
-  /* Warm low-fatigue technical typography */
-  --text-primary: #ECEAE4;
-  --text-secondary: #9E9B93;
-  --text-muted: #636059;
+  /* Crisp neutral technical typography */
+  --text-primary: var(--text);
+  --text-secondary: #8B8F99;
+  --text-muted: var(--text-faint);
 
-  /* Primary motorsport gold accent */
-  --accent-gold: #C9A24B;
-  --accent-gold-bright: #E0BC67;
-  --accent-gold-dim: rgba(201, 162, 75, 0.14);
+  /* Restrained motorsport gold (< 5% pixels) */
+  --accent-gold: var(--gold);
+  --accent-gold-bright: #D9B764;
+  --accent-gold-dim: rgba(200, 162, 74, 0.14);
 
   /* Comparison series (Design B / Ghost / Lap B) */
   --series-b: #9BA3B0;
@@ -47,14 +56,25 @@ body,
   width: 100%;
   margin: 0;
   padding: 0;
-  background-color: var(--bg-void);
-  color: var(--text-primary);
-  font-family: "IBM Plex Sans", Inter, system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
   font-size: 12px;
   line-height: 1.4;
+  font-variant-numeric: tabular-nums;
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Resizable panel separators */
+[data-separator] {
+  background-color: var(--border);
+  transition: background-color 120ms ease;
+}
+[data-separator]:hover,
+[data-separator][data-resize-handle-active] {
+  background-color: var(--gold);
 }
 
 .font-mono-tabular {

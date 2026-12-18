@@ -382,7 +382,7 @@ export const SweepsWorkspace: React.FC = () => {
               />
             ) : (
               <div className="p-4 text-[11px] font-mono-tabular text-[var(--text-muted)]">
-                Cargando malla 2D...
+                Loading 2D sweep mesh...
               </div>
             )}
           </div>

@@ -116,12 +116,12 @@ export const HARDPOINT_SUBSYSTEM_GROUPS: Array<{
 }> = [
   {
     id: 'wishbones',
-    label: 'Wishbones (Trapecios)',
+    label: 'Wishbones',
     fields: ['lca_front', 'lca_rear', 'lbj', 'uca_front', 'uca_rear', 'ubj'],
   },
   {
     id: 'steering',
-    label: 'Steering (Dirección)',
+    label: 'Steering',
     fields: ['tie_inner', 'tie_outer'],
   },
   {
@@ -146,7 +146,7 @@ export const HARDPOINT_SUBSYSTEM_GROUPS: Array<{
   },
   {
     id: 'wheel',
-    label: 'Wheel (Rueda)',
+    label: 'Wheel',
     fields: ['wheel_center', 'contact_patch'],
   },
 ];

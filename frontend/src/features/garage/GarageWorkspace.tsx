@@ -145,7 +145,7 @@ export const GarageWorkspace: React.FC = () => {
     setWorkspace('kinematics');
     setBannerNotice({
       kind: 'info',
-      text: `Revisión ${revId} cargada como borrador en Cinemática 3D. Pulsa 'Guardar' para confirmar.`,
+      text: `Revision ${revId} loaded as draft in Kinematics. Click 'Save' to commit.`,
     });
   };
 
@@ -361,7 +361,7 @@ export const GarageWorkspace: React.FC = () => {
               className="vd-btn vd-btn-gold w-full text-[10px]"
             >
               <Save className="w-3 h-3" />
-              Guardar manifest.json
+              Save manifest.json
             </button>
           </div>
         </div>
@@ -396,7 +396,7 @@ export const GarageWorkspace: React.FC = () => {
                 type="button"
                 onClick={() => handleRestoreRevisionAsDraft(rev.revision_id)}
                 className="vd-btn text-[10px] shrink-0"
-                title="Cargar esta revisión como borrador en Cinemática 3D"
+                title="Load this revision as draft in Kinematics"
               >
                 <RotateCcw className="w-3 h-3" />
                 Restaurar
@@ -595,7 +595,7 @@ export const GarageWorkspace: React.FC = () => {
                   onClick={() => void handleSaveSetupEdit()}
                   className="vd-btn vd-btn-primary"
                 >
-                  Guardar Setup
+                  Save Setup
                 </button>
               </div>
             </div>
