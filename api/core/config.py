@@ -57,8 +57,17 @@ class ApiSettings(BaseModel):
     lab_index_db: Path = Field(default_factory=lambda: _resolve_rel(_env("LAB_INDEX_DB", "./outputs/lab_index.db")))
     live_udp_host: str = Field(default_factory=lambda: _env("LIVE_UDP_HOST", "127.0.0.1"))
     live_udp_port: int = Field(default_factory=lambda: int(_env("LIVE_UDP_PORT", "9876")))
-    live_autostart: bool = Field(default_factory=lambda: _env("LIVE_AUTOSTART", "false").lower() == "true")
+    live_autostart: bool = Field(
+        default_factory=lambda: _env(
+            "LIVE_AUTOSTART",
+            "false" if os.environ.get("PYTEST_CURRENT_TEST") else "true",
+        ).lower()
+        == "true"
+    )
     live_ring_buffer_size: int = Field(default_factory=lambda: int(_env("LIVE_RING_BUFFER_SIZE", "6000")))
+    legacy_udp_bridge_enabled: bool = Field(
+        default_factory=lambda: _env("LEGACY_UDP_BRIDGE_ENABLED", "false").lower() == "true"
+    )
     cors_allow_origins: Tuple[str, ...] = Field(
         default_factory=lambda: tuple(
             o.strip()
@@ -70,7 +79,7 @@ class ApiSettings(BaseModel):
         )
     )
     udp_telemetry_host: str = "127.0.0.1"
-    udp_telemetry_port: int = 9876
+    udp_telemetry_port: int = Field(default_factory=lambda: int(_env("LEGACY_UDP_TELEMETRY_PORT", "9878")))
     udp_command_host: str = "127.0.0.1"
     udp_command_port: int = 9877
     udp_live_timeout_s: float = 1.5

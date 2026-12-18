@@ -14,7 +14,8 @@ from api.services.udp_bridge import telemetry_bridge
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
-    await telemetry_bridge.start()
+    if settings.legacy_udp_bridge_enabled:
+        await telemetry_bridge.start()
     if settings.live_autostart:
         try:
             await live_telemetry_service.start()
@@ -24,4 +25,5 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
         yield
     finally:
         await live_telemetry_service.stop()
-        await telemetry_bridge.stop()
+        if settings.legacy_udp_bridge_enabled:
+            await telemetry_bridge.stop()

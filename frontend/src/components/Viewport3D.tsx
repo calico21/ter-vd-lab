@@ -772,12 +772,12 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
         const aux = spA.state.auxiliary_geometry;
         const hRcF = typeof aux.h_rc_front_m === 'number' ? aux.h_rc_front_m : 0.02;
         const hRcR = typeof aux.h_rc_rear_m === 'number' ? aux.h_rc_rear_m : 0.04;
-        const rcFront: Vec3 = aux.roll_center_front_m ?? [
+        const rcFront: Vec3 = aux.rc_front_m ?? aux.roll_center_front_m ?? [
           fl?.wheel_center_m[0] ?? 0,
           aux.y_rc_front_m ?? 0,
           hRcF,
         ];
-        const rcRear: Vec3 = aux.roll_center_rear_m ?? [
+        const rcRear: Vec3 = aux.rc_rear_m ?? aux.roll_center_rear_m ?? [
           rl?.wheel_center_m[0] ?? -aux.wheelbase_m,
           aux.y_rc_rear_m ?? 0,
           hRcR,

@@ -439,13 +439,20 @@ export interface AuxiliaryGeometry {
   track_rear_m: number;
   roll_center_front_m?: Vec3;
   roll_center_rear_m?: Vec3;
+  rc_front_m?: Vec3;
+  rc_rear_m?: Vec3;
+  ic_front_m?: Vec3;
+  ic_rear_m?: Vec3;
   h_rc_front_m?: number;
   h_rc_rear_m?: number;
   y_rc_front_m?: number;
   y_rc_rear_m?: number;
-  ackermann_pct?: number;
+  ackermann_pct?: number | null;
   anti_dive_front_pct?: number;
+  anti_lift_front_pct?: number;
   anti_squat_rear_pct?: number;
+  svsa_front?: Record<string, unknown>;
+  svsa_rear?: Record<string, unknown>;
   [key: string]: unknown;
 }
 

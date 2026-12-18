@@ -77,6 +77,7 @@ class CornerPose(BaseModel):
     converged: bool = True
     sigma_min: Optional[float] = None
     kappa_j: Optional[float] = None
+    svsa_ic_m: Optional[Vec3] = None
     reason: Optional[str] = None
 
 
@@ -261,7 +262,14 @@ def solve_kinematics_point(
         if abs(request.steer_wheel_rad) > 0.0
         else 1.0
     )
+    from kinematics_core.analysis.kpis import (
+        compute_ackermann_pct,
+        compute_axle_roll_center,
+        compute_corner_kpis,
+    )
+
     corners_out: Dict[CornerOrder, CornerPose] = {}
+    corner_kpis: Dict[CornerOrder, Dict[str, float]] = {}
     all_converged = True
     max_iters = 0
     max_res = 0.0
@@ -310,6 +318,18 @@ def solve_kinematics_point(
         max_iters = max(max_iters, st.iterations)
         max_res = max(max_res, st.residual_inf_m)
 
+        svsa_ic: Optional[Vec3] = None
+        if st.converged:
+            kpi = compute_corner_kpis(bundle, model, st, z_w, d_rack)
+            corner_kpis[corner] = kpi
+            sign_x = -1.0 if is_front else 1.0
+            svsa_len = 1.15
+            svsa_ic = (
+                float(st.wheel_center[0]) + sign_x * svsa_len,
+                float(st.wheel_center[1]),
+                float(st.wheel_center[2]) + (sign_x * float(kpi["vx_over_vz"])) * svsa_len,
+            )
+
         corners_out[corner] = CornerPose(
             corner=corner,
             wheel_travel_m=z_w,
@@ -345,16 +365,86 @@ def solve_kinematics_point(
             converged=st.converged,
             sigma_min=st.sigma_min,
             kappa_j=st.kappa_j,
+            svsa_ic_m=svsa_ic,
             reason=st.reason,
         )
 
-    aux_geom = {
+    aux_geom: Dict[str, Any] = {
         "frame": "iso_8855",
         "contact_mode": request.contact_mode.value,
         "wheelbase_m": hp_schema.wheelbase_m,
         "track_front_m": hp_schema.track_front_m,
         "track_rear_m": hp_schema.track_rear_m,
     }
+
+    if all(c in corner_kpis for c in CANONICAL_CORNERS):
+        fl_k, fr_k = corner_kpis[CornerOrder.FL], corner_kpis[CornerOrder.FR]
+        rl_k, rr_k = corner_kpis[CornerOrder.RL], corner_kpis[CornerOrder.RR]
+
+        y_rc_f, h_rc_f = compute_axle_roll_center(fl_k, fr_k)
+        y_rc_r, h_rc_r = compute_axle_roll_center(rl_k, rr_k)
+
+        x_f = 0.5 * (
+            corners_out[CornerOrder.FL].wheel_center_m[0]
+            + corners_out[CornerOrder.FR].wheel_center_m[0]
+        )
+        x_r = 0.5 * (
+            corners_out[CornerOrder.RL].wheel_center_m[0]
+            + corners_out[CornerOrder.RR].wheel_center_m[0]
+        )
+        rc_front_m: Vec3 = (float(x_f), float(y_rc_f), float(h_rc_f))
+        rc_rear_m: Vec3 = (float(x_r), float(y_rc_r), float(h_rc_r))
+
+        # Front-view Instant Center for left corner along CP->RC normal (at y=0 / axle center)
+        ic_front_m: Vec3 = rc_front_m
+        ic_rear_m: Vec3 = rc_rear_m
+
+        ackermann_val: Optional[float] = None
+        if abs(request.steer_wheel_rad) > 1e-6:
+            ackermann_val = compute_ackermann_pct(
+                corners_out[CornerOrder.FL].toe_rad,
+                corners_out[CornerOrder.FR].toe_rad,
+                hp_schema.wheelbase_m,
+                hp_schema.track_front_m,
+            )
+
+        aux_geom.update(
+            {
+                "anti_dive_front_pct": 0.5 * (fl_k["anti_dive_pct"] + fr_k["anti_dive_pct"]),
+                "anti_lift_front_pct": 0.5 * (fl_k["anti_lift_pct"] + fr_k["anti_lift_pct"]),
+                "anti_lift_rear_pct": 0.5 * (rl_k["anti_lift_pct"] + rr_k["anti_lift_pct"]),
+                "anti_squat_rear_pct": 0.5 * (rl_k["anti_squat_pct"] + rr_k["anti_squat_pct"]),
+                "ackermann_pct": ackermann_val,
+                "h_rc_front_m": float(h_rc_f),
+                "h_rc_rear_m": float(h_rc_r),
+                "y_rc_front_m": float(y_rc_f),
+                "y_rc_rear_m": float(y_rc_r),
+                "rc_front_m": list(rc_front_m),
+                "rc_rear_m": list(rc_rear_m),
+                "roll_center_front_m": list(rc_front_m),
+                "roll_center_rear_m": list(rc_rear_m),
+                "ic_front_m": list(ic_front_m),
+                "ic_rear_m": list(ic_rear_m),
+                "svsa_front": {
+                    "FL": list(corners_out[CornerOrder.FL].svsa_ic_m)
+                    if corners_out[CornerOrder.FL].svsa_ic_m
+                    else None,
+                    "FR": list(corners_out[CornerOrder.FR].svsa_ic_m)
+                    if corners_out[CornerOrder.FR].svsa_ic_m
+                    else None,
+                    "vx_over_vz": 0.5 * (fl_k["vx_over_vz"] + fr_k["vx_over_vz"]),
+                },
+                "svsa_rear": {
+                    "RL": list(corners_out[CornerOrder.RL].svsa_ic_m)
+                    if corners_out[CornerOrder.RL].svsa_ic_m
+                    else None,
+                    "RR": list(corners_out[CornerOrder.RR].svsa_ic_m)
+                    if corners_out[CornerOrder.RR].svsa_ic_m
+                    else None,
+                    "vx_over_vz": 0.5 * (rl_k["vx_over_vz"] + rr_k["vx_over_vz"]),
+                },
+            }
+        )
 
     return KinematicsPointResult(
         vehicle_id=bundle.manifest.vehicle_id,

@@ -108,19 +108,32 @@ export const LiveMetrics: React.FC = () => {
     },
     {
       label: 'Ackermann',
-      valA: auxA?.ackermann_pct !== undefined ? fmtFixed(auxA.ackermann_pct, 1) : '—',
-      valB: auxB?.ackermann_pct !== undefined ? fmtFixed(auxB.ackermann_pct, 1) : undefined,
+      valA:
+        auxA?.ackermann_pct !== undefined && auxA?.ackermann_pct !== null
+          ? fmtFixed(auxA.ackermann_pct, 1)
+          : '—',
+      valB:
+        auxB?.ackermann_pct !== undefined && auxB?.ackermann_pct !== null
+          ? fmtFixed(auxB.ackermann_pct, 1)
+          : undefined,
       unit: '%',
     },
     {
       label: isFront ? 'Anti-Dive' : 'Anti-Squat',
       valA: isFront
-        ? auxA?.anti_dive_front_pct !== undefined
+        ? auxA?.anti_dive_front_pct !== undefined && auxA?.anti_dive_front_pct !== null
           ? fmtFixed(auxA.anti_dive_front_pct, 1)
           : '—'
-        : auxA?.anti_squat_rear_pct !== undefined
+        : auxA?.anti_squat_rear_pct !== undefined && auxA?.anti_squat_rear_pct !== null
           ? fmtFixed(auxA.anti_squat_rear_pct, 1)
           : '—',
+      valB: isFront
+        ? auxB?.anti_dive_front_pct !== undefined && auxB?.anti_dive_front_pct !== null
+          ? fmtFixed(auxB.anti_dive_front_pct, 1)
+          : undefined
+        : auxB?.anti_squat_rear_pct !== undefined && auxB?.anti_squat_rear_pct !== null
+          ? fmtFixed(auxB.anti_squat_rear_pct, 1)
+          : undefined,
       unit: '%',
       highlight: dirtyHardpointCount > 0,
     },
