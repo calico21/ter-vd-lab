@@ -324,7 +324,7 @@ export const OptimizerWorkspace: React.FC = () => {
       setSelectedJobId(created.job_id);
       if (created.status === 'not_implemented') {
         setNotice501(
-          created.message || 'Trabajo registrado con estado not_implemented (Phase 3 solver pendiente).',
+          created.message || 'Job registered with status not_implemented (Phase 3 solver pending).',
         );
       } else {
         setBannerNotice({ kind: 'info', text: `Job ${created.job_id} enviado (${created.status}).` });
@@ -394,7 +394,7 @@ export const OptimizerWorkspace: React.FC = () => {
           className="vd-btn vd-btn-primary text-[10px]"
         >
           <Box className="w-3 h-3" />
-          Abrir Target Solver en 3D
+          Open Target Solver in 3D
         </button>
       </div>
 
@@ -436,7 +436,7 @@ export const OptimizerWorkspace: React.FC = () => {
                   className="vd-btn text-[10px] shrink-0"
                 >
                   <Box className="w-3 h-3" />
-                  Ver en 3D
+                  View in 3D
                 </button>
               </div>
 
@@ -462,7 +462,7 @@ export const OptimizerWorkspace: React.FC = () => {
                     </label>
                     <button type="button" onClick={addPresetPackagingZones} className="vd-btn vd-btn-ghost text-[10px]">
                       <Plus className="w-3 h-3" />
-                      Zonas 10&quot; / Motor / Rótula
+                      10&quot; Wheel / Motor / Ball-Joint Zones
                     </button>
                   </div>
 
@@ -517,7 +517,7 @@ export const OptimizerWorkspace: React.FC = () => {
                             void setConstraintsA(next, false);
                           }}
                           className="text-[var(--text-muted)] hover:text-[var(--err)] p-1 cursor-pointer"
-                          title="Eliminar envolvente"
+                          title="Delete envelope"
                         >
                           <Trash2 className="w-3 h-3" />
                         </button>
@@ -549,7 +549,7 @@ export const OptimizerWorkspace: React.FC = () => {
                             void setConstraintsA(next, false);
                           }}
                           className="text-[var(--text-muted)] hover:text-[var(--err)] p-1 cursor-pointer"
-                          title="Eliminar cono"
+                          title="Delete cone"
                         >
                           <Trash2 className="w-3 h-3" />
                         </button>
@@ -581,7 +581,7 @@ export const OptimizerWorkspace: React.FC = () => {
                             void setConstraintsA(next, false);
                           }}
                           className="text-[var(--text-muted)] hover:text-[var(--err)] p-1 cursor-pointer"
-                          title="Eliminar esfera"
+                          title="Delete sphere"
                         >
                           <Trash2 className="w-3 h-3" />
                         </button>
@@ -592,7 +592,7 @@ export const OptimizerWorkspace: React.FC = () => {
                       localConstraints.sphere_keepouts.length === 0 &&
                       localConstraints.ball_joint_cones.length === 0 && (
                         <div className="px-3 py-4 text-[10px] text-[var(--text-muted)] leading-relaxed">
-                          Sin envolventes geométricas definidas todavía (<span className="font-mono-tabular">defined=false</span>). Usa &quot;+ Zonas 10&quot; / Motor / Rótula&quot; para añadir envolventes de ejemplo y previsualizarlas en 3D.
+                          No geometric envelopes defined yet (<span className="font-mono-tabular">defined=false</span>). Use &quot;+ 10&quot; Wheel / Motor / Ball-Joint Zones&quot; para añadir envolventes de ejemplo y previsualizarlas en 3D.
                         </div>
                       )}
                   </div>
@@ -611,10 +611,10 @@ export const OptimizerWorkspace: React.FC = () => {
             <section className="xl:col-span-4 flex flex-col min-h-0 xl:overflow-hidden bg-[var(--bg-app)]">
               <div className="shrink-0 px-3 py-2 border-b border-[var(--line-hairline)] bg-[var(--bg-elevated)]">
                 <div className="vd-sec-hdr text-[var(--text-primary)]">
-                  Constructor de Optimización Restringida
+                  Constrained Optimization Builder
                 </div>
                 <div className="text-[10px] font-mono-tabular text-[var(--text-muted)]">
-                  Variables libres · Objetivos · Robustez k·σ
+                  Free variables · Objectives · Robustness k·σ
                 </div>
               </div>
 
@@ -633,7 +633,7 @@ export const OptimizerWorkspace: React.FC = () => {
 
                   <div className="grid grid-cols-3 gap-2">
                     <label className="col-span-2 block space-y-1 text-[10px] text-[var(--text-secondary)]">
-                      <span className="uppercase tracking-[0.06em]">Modo solver</span>
+                      <span className="uppercase tracking-[0.06em]">Solver mode</span>
                       <select
                         value={solverMode}
                         onChange={(e) => setSolverMode(e.target.value as OptimizationSolverMode)}
@@ -707,7 +707,7 @@ export const OptimizerWorkspace: React.FC = () => {
 
                   <div className="grid grid-cols-12 gap-1 text-[9px] uppercase tracking-[0.06em] text-[var(--text-muted)] pb-1 border-b border-[var(--line-subtle)] font-mono-tabular">
                     <span className="col-span-4">Hardpoint</span>
-                    <span className="col-span-2">Eje</span>
+                    <span className="col-span-2">Axle</span>
                     <span className="col-span-3 text-right">Min</span>
                     <span className="col-span-3 text-right">Max</span>
                   </div>
@@ -747,7 +747,7 @@ export const OptimizerWorkspace: React.FC = () => {
                             setDesignVars(next);
                           }}
                           className="vd-input-line col-span-3 text-right"
-                          title="Límite inferior [mm]"
+                          title="Lower bound [mm]"
                         />
                         <input
                           type="number"
@@ -758,7 +758,7 @@ export const OptimizerWorkspace: React.FC = () => {
                             setDesignVars(next);
                           }}
                           className="vd-input-line col-span-3 text-right"
-                          title="Límite superior [mm]"
+                          title="Upper bound [mm]"
                         />
                       </div>
                     ))}
@@ -767,12 +767,12 @@ export const OptimizerWorkspace: React.FC = () => {
 
                 {/* Multi-Objectives Table */}
                 <div className="px-3 py-2.5 space-y-1.5">
-                  <div className="vd-sec-hdr">Objetivos Multi-Criterio</div>
+                  <div className="vd-sec-hdr">Multi-Objective Targets</div>
 
                   <div className="grid grid-cols-12 gap-1 text-[9px] uppercase tracking-[0.06em] text-[var(--text-muted)] pb-1 border-b border-[var(--line-subtle)] font-mono-tabular">
-                    <span className="col-span-6">Métrica</span>
-                    <span className="col-span-4">Dirección</span>
-                    <span className="col-span-2 text-right">Peso</span>
+                    <span className="col-span-6">Metric</span>
+                    <span className="col-span-4">Direction</span>
+                    <span className="col-span-2 text-right">Weight</span>
                   </div>
 
                   <div className="divide-y divide-[var(--line-subtle)]">
@@ -822,7 +822,7 @@ export const OptimizerWorkspace: React.FC = () => {
               <div className="shrink-0 px-3 py-2 border-t border-[var(--line-hairline)] bg-[var(--bg-elevated)]">
                 <button type="button" onClick={() => void handleSubmitJob()} className="vd-btn vd-btn-gold w-full">
                   <Play className="w-3 h-3" />
-                  Lanzar Optimización · POST /optimizations
+                  Launch Optimization · POST /optimizations
                 </button>
               </div>
             </section>
@@ -835,7 +835,7 @@ export const OptimizerWorkspace: React.FC = () => {
                     Monitor de Trabajos y Frente de Pareto
                   </div>
                   <div className="text-[10px] font-mono-tabular text-[var(--text-muted)]">
-                    {jobs.length} trabajos · Selección interactiva en plano 2D
+                    {jobs.length} jobs · Interactive 2D selection
                   </div>
                 </div>
                 {activeCand?.synthetic_preview && <PreviewTag kind="synthetic" />}
@@ -886,7 +886,7 @@ export const OptimizerWorkspace: React.FC = () => {
                                 void apiClient.cancelOptimization(j.job_id).then(loadJobs);
                               }}
                               className="text-[var(--err)] hover:opacity-80 cursor-pointer"
-                              title="Cancelar job"
+                              title="Cancel job"
                             >
                               <XCircle className="w-3.5 h-3.5" />
                             </button>
@@ -977,7 +977,7 @@ export const OptimizerWorkspace: React.FC = () => {
                         className="vd-btn vd-btn-ok flex-1"
                       >
                         <ArrowUpRight className="w-3 h-3" />
-                        Promover → Revisión
+                        Promote → Revision
                       </button>
                     </div>
                   </div>

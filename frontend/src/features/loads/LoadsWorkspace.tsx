@@ -20,7 +20,7 @@ const LOAD_PRESETS = [
 const TOLERANCE_TABLE: Array<{ cls: ToleranceClass; label: string; sigmaMm: number }> = [
   { cls: 'cnc', label: 'CNC Mecanizado (upright/rocker)', sigmaMm: 0.1 },
   { cls: 'insert', label: 'Inserto carbono / monocasco', sigmaMm: 0.35 },
-  { cls: 'welded', label: 'Chasis tubular soldado / soporte', sigmaMm: 0.6 },
+  { cls: 'welded', label: 'Welded tubular chassis / bracket', sigmaMm: 0.6 },
 ];
 
 const MC_KPI_META: Record<string, { label: string; unit: string; scale: number }> = {
@@ -269,7 +269,7 @@ export const LoadsWorkspace: React.FC = () => {
               3D Plücker Statics · Link & Rocker Loads
             </div>
             <div className="text-[10px] font-mono-tabular text-[var(--text-muted)]">
-              + Tracción · − Compresión
+              + Tension · − Compression
             </div>
           </div>
           <button type="button" onClick={downloadFeaJson} className="vd-btn text-[10px]">
@@ -355,8 +355,8 @@ export const LoadsWorkspace: React.FC = () => {
                 <thead>
                   <tr className="border-b border-[var(--line-subtle)] bg-[var(--bg-elevated)] text-[9px] uppercase tracking-[0.06em] text-[var(--text-muted)]">
                     <th className="text-left pl-3 pr-2 py-1.5 font-medium">Barra (Link)</th>
-                    <th className="text-right px-2 py-1.5 font-medium">Fuerza Axial [N]</th>
-                    <th className="text-right pl-2 pr-3 py-1.5 font-medium">Estado</th>
+                    <th className="text-right px-2 py-1.5 font-medium">Axial Force [N]</th>
+                    <th className="text-right pl-2 pr-3 py-1.5 font-medium">State</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -386,7 +386,7 @@ export const LoadsWorkspace: React.FC = () => {
                                 tension ? 'bg-[var(--ok)]' : 'bg-[var(--err)]'
                               }`}
                             />
-                            {tension ? 'TRACCIÓN' : 'COMPRESIÓN'}
+                            {tension ? 'TENSION' : 'COMPRESSION'}
                           </span>
                         </td>
                       </tr>
@@ -399,14 +399,14 @@ export const LoadsWorkspace: React.FC = () => {
             {/* Rocker Bearing Reaction + Condition Number Strip */}
             <div className="grid grid-cols-3 divide-x divide-[var(--line-subtle)] border-b border-[var(--line-hairline)] font-mono-tabular text-[10px]">
               <div className="px-3 py-2">
-                <div className="text-[9px] text-[var(--text-muted)]">Fuerza Muelle</div>
+                <div className="text-[9px] text-[var(--text-muted)]">Spring Force</div>
                 <div className="text-[13px] text-[var(--accent-gold-bright)] font-semibold mt-0.5">
                   {fmtFixed(activeCornerForce.spring_force_n, 1)}{' '}
                   <span className="text-[9px] text-[var(--text-muted)] font-normal">N</span>
                 </div>
               </div>
               <div className="px-3 py-2">
-                <div className="text-[9px] text-[var(--text-muted)]">Reacción Rocker |R|</div>
+                <div className="text-[9px] text-[var(--text-muted)]">Rocker Reaction |R|</div>
                 <div className="text-[13px] text-[var(--warn)] font-semibold mt-0.5">
                   {fmtFixed(Math.hypot(...activeCornerForce.rocker_reaction_n), 1)}{' '}
                   <span className="text-[9px] text-[var(--text-muted)] font-normal">N</span>
@@ -416,7 +416,7 @@ export const LoadsWorkspace: React.FC = () => {
                 </div>
               </div>
               <div className="px-3 py-2">
-                <div className="text-[9px] text-[var(--text-muted)]">Condición κ(A)</div>
+                <div className="text-[9px] text-[var(--text-muted)]">Condition κ(A)</div>
                 <div
                   className={`text-[13px] font-semibold mt-0.5 ${
                     activeCornerForce.condition_number_kappa > 40
@@ -442,10 +442,10 @@ export const LoadsWorkspace: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[var(--bg-elevated)] border-b border-[var(--line-hairline)]">
             <div>
               <div className="vd-sec-hdr text-[var(--text-primary)]">
-                Sensibilidad IFT (∂KPI / ∂Hardpoint)
+                IFT Sensitivity (∂KPI / ∂Hardpoint)
               </div>
               <div className="text-[10px] font-mono-tabular text-[var(--text-muted)]">
-                Ranking por norma euclídea del gradiente
+                Ranked by Euclidean gradient norm
               </div>
             </div>
             <div className="flex items-center gap-1.5">
@@ -472,7 +472,7 @@ export const LoadsWorkspace: React.FC = () => {
                 onClick={() => void runSensitivity()}
                 className="vd-btn vd-btn-primary text-[10px]"
               >
-                Calcular IFT
+                Compute IFT
               </button>
             </div>
           </div>
@@ -507,10 +507,10 @@ export const LoadsWorkspace: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[var(--bg-elevated)] border-b border-[var(--line-hairline)]">
             <div>
               <div className="vd-sec-hdr text-[var(--text-primary)]">
-                Monte Carlo de Tolerancias de Fabricación
+                Manufacturing Tolerance Monte Carlo
               </div>
               <div className="text-[10px] font-mono-tabular text-[var(--text-muted)]">
-                Estadísticos P5 / P50 / P95 y tasa de convergencia
+                P5 / P50 / P95 statistics and convergence rate
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-2 font-mono-tabular text-[10px]">
@@ -560,7 +560,7 @@ export const LoadsWorkspace: React.FC = () => {
                 onClick={() => void runMonteCarlo()}
                 className="vd-btn vd-btn-primary text-[10px]"
               >
-                Ejecutar MC
+                Run MC
               </button>
             </div>
           </div>
@@ -603,7 +603,7 @@ export const LoadsWorkspace: React.FC = () => {
                     </div>
                   </div>
                   <div className="px-3 py-2">
-                    <div className="text-[9px] text-[var(--text-muted)]">Convergencia</div>
+                    <div className="text-[9px] text-[var(--text-muted)]">Convergence</div>
                     <div className="text-[var(--ok)] font-semibold mt-0.5">
                       {(mcResult.convergence_rate * 100).toFixed(1)}%
                     </div>
@@ -615,7 +615,7 @@ export const LoadsWorkspace: React.FC = () => {
             {/* Histogram & Quantiles */}
             <div className="lg:col-span-7 p-3 space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="vd-sec-hdr">Distribución KPI</span>
+                <span className="vd-sec-hdr">KPI Distribution</span>
                 <select
                   value={mcKpi}
                   onChange={(e) => setMcKpi(e.target.value)}

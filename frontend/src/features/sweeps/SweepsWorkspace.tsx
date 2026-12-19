@@ -206,7 +206,7 @@ export const SweepsWorkspace: React.FC = () => {
               <div className="flex items-center gap-1.5">
                 <label className="vd-btn cursor-pointer text-[10px]">
                   <Upload className="w-3 h-3" />
-                  Cargar archivo
+                  Load file
                   <input
                     type="file"
                     accept=".csv,.json,.txt"
@@ -223,7 +223,7 @@ export const SweepsWorkspace: React.FC = () => {
                   onClick={() => void runTelemetryReplay()}
                   className="vd-btn vd-btn-gold text-[10px]"
                 >
-                  Ejecutar Replay
+                  Run Replay
                 </button>
               </div>
             </div>
@@ -318,7 +318,7 @@ export const SweepsWorkspace: React.FC = () => {
               deltaText={formatDelta(strokeFl.a, strokeFl.b, 'mm', 2)}
             />
             <UPlotChart
-              title="Camber RL (Eje Trasero)"
+              title="Camber RL (Rear Axle)"
               unit="deg"
               xLabel={xLabel}
               data={camberRl.data}

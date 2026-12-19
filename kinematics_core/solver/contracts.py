@@ -324,10 +324,14 @@ def solve_kinematics_point(
             corner_kpis[corner] = kpi
             sign_x = -1.0 if is_front else 1.0
             svsa_len = 1.15
+            ref_pt = st.contact_patch if kpi["brk_ref_is_cp"] > 0.5 else st.wheel_center
+            # ISO 8855: tan_sv_f = +(vx_ref / vz_ref), tan_sv_r = -(vx_ref / vz_ref)
+            # In both axles: tan_sv = (-sign_x) * (vx_ref / vz_ref)
+            tan_sv = (-sign_x) * float(kpi["vx_over_vz_brake"])
             svsa_ic = (
-                float(st.wheel_center[0]) + sign_x * svsa_len,
-                float(st.wheel_center[1]),
-                float(st.wheel_center[2]) + (sign_x * float(kpi["vx_over_vz"])) * svsa_len,
+                float(ref_pt[0]) + sign_x * svsa_len,
+                float(ref_pt[1]),
+                float(ref_pt[2]) + tan_sv * svsa_len,
             )
 
         corners_out[corner] = CornerPose(
@@ -432,6 +436,7 @@ def solve_kinematics_point(
                     "FR": list(corners_out[CornerOrder.FR].svsa_ic_m)
                     if corners_out[CornerOrder.FR].svsa_ic_m
                     else None,
+                    "ref_point": "contact_patch" if fl_k["brk_ref_is_cp"] > 0.5 else "wheel_center",
                     "vx_over_vz": 0.5 * (fl_k["vx_over_vz"] + fr_k["vx_over_vz"]),
                 },
                 "svsa_rear": {
@@ -441,6 +446,7 @@ def solve_kinematics_point(
                     "RR": list(corners_out[CornerOrder.RR].svsa_ic_m)
                     if corners_out[CornerOrder.RR].svsa_ic_m
                     else None,
+                    "ref_point": "contact_patch" if rl_k["brk_ref_is_cp"] > 0.5 else "wheel_center",
                     "vx_over_vz": 0.5 * (rl_k["vx_over_vz"] + rr_k["vx_over_vz"]),
                 },
             }

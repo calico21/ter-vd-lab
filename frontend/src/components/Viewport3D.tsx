@@ -979,17 +979,23 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
       }
 
       if (curLayers.svsa) {
+        const aux = spA.state.auxiliary_geometry;
         for (const cid of CORNERS) {
           const c = cornersA[cid];
           if (!c) continue;
-          const signX = cid === 'FL' || cid === 'FR' ? -1 : 1;
+          const isFront = cid === 'FL' || cid === 'FR';
+          const signX = isFront ? -1 : 1;
+          const svsaMeta = isFront
+            ? (aux?.svsa_front as { ref_point?: string } | undefined)
+            : (aux?.svsa_rear as { ref_point?: string } | undefined);
+          const refPt: Vec3 =
+            svsaMeta?.ref_point === 'wheel_center' ? c.wheel_center_m : c.contact_patch_m;
           const svsaTarget: Vec3 = c.svsa_ic_m ?? [
-            c.wheel_center_m[0] + signX * 1.15,
-            c.wheel_center_m[1],
-            c.wheel_center_m[2] + 0.08,
+            refPt[0] + signX * 1.15,
+            refPt[1],
+            refPt[2] + 0.08,
           ];
-          dynamicGroup.add(makeLine([c.contact_patch_m, svsaTarget], matSvsa));
-          dynamicGroup.add(makeLine([c.wheel_center_m, svsaTarget], matSvsa));
+          dynamicGroup.add(makeLine([refPt, svsaTarget], matSvsa));
         }
       }
 

@@ -100,7 +100,7 @@ export const GarageWorkspace: React.FC = () => {
       await setVehicleA(newId.trim());
       setNewId('');
       setNewName('');
-      setBannerNotice({ kind: 'info', text: `Vehículo '${newId.trim()}' creado desde '${sourceId}'.` });
+      setBannerNotice({ kind: 'info', text: `Vehicle '${newId.trim()}' created from '${sourceId}'.` });
     } catch (err) {
       setBannerNotice({ kind: 'error', text: (err as Error).message });
     }
@@ -137,7 +137,7 @@ export const GarageWorkspace: React.FC = () => {
     if (!hp) {
       setBannerNotice({
         kind: 'warn',
-        text: `La revisión ${revId} no incluye snapshot de hardpoints embebido para restaurar.`,
+        text: `Revision ${revId} does not include an embedded hardpoints snapshot to restore.`,
       });
       return;
     }
@@ -179,7 +179,7 @@ export const GarageWorkspace: React.FC = () => {
       await loadSetups();
       setBannerNotice({ kind: 'info', text: `Setup '${editingSetupId}' guardado.` });
     } catch (err) {
-      setBannerNotice({ kind: 'error', text: `JSON inválido o error API: ${(err as Error).message}` });
+      setBannerNotice({ kind: 'error', text: `Invalid JSON or API error: ${(err as Error).message}` });
     }
   };
 
@@ -212,7 +212,7 @@ export const GarageWorkspace: React.FC = () => {
       <section className="xl:col-span-4 flex flex-col divide-y divide-[var(--line-hairline)]">
         <div>
           <div className="px-3 py-2 bg-[var(--bg-elevated)] border-b border-[var(--line-subtle)] vd-sec-hdr text-[var(--text-primary)]">
-            Flota SSOT · Vehículos Registrados
+            SSOT Fleet · Registered Vehicles
           </div>
           <div className="divide-y divide-[var(--line-subtle)] max-h-[200px] overflow-y-auto">
             {vehicles.map((v) => {
@@ -259,7 +259,7 @@ export const GarageWorkspace: React.FC = () => {
             onSubmit={(e) => void handleCreateVehicle(e)}
             className="p-3 border-t border-[var(--line-hairline)] space-y-2"
           >
-            <div className="vd-sec-hdr">Crear / Clonar Vehículo</div>
+            <div className="vd-sec-hdr">Create / Clone Vehicle</div>
             <div className="grid grid-cols-2 gap-2">
               <input
                 type="text"
@@ -270,7 +270,7 @@ export const GarageWorkspace: React.FC = () => {
               />
               <input
                 type="text"
-                placeholder="Nombre visible"
+                placeholder="Display name"
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
                 className="vd-input"
@@ -299,7 +299,7 @@ export const GarageWorkspace: React.FC = () => {
             </div>
             <button type="submit" className="vd-btn vd-btn-primary w-full text-[10px]">
               <Copy className="w-3 h-3" />
-              Clonar / Crear Vehículo
+              Clone / Create Vehicle
             </button>
           </form>
         </div>
@@ -442,7 +442,7 @@ export const GarageWorkspace: React.FC = () => {
 
           <input
             type="text"
-            placeholder="Filtrar hardpoint o eje..."
+            placeholder="Filter hardpoint or axle..."
             value={diffFilter}
             onChange={(e) => setDiffFilter(e.target.value)}
             className="vd-input w-full text-[10px]"
@@ -456,7 +456,7 @@ export const GarageWorkspace: React.FC = () => {
             </div>
           ) : filteredDeltas.length === 0 && Object.keys(diffResult.changed_fields).length === 0 ? (
             <div className="p-3 text-[10px] font-mono-tabular text-[var(--ok)]">
-              Sin diferencias geométricas ni de manifest entre {diffResult.rev_a} y {diffResult.rev_b}.
+              No geometry or manifest differences between {diffResult.rev_a} and {diffResult.rev_b}.
             </div>
           ) : (
             <table className="w-full border-collapse font-mono-tabular text-[10px]">
@@ -504,7 +504,7 @@ export const GarageWorkspace: React.FC = () => {
       {/* RIGHT 4 COLS: Setups CRUD & Side-by-Side Comparison */}
       <section className="xl:col-span-4 flex flex-col">
         <div className="px-3 py-2 bg-[var(--bg-elevated)] border-b border-[var(--line-hairline)] vd-sec-hdr text-[var(--text-primary)]">
-          Setups de Pista ({setups.length}) · Comparativa
+          Track Setups ({setups.length}) · Comparison
         </div>
 
         <div className="p-3 border-b border-[var(--line-hairline)] space-y-2">
@@ -568,7 +568,7 @@ export const GarageWorkspace: React.FC = () => {
                 disabled={setups.length <= 1}
                 onClick={() => void handleDeleteSetup(setupA.setup_id)}
                 className="vd-btn vd-btn-danger"
-                title="Eliminar setup"
+                title="Delete setup"
               >
                 <Trash2 className="w-3 h-3" />
               </button>
@@ -588,7 +588,7 @@ export const GarageWorkspace: React.FC = () => {
               />
               <div className="flex justify-end gap-1.5">
                 <button type="button" onClick={() => setEditingSetupId(null)} className="vd-btn">
-                  Cancelar
+                  Cancel
                 </button>
                 <button
                   type="button"
@@ -607,7 +607,7 @@ export const GarageWorkspace: React.FC = () => {
           <table className="w-full border-collapse font-mono-tabular text-[10px]">
             <thead>
               <tr className="border-b border-[var(--line-subtle)] bg-[var(--bg-elevated)] text-[9px] text-[var(--text-muted)]">
-                <th className="text-left pl-3 pr-2 py-1.5 font-medium">Parámetro</th>
+                <th className="text-left pl-3 pr-2 py-1.5 font-medium">Parameter</th>
                 <th className="text-right px-2 py-1.5 font-medium text-[var(--accent-gold)]">
                   {setupAId || 'A'}
                 </th>

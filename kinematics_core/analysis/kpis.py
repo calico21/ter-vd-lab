@@ -97,21 +97,68 @@ def compute_corner_kpis(
     track_var_m = y_out_sgn * (float(state.contact_patch[1]) - float(model.contact_patch_0[1]))
     wb_var_m = float(state.wheel_center[0]) - float(model.wheel_center_0[0])
 
-    # Anti-dive / anti-squat via side-view swing arm angle tan(theta_sv) = -vx_wc / vz_wc (front) or +vx_wc / vz_wc (rear)
+    # Anti-geometry via virtual work in ISO 8855 (+x forward, +z up):
+    # - Reference point is contact_patch (v_cp) when longitudinal reaction torque acts on
+    #   the upright (outboard brakes / in-wheel motors).
+    # - Reference point is wheel_center (v_wc) when reaction torque acts on the chassis
+    #   (inboard brakes / chassis-mounted differential with halfshafts).
+    # - For a wheel moving upward (vz > 0):
+    #     Front SVIC behind & above ref -> vx_ref / vz_ref > 0 -> tan_sv_f = +(vx_ref / vz_ref)
+    #     Rear  SVIC ahead  & above ref -> vx_ref / vz_ref < 0 -> tan_sv_r = -(vx_ref / vz_ref)
+    vx_cp, vz_cp = float(v_cp[0]), float(v_cp[2])
+    slope_cp = vx_cp / vz_cp if abs(vz_cp) > 1e-9 else 0.0
+    slope_wc = vx_wc / vz_wc if abs(vz_wc) > 1e-9 else 0.0
+
     h_cg = float(bundle.vehicle.cg_height)
     wb = float(bundle.hardpoints_3d.wheelbase_m)
-    brakes = bundle.brakes.model_dump()
-    brake_bias_f = float(brakes.get("brake_bias_front", 0.65))
-    drive_bias_f = 0.5 if bundle.manifest.drivetrain_layout == DrivetrainLayout.AWD_4WD else 0.0
+    inv_h_cg = wb / max(h_cg, 1e-6)
 
-    # Front anti-dive: under braking (Fx < 0), wheel moves up (+vz) and rearward (-vx) -> slope dvx/dvz < 0
-    tan_sv_f = -(vx_wc / vz_wc) if (is_front and abs(vz_wc) > 1e-9) else 0.0
-    tan_sv_r = (vx_wc / vz_wc) if (not is_front and abs(vz_wc) > 1e-9) else 0.0
-    anti_dive_pct = 100.0 * brake_bias_f * (wb / max(h_cg, 1e-6)) * tan_sv_f if is_front else 0.0
-    anti_squat_pct = (
-        100.0 * (1.0 - drive_bias_f) * (wb / max(h_cg, 1e-6)) * tan_sv_r if not is_front else 0.0
+    brakes = bundle.brakes.model_dump()
+    powertrain = bundle.powertrain.model_dump()
+    brake_bias_f = float(brakes.get("brake_bias_front", 0.65))
+
+    raw_drive_split = powertrain.get(
+        "front_torque_split",
+        powertrain.get("front_drive_torque_ratio"),
     )
-    anti_lift_pct = 100.0 * (1.0 - brake_bias_f) * (wb / max(h_cg, 1e-6)) * tan_sv_r if not is_front else 0.0
+    if raw_drive_split is not None:
+        drive_bias_f = float(raw_drive_split)
+    elif bundle.manifest.drivetrain_layout == DrivetrainLayout.AWD_4WD:
+        drive_bias_f = 0.5
+    elif bundle.manifest.drivetrain_layout == DrivetrainLayout.FWD_2WD:
+        drive_bias_f = 1.0
+    else:
+        drive_bias_f = 0.0
+
+    outboard_brakes_f = bool(brakes.get("outboard_brakes_front", True))
+    outboard_brakes_r = bool(brakes.get("outboard_brakes_rear", True))
+    in_wheel_drive_f = bool(
+        powertrain.get("in_wheel_drive_front", powertrain.get("in_wheel_motors", False))
+    )
+    in_wheel_drive_r = bool(
+        powertrain.get("in_wheel_drive_rear", powertrain.get("in_wheel_motors", False))
+    )
+
+    if is_front:
+        slope_brk = slope_cp if outboard_brakes_f else slope_wc
+        slope_drv = slope_cp if in_wheel_drive_f else slope_wc
+        tan_sv_brk_f = slope_brk
+        tan_sv_drv_f = slope_drv
+        anti_dive_pct = 100.0 * brake_bias_f * inv_h_cg * tan_sv_brk_f
+        anti_lift_pct = 100.0 * drive_bias_f * inv_h_cg * tan_sv_drv_f
+        anti_squat_pct = 0.0
+        vx_over_vz_brk = slope_brk
+        vx_over_vz_drv = slope_drv
+    else:
+        slope_brk = slope_cp if outboard_brakes_r else slope_wc
+        slope_drv = slope_cp if in_wheel_drive_r else slope_wc
+        tan_sv_brk_r = -slope_brk
+        tan_sv_drv_r = -slope_drv
+        anti_dive_pct = 0.0
+        anti_squat_pct = 100.0 * (1.0 - drive_bias_f) * inv_h_cg * tan_sv_drv_r
+        anti_lift_pct = 100.0 * (1.0 - brake_bias_f) * inv_h_cg * tan_sv_brk_r
+        vx_over_vz_brk = slope_brk
+        vx_over_vz_drv = slope_drv
 
     return {
         "camber_rad": camber_rad,
@@ -130,7 +177,13 @@ def compute_corner_kpis(
         "anti_squat_pct": anti_squat_pct,
         "anti_lift_pct": anti_lift_pct,
         "vy_over_vz": vy_cp / vz_cp if abs(vz_cp) > 1e-9 else 0.0,
-        "vx_over_vz": vx_wc / vz_wc if abs(vz_wc) > 1e-9 else 0.0,
+        "vx_over_vz": vx_over_vz_brk,
+        "vx_over_vz_cp": slope_cp,
+        "vx_over_vz_wc": slope_wc,
+        "vx_over_vz_brake": vx_over_vz_brk,
+        "vx_over_vz_drive": vx_over_vz_drv,
+        "brk_ref_is_cp": 1.0 if (outboard_brakes_f if is_front else outboard_brakes_r) else 0.0,
+        "drv_ref_is_cp": 1.0 if (in_wheel_drive_f if is_front else in_wheel_drive_r) else 0.0,
         "cp_y": float(state.contact_patch[1]),
         "cp_z": float(state.contact_patch[2]),
     }
@@ -140,29 +193,15 @@ def compute_axle_roll_center(
     left_kpi: Dict[str, float],
     right_kpi: Dict[str, float],
 ) -> Tuple[float, float]:
-    """Compute Roll Center (y_rc_m, z_rc_m) from left/right contact patch velocity normals in Y-Z plane."""
-    # Contact patch moves in direction (vy_over_vz, 1). Line from CP to IC has direction (-1, vy_over_vz)?
-    # Wait: perpendicular to [vy, vz] = [vy_over_vz, 1] is [1, -vy_over_vz]!
-    # So line from (y_L, z_L) in direction (1, -s_L): z - z_L = -s_L * (y - y_L)
-    # Line from (y_R, z_R) in direction (1, -s_R): z - z_R = -s_R * (y - y_R)
-    # Wait: for left wheel (y_L > 0) moving up (+z), if IC is inboard (y_IC < y_L, z_IC > z_L),
-    # then contact patch moves OUTWARD (vy_L > 0) if z_IC < z_L, or INWARD (vy_L < 0) if z_IC > z_L!
-    # Check: rotation around IC (y_IC, z_IC): v_y = -omega * (z_cp - z_IC), v_z = +omega * (y_cp - y_IC).
-    # For y_cp > y_IC and v_z > 0 -> omega > 0. Then v_y = -omega * (z_cp - z_IC).
-    # If z_IC > z_cp, v_y > 0 (outward)! If z_IC < z_cp, v_y < 0 (inward).
-    # Ratio: v_y / v_z = -(z_cp - z_IC) / (y_cp - y_IC) = (z_IC - z_cp) / (y_cp - y_IC).
-    # Therefore: z_IC - z_cp = (v_y / v_z) * (y_cp - y_IC) -> z_IC = z_cp - s * (y_IC - y_cp)!
-    # Wait: let's check sign! (z_IC - z_cp) = s * (y_cp - y_IC) = -s * (y_IC - y_cp).
-    # At y_IC = 0 (symmetric): z_IC = z_cp + s_L * y_cp!
-    #Wait: if z_IC > 0 and y_cp > 0, then s_L = (z_IC - z_cp) / y_cp > 0, so v_y / v_z > 0 (outward)!
-    # And for right (y_R < 0): z_IC - z_R = s_R * (y_R - y_IC), at y_IC = 0: z_IC = z_R + s_R * y_R.
-    # For symmetric right: s_R = -s_L and y_R = -y_L, so s_R * y_R = s_L * y_L -> exact match!
-    # Now wait: Roll Center is intersection of line (CP_L -> IC_L) and (CP_R -> IC_R)!
-    # Wait: IC_L lies at (y_IC_L, z_IC_L) on the line z - z_L = -s_L * (y - y_L), which ALREADY passes through CP_L and IC_L!
-    # Wait: if the line from CP_L to IC_L has equation z - z_L = -s_L * (y - y_L), then at y=0, z_RC = z_L + s_L * y_L!
-    # Let's solve the 2x2 intersection of:
-    #   s_L * y + z = z_L + s_L * y_L
-    #   s_R * y + z = z_R + s_R * y_R
+    """Compute Roll Center (y_rc_m, z_rc_m) from left/right contact patch velocity normals in Y-Z plane.
+
+    For instantaneous rotation about IC (y_IC, z_IC) around +x (ISO 8855):
+        v_y = -omega_x * (z_cp - z_IC),  v_z = +omega_x * (y_cp - y_IC)
+        s = v_y / v_z = (z_IC - z_cp) / (y_cp - y_IC)
+    The line through CP and IC is therefore:
+        s * y + z = z_cp + s * y_cp
+    Intersecting the left and right lines gives (y_rc, z_rc).
+    """
     s_l = left_kpi["vy_over_vz"]
     s_r = right_kpi["vy_over_vz"]
     y_l, z_l = left_kpi["cp_y"], left_kpi["cp_z"]

@@ -128,7 +128,7 @@ export const MotionScrubber: React.FC = () => {
           type="button"
           onClick={resetPose}
           className="vd-btn vd-btn-ghost text-[10px] py-0.5 px-1.5"
-          title="Pose estática (0)"
+          title="Static pose (0)"
         >
           <RotateCcw className="w-3 h-3" />
           0

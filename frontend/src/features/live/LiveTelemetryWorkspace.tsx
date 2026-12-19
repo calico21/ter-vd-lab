@@ -614,7 +614,7 @@ export const LiveTelemetryWorkspace: React.FC = () => {
 
         <div>
           <div className="px-3 py-1.5 border-b border-[var(--line-hairline)] bg-[var(--bg-elevated)] vd-sec-hdr">
-            4 Círculos Fricción / Carga Fz
+            4 Friction Circles / Fz Load
           </div>
           <FrictionCirclesCanvas latest={latest} />
         </div>
@@ -628,7 +628,7 @@ export const LiveTelemetryWorkspace: React.FC = () => {
               className="vd-select-inline text-[10px]"
             >
               <option value="speed">Speed</option>
-              <option value="pedals">Freno/Gas</option>
+              <option value="pedals">Brake/Throttle</option>
             </select>
           </div>
           <TrackMapCanvas lapData={lapAData} latest={latest} colorMode={trackColorMode} />
@@ -700,7 +700,7 @@ export const LiveTelemetryWorkspace: React.FC = () => {
                 <th className="text-right px-3 py-1.5 font-medium">Vmax [m/s]</th>
                 <th className="text-right px-3 py-1.5 font-medium">Peak ay [g]</th>
                 <th className="text-right px-3 py-1.5 font-medium">Peak Brake [g]</th>
-                <th className="text-right px-3 py-1.5 font-medium">Energía [kWh]</th>
+                <th className="text-right px-3 py-1.5 font-medium">Energy [kWh]</th>
                 <th className="text-right px-3 py-1.5 font-medium">Stall %</th>
                 <th className="text-right px-3 py-1.5 font-medium">Conos</th>
               </tr>
@@ -749,7 +749,7 @@ export const LiveTelemetryWorkspace: React.FC = () => {
               ]}
             />
             <UPlotChart
-              title="Aceleración Lateral ay (Lap A vs Lap B)"
+              title="Lateral Acceleration ay (Lap A vs Lap B)"
               unit="g"
               xLabel="dist_m"
               height={155}

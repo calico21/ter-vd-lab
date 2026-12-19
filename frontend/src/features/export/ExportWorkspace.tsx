@@ -54,7 +54,7 @@ export const ExportWorkspace: React.FC = () => {
       setConfirmOpen(false);
       setBannerNotice({
         kind: 'info',
-        text: `Exportación aplicada a ${res.target_dir} (${res.files.length} archivos).`,
+        text: `Export applied to ${res.target_dir} (${res.files.length} files).`,
       });
     } catch (err) {
       setErrorMsg(err instanceof ApiError ? err.detail : (err as Error).message);
@@ -77,10 +77,10 @@ export const ExportWorkspace: React.FC = () => {
       <div className="shrink-0 px-4 py-2.5 bg-[var(--bg-elevated)] border-b border-[var(--line-hairline)] flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="vd-sec-hdr text-[var(--text-primary)]">
-            Exportar SSOT a Godot (../vehicle-dynamics)
+            Export SSOT to Godot (../vehicle-dynamics)
           </div>
           <div className="text-[10px] font-mono-tabular text-[var(--text-muted)]">
-            POST /api/v1/export/promote · dry_run: true por defecto · Verificación SHA-256
+            POST /api/v1/export/promote · dry_run: true by default · SHA-256 verification
           </div>
         </div>
         <div className="flex items-center gap-3">
@@ -108,11 +108,12 @@ export const ExportWorkspace: React.FC = () => {
             <div className="border-l-2 border-l-[var(--warn)] bg-[var(--warn-dim)] px-4 py-3 space-y-1.5">
               <div className="flex items-center gap-2 text-[var(--warn)] text-[11px] font-semibold uppercase tracking-[0.05em]">
                 <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
-                <span>Bloqueo de seguridad · Vehículo en estado draft</span>
+                <span>Safety lock · Vehicle is in draft status</span>
               </div>
               <p className="text-[11px] text-[var(--text-secondary)]">
-                La promoción a Godot requiere estado <span className="font-mono-tabular text-[var(--text-primary)]">validated</span> o{' '}
-                <span className="font-mono-tabular text-[var(--text-primary)]">frozen_release</span>. Para realizar pruebas en simulador con un borrador, autoriza explícitamente{' '}
+                Promotion to Godot requires{' '}
+                <span className="font-mono-tabular text-[var(--text-primary)]">validated</span> or{' '}
+                <span className="font-mono-tabular text-[var(--text-primary)]">frozen_release</span> status. To test in the simulator with a draft, explicitly authorize{' '}
                 <span className="font-mono-tabular text-[var(--text-primary)]">allow_draft</span>.
               </p>
               <label className="inline-flex items-center gap-2 text-[11px] font-mono-tabular text-[var(--text-primary)] cursor-pointer pt-0.5">
@@ -124,7 +125,7 @@ export const ExportWorkspace: React.FC = () => {
                     void runDryRun(e.target.checked);
                   }}
                 />
-                <span>allow_draft = true (autorizar exportación de borrador)</span>
+                <span>allow_draft = true (authorize draft export)</span>
               </label>
             </div>
           )}
@@ -154,7 +155,7 @@ export const ExportWorkspace: React.FC = () => {
                 </div>
                 <div className="px-4 py-2.5">
                   <div className="text-[9px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
-                    Estado ejecución
+                    Run Status
                   </div>
                   <div className="mt-0.5 inline-flex items-center gap-1.5 font-semibold">
                     <span
@@ -176,7 +177,7 @@ export const ExportWorkspace: React.FC = () => {
                 <table className="w-full border-collapse font-mono-tabular text-[11px]">
                   <thead>
                     <tr className="border-b border-[var(--line-hairline)] text-[10px] uppercase tracking-[0.06em] text-[var(--text-muted)]">
-                      <th className="text-left px-4 py-1.5 font-medium">Archivo</th>
+                      <th className="text-left px-4 py-1.5 font-medium">File</th>
                       <th className="text-left px-4 py-1.5 font-medium">SHA-256</th>
                     </tr>
                   </thead>
@@ -200,7 +201,7 @@ export const ExportWorkspace: React.FC = () => {
               {!confirmOpen ? (
                 <div className="px-4 py-3 bg-[var(--bg-elevated)] flex items-center justify-between gap-3">
                   <span className="text-[10px] font-mono-tabular text-[var(--text-muted)]">
-                    Se sobrescribirán únicamente los manifiestos y tablas runtime aprobados.
+                    Only approved runtime manifests and tables will be overwritten.
                   </span>
                   <button
                     type="button"
@@ -217,13 +218,13 @@ export const ExportWorkspace: React.FC = () => {
                   <div className="flex items-center gap-2 text-xs text-[var(--text-primary)]">
                     <CheckCircle2 className="w-4 h-4 text-[var(--ok)] shrink-0" />
                     <span>
-                      Confirmar escritura de <strong className="font-mono-tabular">{preview.files.length}</strong> archivos en{' '}
+                      Confirm writing <strong className="font-mono-tabular">{preview.files.length}</strong> files to{' '}
                       <code className="font-mono-tabular text-[var(--accent-gold-bright)]">{preview.target_dir}</code>
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
                     <button type="button" onClick={() => setConfirmOpen(false)} className="vd-btn">
-                      Cancelar
+                      Cancel
                     </button>
                     <button
                       type="button"
@@ -231,7 +232,7 @@ export const ExportWorkspace: React.FC = () => {
                       onClick={() => void handleApplyExport()}
                       className="vd-btn vd-btn-gold"
                     >
-                      Confirmar Escritura (dry_run=false)
+                      Confirm Write (dry_run=false)
                     </button>
                   </div>
                 </div>
