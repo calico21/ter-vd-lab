@@ -241,3 +241,30 @@ def test_symmetric_double_wishbone_roll_center_yz():
 
     assert math.isclose(y_rc, 0.0, abs_tol=1e-4)
     assert math.isclose(z_rc, z_rc_exact, abs_tol=1e-4)
+
+
+def test_ter27_inwheel_vs_ter26_inboard_and_svic_real():
+    """ter27_4wd (in-wheel motors -> v_cp) has positive anti-squat/anti-lift; ter26_rwd uses v_wc."""
+    b27 = load_vehicle_ssot(REPO_ROOT / "vehicles" / "ter27_4wd")
+    r27 = solve_kinematics_point(b27, KinematicsPointRequest(vehicle_id="ter27_4wd"))
+    aux27 = r27.state.auxiliary_geometry
+
+    assert aux27["svsa_front"]["drv_ref_point"] == "contact_patch"
+    assert aux27["svsa_rear"]["drv_ref_point"] == "contact_patch"
+    assert aux27["anti_squat_rear_pct"] > 0.0
+    assert math.isclose(aux27["anti_squat_rear_pct"], 39.8387, abs_tol=0.1)
+    assert aux27["anti_lift_front_pct"] > 0.0
+    assert math.isclose(aux27["anti_lift_front_pct"], 25.7963, abs_tol=0.1)
+    assert aux27["svsa_front"]["svic_real_m"] is not None
+    assert aux27["svsa_rear"]["svic_real_m"] is not None
+
+    b26 = load_vehicle_ssot(TER26_DIR)
+    r26 = solve_kinematics_point(b26, KinematicsPointRequest(vehicle_id="ter26_rwd"))
+    aux26 = r26.state.auxiliary_geometry
+
+    assert aux26["svsa_front"]["drv_ref_point"] == "wheel_center"
+    assert aux26["svsa_rear"]["drv_ref_point"] == "wheel_center"
+    assert math.isclose(aux26["anti_squat_rear_pct"], -53.3354, abs_tol=0.1)
+    assert aux26["svsa_front"]["svic_real_m"] is not None
+    assert aux26["svsa_rear"]["svic_real_m"] is not None
+

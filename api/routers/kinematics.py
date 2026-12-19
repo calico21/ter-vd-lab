@@ -127,7 +127,7 @@ def post_solve_point(request: KinematicsPointRequest) -> KinematicsEndpointRespo
         return res, res.max_residual_m
 
     return _execute_cached(
-        "solve_point_v3",
+        "solve_point_v4",
         "/api/v1/kinematics/solve-point",
         request,
         request.vehicle_id,

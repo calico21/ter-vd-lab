@@ -436,7 +436,14 @@ def solve_kinematics_point(
                     "FR": list(corners_out[CornerOrder.FR].svsa_ic_m)
                     if corners_out[CornerOrder.FR].svsa_ic_m
                     else None,
+                    "svic_real_m": [
+                        0.5 * (fl_k["svic_real_x_m"] + fr_k["svic_real_x_m"]),
+                        0.5 * (fl_k["svic_real_z_m"] + fr_k["svic_real_z_m"]),
+                    ]
+                    if (fl_k["svic_real_valid"] > 0.5 and fr_k["svic_real_valid"] > 0.5)
+                    else None,
                     "ref_point": "contact_patch" if fl_k["brk_ref_is_cp"] > 0.5 else "wheel_center",
+                    "drv_ref_point": "contact_patch" if fl_k["drv_ref_is_cp"] > 0.5 else "wheel_center",
                     "vx_over_vz": 0.5 * (fl_k["vx_over_vz"] + fr_k["vx_over_vz"]),
                 },
                 "svsa_rear": {
@@ -446,7 +453,14 @@ def solve_kinematics_point(
                     "RR": list(corners_out[CornerOrder.RR].svsa_ic_m)
                     if corners_out[CornerOrder.RR].svsa_ic_m
                     else None,
+                    "svic_real_m": [
+                        0.5 * (rl_k["svic_real_x_m"] + rr_k["svic_real_x_m"]),
+                        0.5 * (rl_k["svic_real_z_m"] + rr_k["svic_real_z_m"]),
+                    ]
+                    if (rl_k["svic_real_valid"] > 0.5 and rr_k["svic_real_valid"] > 0.5)
+                    else None,
                     "ref_point": "contact_patch" if rl_k["brk_ref_is_cp"] > 0.5 else "wheel_center",
+                    "drv_ref_point": "contact_patch" if rl_k["drv_ref_is_cp"] > 0.5 else "wheel_center",
                     "vx_over_vz": 0.5 * (rl_k["vx_over_vz"] + rr_k["vx_over_vz"]),
                 },
             }

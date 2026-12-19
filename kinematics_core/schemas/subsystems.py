@@ -90,11 +90,18 @@ class BrakesSchema(BaseModel):
 
     model_config = ConfigDict(extra="allow")
 
+    outboard_brakes_front: Optional[bool] = None
+    outboard_brakes_rear: Optional[bool] = None
+
 
 class PowertrainSchema(BaseModel):
     """`powertrain.json` motor, inverter, drivetrain, and differential parameters."""
 
     model_config = ConfigDict(extra="allow")
+
+    in_wheel_motors: Optional[bool] = None
+    in_wheel_drive_front: Optional[bool] = None
+    in_wheel_drive_rear: Optional[bool] = None
 
 
 class AeroSchema(BaseModel):

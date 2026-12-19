@@ -22,5 +22,6 @@
   "battery_nominal_voltage_v": 540.0,
   "battery_ocv_full_v": 600.0,
   "battery_capacity_kwh": 7.2,
-  "inverter_tau_s": 0.008
+  "inverter_tau_s": 0.008,
+  "in_wheel_motors": true
 }

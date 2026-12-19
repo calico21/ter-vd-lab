@@ -130,14 +130,32 @@ def compute_corner_kpis(
     else:
         drive_bias_f = 0.0
 
-    outboard_brakes_f = bool(brakes.get("outboard_brakes_front", True))
-    outboard_brakes_r = bool(brakes.get("outboard_brakes_rear", True))
-    in_wheel_drive_f = bool(
-        powertrain.get("in_wheel_drive_front", powertrain.get("in_wheel_motors", False))
+    outboard_brakes_f = True if brakes.get("outboard_brakes_front") is None else bool(brakes.get("outboard_brakes_front"))
+    outboard_brakes_r = True if brakes.get("outboard_brakes_rear") is None else bool(brakes.get("outboard_brakes_rear"))
+    default_in_wheel = bool(powertrain.get("in_wheel_motors") or False)
+    in_wheel_drive_f = (
+        default_in_wheel
+        if powertrain.get("in_wheel_drive_front") is None
+        else bool(powertrain.get("in_wheel_drive_front"))
     )
-    in_wheel_drive_r = bool(
-        powertrain.get("in_wheel_drive_rear", powertrain.get("in_wheel_motors", False))
+    in_wheel_drive_r = (
+        default_in_wheel
+        if powertrain.get("in_wheel_drive_rear") is None
+        else bool(powertrain.get("in_wheel_drive_rear"))
     )
+
+    # Real Side-View Instant Center (SVIC) of the rigid upright in X-Z plane (ISO 8855):
+    # v_x = vx_wc + omega_y * (z - z_wc) = 0  =>  z_ic = z_wc - vx_wc / omega_y
+    # v_z = vz_wc - omega_y * (x - x_wc) = 0  =>  x_ic = x_wc + vz_wc / omega_y
+    omega_y = float(dxi_dzw[4])
+    if abs(omega_y) > 1e-6:
+        svic_real_x_m = float(state.wheel_center[0]) + vz_wc / omega_y
+        svic_real_z_m = float(state.wheel_center[2]) - vx_wc / omega_y
+        svic_real_valid = 1.0
+    else:
+        svic_real_x_m = float("nan")
+        svic_real_z_m = float("nan")
+        svic_real_valid = 0.0
 
     if is_front:
         slope_brk = slope_cp if outboard_brakes_f else slope_wc
@@ -184,6 +202,9 @@ def compute_corner_kpis(
         "vx_over_vz_drive": vx_over_vz_drv,
         "brk_ref_is_cp": 1.0 if (outboard_brakes_f if is_front else outboard_brakes_r) else 0.0,
         "drv_ref_is_cp": 1.0 if (in_wheel_drive_f if is_front else in_wheel_drive_r) else 0.0,
+        "svic_real_x_m": svic_real_x_m,
+        "svic_real_z_m": svic_real_z_m,
+        "svic_real_valid": svic_real_valid,
         "cp_y": float(state.contact_patch[1]),
         "cp_z": float(state.contact_patch[2]),
     }
