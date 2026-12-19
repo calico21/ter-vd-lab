@@ -84,7 +84,11 @@ def test_full_storage_revisions_setups_and_optimizations_flow(tmp_path: Path, mo
     )
     assert r_opt.status_code == 201
     job_id = r_opt.json()["job_id"]
-    assert r_opt.json()["status"] == OptimizationJobStatus.NOT_IMPLEMENTED.value
+    assert r_opt.json()["status"] in (
+        OptimizationJobStatus.QUEUED.value,
+        OptimizationJobStatus.RUNNING.value,
+        OptimizationJobStatus.COMPLETED.value,
+    )
 
     # Attach candidate directly via JobStore to test promote
     jstore = JobStore(db_path)

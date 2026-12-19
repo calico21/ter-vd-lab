@@ -111,5 +111,14 @@ class OptimizationJobRecord(BaseModel):
     updated_at_iso: str
     progress_pct: float = 0.0
     message: Optional[str] = None
+    mode: Optional[str] = None
+    seed: Optional[int] = None
+    current_generation: int = 0
+    error_detail: Optional[str] = None
+    started_at_iso: Optional[str] = None
+    finished_at_iso: Optional[str] = None
+    best_summary: Dict[str, Any] = Field(default_factory=dict)
+    undefined_packaging_constraints: List[str] = Field(default_factory=list)
+    synthetic_preview: bool = False
     request: OptimizationJobCreate
     candidates: List[OptimizationCandidate] = Field(default_factory=list)

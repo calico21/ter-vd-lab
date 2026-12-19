@@ -598,6 +598,15 @@ export interface OptimizationJobRecord {
   updated_at_iso: string;
   progress_pct?: number;
   message?: string | null;
+  mode?: string | null;
+  seed?: number | null;
+  current_generation?: number;
+  error_detail?: string | null;
+  started_at_iso?: string | null;
+  finished_at_iso?: string | null;
+  best_summary?: Record<string, unknown>;
+  undefined_packaging_constraints?: string[];
+  synthetic_preview?: boolean;
   request: OptimizationJobCreate;
   candidates: OptimizationCandidate[];
 }

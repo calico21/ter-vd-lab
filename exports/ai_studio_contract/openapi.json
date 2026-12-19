@@ -1215,7 +1215,7 @@
           "optimizations"
         ],
         "summary": "Create Optimization",
-        "description": "Register an optimization job in SQLite (`not_implemented` execution until Phase 3).",
+        "description": "Enqueue and execute a real Phase 3 optimization job (SQLite-persisted).",
         "operationId": "createOptimizationJob",
         "requestBody": {
           "required": true,
@@ -1299,7 +1299,7 @@
           "optimizations"
         ],
         "summary": "Stream Optimization Events",
-        "description": "SSE endpoint emitting current job status snapshot.",
+        "description": "SSE endpoint emitting job status/progress snapshots until terminal state.",
         "operationId": "streamOptimizationEvents",
         "parameters": [
           {
@@ -1382,7 +1382,7 @@
           "optimizations"
         ],
         "summary": "Promote Optimization Candidate",
-        "description": "Apply an optimization candidate's variable deltas to the target vehicle's hardpoints.",
+        "description": "Apply an optimization candidate's variables to the target vehicle's hardpoints/revision.",
         "operationId": "promoteOptimizationCandidate",
         "parameters": [
           {
@@ -6049,6 +6049,83 @@
               }
             ],
             "title": "Message"
+          },
+          "mode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mode"
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seed"
+          },
+          "current_generation": {
+            "type": "integer",
+            "title": "Current Generation",
+            "default": 0
+          },
+          "error_detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Detail"
+          },
+          "started_at_iso": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At Iso"
+          },
+          "finished_at_iso": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At Iso"
+          },
+          "best_summary": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Best Summary"
+          },
+          "undefined_packaging_constraints": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Undefined Packaging Constraints"
+          },
+          "synthetic_preview": {
+            "type": "boolean",
+            "title": "Synthetic Preview",
+            "default": false
           },
           "request": {
             "$ref": "#/components/schemas/OptimizationJobCreate-Output"

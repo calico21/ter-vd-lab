@@ -308,7 +308,7 @@ export const OptimizerWorkspace: React.FC = () => {
         design_variables: designVars,
         objectives,
         constraints: [
-          { name: 'sigma_min_jacobian', kind: 'kinematic', lower: sigmaMinBound, upper: null },
+          { name: 'sigma_min_jacobian', kind: 'jacobian_sigma_min', lower: sigmaMinBound, upper: null },
           { name: 'min_rim_clearance_m', kind: 'packaging', lower: 0.004, upper: null },
         ],
         solver_config: {
@@ -327,7 +327,7 @@ export const OptimizerWorkspace: React.FC = () => {
           created.message || 'Job registered with status not_implemented (Phase 3 solver pending).',
         );
       } else {
-        setBannerNotice({ kind: 'info', text: `Job ${created.job_id} enviado (${created.status}).` });
+        setBannerNotice({ kind: 'info', text: `Job ${created.job_id} submitted (${created.status}).` });
       }
     } catch (err) {
       if (err instanceof NotImplemented501Error) {
@@ -348,8 +348,8 @@ export const OptimizerWorkspace: React.FC = () => {
       await setVehicleA(activeJob.vehicle_id);
       setBannerNotice({
         kind: 'info',
-        text: `Candidato ${activeCand.candidate_id} promovido a ${activeJob.vehicle_id}${
-          res.revision_id ? ` (${String(res.revision_id)})` : ' (borrador)'
+        text: `Candidate ${activeCand.candidate_id} promoted to ${activeJob.vehicle_id}${
+          res.revision_id ? ` (${String(res.revision_id)})` : ' (draft)'
         }.`,
       });
     } catch (err) {
@@ -917,7 +917,7 @@ export const OptimizerWorkspace: React.FC = () => {
                           style={{ backgroundColor: activeCand.feasible ? 'var(--ok)' : 'var(--err)' }}
                         />
                         <span className={activeCand.feasible ? 'text-[var(--ok)]' : 'text-[var(--err)]'}>
-                          {activeCand.feasible ? 'FACTIBLE' : 'INFACTIBLE'}
+                          {activeCand.feasible ? 'FEASIBLE' : 'INFEASIBLE'}
                         </span>
                       </span>
                     </div>
@@ -934,9 +934,15 @@ export const OptimizerWorkspace: React.FC = () => {
 
                     {/* Active Constraints Inspector */}
                     <div>
-                      <div className="px-3 py-1.5 vd-sec-hdr bg-[var(--bg-elevated)] border-b border-[var(--line-subtle)]">
-                        Restricciones Activas (λ_j &gt; 0)
+                      <div className="px-3 py-1.5 vd-sec-hdr bg-[var(--bg-elevated)] border-b border-[var(--line-subtle)] flex items-center justify-between">
+                        <span>Active Constraints (λ_j &gt; 0)</span>
+                        {activeJob?.synthetic_preview && <PreviewTag kind="synthetic" />}
                       </div>
+                      {(activeJob?.undefined_packaging_constraints?.length ?? 0) > 0 && (
+                        <div className="px-3 py-1 text-[9px] text-[var(--warn)] bg-[var(--bg-elevated)] border-b border-[var(--line-subtle)]">
+                          Undefined packaging skipped: {activeJob!.undefined_packaging_constraints!.join(', ')}
+                        </div>
+                      )}
                       <div className="divide-y divide-[var(--line-subtle)]">
                         {(activeCand.active_constraints ?? []).map((ac) => {
                           const isActive = ac.is_active || (ac.lambda_value ?? 0) > 0;
@@ -969,7 +975,7 @@ export const OptimizerWorkspace: React.FC = () => {
                         className="vd-btn vd-btn-primary flex-1"
                       >
                         <ArrowUpRight className="w-3 h-3" />
-                        Promover → Borrador
+                        Promote → Draft
                       </button>
                       <button
                         type="button"
